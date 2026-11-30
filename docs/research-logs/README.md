@@ -1,0 +1,31 @@
+# Research logs
+
+Record research milestones, experimental runs, and findings that inform subsequent work. Entries should provide enough context for a teammate to understand the evidence and reproduce the relevant results. Routine setup notes and personal learning notes do not belong here.
+
+## Create an entry
+
+1. Copy [TEMPLATE.md](TEMPLATE.md) to `YYYY-MM-DD-short-topic.md`, using the date of the work and a descriptive lowercase topic.
+2. Record the objective, work completed, evidence, findings, and next steps. Distinguish working decisions, proposals, pilot observations, and final results. Omit experiment-specific sections for planning or literature-only entries.
+3. Link supporting code, configurations, and result artifacts. Use relative paths for repository files. Record durable decisions and their rationale in [decisions.md](../decisions.md) and literature notes in [literature.md](../literature.md), rather than duplicating them in every log.
+
+## Experimental records
+
+- Identify the benchmark, split, question IDs or subset manifest, model/version, configuration, method, run ID, and relevant seeds. Distinguish local sampling seeds from provider-side generation randomness.
+- Record the attempted candidate count `N` or total generation calls `D`, as applicable, and any verification or refinement calls. Identify shared candidate pools, trajectories, and subsamples. Keep development and held-out test results separate.
+- Report final-answer accuracy, oracle accuracy where applicable, and extraction, scoring, or execution failures. Include sample counts and denominators.
+- Record cached input, uncached input, and output tokens; observed-price and no-cache-equivalent API costs; pricing date; and incurred retry resources. Distinguish actual research expenditure from attributed standalone method cost. For local verifiers, document the applicable hardware and measurement protocol.
+- Distinguish measured standalone end-to-end latency from estimates based on stored requests. Record concurrency, sample count, timing conditions, and summary statistics when relevant.
+- Link the run command, code revision, configuration, and result artifacts. Document deviations and limitations that affect comparisons. Keep raw outputs in appropriate artifacts rather than duplicating them in the log. Never include credentials or API keys.
+
+These fields apply only where relevant. A small smoke test does not require a full experimental report.
+
+## Maintain the record
+
+Fix typos and broken links in place. For a correction that changes a result or interpretation, add a dated explanation and link the evidence. Record new experiments or reruns in new entries and link related work.
+
+Review this guide and the template together after the first baseline pilot. Revise them when practical reproducibility requirements become clearer.
+
+## Entries
+
+- [2026-11-22 — Project initiation](2026-11-22-project-initiation.md): initial scope and research questions.
+- [2026-11-28 — Research design](2026-11-28-research-design.md): working design and unresolved decisions before development.

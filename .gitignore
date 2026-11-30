@@ -1,3 +1,10 @@
+# Personal working notes (not tracked)
+personal/
+
+# Local secrets
+.env.*
+!.env.example
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -221,3 +228,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local experiment artifacts (retain manifests and small summaries separately)
+/artifacts/
