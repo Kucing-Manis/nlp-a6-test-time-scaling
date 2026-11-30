@@ -48,3 +48,13 @@ Use `tts.deepseek.DeepSeekClient` as an async context manager with a `tts.jsonl.
 Real requests use `https://api.deepseek.com` or its `/v1` Chat Completions base path, with or without a trailing slash. The HTTP client has redirects disabled. [DeepSeek quickstart](https://api-docs.deepseek.com/) · [DeepSeek `/v1` integration example](https://api-docs.deepseek.com/quick_start/agent_integrations/workbuddy/)
 
 This milestone implements non-streaming requests, retries, timing, usage capture, and local logging. Benchmark evaluation, method orchestration, and monetary cost accounting are future work.
+
+### Manual DeepSeek smoke test
+
+After review, run from the repository root with `DEEPSEEK_API_KEY` configured in the ignored `.env` file.
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\smoke_test_deepseek.py --live
+```
+
+`--live` makes one paid DeepSeek API request with no retries. Without the flag, the script prints instructions and exits. Each live invocation uses a fresh directory under `artifacts/smoke-tests/` and reports the path to `requests.jsonl`. The exit code reflects API success or failure. Inspect the generated answer in the summary.
