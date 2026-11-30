@@ -17,3 +17,15 @@ Development and pilot phase. Benchmark, model settings, scaling configurations, 
 - [Research logs](docs/research-logs/README.md) — milestones, experiments, and findings.
 
 Implementation and reproduction instructions will be added once the evaluation harness is available.
+
+## Development setup
+
+From the repository root in PowerShell with Python 3.12:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pytest
+```
+
+The smoke test runs without API credentials.
