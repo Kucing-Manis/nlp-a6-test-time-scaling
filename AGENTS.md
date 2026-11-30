@@ -14,6 +14,10 @@ Read [docs/decisions.md](docs/decisions.md) before implementing experimental met
 - Read credentials from environment variables; never commit, print, or log secrets. Avoid committing large raw artifacts unless explicitly agreed.
 - Run relevant tests and report changes, test results, assumptions, and unresolved issues. Do not claim results that were not measured.
 
+## Windows sandbox testing
+
+Run pytest directly in the workspace-write PowerShell session with the [README procedure](README.md#windows-workspace-write-sandbox). Disable the cache provider and use a fresh `artifacts/pytest-<GUID>` directory on every run. Leave prior test directories in place.
+
 ## Documentation
 
 When creating or editing a research log, read the [research log guide](docs/research-logs/README.md) and use the [entry template](docs/research-logs/TEMPLATE.md). Check existing entries and linked artifacts before describing outcomes. Label proposed work and unverified results explicitly. Preserve earlier findings and document substantive corrections as described in the guide.
