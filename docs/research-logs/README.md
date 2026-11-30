@@ -29,3 +29,4 @@ Review this guide and the template together after the first baseline pilot. Revi
 
 - [2026-11-22 — Project initiation](2026-11-22-project-initiation.md): initial scope and research questions.
 - [2026-11-28 — Research design](2026-11-28-research-design.md): working design and unresolved decisions before development.
+- [2026-11-30 — API infrastructure](2026-11-30-api-infrastructure.md): completed request infrastructure and live DeepSeek smoke-test results.
