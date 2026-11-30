@@ -58,3 +58,16 @@ After review, run from the repository root with `DEEPSEEK_API_KEY` configured in
 ```
 
 `--live` makes one paid DeepSeek API request with no retries. Without the flag, the script prints instructions and exits. Each live invocation uses a fresh directory under `artifacts/smoke-tests/` and reports the path to `requests.jsonl`. The exit code reflects API success or failure. Inspect the generated answer in the summary.
+
+## Prepare the comparative development subset
+
+From the repository root, install the project dependencies and prepare the pilot data. The first preparation downloads public datasets from Hugging Face.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe .\scripts\prepare_pilot_data.py
+```
+
+The script saves 20 questions per benchmark to `artifacts/pilot-data/seed-42/questions.jsonl` and records the pinned revisions, software versions, seed, and selected source IDs in `manifest.json` in the same directory. Use `--name <new-directory-name>` to prepare another copy. Keep the artifacts local and use only `question_text` when constructing future model input. Exclude every instance of the recorded GSM-Symbolic template IDs from later held-out evaluation.
+
+The pilot uses GSM8K `main/train`, GSM-Symbolic `main/test` as the source for the development subset, and the filtered MATH `default/train` release. The MATH publisher removed MATH-500 by exact problem-text matching. The source cards declare MIT, CC BY-NC-ND 4.0, and Apache-2.0, respectively. [GSM8K](https://huggingface.co/datasets/openai/gsm8k) · [GSM-Symbolic](https://huggingface.co/datasets/apple/GSM-Symbolic) · [MATH minus MATH-500](https://huggingface.co/datasets/rasbt/math_full_minus_math500)

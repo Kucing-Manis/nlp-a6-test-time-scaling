@@ -1,6 +1,12 @@
 # Experimental data schema
 
-The async client writes one UTF-8 JSON object per API attempt. This reference covers the implemented Chat Completions records. Benchmark questions, candidates, verifier scores, and evaluation results are future schemas. Update this reference when the implementation changes.
+The async client writes one UTF-8 JSON object per API attempt. Pilot preparation writes a separate question JSONL and subset manifest. Candidate, verifier score, and evaluation schemas are future work.
+
+## Pilot questions and manifest
+
+Each `questions.jsonl` row records a `question_id`, `benchmark`, original `question_text`, and `reference_answer` for evaluation. Model-facing construction should read `question_text` alone. Source provenance includes the dataset, config, split, revision, example ID, zero-based row index, and, for GSM-Symbolic, template and instance IDs. `metadata` holds the original GSM8K test question ID for GSM-Symbolic, or the source subject and difficulty for MATH. The two GSM datasets supply a final number after `####`. MATH supplies a short answer directly.
+
+The manifest records seed, count, sampling strategy, Python and `datasets` versions, pinned source commits, and selected row and example IDs in output order. GSM8K IDs include the revision and row index. GSM-Symbolic IDs use the template and instance pair, and MATH IDs use `unique_id`. Sampling uses a separate `random.Random` initialized with seed 42 for each benchmark. GSM8K and MATH are emitted in source-row order. GSM-Symbolic samples one instance per selected template and emits rows in template-ID order. Match the recorded Python version for exact reruns and retain the manifest as the authoritative selection record.
 
 In the tables, **optional** means a field can have a missing value. The writer includes all table keys and encodes missing values as JSON `null`. Required fields have no missing value. Python tuples become JSON arrays.
 
