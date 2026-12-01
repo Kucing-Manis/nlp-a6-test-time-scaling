@@ -71,3 +71,15 @@ From the repository root, install the project dependencies and prepare the pilot
 The script saves 20 questions per benchmark to `artifacts/pilot-data/seed-42/questions.jsonl` and records the pinned revisions, software versions, seed, and selected source IDs in `manifest.json` in the same directory. Use `--name <new-directory-name>` to prepare another copy. Keep the artifacts local and use only `question_text` when constructing future model input. Exclude every instance of the recorded GSM-Symbolic template IDs from later held-out evaluation.
 
 The pilot uses GSM8K `main/train`, GSM-Symbolic `main/test` as the source for the development subset, and the filtered MATH `default/train` release. The MATH publisher removed MATH-500 by exact problem-text matching. The source cards declare MIT, CC BY-NC-ND 4.0, and Apache-2.0, respectively. [GSM8K](https://huggingface.co/datasets/openai/gsm8k) · [GSM-Symbolic](https://huggingface.co/datasets/apple/GSM-Symbolic) · [MATH minus MATH-500](https://huggingface.co/datasets/rasbt/math_full_minus_math500)
+
+## Evaluate pilot final answers
+
+Use natural reasoning followed by exactly one marker on the last nonblank line. For GSM8K and GSM-Symbolic use `FINAL_ANSWER: 42`. For MATH use `FINAL_ANSWER: $\boxed{\frac{1}{2}}$`. The evaluator reads only the marked answer and parses the reference separately.
+
+Use `extract_final_answer`, `parse_candidate`, `parse_answer`, `compare_candidates`, and `evaluate_answer` from `tts.answer_evaluation`. See the supported syntax, comparison policy, and failure statuses in the [evaluation schema](docs/data-schema.md#pilot-answer-evaluation).
+
+To audit the prepared references without model inference, run this from the repository root. The command reports unsupported answers and exits nonzero if any reference fails parsing or self-comparison.
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\validate_pilot_references.py
+```

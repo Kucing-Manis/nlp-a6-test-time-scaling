@@ -1,12 +1,22 @@
 # Experimental data schema
 
-The async client writes one UTF-8 JSON object per API attempt. Pilot preparation writes a separate question JSONL and subset manifest. Candidate, verifier score, and evaluation schemas are future work.
+The async client writes one UTF-8 JSON object per API attempt. Pilot preparation writes a separate question JSONL and subset manifest. The answer evaluator returns structured Python results. Persisted evaluations, candidates, and verifier scores are future schemas.
 
 ## Pilot questions and manifest
 
 Each `questions.jsonl` row records a `question_id`, `benchmark`, original `question_text`, and `reference_answer` for evaluation. Model-facing construction should read `question_text` alone. Source provenance includes the dataset, config, split, revision, example ID, zero-based row index, and, for GSM-Symbolic, template and instance IDs. `metadata` holds the original GSM8K test question ID for GSM-Symbolic, or the source subject and difficulty for MATH. The two GSM datasets supply a final number after `####`. MATH supplies a short answer directly.
 
 The manifest records seed, count, sampling strategy, Python and `datasets` versions, pinned source commits, and selected row and example IDs in output order. GSM8K IDs include the revision and row index. GSM-Symbolic IDs use the template and instance pair, and MATH IDs use `unique_id`. Sampling uses a separate `random.Random` initialized with seed 42 for each benchmark. GSM8K and MATH are emitted in source-row order. GSM-Symbolic samples one instance per selected template and emits rows in template-ID order. Match the recorded Python version for exact reruns and retain the manifest as the authoritative selection record.
+
+## Pilot answer evaluation
+
+`extract_final_answer` requires one `FINAL_ANSWER:` marker on the last nonblank line and preserves the answer's spelling and LaTeX after trimming surrounding whitespace. Its statuses are `extracted`, `missing_marker`, `empty_answer`, `repeated_marker`, `malformed_marker`, and `invalid_box`. MATH candidates require one balanced `\boxed{...}` expression, optionally enclosed in math dollars.
+
+`parse_candidate` uses that protocol. `parse_answer` accepts an isolated answer such as a reference. Both report `parsed`, `invalid`, `evaluator_error`, or `timeout`, with the source text and a reason when available. GSM8K and GSM-Symbolic support signed integers, properly grouped thousands separators, finite decimals, and simple slash or LaTeX fractions. Comparisons use exact rational values.
+
+MATH supports a conservative LaTeX subset for arithmetic, radicals, algebraic expressions, and explicitly delimited collections. Parenthesized comma lists are ordered tuples. Prose, bare comma lists, relations, and unsupported commands fail explicitly. The Math-Verify LaTeX backend parses the whole expression with normalization and extraction fallback disabled. Math-Verify compares symbolic values in strict mode, with variable renaming disabled and its numerical tolerance still applicable. `compare_candidates` requires agreement in both directions and can be used without a reference. Pairwise comparison can miss equivalences and does not guarantee transitivity. [Math-Verify](https://github.com/huggingface/Math-Verify)
+
+`evaluate_answer` first validates the reference, then parses the candidate and compares the pair. `ComparisonResult.status` is `equivalent`, `different`, `invalid_candidate`, `invalid_reference`, `evaluator_error`, or `timeout`. The `stage` and `reason` identify failures. Symbolic parsing and comparison each run in a local subprocess with a 15-second default deadline, including startup. This replaces Math-Verify 0.9.0's failing Windows timeout wrapper and uses `raise_on_error=True` for comparison. The subprocess is stopped on timeout. [Windows timeout issue](https://github.com/huggingface/Math-Verify/issues/79)
 
 In the tables, **optional** means a field can have a missing value. The writer includes all table keys and encodes missing values as JSON `null`. Required fields have no missing value. Python tuples become JSON arrays.
 
