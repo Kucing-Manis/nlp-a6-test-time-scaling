@@ -1,19 +1,26 @@
-"""Prepare the comparative math development subset from pinned Hugging Face sources."""
+"""Prepare development subsets from pinned Hugging Face sources."""
 
 import argparse
 from pathlib import Path
 
-from tts.pilot_data import prepare_pilot
+from tts.pilot_data import MATH_LEVEL5_SUBSET, prepare_math_level5, prepare_pilot
+from tts.pilot_run import DEFAULT_SUBSET, load_subset
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--name", default="seed-42", help="New subset directory name under artifacts/pilot-data.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--name", help="New comparative subset directory name under artifacts/pilot-data.")
+    mode.add_argument("--math-level5", action="store_true", help="Prepare the 20-question MATH Level 5 subset.")
     args = parser.parse_args()
-    name = Path(args.name)
-    if not name.name or name.name != args.name or args.name == "..":
+    requested_name = MATH_LEVEL5_SUBSET.name if args.math_level5 else DEFAULT_SUBSET.name
+    if args.name is not None:
+        requested_name = args.name
+    name = Path(requested_name)
+    if not name.name or name.name != requested_name or requested_name == "..":
         parser.error("--name must be a single directory name")
-    artifacts = Path(__file__).resolve().parents[1] / "artifacts"
+    repo_root = Path(__file__).resolve().parents[1]
+    artifacts = repo_root / "artifacts"
     output = (artifacts / "pilot-data" / name).resolve()
     if not output.is_relative_to(artifacts):
         parser.error("Output must be under the repository's artifacts directory")
@@ -21,7 +28,12 @@ def main() -> None:
     from datasets import __version__, load_dataset
 
     try:
-        prepare_pilot(output, load_dataset, datasets_version=__version__)
+        if args.math_level5:
+            identity, questions = load_subset(repo_root / DEFAULT_SUBSET)
+            prepare_math_level5(output, load_dataset, datasets_version=__version__,
+                                comparative_questions=questions, comparative_identity=identity)
+        else:
+            prepare_pilot(output, load_dataset, datasets_version=__version__)
     except (OSError, ValueError) as error:
         parser.exit(1, f"Pilot preparation failed: {error}\n")
     print(f"Prepared {output / 'questions.jsonl'} and {output / 'manifest.json'}")

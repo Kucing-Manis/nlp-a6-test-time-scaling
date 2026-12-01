@@ -72,6 +72,17 @@ The script saves 20 questions per benchmark to `artifacts/pilot-data/seed-42/que
 
 The pilot uses GSM8K `main/train`, GSM-Symbolic `main/test` as the source for the development subset, and the filtered MATH `default/train` release. The MATH publisher removed MATH-500 by exact problem-text matching. The source cards declare MIT, CC BY-NC-ND 4.0, and Apache-2.0, respectively. [GSM8K](https://huggingface.co/datasets/openai/gsm8k) · [GSM-Symbolic](https://huggingface.co/datasets/apple/GSM-Symbolic) · [MATH minus MATH-500](https://huggingface.co/datasets/rasbt/math_full_minus_math500)
 
+### Prepare the MATH Level 5 development subset
+
+With the original `seed-42` subset present, run the preparation and reference audit from the repository root.
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\prepare_pilot_data.py --math-level5
+.\.venv\Scripts\python.exe .\scripts\validate_pilot_references.py artifacts/pilot-data/math-level5-seed-42/questions.jsonl
+```
+
+The script samples 20 Level 5 questions without replacement from the existing pinned MATH source using seed 42. It excludes original development questions by ID and by text with whitespace collapsed across all three benchmarks. The new `questions.jsonl` and `manifest.json` go under `artifacts/pilot-data/math-level5-seed-42/`. The manifest records exclusions, the eligible count, and the selected subject distribution. The reference audit reports unsupported answers and leaves the selection intact.
+
 ## Evaluate pilot final answers
 
 Use natural reasoning followed by exactly one marker on the last nonblank line. For GSM8K and GSM-Symbolic use `FINAL_ANSWER: 42`. For MATH use `FINAL_ANSWER: $\boxed{\frac{1}{2}}$`. The evaluator reads only the marked answer and parses the reference separately.
@@ -112,3 +123,18 @@ $pilotRun = 'artifacts\pilot-runs\pilot-REPLACE-WITH-RUN-ID'
 `--live` authorizes paid requests and their configured retries. The client loads the ignored `.env` through its existing opt-in mechanism. Dry runs read the subset and print the plan. Offline evaluation reads saved run files and writes a new `evaluation-*` directory. The [pilot run schema](docs/data-schema.md#comparative-pilot-runs) describes the artifacts, denominators, and manual review inputs.
 
 On HTTP 402 the runner stops assigning candidates and drains active logical requests. After resolving the balance issue, resume processes slots with no dispatch reservation. A reserved slot without a terminal record is ambiguous and needs manual investigation. A forced stop can leave `active.lock`. Remove it only after confirming that no generation or evaluation process is using that run. Damaged logs require manual recovery. Local resume cannot guarantee exactly-once provider billing.
+
+### Run the MATH Level 5 development pilot
+
+This mode uses 20 MATH questions with four candidates each and evaluates prefixes 1, 2, and 4. It uses the comparative MATH prompt and client settings with a 4,096-token output limit. Dry-run first. Use `--live` after review to authorize 80 planned paid logical requests and their configured retries.
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\run_pilot.py --math-level5
+.\.venv\Scripts\python.exe .\scripts\run_pilot.py --math-level5 --live
+
+$pilotRun = 'artifacts\pilot-runs\pilot-REPLACE-WITH-RUN-ID'
+.\.venv\Scripts\python.exe .\scripts\evaluate_pilot.py $pilotRun
+.\.venv\Scripts\python.exe .\scripts\run_pilot.py --resume $pilotRun --live
+```
+
+Use the run directory printed by generation. Evaluation and resume read the recorded mode and subset identity from that directory.

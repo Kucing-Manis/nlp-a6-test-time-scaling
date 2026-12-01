@@ -3,7 +3,7 @@
 import json
 import platform
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -26,6 +26,9 @@ SOURCES = (
     Source("gsm-symbolic", "apple/GSM-Symbolic", "main", "test", "93b5b3758d9d9841ffe81d6cd2ae2b030685b078"),
     Source("math", "rasbt/math_full_minus_math500", "default", "train", "7c5daab419a8d9bf26dd81cd3cdf6693cd94648c"),
 )
+MATH_SOURCE = SOURCES[2]
+MATH_LEVEL5 = "Level 5"
+MATH_LEVEL5_SUBSET = Path("artifacts/pilot-data/math-level5-seed-42")
 
 
 @dataclass(frozen=True)
@@ -145,16 +148,7 @@ def prepare_pilot(
         rows = load_dataset(source.dataset, name=source.config, split=source.split,
                             revision=source.revision, token=False)
         selected = sample_questions(source, rows, count=count, seed=seed)
-        sources.append({
-            **asdict(source),
-            "source_row_count": len(rows),
-            "selected_template_ids": [q.template_id for q in selected if q.template_id is not None],
-            "selected": [
-                {"question_id": q.question_id, "source_example_id": q.source_example_id,
-                 "source_row_index": q.source_row_index, "template_id": q.template_id,
-                 "instance_id": q.instance_id} for q in selected
-            ],
-        })
+        sources.append(_source_manifest(source, rows, selected))
         questions.extend(selected)
 
     manifest = {
@@ -166,6 +160,23 @@ def prepare_pilot(
         "datasets_version": datasets_version,
         "sources": sources,
     }
+    _write_subset(output, questions, manifest)
+
+
+def _source_manifest(source: Source, rows: Sequence, selected: list[Question]) -> dict:
+    return {
+        **asdict(source),
+        "source_row_count": len(rows),
+        "selected_template_ids": [q.template_id for q in selected if q.template_id is not None],
+        "selected": [
+            {"question_id": q.question_id, "source_example_id": q.source_example_id,
+             "source_row_index": q.source_row_index, "template_id": q.template_id,
+             "instance_id": q.instance_id} for q in selected
+        ],
+    }
+
+
+def _write_subset(output: Path, questions: list[Question], manifest: dict) -> None:
     output.mkdir(parents=True, exist_ok=False)
     writer = JSONLWriter(output / "questions.jsonl")
     for question in questions:
@@ -173,3 +184,59 @@ def prepare_pilot(
     with (output / "manifest.json").open("x", encoding="utf-8") as file:
         json.dump(manifest, file, indent=2)
         file.write("\n")
+
+
+def prepare_math_level5(
+    output: Path,
+    load_dataset: Callable[..., Sequence[Mapping[str, object]]],
+    *,
+    datasets_version: str,
+    comparative_questions: list[dict],
+    comparative_identity: dict,
+) -> None:
+    if output.exists():
+        raise FileExistsError(f"Output already exists: {output}")
+    source = MATH_SOURCE
+    count, seed = 20, 42
+    rows = load_dataset(source.dataset, name=source.config, split=source.split,
+                        revision=source.revision, token=False)
+    excluded_ids = {question["question_id"] for question in comparative_questions}
+    excluded_texts = {" ".join(question["question_text"].split()) for question in comparative_questions}
+    excluded_source_ids = []
+    eligible_indices = []
+    for row_index, row in enumerate(rows):
+        if _text(row, "level") != MATH_LEVEL5:
+            continue
+        question_id = f"{source.benchmark}:{source.config}:{source.split}:{_id(row, 'unique_id')}"
+        if question_id in excluded_ids or " ".join(_text(row, "problem").split()) in excluded_texts:
+            excluded_source_ids.append(question_id)
+        else:
+            eligible_indices.append(row_index)
+
+    if len(eligible_indices) < count:
+        raise ValueError(f"Need {count} eligible Level 5 questions, found {len(eligible_indices)}")
+    selected_indices = sorted(Random(seed).sample(eligible_indices, count))
+    questions = [normalize_question(source, row_index, rows[row_index]) for row_index in selected_indices]
+    if len({question.question_id for question in questions}) != count:
+        raise ValueError("MATH source contains duplicate selected question IDs")
+
+    manifest = {
+        "schema_version": 1,
+        "seed": seed,
+        "questions_per_benchmark": count,
+        "difficulty_filter": MATH_LEVEL5,
+        "sampling": "Python Random without replacement over eligible source rows in pinned row order; output in source row order",
+        "eligible_question_count": len(eligible_indices),
+        "selected_subject_distribution": dict(sorted(Counter(q.metadata["subject"] for q in questions).items())),
+        "python_version": platform.python_version(),
+        "datasets_version": datasets_version,
+        "exclusion": {
+            "policy": "Comparative question ID or exact question text after whitespace collapse",
+            "comparative_manifest_sha256": comparative_identity["manifest_sha256"],
+            "comparative_questions_sha256": comparative_identity["questions_sha256"],
+            "excluded_development_question_ids": [q["question_id"] for q in comparative_questions],
+            "excluded_level5_source_question_ids": excluded_source_ids,
+        },
+        "sources": [_source_manifest(source, rows, questions)],
+    }
+    _write_subset(output, questions, manifest)

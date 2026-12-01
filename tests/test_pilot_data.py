@@ -1,10 +1,11 @@
 import json
+from random import Random
 from unittest.mock import Mock
 
 import pytest
 
 from tts.jsonl import iter_jsonl
-from tts.pilot_data import SOURCES, extract_gsm_answer, normalize_question, prepare_pilot, sample_questions
+from tts.pilot_data import SOURCES, extract_gsm_answer, normalize_question, prepare_math_level5, prepare_pilot, sample_questions
 
 
 GSM8K, SYMBOLIC, MATH = SOURCES
@@ -99,3 +100,57 @@ def test_manifest_matches_jsonl_and_pins_downloads(tmp_path):
     with pytest.raises(FileExistsError, match="already exists"):
         prepare_pilot(output, loader, datasets_version="mocked")
     assert loader.call_count == 3
+
+
+def test_level5_sampling_filters_before_using_references_and_records_provenance(tmp_path):
+    rows = [dict(row, problem=f"Synthetic problem {index}.", level="Level 5" if index != 3 else "Level 4")
+            for index, row in enumerate(synthetic_rows(MATH))]
+    previous = [
+        {"question_id": "math:default:train:0", "question_text": "Text changed under the same ID"},
+        {"question_id": "gsm8k:previous", "question_text": " Synthetic\n  problem 1. "},
+        {"question_id": "math:default:train:999", "question_text": "Synthetic problem 2."},
+    ]
+    identity = {"manifest_sha256": "manifest-digest", "questions_sha256": "questions-digest"}
+    loader = Mock(return_value=rows)
+    output = tmp_path / "level5"
+    prepare_math_level5(output, loader, datasets_version="mocked",
+                        comparative_questions=previous, comparative_identity=identity)
+    loader.assert_called_once_with(MATH.dataset, name=MATH.config, split=MATH.split, revision=MATH.revision, token=False)
+    expected = sorted(Random(42).sample(range(4, 30), 20))
+    questions = list(iter_jsonl(output / "questions.jsonl"))
+    manifest = json.loads((output / "manifest.json").read_bytes())
+    assert [q["source_row_index"] for q in questions] == expected
+    assert [q["question_id"] for q in questions] == [f"math:default:train:{index}" for index in expected]
+    assert all(q["metadata"]["difficulty"] == "Level 5" and q["source_revision"] == MATH.revision for q in questions)
+    assert manifest["eligible_question_count"] == 26
+    assert manifest["selected_subject_distribution"] == {"Algebra": 20}
+    assert manifest["seed"] == 42 and manifest["difficulty_filter"] == "Level 5"
+    assert manifest["datasets_version"] == "mocked" and manifest["python_version"]
+    assert manifest["exclusion"]["excluded_development_question_ids"] == [q["question_id"] for q in previous]
+    assert manifest["exclusion"]["excluded_level5_source_question_ids"] == [f"math:default:train:{i}" for i in range(3)]
+    assert manifest["exclusion"]["comparative_questions_sha256"] == "questions-digest"
+    source, = manifest["sources"]
+    assert source["revision"] == MATH.revision
+    assert [q["question_id"] for q in source["selected"]] == [q["question_id"] for q in questions]
+
+    for row in rows:
+        row["answer"] = "Unsupported synthetic reference"
+    second = tmp_path / "repeat"
+    prepare_math_level5(second, loader, datasets_version="mocked",
+                        comparative_questions=previous, comparative_identity=identity)
+    repeat = list(iter_jsonl(second / "questions.jsonl"))
+    assert [q["source_row_index"] for q in repeat] == expected
+    assert all(q["reference_answer"] == "Unsupported synthetic reference" for q in repeat)
+    with pytest.raises(FileExistsError, match="already exists"):
+        prepare_math_level5(second, loader, datasets_version="mocked",
+                            comparative_questions=previous, comparative_identity=identity)
+
+
+def test_level5_requires_twenty_eligible_rows(tmp_path):
+    rows = [dict(row, level="Level 5") for row in synthetic_rows(MATH)[:20]]
+    output = tmp_path / "level5"
+    with pytest.raises(ValueError, match="Need 20 eligible Level 5 questions, found 19"):
+        prepare_math_level5(output, Mock(return_value=rows), datasets_version="mocked",
+                            comparative_questions=[{"question_id": "math:default:train:0", "question_text": "Different"}],
+                            comparative_identity={})
+    assert not output.exists()

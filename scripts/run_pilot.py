@@ -5,8 +5,9 @@ import asyncio
 from collections import Counter
 from pathlib import Path
 
+from tts.pilot_data import MATH_LEVEL5_SUBSET
 from tts.pilot_run import (
-    DEFAULT_SUBSET, FINISHED, RUN_ROOT, create_run, generate_run, load_run, load_subset,
+    DEFAULT_SUBSET, FINISHED, LEVEL5_MODE, RUN_ROOT, create_run, generate_run, load_run, load_subset,
     make_plan, pilot_config, prompt_questions,
 )
 
@@ -18,6 +19,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--mini", action="store_true", help="Plan six logical requests across three questions.")
+    mode.add_argument("--math-level5", action="store_true", help="Plan 80 logical requests across 20 Level 5 MATH questions.")
     mode.add_argument("--resume", type=Path, help="Continue the untouched slots in a saved run.")
     parser.add_argument("--live", action="store_true", help="Authorize paid API requests.")
     args = parser.parse_args(argv)
@@ -32,8 +34,10 @@ def main(argv=None) -> int:
             manifest, plan, _ = load_run(path)
             config = manifest["config"]
         else:
-            config = pilot_config("mini" if args.mini else "full")
-            identity, rows = load_subset(DEFAULT_SUBSET)
+            run_mode = LEVEL5_MODE if args.math_level5 else "mini" if args.mini else "full"
+            config = pilot_config(run_mode)
+            subset_path = MATH_LEVEL5_SUBSET if args.math_level5 else DEFAULT_SUBSET
+            identity, rows = load_subset(subset_path, mode=run_mode)
             questions = prompt_questions(rows)
             plan = make_plan(questions, config, "preview")
         parameters = config["request_parameters"]
@@ -46,7 +50,7 @@ def main(argv=None) -> int:
             print("Dry run. Add --live to authorize paid inference.")
             return 0
         if path is None:
-            path = create_run(RUN_ROOT, DEFAULT_SUBSET, identity, questions, config)
+            path = create_run(RUN_ROOT, subset_path, identity, questions, config)
         print(f"Run directory {path}", flush=True)
         from tts.deepseek import DeepSeekClient
 

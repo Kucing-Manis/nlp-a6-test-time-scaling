@@ -10,9 +10,10 @@ from tts import pilot_evaluation
 from tts.answer_evaluation import ComparisonResult, ParsedAnswer
 from tts.deepseek import DeepSeekClient
 from tts.jsonl import JSONLWriter, iter_jsonl
+from tts.pilot_data import prepare_math_level5
 from tts.pilot_metrics import generation_metrics, summarize_pilot
 from tts.pilot_run import (
-    BENCHMARKS, create_run, generate_run, load_run, load_subset, make_plan, pilot_config,
+    BENCHMARKS, LEVEL5_MODE, create_run, generate_run, load_run, load_subset, make_plan, pilot_config,
     prompt_questions, read_candidates, write_json, write_rows,
 )
 
@@ -36,8 +37,21 @@ def subset(tmp_path):
     return path
 
 
+@pytest.fixture
+def level5_subset(subset):
+    identity, questions = load_subset(subset)
+    dataset = [{
+        "problem": f"Synthetic Level 5 problem {index}. Enter all answers separated by commas.",
+        "answer": "1,2,3", "unique_id": index, "type": "Algebra", "level": "Level 5",
+    } for index in range(21)]
+    result = subset.parent / "level5"
+    prepare_math_level5(result, Mock(return_value=dataset), datasets_version="mocked",
+                        comparative_questions=questions, comparative_identity=identity)
+    return result
+
+
 def _create(subset, mode="mini"):
-    identity, rows = load_subset(subset)
+    identity, rows = load_subset(subset, mode=mode)
     return create_run(subset.parent / "runs", subset, identity, prompt_questions(rows), pilot_config(mode))
 
 
@@ -58,16 +72,21 @@ def _http_error(status, usage=None):
     return APIStatusError("synthetic error", response=http, body=raw)
 
 
-@pytest.mark.parametrize(("flags", "quantity"), [(["--mini"], 6), ([], 240)])
-def test_dry_run_does_not_create_client_or_run(subset, monkeypatch, capsys, flags, quantity):
+@pytest.mark.parametrize(("flags", "quantity", "max_tokens"), [
+    (["--mini"], 6, 2048), ([], 240, 2048), (["--math-level5"], 80, 4096),
+])
+def test_dry_run_does_not_create_client_or_run(subset, level5_subset, monkeypatch, capsys, flags, quantity, max_tokens):
     monkeypatch.chdir(subset.parent)
     monkeypatch.setattr(run_pilot, "REPO_ROOT", subset.parent.resolve())
     monkeypatch.setattr(run_pilot, "DEFAULT_SUBSET", subset)
+    monkeypatch.setattr(run_pilot, "MATH_LEVEL5_SUBSET", level5_subset)
     mocked_run = Mock(side_effect=AssertionError)
     monkeypatch.setattr(run_pilot, "create_run", mocked_run)
     monkeypatch.setattr(run_pilot, "generate_run", mocked_run)
     assert run_pilot.main(flags) == 0
-    assert f"{quantity} planned logical requests" in capsys.readouterr().out
+    output = capsys.readouterr().out
+    assert f"{quantity} planned logical requests" in output
+    assert f"{max_tokens} max output tokens" in output
     mocked_run.assert_not_called()
 
 
@@ -80,6 +99,80 @@ def test_plan_uses_manifest_order_and_stable_ids(subset):
     assert len(full) == len({row["request_id"] for row in full}) == 240
     assert [row["candidate_index"] for row in full[:4]] == [1, 2, 3, 4]
     assert full == make_plan(questions, pilot_config("full"), "run")
+
+
+@pytest.mark.parametrize(("mode", "count", "prefixes"), [("mini", 6, [1, 2]), ("full", 240, [1, 2, 4])])
+def test_comparative_run_manifest_keeps_historical_settings(subset, mode, count, prefixes):
+    manifest, plan, _ = load_run(_create(subset, mode))
+    assert manifest["config"]["request_parameters"]["max_tokens"] == 2048
+    assert manifest["config"]["prefixes"] == prefixes
+    assert len(plan) == count and {item["benchmark"] for item in plan} == set(BENCHMARKS)
+
+
+def test_level5_generation_resume_and_offline_summaries(level5_subset):
+    path = _create(level5_subset, LEVEL5_MODE)
+    manifest, plan, _ = load_run(path)
+    assert len(plan) == len({row["request_id"] for row in plan}) == 80
+    assert {row["benchmark"] for row in plan} == {"math"}
+    assert len({row["question_id"] for row in plan}) == 20
+    assert [row["candidate_index"] for row in plan[:4]] == [1, 2, 3, 4]
+    config = manifest["config"]
+    assert config["prefixes"] == [1, 2, 4]
+    original = pilot_config("full")
+    assert config["prompt_rule"] == original["prompt_rule"] and config["format_examples"] == original["format_examples"]
+    assert config["request_parameters"] == {**original["request_parameters"], "max_tokens": 4096}
+
+    usage = {"prompt_cache_hit_tokens": 1, "prompt_cache_miss_tokens": 2, "completion_tokens": 3}
+    response = _response(r"FINAL_ANSWER: $\boxed{1,2,3}$", usage=usage)
+    sender = AsyncMock(side_effect=[response, _http_error(402)])
+    factory = _factory(sender)
+    before_resume = asyncio.run(generate_run(path, client_factory=factory, progress=Mock()))
+    assert sender.await_count == 2
+    assert [row["execution_status"] for row in before_resume[:3]] == ["completed", "terminal_failure", "unfinished"]
+    assert factory.call_args.kwargs["timeout_seconds"] == 60.0
+    assert factory.call_args.kwargs["max_concurrency"] == 5
+    assert factory.call_args.kwargs["retry"].max_retries == 2
+    wire = sender.await_args.kwargs
+    assert wire["model"] == "deepseek-flash" and wire["temperature"] == 0.7 and wire["max_tokens"] == 4096
+    assert wire["extra_body"] == {"thinking": {"type": "disabled"}}
+    assert "1,2,3" not in wire["messages"][0]["content"]
+
+    sender = AsyncMock(return_value=response)
+    resumed = asyncio.run(generate_run(path, client_factory=_factory(sender), progress=Mock()))
+    assert sender.await_count == 78 and resumed[:2] == before_resume[:2]
+    summary_path = evaluate_pilot.evaluate_run(path)
+    summary = json.loads((summary_path / "summary.json").read_bytes())
+    assert sender.await_count == 78
+    assert summary["generation_complete"] and summary["automatic_evaluation_complete"]
+    assert set(summary["actual_generation"]["by_benchmark"]) == {"math"}
+    assert summary["actual_generation"]["total"]["output_tokens_known_total"] == 237
+    assert summary["actual_generation"]["total"]["output_tokens_unknown_attempts"] == 1
+    assert [(row["benchmark"], row["n"], row["recorded_attempts"]) for row in summary["prefix_attribution"]] == [
+        ("math", 1, 20), ("math", 2, 40), ("math", 4, 80),
+    ]
+
+
+def test_level5_rejects_changed_configuration_and_mismatched_subset(level5_subset, subset):
+    with pytest.raises(ValueError, match="benchmarks do not match"):
+        load_subset(subset, mode=LEVEL5_MODE)
+    with pytest.raises(ValueError, match="benchmarks do not match"):
+        load_subset(level5_subset, mode="full")
+    path = _create(level5_subset, LEVEL5_MODE)
+    manifest_path = path / "manifest.json"
+    manifest = json.loads(manifest_path.read_bytes())
+    manifest["config"]["request_parameters"]["max_tokens"] = 2048
+    write_json(manifest_path, manifest)
+    factory = Mock(side_effect=AssertionError)
+    with pytest.raises(ValueError, match="configuration differs"):
+        asyncio.run(generate_run(path, client_factory=factory, progress=Mock()))
+    factory.assert_not_called()
+
+    subset_manifest_path = level5_subset / "manifest.json"
+    subset_manifest = json.loads(subset_manifest_path.read_bytes())
+    subset_manifest["sources"][0]["selected"][0]["source_row_index"] += 1
+    write_json(subset_manifest_path, subset_manifest)
+    with pytest.raises(ValueError, match="source provenance disagrees"):
+        load_subset(level5_subset, mode=LEVEL5_MODE)
 
 
 def test_end_to_end_offline_keeps_order_prompts_and_invalid_responses(subset):

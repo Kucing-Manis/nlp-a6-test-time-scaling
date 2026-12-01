@@ -12,13 +12,14 @@ from uuid import uuid4
 
 from .deepseek import RetryPolicy
 from .jsonl import JSONLWriter, iter_jsonl
-from .pilot_data import SOURCES
+from .pilot_data import MATH_LEVEL5, MATH_SOURCE, SOURCES
 from .request_schema import CompletionRequest, Message, RequestParameters
 
 
 DEFAULT_SUBSET = Path("artifacts/pilot-data/seed-42")
 RUN_ROOT = Path("artifacts/pilot-runs")
 BENCHMARKS = tuple(source.benchmark for source in SOURCES)
+LEVEL5_MODE = "math-level5"
 FINISHED = {"completed", "transient_failure", "terminal_failure"}
 PROMPT_RULE = (
     "Solve the problem using natural reasoning. End with exactly one final-answer line. "
@@ -45,7 +46,32 @@ def write_json(path: Path, value) -> None:
     path.write_bytes(_json_bytes(value))
 
 
-def load_subset(directory: Path) -> tuple[dict, list[dict]]:
+def _mode_benchmarks(mode: str) -> tuple[str, ...]:
+    return (MATH_SOURCE.benchmark,) if mode == LEVEL5_MODE else BENCHMARKS
+
+
+def _validate_level5_subset(metadata: dict, questions: list[dict]) -> None:
+    source = metadata["sources"][0]
+    if (
+        len(questions) != 20 or metadata.get("questions_per_benchmark") != 20
+        or metadata.get("seed") != 42 or metadata.get("difficulty_filter") != MATH_LEVEL5
+        or any(source.get(field) != value for field, value in asdict(MATH_SOURCE).items())
+    ):
+        raise ValueError("Expected the 20-question seed-42 subset from the pinned Level 5 MATH source")
+    for item, question in zip(source["selected"], questions, strict=True):
+        if (
+            question["metadata"]["difficulty"] != MATH_LEVEL5
+            or question["source_dataset"] != MATH_SOURCE.dataset
+            or question["source_config"] != MATH_SOURCE.config
+            or question["source_split"] != MATH_SOURCE.split
+            or question["source_revision"] != MATH_SOURCE.revision
+            or question["source_example_id"] != item["source_example_id"]
+            or question["source_row_index"] != item["source_row_index"]
+        ):
+            raise ValueError("Level 5 question difficulty or source provenance disagrees with the manifest")
+
+
+def load_subset(directory: Path, *, mode: str = "full") -> tuple[dict, list[dict]]:
     manifest = (directory / "manifest.json").read_bytes()
     questions = (directory / "questions.jsonl").read_bytes()
     metadata = json.loads(manifest)
@@ -65,8 +91,10 @@ def load_subset(directory: Path) -> tuple[dict, list[dict]]:
             if row is None or row["benchmark"] != source["benchmark"]:
                 raise ValueError("Subset manifest and question IDs disagree")
             ordered.append(row)
-    if by_id or sorted(benchmarks) != sorted(BENCHMARKS):
-        raise ValueError("Subset files must describe exactly the three pilot benchmarks")
+    if by_id or sorted(benchmarks) != sorted(_mode_benchmarks(mode)):
+        raise ValueError("Subset benchmarks do not match the pilot mode")
+    if mode == LEVEL5_MODE:
+        _validate_level5_subset(metadata, ordered)
     identity = {"manifest_sha256": _digest(manifest), "questions_sha256": _digest(questions), "metadata": metadata}
     return identity, ordered
 
@@ -76,7 +104,7 @@ def prompt_questions(rows: list[dict]) -> list[PromptQuestion]:
 
 
 def pilot_config(mode: str) -> dict:
-    if mode not in ("mini", "full"):
+    if mode not in ("mini", "full", LEVEL5_MODE):
         raise ValueError("Unknown pilot mode")
     mini = mode == "mini"
     retry = RetryPolicy()
@@ -86,7 +114,7 @@ def pilot_config(mode: str) -> dict:
         "candidates_per_question": 2 if mini else 4,
         "prefixes": [1, 2] if mini else [1, 2, 4],
         "request_parameters": asdict(RequestParameters(
-            "deepseek-flash", 0.7, 2048, 60.0, 5, retry.max_retries,
+            "deepseek-flash", 0.7, 4096 if mode == LEVEL5_MODE else 2048, 60.0, 5, retry.max_retries,
             retry.initial_backoff_seconds, retry.max_backoff_seconds,
         )),
         "prompt_rule": PROMPT_RULE,
@@ -109,7 +137,8 @@ def make_plan(questions: list[PromptQuestion], config: dict, run_id: str) -> lis
                 "candidate_index": index, "candidate_id": candidate_id,
                 "request_id": _digest(candidate_id.encode("utf-8")),
             })
-    if set(counts) != set(BENCHMARKS) or any(counts[name] != limit for name in BENCHMARKS):
+    benchmarks = _mode_benchmarks(config["mode"])
+    if set(counts) != set(benchmarks) or any(counts[name] != limit for name in benchmarks):
         raise ValueError(f"Each benchmark must have at least {limit} questions")
     return plan
 
@@ -137,12 +166,12 @@ def create_run(root: Path, subset_path: Path, identity: dict, questions: list[Pr
 
 def load_run(path: Path) -> tuple[dict, list[dict], list[dict]]:
     manifest = json.loads((path / "manifest.json").read_bytes())
-    identity, rows = load_subset(Path(manifest["subset_path"]))
-    if manifest["schema_version"] != 1 or identity != manifest["subset"]:
-        raise ValueError("Run version or subset identity changed")
     config = manifest["config"]
     if config != pilot_config(config["mode"]) or manifest["config_id"] != f"pilot-{_digest(_json_bytes(config))}":
         raise ValueError("Saved run configuration differs from the supported configuration")
+    identity, rows = load_subset(Path(manifest["subset_path"]), mode=config["mode"])
+    if manifest["schema_version"] != 1 or identity != manifest["subset"]:
+        raise ValueError("Run version or subset identity changed")
     plan = json.loads((path / "plan.json").read_bytes())
     expected = make_plan(prompt_questions(rows), config, manifest["run_id"])
     if plan != expected or _digest(_json_bytes(plan)) != manifest["plan_sha256"] or len(plan) != manifest["planned_requests"]:
