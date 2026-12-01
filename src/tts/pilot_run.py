@@ -4,7 +4,7 @@ import asyncio
 import hashlib
 import json
 import os
-from collections import defaultdict
+from collections import Counter, defaultdict
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -12,7 +12,9 @@ from uuid import uuid4
 
 from .deepseek import RetryPolicy
 from .jsonl import JSONLWriter, iter_jsonl
-from .pilot_data import MATH_LEVEL5, MATH_SOURCE, SOURCES
+from .pilot_data import (
+    AIME_ALLOCATION, AIME_ELIGIBLE, AIME_SOURCE, MATH_LEVEL5, MATH_SOURCE, SOURCES, aime_example_id, aime_position_band,
+)
 from .request_schema import CompletionRequest, Message, RequestParameters
 
 
@@ -20,6 +22,7 @@ DEFAULT_SUBSET = Path("artifacts/pilot-data/seed-42")
 RUN_ROOT = Path("artifacts/pilot-runs")
 BENCHMARKS = tuple(source.benchmark for source in SOURCES)
 LEVEL5_MODE = "math-level5"
+AIME_MODE = "aime"
 FINISHED = {"completed", "transient_failure", "terminal_failure"}
 PROMPT_RULE = (
     "Solve the problem using natural reasoning. End with exactly one final-answer line. "
@@ -47,7 +50,11 @@ def write_json(path: Path, value) -> None:
 
 
 def _mode_benchmarks(mode: str) -> tuple[str, ...]:
-    return (MATH_SOURCE.benchmark,) if mode == LEVEL5_MODE else BENCHMARKS
+    if mode == LEVEL5_MODE:
+        return (MATH_SOURCE.benchmark,)
+    if mode == AIME_MODE:
+        return (AIME_SOURCE.benchmark,)
+    return BENCHMARKS
 
 
 def _validate_level5_subset(metadata: dict, questions: list[dict]) -> None:
@@ -69,6 +76,35 @@ def _validate_level5_subset(metadata: dict, questions: list[dict]) -> None:
             or question["source_row_index"] != item["source_row_index"]
         ):
             raise ValueError("Level 5 question difficulty or source provenance disagrees with the manifest")
+
+
+def _validate_aime_subset(metadata: dict, questions: list[dict]) -> None:
+    source = metadata["sources"][0]
+    if (
+        len(questions) != 20 or metadata.get("questions_per_benchmark") != 20 or metadata.get("seed") != 42
+        or metadata.get("eligibility_policy") != "conservative_text_only" or metadata.get("band_allocation") != AIME_ALLOCATION
+        or metadata.get("eligible_band_counts") != AIME_ELIGIBLE
+        or any(source.get(field) != value for field, value in asdict(AIME_SOURCE).items())
+    ):
+        raise ValueError("Expected the audited 20-question seed-42 AIME subset from the pinned source")
+
+    counts = Counter()
+    for item, question in zip(source["selected"], questions, strict=True):
+        fields = question["metadata"]
+        number = fields["problem_number"]
+        example_id = aime_example_id(fields["year"], fields["exam_variant"], number)
+        band = aime_position_band(number)
+        if (
+            question["question_id"] != f"aime:{example_id}" or question["source_example_id"] != example_id
+            or question["source_dataset"] != AIME_SOURCE.dataset or question["source_config"] != AIME_SOURCE.config
+            or question["source_split"] != AIME_SOURCE.split or question["source_revision"] != AIME_SOURCE.revision
+            or question["source_example_id"] != item["source_example_id"]
+            or question["source_row_index"] != item["source_row_index"] or fields["difficulty_band"] != band
+        ):
+            raise ValueError("AIME competition ID, band or source provenance disagrees with the manifest")
+        counts[band] += 1
+    if counts != AIME_ALLOCATION:
+        raise ValueError("AIME subset does not have the expected 5/5/10 band allocation")
 
 
 def load_subset(directory: Path, *, mode: str = "full") -> tuple[dict, list[dict]]:
@@ -95,6 +131,8 @@ def load_subset(directory: Path, *, mode: str = "full") -> tuple[dict, list[dict
         raise ValueError("Subset benchmarks do not match the pilot mode")
     if mode == LEVEL5_MODE:
         _validate_level5_subset(metadata, ordered)
+    elif mode == AIME_MODE:
+        _validate_aime_subset(metadata, ordered)
     identity = {"manifest_sha256": _digest(manifest), "questions_sha256": _digest(questions), "metadata": metadata}
     return identity, ordered
 
@@ -104,21 +142,27 @@ def prompt_questions(rows: list[dict]) -> list[PromptQuestion]:
 
 
 def pilot_config(mode: str) -> dict:
-    if mode not in ("mini", "full", LEVEL5_MODE):
+    if mode not in ("mini", "full", LEVEL5_MODE, AIME_MODE):
         raise ValueError("Unknown pilot mode")
     mini = mode == "mini"
     retry = RetryPolicy()
+    prompt = PROMPT_RULE
+    examples = {"gsm": "FINAL_ANSWER: 42", "math": r"FINAL_ANSWER: $\boxed{\frac{1}{2}}$"}
+    if mode == AIME_MODE:
+        prompt = PROMPT_RULE.replace("End with exactly one final-answer line.",
+                                     "End with exactly one final-answer line containing one integer from 0 to 999.")
+        examples["aime"] = "FINAL_ANSWER: 007"
     return {
         "mode": mode,
         "questions_per_benchmark": 1 if mini else 20,
         "candidates_per_question": 2 if mini else 4,
         "prefixes": [1, 2] if mini else [1, 2, 4],
         "request_parameters": asdict(RequestParameters(
-            "deepseek-flash", 0.7, 4096 if mode == LEVEL5_MODE else 2048, 60.0, 5, retry.max_retries,
+            "deepseek-flash", 0.7, 4096 if mode in (LEVEL5_MODE, AIME_MODE) else 2048, 60.0, 5, retry.max_retries,
             retry.initial_backoff_seconds, retry.max_backoff_seconds,
         )),
-        "prompt_rule": PROMPT_RULE,
-        "format_examples": {"gsm": "FINAL_ANSWER: 42", "math": r"FINAL_ANSWER: $\boxed{\frac{1}{2}}$"},
+        "prompt_rule": prompt,
+        "format_examples": examples,
     }
 
 
@@ -144,7 +188,8 @@ def make_plan(questions: list[PromptQuestion], config: dict, run_id: str) -> lis
 
 
 def _message(question: PromptQuestion, config: dict) -> Message:
-    example = config["format_examples"]["math" if question.benchmark == "math" else "gsm"]
+    examples = config["format_examples"]
+    example = examples.get(question.benchmark, examples["gsm"])
     return Message("user", config["prompt_rule"].format(example=example, question_text=question.question_text))
 
 

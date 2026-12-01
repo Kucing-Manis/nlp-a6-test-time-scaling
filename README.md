@@ -85,7 +85,7 @@ The script samples 20 Level 5 questions without replacement from the existing pi
 
 ## Evaluate pilot final answers
 
-Use natural reasoning followed by exactly one marker on the last nonblank line. For GSM8K and GSM-Symbolic use `FINAL_ANSWER: 42`. For MATH use `FINAL_ANSWER: $\boxed{\frac{1}{2}}$`. The evaluator reads only the marked answer and parses the reference separately.
+Use natural reasoning followed by exactly one marker on the last nonblank line. For GSM8K and GSM-Symbolic use `FINAL_ANSWER: 42`. For MATH use `FINAL_ANSWER: $\boxed{\frac{1}{2}}$`. For AIME use an integer from 0 to 999, as in `FINAL_ANSWER: 007`. The evaluator reads only the marked answer and parses the reference separately.
 
 An ordinary `Final answer:` phrase in the reasoning is allowed. When a MATH question explicitly asks for answers separated by commas, put the numerical list in a single box and honor any increasing-order instruction.
 
@@ -138,3 +138,22 @@ $pilotRun = 'artifacts\pilot-runs\pilot-REPLACE-WITH-RUN-ID'
 ```
 
 Use the run directory printed by generation. Evaluation and resume read the recorded mode and subset identity from that directory.
+
+### Run the AIME suitability pilot
+
+Preparation uses the pinned local snapshot and conservative audit decisions in `artifacts/dataset-audits/aime/`. It checks both earlier development subsets, reproduces 932 eligible rows, and samples 5, 5, and 10 questions from positions 1–5, 6–10, and 11–15. The seed-42 sample and manifest go in `artifacts/pilot-data/aime-seed-42/`. Keep the audit and prepared questions local.
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\prepare_pilot_data.py --aime
+.\.venv\Scripts\python.exe .\scripts\validate_pilot_references.py artifacts/pilot-data/aime-seed-42/questions.jsonl
+.\.venv\Scripts\python.exe .\scripts\run_pilot.py --aime
+```
+
+The dry run plans 80 logical requests across 20 questions with four candidates each. It uses the Level 5 client settings and evaluates prefixes 1, 2, and 4. After reviewing the selected questions, use `--live` to authorize paid requests and their configured retries.
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\run_pilot.py --aime --live
+$pilotRun = 'artifacts\pilot-runs\pilot-REPLACE-WITH-RUN-ID'
+.\.venv\Scripts\python.exe .\scripts\evaluate_pilot.py $pilotRun
+.\.venv\Scripts\python.exe .\scripts\run_pilot.py --resume $pilotRun --live
+```

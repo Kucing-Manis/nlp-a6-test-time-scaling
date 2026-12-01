@@ -10,7 +10,7 @@ from fractions import Fraction
 from typing import Literal
 
 
-Benchmark = Literal["gsm8k", "gsm-symbolic", "math"]
+Benchmark = Literal["gsm8k", "gsm-symbolic", "math", "aime"]
 AnswerFormat = Literal["expression", "numeric_list", "increasing_numeric_list"]
 DEFAULT_TIMEOUT_SECONDS = 15.0
 _MARKER = re.compile(r"\bFINAL_ANSWER\b", re.IGNORECASE)
@@ -165,7 +165,7 @@ def _run_math(timeout_seconds: float, *answers: str, bidirectional: bool = False
 def parse_answer(text: str, benchmark: Benchmark, *, answer_format: AnswerFormat = "expression",
                  timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS) -> ParsedAnswer:
     """Parse an isolated answer, including a reference, without extracting from prose."""
-    if benchmark not in ("gsm8k", "gsm-symbolic", "math"):
+    if benchmark not in ("gsm8k", "gsm-symbolic", "math", "aime"):
         raise ValueError(f"unsupported benchmark: {benchmark}")
     if len(text) > 4096:
         return ParsedAnswer(benchmark, "invalid", text, reason="answer exceeds 4096 characters")
@@ -174,7 +174,12 @@ def parse_answer(text: str, benchmark: Benchmark, *, answer_format: AnswerFormat
         if benchmark == "math" and answer_format != "expression":
             return ParsedAnswer(benchmark, "parsed", text, _parse_numeric_list(body, answer_format))
         if benchmark != "math":
-            return ParsedAnswer(benchmark, "parsed", text, _parse_rational(body))
+            if benchmark == "aime" and "," in body:
+                raise ValueError("AIME requires one answer without commas")
+            value = _parse_rational(body)
+            if benchmark == "aime" and (value.denominator != 1 or not 0 <= value <= 999):
+                raise ValueError("AIME requires an integer between 0 and 999")
+            return ParsedAnswer(benchmark, "parsed", text, value)
     except (ValueError, ZeroDivisionError) as error:
         return ParsedAnswer(benchmark, "invalid", text, reason=str(error))
 

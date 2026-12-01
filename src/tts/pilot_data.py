@@ -1,5 +1,6 @@
 """Pinned development sources and reproducible pilot subset preparation."""
 
+import hashlib
 import json
 import platform
 import re
@@ -9,7 +10,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from random import Random
 
-from .jsonl import JSONLWriter
+from .jsonl import JSONLWriter, iter_jsonl
 
 
 @dataclass(frozen=True)
@@ -29,6 +30,11 @@ SOURCES = (
 MATH_SOURCE = SOURCES[2]
 MATH_LEVEL5 = "Level 5"
 MATH_LEVEL5_SUBSET = Path("artifacts/pilot-data/math-level5-seed-42")
+AIME_SOURCE = Source("aime", "Pandores/aime-1983-2025", "default", "train", "8836c8d579b5b303336c0ce12b91288ee2a8b0cf")
+AIME_SUBSET = Path("artifacts/pilot-data/aime-seed-42")
+AIME_AUDIT = Path("artifacts/dataset-audits/aime")
+AIME_ALLOCATION = {"1-5": 5, "6-10": 5, "11-15": 10}
+AIME_ELIGIBLE = {"1-5": 317, "6-10": 307, "11-15": 308}
 
 
 @dataclass(frozen=True)
@@ -240,3 +246,134 @@ def prepare_math_level5(
         "sources": [_source_manifest(source, rows, questions)],
     }
     _write_subset(output, questions, manifest)
+
+
+def aime_example_id(year: int, variant: str, number: int) -> str:
+    if type(year) is not int or not 1983 <= year <= 2025 or type(number) is not int or not 1 <= number <= 15:
+        raise ValueError("Invalid AIME year or problem number")
+    variants = ("AIME",) if year < 2000 else ("AIME I", "AIME II")
+    if variant not in variants:
+        raise ValueError("Invalid AIME exam variant")
+    return f"{year}:{variant.lower().replace(' ', '-')}:{number:02d}"
+
+
+def aime_position_band(number: int) -> str:
+    return ("1-5", "6-10", "11-15")[(number - 1) // 5]
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def prepare_aime(
+    output: Path, audit: Path, load_from_disk: Callable[..., Sequence[Mapping[str, object]]], *,
+    development_root: Path, datasets_version: str,
+) -> None:
+    """Sample from the frozen conservative audit decisions against the verified snapshot."""
+    if output.exists():
+        raise FileExistsError(f"Output already exists: {output}")
+    summary_path, flags_path = audit / "summary.json", audit / "flagged-rows.jsonl"
+    summary = json.loads(summary_path.read_bytes())
+    source = AIME_SOURCE
+    audited_source = summary["source"]
+    if (audited_source["repository"], audited_source["configuration"], audited_source["split"], audited_source["revision"]) != (
+        source.dataset, source.config, source.split, source.revision,
+    ):
+        raise ValueError("AIME audit source differs from the pinned source")
+    provenance = summary["source_provenance"]
+    snapshot = audit / "source"
+    snapshot_hashes = {path.name: _sha256(path) for path in snapshot.glob("*.arrow")}
+    if not snapshot_hashes or snapshot_hashes != provenance["local_arrow_sha256"]:
+        raise ValueError("AIME Arrow snapshot hashes differ from the audit")
+    rows = load_from_disk(str(snapshot))
+    if len(rows) != audited_source["rows"]:
+        raise ValueError("AIME snapshot row count differs from the audit")
+
+    previous_texts = set()
+    for name in ("seed-42", MATH_LEVEL5_SUBSET.name):
+        path = development_root / name / "questions.jsonl"
+        prior = list(iter_jsonl(path))
+        if {"row_count": len(prior), "questions_sha256": _sha256(path)} != summary["development_inputs"][name]:
+            raise ValueError(f"Prior development subset differs from the audit: {name}")
+        previous_texts.update(" ".join(question["question_text"].split()) for question in prior)
+
+    flags = {}
+    for record in iter_jsonl(flags_path):
+        i = record["row_index"]
+        if type(i) is not int or not 0 <= i < len(rows) or i in flags:
+            raise ValueError("Invalid or duplicate row index in AIME audit decisions")
+        flags[i] = record
+    pool = {band: [] for band in AIME_ALLOCATION}
+    excluded = {}
+    seen_ids = set()
+    for i, row in enumerate(rows):
+        year, variant, number = row["year"], row["part"], row["index"]
+        question_id = f"aime:{aime_example_id(year, variant, number)}"
+        if question_id in seen_ids:
+            raise ValueError(f"Duplicate AIME ID in pinned snapshot: {question_id}")
+        seen_ids.add(question_id)
+        record = flags.get(i)
+        if record and record["competition_id"] != f"{year} {variant} #{number}":
+            raise ValueError(f"AIME audit decision identifies a different row: {i}")
+        reasons = record["conservative_text_only"]["excluded_by"] if record else []
+        if record and record["conservative_text_only"]["eligible"] != (not reasons):
+            raise ValueError(f"AIME audit decision disagrees with its exclusion reasons: {question_id}")
+        overlaps = " ".join(row["problem"].split()) in previous_texts
+        if overlaps != ("no_normalized_development_overlap" in reasons):
+            raise ValueError(f"AIME overlap with prior development differs from the audit: {question_id}")
+        if reasons:
+            excluded[question_id] = reasons
+        else:
+            pool[aime_position_band(number)].append(i)
+
+    counts = {band: len(indices) for band, indices in pool.items()}
+    audited_counts = {band.replace("–", "-"): count for band, count in summary["distributions"]["conservative_text_only"]["band"].items()}
+    expected_total = sum(AIME_ELIGIBLE.values())
+    if (
+        counts != AIME_ELIGIBLE or counts != audited_counts
+        or summary["eligibility_profiles"]["conservative_text_only"]["eligible_rows"] != expected_total
+    ):
+        raise ValueError(f"AIME eligible pool did not reproduce the audited {expected_total} rows: {counts}")
+
+    seed = 42
+    rng = Random(seed)
+    selected = sorted(i for band, count in AIME_ALLOCATION.items() for i in rng.sample(pool[band], count))
+    questions = []
+    issues = {}
+    visual_flags = {"asymptote", "external_media_markup", "visual_reference_cue", "url_in_problem"}
+    for i in selected:
+        row = rows[i]
+        year, variant, number = row["year"], row["part"], row["index"]
+        example_id = aime_example_id(year, variant, number)
+        question_id = f"aime:{example_id}"
+        review = []
+        if not row["problem"].strip():
+            review.append("empty problem statement")
+        if visual_flags.intersection(flags.get(i, {}).get("flags", ())):
+            review.append("visual flags conflict with eligibility")
+        answer = row["answer"]
+        if type(answer) is not int or not 0 <= answer <= 999 or row["all_answers"] != [answer]:
+            review.append("reference is not a single consistent integer in 0–999")
+        if review:
+            issues[question_id] = review
+        questions.append(Question(
+            question_id=question_id, benchmark=source.benchmark, question_text=row["problem"],
+            reference_answer=str(answer), source_dataset=source.dataset, source_config=source.config,
+            source_split=source.split, source_example_id=example_id, source_revision=source.revision, source_row_index=i,
+            metadata={"year": year, "exam_variant": variant, "problem_number": number,
+                      "difficulty_band": aime_position_band(number)},
+        ))
+
+    _write_subset(output, questions, {
+        "schema_version": 1, "seed": seed, "questions_per_benchmark": len(questions),
+        "eligibility_policy": "conservative_text_only", "eligible_question_count": expected_total,
+        "eligible_band_counts": counts, "band_allocation": AIME_ALLOCATION,
+        "sampling": "One Python Random(42).sample without replacement per band, in order 1-5, 6-10, 11-15. "
+                    "Candidates within each band are in pinned snapshot row order. Output is sorted by source row index.",
+        "audit": {"summary_sha256": _sha256(summary_path), "flagged_rows_sha256": _sha256(flags_path),
+                  "source_provenance": provenance, "audit_software": audited_source["software"],
+                  "development_inputs": summary["development_inputs"]},
+        "excluded_question_ids": excluded, "selected_validation_issues": issues,
+        "python_version": platform.python_version(), "datasets_version": datasets_version,
+        "sources": [_source_manifest(source, rows, questions)],
+    })
