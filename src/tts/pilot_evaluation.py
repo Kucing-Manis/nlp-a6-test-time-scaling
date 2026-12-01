@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 from functools import cache
+from random import Random
 
 from .answer_evaluation import (
     AnswerFormat, ParsedAnswer, compare_candidates, compare_to_reference, extract_final_answer,
@@ -95,7 +96,9 @@ def _grade(row: dict, parsed, reference) -> None:
     row["correct"] = None
     row["correctness_reason"] = None
     row["reference_parse_status"] = reference.status
-    if row["execution_status"] not in FINISHED:
+    if row["execution_status"] == "future_stage":
+        status = "future_stage"
+    elif row["execution_status"] not in FINISHED:
         status = "incomplete"
     elif reference.status != "parsed":
         status = "invalid_reference" if reference.status == "invalid" else reference.status
@@ -115,7 +118,17 @@ def _grade(row: dict, parsed, reference) -> None:
     row["correctness_status"] = status
 
 
-def evaluate_pool(candidates: list[dict], questions: list[dict], prefixes: list[int]) -> tuple[list, list, list, list]:
+def make_subsample_plan(pool_size: int, budgets: list[int], *, seed: int, rounds: int) -> dict[int, list[list[int]]]:
+    """Use shared, sorted, one-based index draws over the completed pool."""
+    rng = Random(seed)
+    return {n: [sorted(rng.sample(range(1, pool_size + 1), n)) for _ in range(rounds)]
+            for n in budgets if n < pool_size}
+
+
+def evaluate_pool(
+    candidates: list[dict], questions: list[dict], prefixes: list[int], *,
+    subsamples: dict[int, list[list[int]]] | None = None,
+) -> tuple[list, list, list, list]:
     """Build reference-free selections first, then grade without changing the selections."""
     by_question = defaultdict(list)
     for candidate in candidates:
@@ -139,7 +152,17 @@ def evaluate_pool(candidates: list[dict], questions: list[dict], prefixes: list[
         def compare(left, right):
             return compare_candidates(parsed[left], parsed[right])
 
-        selections = [select_prefix(rows[:n], compare) for n in prefixes]
+        selections = [(None, rows[:n], select_prefix(rows[:n], compare)) for n in prefixes]
+        if subsamples:
+            for draws in subsamples.values():
+                for round_number, indices in enumerate(draws, 1):
+                    draw = [rows[index - 1] for index in indices]
+                    selected = select_prefix(draw, compare)
+                    # The full fixed-pool results carry the grouping diagnostics.
+                    decision = {key: selected[key] for key in (
+                        "n", "method", "prefix_complete", "selected_candidate_id", "selection_status", "tie",
+                    )}
+                    selections.append((round_number, draw, decision))
         prepared.append((question, answer_format, parsed_pairs, selections))
 
     for question, answer_format, parsed_pairs, selections in prepared:
@@ -149,9 +172,8 @@ def evaluate_pool(candidates: list[dict], questions: list[dict], prefixes: list[
         for row, parsed_candidate in parsed_pairs:
             _grade(row, parsed_candidate, reference)
         assessments.extend(rows)
-        for selection in selections:
+        for round_number, prefix, selection in selections:
             selected_id = selection["selected_candidate_id"]
-            prefix = rows[:selection["n"]]
             selected_correct = oracle_correct = None
             if selection["prefix_complete"] and reference.status == "parsed":
                 if selection["selection_status"] == "unsuccessful":
@@ -166,13 +188,14 @@ def evaluate_pool(candidates: list[dict], questions: list[dict], prefixes: list[
             question_results.append({
                 "question_id": question["question_id"], "benchmark": question["benchmark"],
                 "answer_format": answer_format, **selection,
+                **({"subsample_round": round_number} if round_number is not None else {}),
                 "reference_status": reference.status, "reference_reason": reference.reason,
                 "selected_correct": selected_correct, "oracle_correct": oracle_correct,
             })
         if (
             reference.status != "parsed"
             or any(row["correctness_status"] in EVALUATOR_FAILURES for row in rows)
-            or any(selection["selection_status"] == "unresolved" for selection in selections)
+            or any(selection["selection_status"] == "unresolved" for _, _, selection in selections)
         ):
             review_candidates.append({
                 "question_id": question["question_id"], "benchmark": question["benchmark"],
@@ -180,7 +203,7 @@ def evaluate_pool(candidates: list[dict], questions: list[dict], prefixes: list[
                 "candidates": [{key: value for key, value in row.items()
                                 if key not in ("correct", "correctness_status", "correctness_reason", "reference_parse_status")}
                                for row in rows],
-                "selections": selections,
+                "selections": [selection for _, _, selection in selections if "groups" in selection],
             })
             review_references.append({
                 "question_id": question["question_id"], "benchmark": question["benchmark"],

@@ -114,3 +114,35 @@ def summarize_pilot(candidates: list[dict], questions: list[dict], attempts: lis
                               "by_benchmark": {name: attributed(rows) for name, rows in by_benchmark.items()}},
         "prefix_attribution": prefixes,
     }
+
+
+def summarize_subsamples(draws: list[dict]) -> list[dict]:
+    """Average resolved draws within each question, then weight questions equally."""
+    by_budget = defaultdict(lambda: defaultdict(list))
+    for row in draws:
+        by_budget[row["benchmark"], row["n"]][row["question_id"]].append(row)
+
+    def estimate(per_question: dict, *, name: str, value) -> dict:
+        rates = []
+        resolved = 0
+        for rows in per_question.values():
+            values = [result for row in rows if (result := value(row)) is not None]
+            resolved += len(values)
+            if values:
+                rates.append(mean(values))
+        return {
+            name: mean(rates) if rates else None,
+            f"{name}_questions_with_resolved_draws": len(rates),
+            f"{name}_resolved_draws": resolved,
+        }
+
+    return [{
+        "benchmark": benchmark, "n": n, "method": "baseline" if n == 1 else "self_consistency",
+        "questions": len(per_question), "draws": sum(len(rows) for rows in per_question.values()),
+        **estimate(per_question, name="accuracy", value=lambda row: row["selected_correct"]),
+        **estimate(per_question, name="oracle_accuracy", value=lambda row: row["oracle_correct"]),
+        **estimate(per_question, name="oracle_gap", value=lambda row: (
+            int(row["oracle_correct"]) - int(row["selected_correct"])
+            if row["selected_correct"] is not None and row["oracle_correct"] is not None else None
+        )),
+    } for (benchmark, n), per_question in by_budget.items()]

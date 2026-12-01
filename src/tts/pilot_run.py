@@ -13,7 +13,8 @@ from uuid import uuid4
 from .deepseek import RetryPolicy
 from .jsonl import JSONLWriter, iter_jsonl
 from .pilot_data import (
-    AIME_ALLOCATION, AIME_ELIGIBLE, AIME_SOURCE, MATH_LEVEL5, MATH_SOURCE, SOURCES, aime_example_id, aime_position_band,
+    AIME_ALLOCATION, AIME_AMENDED_ELIGIBLE, AIME_ELIGIBLE, AIME_LATE_ALLOCATION, AIME_SOURCE, MATH_LEVEL5,
+    MATH_SOURCE, SOURCES, aime_example_id, aime_position_band,
 )
 from .request_schema import CompletionRequest, Message, RequestParameters
 
@@ -23,6 +24,7 @@ RUN_ROOT = Path("artifacts/pilot-runs")
 BENCHMARKS = tuple(source.benchmark for source in SOURCES)
 LEVEL5_MODE = "math-level5"
 AIME_MODE = "aime"
+AIME_LATE_MODE = "aime-late"
 FINISHED = {"completed", "transient_failure", "terminal_failure"}
 PROMPT_RULE = (
     "Solve the problem using natural reasoning. End with exactly one final-answer line. "
@@ -52,7 +54,7 @@ def write_json(path: Path, value) -> None:
 def _mode_benchmarks(mode: str) -> tuple[str, ...]:
     if mode == LEVEL5_MODE:
         return (MATH_SOURCE.benchmark,)
-    if mode == AIME_MODE:
+    if mode in (AIME_MODE, AIME_LATE_MODE):
         return (AIME_SOURCE.benchmark,)
     return BENCHMARKS
 
@@ -78,15 +80,19 @@ def _validate_level5_subset(metadata: dict, questions: list[dict]) -> None:
             raise ValueError("Level 5 question difficulty or source provenance disagrees with the manifest")
 
 
-def _validate_aime_subset(metadata: dict, questions: list[dict]) -> None:
+def _validate_aime_subset(metadata: dict, questions: list[dict], mode: str) -> None:
     source = metadata["sources"][0]
+    late = mode == AIME_LATE_MODE
+    amended = late and "eligibility_amendment" in metadata
+    allocation = AIME_LATE_ALLOCATION if late else AIME_ALLOCATION
+    count = sum(allocation.values())
     if (
-        len(questions) != 20 or metadata.get("questions_per_benchmark") != 20 or metadata.get("seed") != 42
-        or metadata.get("eligibility_policy") != "conservative_text_only" or metadata.get("band_allocation") != AIME_ALLOCATION
-        or metadata.get("eligible_band_counts") != AIME_ELIGIBLE
+        len(questions) != count or metadata.get("questions_per_benchmark") != count or metadata.get("seed") != 42
+        or metadata.get("eligibility_policy") != "conservative_text_only" or metadata.get("band_allocation") != allocation
+        or metadata.get("eligible_band_counts") != (AIME_AMENDED_ELIGIBLE if amended else AIME_ELIGIBLE)
         or any(source.get(field) != value for field, value in asdict(AIME_SOURCE).items())
     ):
-        raise ValueError("Expected the audited 20-question seed-42 AIME subset from the pinned source")
+        raise ValueError(f"Expected the audited {count}-question seed-42 AIME subset from the pinned source")
 
     counts = Counter()
     for item, question in zip(source["selected"], questions, strict=True):
@@ -103,8 +109,25 @@ def _validate_aime_subset(metadata: dict, questions: list[dict]) -> None:
         ):
             raise ValueError("AIME competition ID, band or source provenance disagrees with the manifest")
         counts[band] += 1
-    if counts != AIME_ALLOCATION:
-        raise ValueError("AIME subset does not have the expected 5/5/10 band allocation")
+    if counts != Counter(allocation):
+        raise ValueError("AIME subset does not have the expected band allocation")
+    if late:
+        retained = metadata["previous_aime"]["retained_question_ids"]
+        new = metadata["new_question_ids"]
+        if len(retained) != 10 or len(new) != 40 or set(retained + new) != {q["question_id"] for q in questions}:
+            raise ValueError("Expected 10 retained and 40 new late-position AIME questions")
+    if amended:
+        amendment = metadata["eligibility_amendment"]
+        removed = amendment["exclusion"]["question_id"]
+        replacement = metadata["replacement_question_id"]
+        proposal = set(metadata["original_proposal"]["question_ids"])
+        if (
+            amendment["schema_version"] != 2 or removed not in proposal or replacement in proposal
+            or metadata.get("eligible_question_count") != sum(AIME_AMENDED_ELIGIBLE.values())
+            or metadata.get("selected_validation_issues") != {}
+            or set(retained + new) != (proposal - {removed}) | {replacement}
+        ):
+            raise ValueError("Corrected AIME subset disagrees with its eligibility amendment")
 
 
 def load_subset(directory: Path, *, mode: str = "full") -> tuple[dict, list[dict]]:
@@ -131,8 +154,10 @@ def load_subset(directory: Path, *, mode: str = "full") -> tuple[dict, list[dict
         raise ValueError("Subset benchmarks do not match the pilot mode")
     if mode == LEVEL5_MODE:
         _validate_level5_subset(metadata, ordered)
-    elif mode == AIME_MODE:
-        _validate_aime_subset(metadata, ordered)
+    elif mode in (AIME_MODE, AIME_LATE_MODE):
+        _validate_aime_subset(metadata, ordered, mode)
+        if "eligibility_amendment" in metadata and metadata.get("corrected_questions_sha256") != _digest(questions):
+            raise ValueError("Corrected AIME question content differs from its manifest")
     identity = {"manifest_sha256": _digest(manifest), "questions_sha256": _digest(questions), "metadata": metadata}
     return identity, ordered
 
@@ -142,17 +167,18 @@ def prompt_questions(rows: list[dict]) -> list[PromptQuestion]:
 
 
 def pilot_config(mode: str) -> dict:
-    if mode not in ("mini", "full", LEVEL5_MODE, AIME_MODE):
+    if mode not in ("mini", "full", LEVEL5_MODE, AIME_MODE, AIME_LATE_MODE):
         raise ValueError("Unknown pilot mode")
     mini = mode == "mini"
+    late = mode == AIME_LATE_MODE
     retry = RetryPolicy()
     prompt = PROMPT_RULE
     examples = {"gsm": "FINAL_ANSWER: 42", "math": r"FINAL_ANSWER: $\boxed{\frac{1}{2}}$"}
-    if mode == AIME_MODE:
+    if mode in (AIME_MODE, AIME_LATE_MODE):
         prompt = PROMPT_RULE.replace("End with exactly one final-answer line.",
                                      "End with exactly one final-answer line containing one integer from 0 to 999.")
         examples["aime"] = "FINAL_ANSWER: 007"
-    return {
+    config = {
         "mode": mode,
         "questions_per_benchmark": 1 if mini else 20,
         "candidates_per_question": 2 if mini else 4,
@@ -164,6 +190,11 @@ def pilot_config(mode: str) -> dict:
         "prompt_rule": prompt,
         "format_examples": examples,
     }
+    if late:
+        config.update(questions_per_benchmark=50, candidates_per_question=32, prefixes=[1, 2, 4, 8, 16, 32],
+                      stage_limits=[8, 16, 32], subsampling={"seed": 42, "rounds": 100})
+        config["request_parameters"]["max_tokens"] = 8192
+    return config
 
 
 def make_plan(questions: list[PromptQuestion], config: dict, run_id: str) -> list[dict]:
@@ -201,6 +232,8 @@ def create_run(root: Path, subset_path: Path, identity: dict, questions: list[Pr
     write_json(path / "plan.json", plan)
     JSONLWriter(path / "dispatch.jsonl").prepare()
     JSONLWriter(path / "requests.jsonl").prepare()
+    if "stage_limits" in config:
+        JSONLWriter(path / "stages.jsonl").prepare()
     write_json(path / "manifest.json", {
         "schema_version": 1, "run_id": run_id, "subset_path": subset_path.as_posix(), "subset": identity,
         "config": config, "config_id": f"pilot-{_digest(_json_bytes(config))}",
@@ -235,13 +268,44 @@ def run_lock(path: Path):
         lock.unlink()
 
 
+def read_authorized_stage(path: Path, config: dict) -> int | None:
+    if "stage_limits" not in config:
+        return None
+    stage = 0
+    for index, row in enumerate(iter_jsonl(path / "stages.jsonl")):
+        stage = row["candidate_limit"]
+        if index >= len(config["stage_limits"]) or stage != config["stage_limits"][index]:
+            raise ValueError("Stage journal does not follow the configured authorization order")
+    return stage
+
+
+def validate_stage(config: dict, authorized: int | None, requested: int | None) -> None:
+    limits = config.get("stage_limits")
+    if limits is None:
+        if requested is not None:
+            raise ValueError("--stage is only supported for the late-position AIME mode")
+        return
+    start = limits.index(authorized) if authorized else 0
+    choices = limits[start:start + 2] if authorized else limits[:1]
+    if requested not in choices:
+        raise ValueError(f"Choose --stage {' or '.join(map(str, choices))} for this run")
+
+
+def untouched_slots(candidates: list[dict], stage: int | None) -> list[dict]:
+    return [row for row in candidates if row.get("execution_status", "unfinished") in ("unfinished", "future_stage")
+            and (stage is None or row["candidate_index"] <= stage)]
+
+
 def read_candidates(path: Path, manifest: dict, plan: list[dict]) -> tuple[list[dict], list[dict]]:
+    authorized = read_authorized_stage(path, manifest["config"])
     planned = {row["request_id"]: row for row in plan}
     dispatched = set()
     for event in iter_jsonl(path / "dispatch.jsonl"):
         request_id = event["request_id"]
         if request_id not in planned or request_id in dispatched or event["candidate_id"] != planned[request_id]["candidate_id"]:
             raise ValueError("Dispatch journal conflicts with the plan")
+        if authorized is not None and planned[request_id]["candidate_index"] > authorized:
+            raise ValueError("A dispatch reservation exceeds the authorized stage")
         dispatched.add(request_id)
     records = defaultdict(list)
     attempts = list(iter_jsonl(path / "requests.jsonl"))
@@ -274,31 +338,51 @@ def read_candidates(path: Path, manifest: dict, plan: list[dict]) -> tuple[list[
                 status, response = "completed", final["response"]
             elif final["status"] == "error":
                 status = "transient_failure" if error["retryable"] else "terminal_failure"
-        candidates.append({
+        if authorized is not None and item["candidate_index"] > authorized:
+            status = "future_stage"
+        candidate = {
             **item, "execution_status": status, "attempt_count": len(saved),
             "content": response["content"] if response else None,
             "finish_reason": response["finish_reason"] if response else None,
             "error": error, "logical_latency_seconds": final["logical_latency_seconds"] if status in FINISHED else None,
-        })
+        }
+        if authorized is not None:
+            candidate["returned_model"] = response.get("model") if response else None
+        candidates.append(candidate)
     return candidates, attempts
 
 
 def write_rows(path: Path, rows) -> None:
-    writer = JSONLWriter(path)
-    writer.prepare()
-    for row in rows:
-        writer.write(row)
+    """Write a new snapshot with one file handle; journals use JSONLWriter."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8", newline="\n") as stream:
+        for row in rows:
+            stream.write(json.dumps(dict(row), ensure_ascii=False, allow_nan=False) + "\n")
 
 
-async def generate_run(path: Path, *, client_factory, progress=print) -> list[dict]:
+def _durable_append(journal: JSONLWriter, record: dict) -> None:
+    journal.write(record)
+    with journal.path.open("r+b") as stream:
+        os.fsync(stream.fileno())
+
+
+async def generate_run(path: Path, *, client_factory, progress=print, stage: int | None = None) -> list[dict]:
     """Dispatch only untouched slots and drain active logical requests on HTTP 402."""
     with run_lock(path):
         manifest, plan, rows = load_run(path)
         questions = {question.question_id: question for question in prompt_questions(rows)}
         config = manifest["config"]
+        if config["mode"] == AIME_LATE_MODE and manifest["subset"]["metadata"].get("selected_validation_issues"):
+            raise ValueError("Late-position AIME generation requires all statement flags to be resolved")
         parameters = config["request_parameters"]
+        authorized = read_authorized_stage(path, config)
+        validate_stage(config, authorized, stage)
         candidates, _ = read_candidates(path, manifest, plan)
-        untouched = [candidate for candidate in candidates if candidate["execution_status"] == "unfinished"]
+        untouched = untouched_slots(candidates, stage)
+        if stage is not None:
+            progress(f"Stage {stage} authorizes up to {len(untouched)} additional logical requests this session.")
+            if stage != authorized:
+                _durable_append(JSONLWriter(path / "stages.jsonl", append=True), {"candidate_limit": stage})
         queue = iter(untouched)
         stopped = False
         done = 0
@@ -318,9 +402,7 @@ async def generate_run(path: Path, *, client_factory, progress=print) -> list[di
                     candidate["question_id"], manifest["config_id"], "pilot-generation",
                     candidate_id=candidate["candidate_id"], request_id=candidate["request_id"],
                 )
-                journal.write({"request_id": request.request_id, "candidate_id": request.candidate_id})
-                with journal.path.open("r+b") as stream:
-                    os.fsync(stream.fileno())
+                _durable_append(journal, {"request_id": request.request_id, "candidate_id": request.candidate_id})
                 result = await client.complete(request)
                 error = result.final_attempt.error
                 if error and error.http_status == 402 and not stopped:

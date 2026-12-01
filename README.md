@@ -157,3 +157,29 @@ $pilotRun = 'artifacts\pilot-runs\pilot-REPLACE-WITH-RUN-ID'
 .\.venv\Scripts\python.exe .\scripts\evaluate_pilot.py $pilotRun
 .\.venv\Scripts\python.exe .\scripts\run_pilot.py --resume $pilotRun --live
 ```
+
+### Run the expanded late-position AIME development experiment
+
+Prepare the corrected local subset once. The original 50-question proposal remains at `artifacts/pilot-data/aime-late-dev50-seed-42/`. The v2 amendment records the incomplete statement for 1997 AIME #13, retains the other 49 questions, and verifies the seeded replacement, 2000 AIME II #11. Preparation reads the frozen audit and `artifacts/dataset-audits/aime/eligibility-amendment-v2.json` and writes a separate `aime-late-dev50-seed-42-v2` directory. All responses in this experiment come from a fresh 8,192-token DeepSeek Flash run.
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\prepare_pilot_data.py --aime-late
+.\.venv\Scripts\python.exe .\scripts\validate_pilot_references.py artifacts/pilot-data/aime-late-dev50-seed-42-v2/questions.jsonl
+.\.venv\Scripts\python.exe .\scripts\run_pilot.py --aime-late --stage 8
+```
+
+Review the subset manifest and its statement flags before authorizing live generation. Stage 8 starts the run with a 1,600-slot immutable plan and authorizes up to 400 slots. Use the printed run directory for evaluation and later authorizations. Preview a resume or extension by omitting `--live`. Each preview reports both the cumulative stage size and the additional untouched slots.
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\run_pilot.py --aime-late --stage 8 --live
+$pilotRun = 'artifacts\pilot-runs\pilot-REPLACE-WITH-RUN-ID'
+.\.venv\Scripts\python.exe .\scripts\evaluate_pilot.py $pilotRun
+
+.\.venv\Scripts\python.exe .\scripts\run_pilot.py --resume $pilotRun --stage 16 --live
+.\.venv\Scripts\python.exe .\scripts\evaluate_pilot.py $pilotRun
+
+.\.venv\Scripts\python.exe .\scripts\run_pilot.py --resume $pilotRun --stage 32 --live
+.\.venv\Scripts\python.exe .\scripts\evaluate_pilot.py $pilotRun
+```
+
+To resume an interrupted stage, use its existing limit with `--resume` and `--live`. Later stages preserve all earlier reservations and outcomes. Each offline evaluation writes a new directory with fixed-prefix metrics and separate subsampled estimates. See the [staged run schema](docs/data-schema.md#staged-late-position-aime-runs) for pool sizes, coverage, and sampling details.

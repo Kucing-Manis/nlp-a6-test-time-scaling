@@ -32,9 +32,14 @@ MATH_LEVEL5 = "Level 5"
 MATH_LEVEL5_SUBSET = Path("artifacts/pilot-data/math-level5-seed-42")
 AIME_SOURCE = Source("aime", "Pandores/aime-1983-2025", "default", "train", "8836c8d579b5b303336c0ce12b91288ee2a8b0cf")
 AIME_SUBSET = Path("artifacts/pilot-data/aime-seed-42")
+AIME_LATE_PROPOSAL = Path("artifacts/pilot-data/aime-late-dev50-seed-42")
+AIME_LATE_SUBSET = AIME_LATE_PROPOSAL.with_name("aime-late-dev50-seed-42-v2")
+AIME_AMENDMENT = "eligibility-amendment-v2.json"
 AIME_AUDIT = Path("artifacts/dataset-audits/aime")
 AIME_ALLOCATION = {"1-5": 5, "6-10": 5, "11-15": 10}
+AIME_LATE_ALLOCATION = {"1-5": 0, "6-10": 0, "11-15": 50}
 AIME_ELIGIBLE = {"1-5": 317, "6-10": 307, "11-15": 308}
+AIME_AMENDED_ELIGIBLE = {**AIME_ELIGIBLE, "11-15": 307}
 
 
 @dataclass(frozen=True)
@@ -187,6 +192,8 @@ def _write_subset(output: Path, questions: list[Question], manifest: dict) -> No
     writer = JSONLWriter(output / "questions.jsonl")
     for question in questions:
         writer.write(asdict(question))
+    if "eligibility_amendment" in manifest:
+        manifest["corrected_questions_sha256"] = _sha256(writer.path)
     with (output / "manifest.json").open("x", encoding="utf-8") as file:
         json.dump(manifest, file, indent=2)
         file.write("\n")
@@ -267,7 +274,8 @@ def _sha256(path: Path) -> str:
 
 def prepare_aime(
     output: Path, audit: Path, load_from_disk: Callable[..., Sequence[Mapping[str, object]]], *,
-    development_root: Path, datasets_version: str,
+    development_root: Path, datasets_version: str, previous_aime: Path | None = None,
+    proposal: Path | None = None,
 ) -> None:
     """Sample from the frozen conservative audit decisions against the verified snapshot."""
     if output.exists():
@@ -337,7 +345,90 @@ def prepare_aime(
 
     seed = 42
     rng = Random(seed)
-    selected = sorted(i for band, count in AIME_ALLOCATION.items() for i in rng.sample(pool[band], count))
+    original = {band: rng.sample(pool[band], count) for band, count in AIME_ALLOCATION.items()}
+    selected = sorted(i for indices in original.values() for i in indices)
+    carried = {}
+    extension = {}
+    allocation = AIME_ALLOCATION
+    sampling = ("One Python Random(42).sample without replacement per band, in order 1-5, 6-10, 11-15. "
+                "Candidates within each band are in pinned snapshot row order. Output is sorted by source row index.")
+    if previous_aime is not None:
+        prior_path = previous_aime / "questions.jsonl"
+        prior_manifest_path = previous_aime / "manifest.json"
+        prior_manifest = json.loads(prior_manifest_path.read_bytes())
+        prior = list(iter_jsonl(prior_path))
+        prior_source = prior_manifest["sources"][0]
+        if (
+            len(prior) != len(selected)
+            or [row["source_row_index"] for row in prior] != selected
+            or prior_manifest["audit"]["summary_sha256"] != _sha256(summary_path)
+            or prior_manifest["audit"]["flagged_rows_sha256"] != _sha256(flags_path)
+            or any(prior_source.get(key) != value for key, value in asdict(source).items())
+            or [item["question_id"] for item in prior_source["selected"]] != [row["question_id"] for row in prior]
+        ):
+            raise ValueError("Previous AIME subset does not match the original audited selection")
+        carried = {row["source_row_index"]: row for row in prior if row["source_row_index"] in original["11-15"]}
+        remaining = [index for index in pool["11-15"] if index not in carried]
+        selected = sorted([*carried, *Random(seed).sample(remaining, 40)])
+        allocation = AIME_LATE_ALLOCATION
+        sampling = ("Keep the 10 original AIME positions 11-15. From the remaining eligible positions 11-15 in "
+                    "ascending pinned source row order, draw 40 with one fresh Python Random(42).sample call "
+                    "without replacement. Output is sorted by source row index.")
+        extension = {
+            "previous_aime": {"manifest_sha256": _sha256(prior_manifest_path), "questions_sha256": _sha256(prior_path)},
+            "additional_sampling_pool_size": len(remaining),
+        }
+    retained_proposal = {}
+    if proposal is not None:
+        if previous_aime is None:
+            raise ValueError("An AIME eligibility amendment requires the late-position proposal")
+        amendment_path = audit / AIME_AMENDMENT
+        amendment = json.loads(amendment_path.read_bytes())
+        proposal_identity = {f"{name}_sha256": _sha256(proposal / filename) for name, filename in (
+            ("manifest", "manifest.json"), ("questions", "questions.jsonl"), ("validation", "validation.json"),
+        )}
+        if (
+            amendment["schema_version"] != 2 or amendment["source_revision"] != source.revision
+            or amendment["frozen_audit"] != {"summary_sha256": _sha256(summary_path),
+                                             "flagged_rows_sha256": _sha256(flags_path)}
+            or amendment["proposal"] != proposal_identity
+        ):
+            raise ValueError("AIME eligibility amendment disagrees with the pinned audit or proposal")
+        proposed = {q["source_row_index"]: q for q in iter_jsonl(proposal / "questions.jsonl")}
+        exclusion = amendment["exclusion"]
+        omitted = exclusion["source_row_index"]
+        if (
+            list(proposed) != selected or omitted not in proposed or omitted in carried
+            or proposed[omitted]["question_id"] != exclusion["question_id"]
+        ):
+            raise ValueError("AIME exclusion or proposal disagrees with the original late-position draw")
+        pool["11-15"].remove(omitted)
+        counts["11-15"] = len(pool["11-15"])
+        expected_total = sum(counts.values())
+        if counts != AIME_AMENDED_ELIGIBLE:
+            raise ValueError("AIME amendment did not reproduce the expected eligible counts")
+        excluded[exclusion["question_id"]] = ["nonempty_single_coherent_statement"]
+        retained_proposal = {i: q for i, q in proposed.items() if i != omitted}
+        replacement_pool = [i for i in pool["11-15"] if i not in retained_proposal]
+        replacement_index, = Random(seed).sample(replacement_pool, 1)
+        replacement = rows[replacement_index]
+        replacement_id = "aime:" + aime_example_id(replacement["year"], replacement["part"], replacement["index"])
+        verification = amendment["replacement_verification"]
+        if (
+            replacement_id != verification["question_id"] or replacement_index != verification["source_row_index"]
+            or hashlib.sha256(replacement["problem"].encode("utf-8")).hexdigest() != verification["statement_sha256"]
+            or replacement["answer"] != verification["published_answer"]
+        ):
+            raise ValueError(f"Deterministic AIME replacement lacks matching source verification: {replacement_id}")
+        selected = sorted([*retained_proposal, replacement_index])
+        sampling += (" Amendment v2 retains 49, then draws one replacement with fresh Random(42).sample "
+                     "from remaining eligible late rows in ascending source order. Output is sorted by source index.")
+        extension.update({
+            "eligibility_amendment": {"filename": AIME_AMENDMENT, "sha256": _sha256(amendment_path), **amendment},
+            "original_proposal": {**proposal_identity, "question_ids": [q["question_id"] for q in proposed.values()]},
+            "replacement_sampling_pool_size": len(replacement_pool),
+            "replacement_question_id": replacement_id,
+        })
     questions = []
     issues = {}
     visual_flags = {"asymptote", "external_media_markup", "visual_reference_cue", "url_in_problem"}
@@ -349,6 +440,8 @@ def prepare_aime(
         review = []
         if not row["problem"].strip():
             review.append("empty problem statement")
+        if previous_aime is not None and re.search(r"\bsatisf(?:y|ies)\s+(?:If|Find|What)\b", row["problem"]):
+            review.append("statement appears to omit a defining condition after 'satisfy'")
         if visual_flags.intersection(flags.get(i, {}).get("flags", ())):
             review.append("visual flags conflict with eligibility")
         answer = row["answer"]
@@ -356,24 +449,35 @@ def prepare_aime(
             review.append("reference is not a single consistent integer in 0–999")
         if review:
             issues[question_id] = review
-        questions.append(Question(
+        question = Question(
             question_id=question_id, benchmark=source.benchmark, question_text=row["problem"],
             reference_answer=str(answer), source_dataset=source.dataset, source_config=source.config,
             source_split=source.split, source_example_id=example_id, source_revision=source.revision, source_row_index=i,
             metadata={"year": year, "exam_variant": variant, "problem_number": number,
                       "difficulty_band": aime_position_band(number)},
-        ))
+        )
+        if i in carried and asdict(question) != carried[i]:
+            raise ValueError(f"Carried AIME question differs from the pinned source: {question_id}")
+        if i in retained_proposal and asdict(question) != retained_proposal[i]:
+            raise ValueError(f"Retained AIME proposal record differs from the pinned source: {question_id}")
+        questions.append(question)
 
+    if proposal is not None and issues:
+        raise ValueError(f"Corrected AIME sample still has validation issues: {', '.join(issues)}")
+    if carried:
+        extension["previous_aime"]["retained_question_ids"] = [
+            q.question_id for q in questions if q.source_row_index in carried
+        ]
+        extension["new_question_ids"] = [q.question_id for q in questions if q.source_row_index not in carried]
     _write_subset(output, questions, {
         "schema_version": 1, "seed": seed, "questions_per_benchmark": len(questions),
         "eligibility_policy": "conservative_text_only", "eligible_question_count": expected_total,
-        "eligible_band_counts": counts, "band_allocation": AIME_ALLOCATION,
-        "sampling": "One Python Random(42).sample without replacement per band, in order 1-5, 6-10, 11-15. "
-                    "Candidates within each band are in pinned snapshot row order. Output is sorted by source row index.",
+        "eligible_band_counts": counts, "band_allocation": allocation, "sampling": sampling,
         "audit": {"summary_sha256": _sha256(summary_path), "flagged_rows_sha256": _sha256(flags_path),
                   "source_provenance": provenance, "audit_software": audited_source["software"],
                   "development_inputs": summary["development_inputs"]},
         "excluded_question_ids": excluded, "selected_validation_issues": issues,
         "python_version": platform.python_version(), "datasets_version": datasets_version,
         "sources": [_source_manifest(source, rows, questions)],
+        **extension,
     })

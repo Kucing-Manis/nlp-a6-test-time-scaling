@@ -3,7 +3,10 @@
 import argparse
 from pathlib import Path
 
-from tts.pilot_data import AIME_AUDIT, AIME_SUBSET, MATH_LEVEL5_SUBSET, prepare_aime, prepare_math_level5, prepare_pilot
+from tts.pilot_data import (
+    AIME_AUDIT, AIME_LATE_PROPOSAL, AIME_LATE_SUBSET, AIME_SUBSET, MATH_LEVEL5_SUBSET,
+    prepare_aime, prepare_math_level5, prepare_pilot,
+)
 from tts.pilot_run import DEFAULT_SUBSET, load_subset
 
 
@@ -13,10 +16,13 @@ def main() -> None:
     mode.add_argument("--name", help="New comparative subset directory name under artifacts/pilot-data.")
     mode.add_argument("--math-level5", action="store_true", help="Prepare the 20-question MATH Level 5 subset.")
     mode.add_argument("--aime", action="store_true", help="Prepare the 20-question AIME subset from the local audit.")
+    mode.add_argument("--aime-late", action="store_true", help="Prepare the 50-question late-position AIME subset.")
     args = parser.parse_args()
     requested_name = MATH_LEVEL5_SUBSET.name if args.math_level5 else DEFAULT_SUBSET.name
     if args.aime:
         requested_name = AIME_SUBSET.name
+    if args.aime_late:
+        requested_name = AIME_LATE_SUBSET.name
     if args.name is not None:
         requested_name = args.name
     name = Path(requested_name)
@@ -31,9 +37,11 @@ def main() -> None:
     from datasets import __version__, load_dataset, load_from_disk
 
     try:
-        if args.aime:
+        if args.aime or args.aime_late:
             prepare_aime(output, repo_root / AIME_AUDIT, load_from_disk,
-                         development_root=output.parent, datasets_version=__version__)
+                         development_root=output.parent, datasets_version=__version__,
+                         previous_aime=repo_root / AIME_SUBSET if args.aime_late else None,
+                         proposal=repo_root / AIME_LATE_PROPOSAL if args.aime_late else None)
         elif args.math_level5:
             identity, questions = load_subset(repo_root / DEFAULT_SUBSET)
             prepare_math_level5(output, load_dataset, datasets_version=__version__,
