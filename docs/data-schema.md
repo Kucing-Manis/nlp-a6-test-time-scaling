@@ -1,6 +1,6 @@
 # Experimental data schema
 
-The async client writes one UTF-8 JSON object per API attempt. Pilot preparation writes a separate question JSONL and subset manifest. The answer evaluator returns structured Python results. Persisted evaluations, candidates, and verifier scores are future schemas.
+The async client writes one UTF-8 JSON object per API attempt. Pilot preparation writes a separate question JSONL and subset manifest. Comparative runs add candidate and evaluation artifacts described below. Verifier scores are future work.
 
 ## Pilot questions and manifest
 
@@ -17,6 +17,31 @@ The manifest records seed, count, sampling strategy, Python and `datasets` versi
 MATH supports a conservative LaTeX subset for arithmetic, radicals, algebraic expressions, and explicitly delimited collections. Parenthesized comma lists are ordered tuples. Prose, bare comma lists, relations, and unsupported commands fail explicitly. The Math-Verify LaTeX backend parses the whole expression with normalization and extraction fallback disabled. Math-Verify compares symbolic values in strict mode, with variable renaming disabled and its numerical tolerance still applicable. `compare_candidates` requires agreement in both directions and can be used without a reference. Pairwise comparison can miss equivalences and does not guarantee transitivity. [Math-Verify](https://github.com/huggingface/Math-Verify)
 
 `evaluate_answer` first validates the reference, then parses the candidate and compares the pair. `ComparisonResult.status` is `equivalent`, `different`, `invalid_candidate`, `invalid_reference`, `evaluator_error`, or `timeout`. The `stage` and `reason` identify failures. Symbolic parsing and comparison each run in a local subprocess with a 15-second default deadline, including startup. This replaces Math-Verify 0.9.0's failing Windows timeout wrapper and uses `raise_on_error=True` for comparison. The subprocess is stopped on timeout. [Windows timeout issue](https://github.com/huggingface/Math-Verify/issues/79)
+
+## Comparative pilot runs
+
+Each run lives under `artifacts/pilot-runs/<run-id>/`. `manifest.json` records the effective client parameters, exact prompt template and examples, source manifest metadata, SHA-256 hashes of both subset files, planned count, and configuration and plan identities. `plan.json` fixes question IDs, one-based candidate indices, candidate IDs, and logical request IDs before dispatch. Question order comes from the subset manifest. Candidate IDs are scoped to the run and completion order has no effect on analysis.
+
+`dispatch.jsonl` records each reservation before `complete()` starts. `requests.jsonl` contains the existing client attempt records, including exact prompts and any incurred retries. The reconstructed `candidates.jsonl` reports the planned IDs, `execution_status`, attempt count, generated content, finish reason, terminal latency, and latest recorded error. Statuses are `completed` for a successful envelope, `transient_failure` for a retryable failure after retry exhaustion, `terminal_failure` for a permanent failure, `unfinished` for a slot without a reservation, and `ambiguous` for a reservation without a recorded terminal result. Empty and truncated successful responses are retained. The plan and journals are authoritative if the candidate snapshot is stale.
+
+Generation holds an exclusive local `active.lock` and flushes each reservation before dispatch. Resume requires matching subset hashes, configuration, and plan. It continues only `unfinished` slots and retains all earlier outcomes, including rejected HTTP 402 requests and exhausted retries. A 402 pauses assignment of new candidates while active logical requests finish under the client retry policy. Forced termination may leave a stale lock or damaged log. Check for a live process before removing a stale lock and investigate damaged or ambiguous records before any manual action. The client can retry transient transport errors within a logical request, and provider-side billing cannot be inferred exactly from local records.
+
+Offline evaluation snapshots the saved records under the same lock and writes a fresh `evaluation-*` directory.
+
+| File | Contents |
+| --- | --- |
+| `candidates.jsonl` | Reconstructed candidate snapshot in plan order. |
+| `candidate-evaluations.jsonl` | Extraction, parse and correctness statuses, answer text, and diagnostics for each candidate. |
+| `question-results.jsonl` | For each prefix, selection, groups, ties, ambiguities, evaluator issues, and selected and oracle correctness. |
+| `manual-candidates.jsonl` | Question text, candidate IDs and raw generated content, and reference-free selection diagnostics for manual review. |
+| `manual-references.jsonl` | Reference answers and evaluation diagnostics for the same manual review questions. |
+| `summary.json`, `summary.csv` | Machine-readable completeness and resource summaries in JSON and flat benchmark-prefix metrics in CSV. |
+
+Baseline uses the first predetermined slot. Self-consistency considers parsed candidates in plan order and admits a candidate only when it is equivalent to every member of a group. If several groups qualify, it records the ambiguity and chooses the earliest group. The largest group wins, with earliest group breaking a tie and its first candidate serving as representative. Parse or pairwise evaluator failures that could affect selection leave the prefix unresolved. An output ending with `finish_reason=length` is preserved and treated as invalid for automatic evaluation. The oracle uses reference grading after selection and reports whether any candidate in a finished prefix is correct. A known correct candidate resolves the oracle even when another candidate has an evaluator error.
+
+A finished prefix has final outcomes for all its slots, including terminal execution failures. On questions with supported references, invalid outputs and final execution failures remain in the attempted budget, and an unsuccessful selection counts as incorrect. Incomplete prefixes, unsupported references, and unresolved evaluator outcomes remain visible with null correctness where applicable. This includes the two known MATH references in the full subset. Accuracy divides by automatically adjudicated questions and reports coverage against all planned questions. Oracle gap uses only questions where both method and oracle are resolved. Truncation divides by completed responses, and self-consistency tie frequency divides by decided selections with a representative.
+
+Actual generation totals include all recorded attempts across the full saved pool, including retries. Prefix attribution uses only attempts associated with that prefix and must not be summed across prefixes. Each token counter has its own known-attempt denominator and unknown-attempt count. Timings report count, mean, median, and nearest-rank P95 for API attempt duration and terminal logical request latency. These are recorded request timings. Standalone method latency and monetary expenditure require separate measurement.
 
 In the tables, **optional** means a field can have a missing value. The writer includes all table keys and encodes missing values as JSON `null`. Required fields have no missing value. Python tuples become JSON arrays.
 

@@ -193,4 +193,15 @@ def evaluate_answer(
     candidate = parse_candidate(response_text, benchmark, timeout_seconds=timeout_seconds)
     if candidate.status != "parsed":
         return _parse_failure(candidate, "candidate")
+    return compare_to_reference(candidate, reference, timeout_seconds=timeout_seconds)
+
+
+def compare_to_reference(
+    candidate: ParsedAnswer, reference: ParsedAnswer, *, timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS,
+) -> ComparisonResult:
+    """Grade already-parsed answers with the same policy as evaluate_answer."""
+    if reference.status != "parsed":
+        return _parse_failure(reference, "reference")
+    if candidate.status != "parsed":
+        return _parse_failure(candidate, "candidate")
     return _compare_parsed(reference, candidate, bidirectional=False, timeout_seconds=timeout_seconds)

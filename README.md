@@ -47,7 +47,7 @@ Use `tts.deepseek.DeepSeekClient` as an async context manager with a `tts.jsonl.
 
 Real requests use `https://api.deepseek.com` or its `/v1` Chat Completions base path, with or without a trailing slash. The HTTP client has redirects disabled. [DeepSeek quickstart](https://api-docs.deepseek.com/) · [DeepSeek `/v1` integration example](https://api-docs.deepseek.com/quick_start/agent_integrations/workbuddy/)
 
-This milestone implements non-streaming requests, retries, timing, usage capture, and local logging. Benchmark evaluation, method orchestration, and monetary cost accounting are future work.
+The request client implements non-streaming requests, retries, timing, usage capture, and local logging. The pilot uses those records for offline evaluation and resource reporting.
 
 ### Manual DeepSeek smoke test
 
@@ -83,3 +83,28 @@ To audit the prepared references without model inference, run this from the repo
 ```powershell
 .\.venv\Scripts\python.exe .\scripts\validate_pilot_references.py
 ```
+
+## Run the comparative development pilot
+
+Run from the repository root. The miniature uses the first question from each benchmark in manifest order and two candidates per question. The full run uses all 60 questions and four candidates each. Both use DeepSeek Flash with thinking disabled, temperature `0.7`, a 2,048-token output limit, concurrency 5, and up to two client retries per logical request.
+
+```powershell
+# Dry-run the miniature and then, after review, authorize six paid logical requests.
+.\.venv\Scripts\python.exe .\scripts\run_pilot.py --mini
+.\.venv\Scripts\python.exe .\scripts\run_pilot.py --mini --live
+
+# Use the run directory printed by the live command.
+$pilotRun = 'artifacts\pilot-runs\pilot-REPLACE-WITH-RUN-ID'
+.\.venv\Scripts\python.exe .\scripts\evaluate_pilot.py $pilotRun
+
+# Dry-run the full pilot and then, after review, authorize 240 paid logical requests.
+.\.venv\Scripts\python.exe .\scripts\run_pilot.py
+.\.venv\Scripts\python.exe .\scripts\run_pilot.py --live
+
+# Set $pilotRun to the interrupted run's printed directory before resuming.
+.\.venv\Scripts\python.exe .\scripts\run_pilot.py --resume $pilotRun --live
+```
+
+`--live` authorizes paid requests and their configured retries. The client loads the ignored `.env` through its existing opt-in mechanism. Dry runs read the subset and print the plan. Offline evaluation reads saved run files and writes a new `evaluation-*` directory. The [pilot run schema](docs/data-schema.md#comparative-pilot-runs) describes the artifacts, denominators, and manual review inputs.
+
+On HTTP 402 the runner stops assigning candidates and drains active logical requests. After resolving the balance issue, resume processes slots with no dispatch reservation. A reserved slot without a terminal record is ambiguous and needs manual investigation. A forced stop can leave `active.lock`. Remove it only after confirming that no generation or evaluation process is using that run. Damaged logs require manual recovery. Local resume cannot guarantee exactly-once provider billing.

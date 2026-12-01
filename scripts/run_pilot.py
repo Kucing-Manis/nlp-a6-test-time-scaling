@@ -1,0 +1,66 @@
+"""Plan or explicitly dispatch the comparative development pilot."""
+
+import argparse
+import asyncio
+from collections import Counter
+from pathlib import Path
+
+from tts.pilot_run import (
+    DEFAULT_SUBSET, FINISHED, RUN_ROOT, create_run, generate_run, load_run, load_subset,
+    make_plan, pilot_config, prompt_questions,
+)
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--mini", action="store_true", help="Plan six logical requests across three questions.")
+    mode.add_argument("--resume", type=Path, help="Continue the untouched slots in a saved run.")
+    parser.add_argument("--live", action="store_true", help="Authorize paid API requests.")
+    args = parser.parse_args(argv)
+    if Path.cwd() != REPO_ROOT:
+        parser.error("Run from the repository root")
+    path = None
+    try:
+        if args.resume:
+            path = args.resume.resolve()
+            if path.parent != RUN_ROOT.resolve():
+                parser.error("Choose an existing run directly under artifacts/pilot-runs")
+            manifest, plan, _ = load_run(path)
+            config = manifest["config"]
+        else:
+            config = pilot_config("mini" if args.mini else "full")
+            identity, rows = load_subset(DEFAULT_SUBSET)
+            questions = prompt_questions(rows)
+            plan = make_plan(questions, config, "preview")
+        parameters = config["request_parameters"]
+        print(f"{config['mode']} configuration | {len({row['question_id'] for row in plan})} questions | "
+              f"{len(plan)} planned logical requests | prefixes {config['prefixes']}")
+        print(f"{parameters['model']} | thinking disabled | temperature {parameters['temperature']} | "
+              f"{parameters['max_tokens']} max output tokens | concurrency {parameters['max_concurrency']} | "
+              f"{parameters['max_retries']} retries | {parameters['timeout_seconds']:g} s HTTP timeout")
+        if not args.live:
+            print("Dry run. Add --live to authorize paid inference.")
+            return 0
+        if path is None:
+            path = create_run(RUN_ROOT, DEFAULT_SUBSET, identity, questions, config)
+        print(f"Run directory {path}", flush=True)
+        from tts.deepseek import DeepSeekClient
+
+        candidates = asyncio.run(generate_run(path, client_factory=DeepSeekClient))
+    except FileExistsError:
+        parser.exit(1, "Run is locked or a destination exists. Check the run directory before resuming.\n")
+    except KeyboardInterrupt:
+        parser.exit(130, "Generation interrupted. Review saved candidates before resuming.\n")
+    except Exception as error:
+        parser.exit(1, f"Pilot stopped ({type(error).__name__}). Check the run files and configuration before resuming.\n")
+    counts = Counter(row["execution_status"] for row in candidates)
+    print(f"Saved candidate states {dict(sorted(counts.items()))}")
+    return 0 if all(status in FINISHED for status in counts) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
