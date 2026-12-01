@@ -3,15 +3,19 @@
 from collections import Counter, defaultdict
 from functools import cache
 
-from .answer_evaluation import ParsedAnswer, compare_candidates, compare_to_reference, extract_final_answer, parse_answer
+from .answer_evaluation import (
+    AnswerFormat, ParsedAnswer, compare_candidates, compare_to_reference, extract_final_answer,
+    parse_answer, question_answer_format,
+)
 from .pilot_run import FINISHED
 
 
 EVALUATOR_FAILURES = {"timeout", "evaluator_error"}
 
 
-def _parse_candidate(row: dict) -> tuple[dict, ParsedAnswer | None]:
-    result = {**row, "extraction_status": None, "answer_text": None, "parse_status": None, "parse_reason": None}
+def _parse_candidate(row: dict, answer_format: AnswerFormat) -> tuple[dict, ParsedAnswer | None]:
+    result = {**row, "answer_format": answer_format, "extraction_status": None, "answer_text": None,
+              "parse_status": None, "parse_reason": None}
     if row["execution_status"] != "completed":
         return result, None
     extraction = extract_final_answer(row["content"], row["benchmark"])
@@ -22,7 +26,7 @@ def _parse_candidate(row: dict) -> tuple[dict, ParsedAnswer | None]:
     if extraction.status != "extracted":
         result.update(parse_status="extraction_failure", parse_reason=extraction.reason)
         return result, None
-    parsed = parse_answer(extraction.answer_text, row["benchmark"])
+    parsed = parse_answer(extraction.answer_text, row["benchmark"], answer_format=answer_format)
     result.update(parse_status=parsed.status, parse_reason=parsed.reason)
     return result, parsed
 
@@ -126,7 +130,8 @@ def evaluate_pool(candidates: list[dict], questions: list[dict], prefixes: list[
         if not pool:
             continue
         pool = sorted(pool, key=lambda candidate: candidate["candidate_index"])
-        parsed_pairs = [_parse_candidate(row) for row in pool]
+        answer_format = question_answer_format(question["question_text"], question["benchmark"])
+        parsed_pairs = [_parse_candidate(row, answer_format) for row in pool]
         rows = [row for row, _ in parsed_pairs]
         parsed = {row["candidate_id"]: answer for row, answer in parsed_pairs}
 
@@ -135,10 +140,10 @@ def evaluate_pool(candidates: list[dict], questions: list[dict], prefixes: list[
             return compare_candidates(parsed[left], parsed[right])
 
         selections = [select_prefix(rows[:n], compare) for n in prefixes]
-        prepared.append((question, parsed_pairs, selections))
+        prepared.append((question, answer_format, parsed_pairs, selections))
 
-    for question, parsed_pairs, selections in prepared:
-        reference = parse_answer(question["reference_answer"], question["benchmark"])
+    for question, answer_format, parsed_pairs, selections in prepared:
+        reference = parse_answer(question["reference_answer"], question["benchmark"], answer_format=answer_format)
         rows = [row for row, _ in parsed_pairs]
         by_id = {row["candidate_id"]: row for row in rows}
         for row, parsed_candidate in parsed_pairs:
@@ -159,7 +164,8 @@ def evaluate_pool(candidates: list[dict], questions: list[dict], prefixes: list[
                 elif None not in correctness:
                     oracle_correct = False
             question_results.append({
-                "question_id": question["question_id"], "benchmark": question["benchmark"], **selection,
+                "question_id": question["question_id"], "benchmark": question["benchmark"],
+                "answer_format": answer_format, **selection,
                 "reference_status": reference.status, "reference_reason": reference.reason,
                 "selected_correct": selected_correct, "oracle_correct": oracle_correct,
             })

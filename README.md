@@ -76,6 +76,8 @@ The pilot uses GSM8K `main/train`, GSM-Symbolic `main/test` as the source for th
 
 Use natural reasoning followed by exactly one marker on the last nonblank line. For GSM8K and GSM-Symbolic use `FINAL_ANSWER: 42`. For MATH use `FINAL_ANSWER: $\boxed{\frac{1}{2}}$`. The evaluator reads only the marked answer and parses the reference separately.
 
+An ordinary `Final answer:` phrase in the reasoning is allowed. When a MATH question explicitly asks for answers separated by commas, put the numerical list in a single box and honor any increasing-order instruction.
+
 Use `extract_final_answer`, `parse_candidate`, `parse_answer`, `compare_candidates`, and `evaluate_answer` from `tts.answer_evaluation`. See the supported syntax, comparison policy, and failure statuses in the [evaluation schema](docs/data-schema.md#pilot-answer-evaluation).
 
 To audit the prepared references without model inference, run this from the repository root. The command reports unsupported answers and exits nonzero if any reference fails parsing or self-comparison.

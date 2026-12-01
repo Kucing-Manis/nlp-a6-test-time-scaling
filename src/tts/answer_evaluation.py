@@ -11,12 +11,15 @@ from typing import Literal
 
 
 Benchmark = Literal["gsm8k", "gsm-symbolic", "math"]
+AnswerFormat = Literal["expression", "numeric_list", "increasing_numeric_list"]
 DEFAULT_TIMEOUT_SECONDS = 15.0
-_MARKER = re.compile(r"\bFINAL_ANSWER\b|^[ \t]*FINAL[ \t-]+ANSWER[ \t]*(?=[:=：])", re.IGNORECASE | re.MULTILINE)
+_MARKER = re.compile(r"\bFINAL_ANSWER\b", re.IGNORECASE)
 _FINAL_LINE = re.compile(r"[ \t]*FINAL_ANSWER[ \t]*:(.*)")
 _DECIMAL = r"[+-]?(?:(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]+)?|\.[0-9]+)"
 _RATIONAL = re.compile(rf"({_DECIMAL})(?:\s*/\s*({_DECIMAL}))?")
 _LATEX_FRACTION = re.compile(rf"([+-]?)\s*\\(?:dfrac|tfrac|frac)\s*{{\s*({_DECIMAL})\s*}}\s*{{\s*({_DECIMAL})\s*}}")
+_LIST_NUMBER = r"[+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)"
+_NUMBER_LIST = re.compile(rf"{_LIST_NUMBER}(?:\s*,\s*{_LIST_NUMBER})+")
 
 
 @dataclass(frozen=True)
@@ -31,7 +34,7 @@ class ParsedAnswer:
     benchmark: Benchmark
     status: Literal["parsed", "invalid", "evaluator_error", "timeout"]
     answer_text: str | None
-    value: Fraction | str | None = None
+    value: Fraction | tuple[Fraction, ...] | str | None = None
     reason: str | None = None
 
 
@@ -107,6 +110,30 @@ def _parse_rational(text: str) -> Fraction:
     return -value if sign == "-" else value
 
 
+def question_answer_format(question_text: str, benchmark: Benchmark) -> AnswerFormat:
+    """Recognize explicit comma-list instructions using model-visible text only."""
+    if benchmark == "math" and re.search(r"\b(?:separated\s+by\s+commas|comma[-\s]separated)\b", question_text, re.I):
+        if re.search(r"\bin\s+increasing\s+order\b", question_text, re.I):
+            return "increasing_numeric_list"
+        return "numeric_list"
+    return "expression"
+
+
+def _parse_numeric_list(text: str, answer_format: AnswerFormat) -> tuple[Fraction, ...]:
+    # Allow the final LaTeX separator used by the source, with no general prose normalization.
+    text = re.sub(rf"\\text\{{\s*,\s*and\s*\}}\s*(?={_LIST_NUMBER}$)", ", ", text)
+    if not _NUMBER_LIST.fullmatch(text):
+        raise ValueError("expected comma-separated signed integers or finite decimals")
+    if re.search(r"(?<![0-9.])[0-9]{1,3},[0-9]{3}(?![0-9])", text):
+        raise ValueError("ambiguous thousands separator; put a space after each list comma")
+    values = tuple(Fraction(item.strip()) for item in text.split(","))
+    if answer_format == "increasing_numeric_list":
+        if any(left >= right for left, right in zip(values, values[1:])):
+            raise ValueError("expected a strictly increasing list")
+        return values
+    return tuple(sorted(values))
+
+
 def _run_math(timeout_seconds: float, *answers: str, bidirectional: bool = False) -> dict:
     if not math.isfinite(timeout_seconds) or timeout_seconds <= 0:
         raise ValueError("timeout_seconds must be finite and positive")
@@ -126,7 +153,8 @@ def _run_math(timeout_seconds: float, *answers: str, bidirectional: bool = False
         return {"status": "evaluator_error", "reason": f"{type(error).__name__}: {error}"}
 
 
-def parse_answer(text: str, benchmark: Benchmark, *, timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS) -> ParsedAnswer:
+def parse_answer(text: str, benchmark: Benchmark, *, answer_format: AnswerFormat = "expression",
+                 timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS) -> ParsedAnswer:
     """Parse an isolated answer, including a reference, without extracting from prose."""
     if benchmark not in ("gsm8k", "gsm-symbolic", "math"):
         raise ValueError(f"unsupported benchmark: {benchmark}")
@@ -134,6 +162,8 @@ def parse_answer(text: str, benchmark: Benchmark, *, timeout_seconds: float = DE
         return ParsedAnswer(benchmark, "invalid", text, reason="answer exceeds 4096 characters")
     try:
         body = _unwrap_latex(text)
+        if benchmark == "math" and answer_format != "expression":
+            return ParsedAnswer(benchmark, "parsed", text, _parse_numeric_list(body, answer_format))
         if benchmark != "math":
             return ParsedAnswer(benchmark, "parsed", text, _parse_rational(body))
     except (ValueError, ZeroDivisionError) as error:
@@ -144,11 +174,12 @@ def parse_answer(text: str, benchmark: Benchmark, *, timeout_seconds: float = DE
     return ParsedAnswer(benchmark, status, text, body if status == "parsed" else None, result.get("reason"))
 
 
-def parse_candidate(response_text: str | None, benchmark: Benchmark, *, timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS) -> ParsedAnswer:
+def parse_candidate(response_text: str | None, benchmark: Benchmark, *, answer_format: AnswerFormat = "expression",
+                    timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS) -> ParsedAnswer:
     extracted = extract_final_answer(response_text, benchmark)
     if extracted.answer_text is None or extracted.status != "extracted":
         return ParsedAnswer(benchmark, "invalid", extracted.answer_text, reason=f"{extracted.status}: {extracted.reason}")
-    return parse_answer(extracted.answer_text, benchmark, timeout_seconds=timeout_seconds)
+    return parse_answer(extracted.answer_text, benchmark, answer_format=answer_format, timeout_seconds=timeout_seconds)
 
 
 def _parse_failure(answer: ParsedAnswer, stage: Literal["candidate", "reference"]) -> ComparisonResult:
@@ -164,7 +195,7 @@ def _compare_parsed(
 ) -> ComparisonResult:
     if left.benchmark != right.benchmark:
         raise ValueError("answers must belong to the same benchmark")
-    if left.benchmark != "math":
+    if left.benchmark != "math" or isinstance(left.value, tuple) or isinstance(right.value, tuple):
         return ComparisonResult("equivalent" if left.value == right.value else "different")
     # Keep symbolic objects in the isolated process. Reparse the validated LaTeX for comparison.
     assert isinstance(left.value, str) and isinstance(right.value, str)
@@ -184,13 +215,13 @@ def compare_candidates(
 
 def evaluate_answer(
     response_text: str | None, reference_answer: str, benchmark: Benchmark,
-    *, timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS,
+    *, answer_format: AnswerFormat = "expression", timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS,
 ) -> ComparisonResult:
     """Assess an explicit final answer against a separately parsed reference."""
-    reference = parse_answer(reference_answer, benchmark, timeout_seconds=timeout_seconds)
+    reference = parse_answer(reference_answer, benchmark, answer_format=answer_format, timeout_seconds=timeout_seconds)
     if reference.status != "parsed":
         return _parse_failure(reference, "reference")
-    candidate = parse_candidate(response_text, benchmark, timeout_seconds=timeout_seconds)
+    candidate = parse_candidate(response_text, benchmark, answer_format=answer_format, timeout_seconds=timeout_seconds)
     if candidate.status != "parsed":
         return _parse_failure(candidate, "candidate")
     return compare_to_reference(candidate, reference, timeout_seconds=timeout_seconds)

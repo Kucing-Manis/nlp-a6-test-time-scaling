@@ -4,7 +4,9 @@ from fractions import Fraction
 import pytest
 
 from tts import answer_evaluation
-from tts.answer_evaluation import compare_candidates, evaluate_answer, extract_final_answer, parse_answer, parse_candidate
+from tts.answer_evaluation import (
+    compare_candidates, evaluate_answer, extract_final_answer, parse_answer, parse_candidate, question_answer_format,
+)
 
 
 @pytest.mark.parametrize(("text", "status"), [
@@ -14,7 +16,7 @@ from tts.answer_evaluation import compare_candidates, evaluate_answer, extract_f
     ("FINAL_ANSWER: 42\nFINAL_ANSWER: 42", "repeated_marker"),
     ("FINAL_ANSWER: 42\nFINAL_ANSWER: 43", "repeated_marker"),
     ("FINAL_ANSWER: 42 FINAL_ANSWER: 43", "repeated_marker"),
-    ("FINAL ANSWER: 42", "malformed_marker"),
+    ("Final answer: 42", "missing_marker"),
     ("FINAL_ANSWER = 42", "malformed_marker"),
     ("FINAL_ANSWER:: 42", "malformed_marker"),
     ("final_answer: 42", "malformed_marker"),
@@ -35,6 +37,44 @@ def test_final_marker_protocol(text, status):
 def test_latex_box_preserves_nested_source_text():
     body = r"$\boxed{\frac{1}{\sqrt{2}}}$"
     assert extract_final_answer(f"Reasoning.\n FINAL_ANSWER: {body}\n\n", "math").answer_text == body
+
+
+def test_ordinary_final_answer_line_before_official_math_marker():
+    ordinary = r"Final answer: \(6, 8, 10\)."
+    official = r"FINAL_ANSWER: $\boxed{6,8,10}$"
+    result = extract_final_answer(f"{ordinary}\n\n{official}\n\n", "math")
+    assert result.status == "extracted" and result.answer_text == r"$\boxed{6,8,10}$"
+    assert extract_final_answer(ordinary, "math").status == "missing_marker"
+    assert extract_final_answer(f"{official}\n{ordinary}", "math").status == "malformed_marker"
+
+
+@pytest.mark.parametrize(("body", "status"), [
+    ("6,8,10", "equivalent"), ("6,8,11", "different"), ("6,8", "different"),
+    ("10,8,6", "invalid_candidate"), ("6,6,8,10", "invalid_candidate"),
+    ("6,8 or 10", "invalid_candidate"), ("6,8,", "invalid_candidate"),
+    (r"6\text{, and }8,10", "invalid_candidate"),
+    ("1,200", "invalid_candidate"), ("1,200,3", "invalid_candidate"),
+    ("1, 200, 300", "different"),
+])
+def test_increasing_number_lists(body, status):
+    answer_format = question_answer_format("Express your answers separated by commas and in increasing order.", "math")
+    assert answer_format == "increasing_numeric_list"
+    result = evaluate_answer(r"FINAL_ANSWER: $\boxed{" + body + "}$", r"6, 8\text{, and }10", "math",
+                             answer_format=answer_format)
+    assert result.status == status
+
+
+def test_unordered_number_list_candidate_comparison_and_format_scope():
+    answer_format = question_answer_format("Enter all the integer roots, separated by commas.", "math")
+    assert answer_format == "numeric_list"
+    a = parse_candidate(r"FINAL_ANSWER: $\boxed{-3,1,5}$", "math", answer_format=answer_format)
+    b = parse_candidate(r"FINAL_ANSWER: $\boxed{5.0,-3,+1}$", "math", answer_format=answer_format)
+    c = parse_candidate(r"FINAL_ANSWER: $\boxed{-3,1,5,5}$", "math", answer_format=answer_format)
+    assert compare_candidates(a, b).status == "equivalent"
+    assert compare_candidates(a, c).status == "different"
+    assert question_answer_format("Compute the sum in increasing order.", "math") == "expression"
+    assert parse_answer("-3,1,5", "math").status == "invalid"
+    assert parse_answer("1,200", "math").status == "parsed"
 
 
 @pytest.mark.parametrize("body", [r"$\boxed{\frac{1}{2}$", r"$\boxed{1}\boxed{2}$", r"\boxed{}", r"\frac{1}{2}"])

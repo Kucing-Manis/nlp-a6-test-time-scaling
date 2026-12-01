@@ -4,7 +4,7 @@ import argparse
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from tts.answer_evaluation import compare_candidates, parse_answer
+from tts.answer_evaluation import compare_candidates, parse_answer, question_answer_format
 from tts.jsonl import iter_jsonl
 
 
@@ -16,7 +16,8 @@ def main() -> None:
     for row in iter_jsonl(args.questions):
         benchmark = row["benchmark"]
         tally = counts[benchmark]
-        parsed = parse_answer(row["reference_answer"], benchmark)
+        answer_format = question_answer_format(row["question_text"], benchmark)
+        parsed = parse_answer(row["reference_answer"], benchmark, answer_format=answer_format)
         tally[parsed.status] += 1
         if parsed.status != "parsed":
             print(f"{row['question_id']}: reference {parsed.status}: {parsed.reason}")

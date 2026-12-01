@@ -257,12 +257,27 @@ def test_grouping_and_parser_failures_are_unresolved(monkeypatch, failure):
     assert results[-1]["comparison_issues"][0]["status"] == failure
     assert results[-1]["selected_correct"] is None and results[-1]["oracle_correct"] is True
     parse = pilot_evaluation.parse_answer
-    monkeypatch.setattr(pilot_evaluation, "parse_answer", lambda text, benchmark: (
-        ParsedAnswer(benchmark, failure, text, reason="synthetic") if text == "1" else parse(text, benchmark)
+    monkeypatch.setattr(pilot_evaluation, "parse_answer", lambda text, benchmark, **kwargs: (
+        ParsedAnswer(benchmark, failure, text, reason="synthetic") if text == "1" else parse(text, benchmark, **kwargs)
     ))
     assessments, results, manual, _ = pilot_evaluation.evaluate_pool(pool, [_question("3")], [1, 2])
     assert assessments[0]["correctness_status"] == failure
     assert results[-1]["oracle_correct"] is None and manual
+
+
+def test_math_list_grouping_uses_question_format_and_never_the_reference():
+    pool = _pool(["Final answer: " + r"\(6, 8, 10\)." + "\n\n" + r"FINAL_ANSWER: $\boxed{6,8,10}$",
+                  r"FINAL_ANSWER: $\boxed{6.0, 8, 10}$"])
+    for row in pool:
+        row["benchmark"] = "math"
+    question = {**_question(r"6, 8\text{, and }10"), "benchmark": "math",
+                "question_text": "Express your answers separated by commas and in increasing order."}
+    assessments, results, _, _ = pilot_evaluation.evaluate_pool(pool, [question], [1, 2])
+    _, changed_results, _, _ = pilot_evaluation.evaluate_pool(pool, [{**question, "reference_answer": "6,8,11"}], [1, 2])
+    assert all(row["parse_status"] == "parsed" and row["correct"] for row in assessments)
+    assert results[-1]["groups"] == changed_results[-1]["groups"] == [["q/1", "q/2"]]
+    assert results[-1]["selected_candidate_id"] == changed_results[-1]["selected_candidate_id"] == "q/1"
+    assert results[-1]["oracle_correct"] is True and changed_results[-1]["oracle_correct"] is False
 
 
 def test_retries_and_unknown_tokens_are_counted(subset):
