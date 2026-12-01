@@ -10,7 +10,7 @@ The manifest records seed, count, sampling strategy, Python and `datasets` versi
 
 ## Pilot answer evaluation
 
-`extract_final_answer` requires one `FINAL_ANSWER:` marker on the last nonblank line and preserves the answer's spelling and LaTeX after trimming surrounding whitespace. Ordinary `Final answer:` prose does not count as a marker. Its statuses are `extracted`, `missing_marker`, `empty_answer`, `repeated_marker`, `malformed_marker`, and `invalid_box`. MATH candidates require one balanced `\boxed{...}`, optionally enclosed in math dollars.
+`extract_final_answer` requires one `FINAL_ANSWER:` marker on the last nonblank line. It accepts a matched Markdown bold wrapper around the label with its colon or around the entire line. It strips this presentation wrapper and surrounding whitespace while preserving the answer's spelling and LaTeX. Ordinary `Final answer:` prose does not count as a marker. Its statuses are `extracted`, `missing_marker`, `empty_answer`, `repeated_marker`, `malformed_marker`, and `invalid_box`. MATH candidates require a single balanced `\boxed{...}`, optionally enclosed in matched math dollars or `\(...\)`. Malformed wrappers and content outside the box are rejected.
 
 `parse_candidate` uses that protocol. `parse_answer` accepts an isolated answer such as a reference. Both report `parsed`, `invalid`, `evaluator_error`, or `timeout`, with the source text and a reason when available. GSM8K and GSM-Symbolic support signed integers, properly grouped thousands separators, finite decimals, and simple slash or LaTeX fractions. Comparisons use exact rational values.
 

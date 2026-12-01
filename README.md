@@ -78,6 +78,8 @@ Use natural reasoning followed by exactly one marker on the last nonblank line. 
 
 An ordinary `Final answer:` phrase in the reasoning is allowed. When a MATH question explicitly asks for answers separated by commas, put the numerical list in a single box and honor any increasing-order instruction.
 
+Saved answers may enclose a MATH box in `\(...\)`. Across benchmarks, the evaluator accepts Markdown bold around the official label (`**FINAL_ANSWER:** 42`) or around the entire final-answer line (`**FINAL_ANSWER: 42**`).
+
 Use `extract_final_answer`, `parse_candidate`, `parse_answer`, `compare_candidates`, and `evaluate_answer` from `tts.answer_evaluation`. See the supported syntax, comparison policy, and failure statuses in the [evaluation schema](docs/data-schema.md#pilot-answer-evaluation).
 
 To audit the prepared references without model inference, run this from the repository root. The command reports unsupported answers and exits nonzero if any reference fails parsing or self-comparison.

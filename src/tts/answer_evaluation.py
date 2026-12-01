@@ -15,6 +15,7 @@ AnswerFormat = Literal["expression", "numeric_list", "increasing_numeric_list"]
 DEFAULT_TIMEOUT_SECONDS = 15.0
 _MARKER = re.compile(r"\bFINAL_ANSWER\b", re.IGNORECASE)
 _FINAL_LINE = re.compile(r"[ \t]*FINAL_ANSWER[ \t]*:(.*)")
+_BOLD_LABEL = re.compile(r"\*\*FINAL_ANSWER[ \t]*:\*\*(.*)")
 _DECIMAL = r"[+-]?(?:(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]+)?|\.[0-9]+)"
 _RATIONAL = re.compile(rf"({_DECIMAL})(?:\s*/\s*({_DECIMAL}))?")
 _LATEX_FRACTION = re.compile(rf"([+-]?)\s*\\(?:dfrac|tfrac|frac)\s*{{\s*({_DECIMAL})\s*}}\s*{{\s*({_DECIMAL})\s*}}")
@@ -50,7 +51,9 @@ def _unwrap_latex(text: str, *, require_box: bool = False) -> str:
     if text.startswith("$") and text.endswith("$"):
         delimiter = "$$" if text.startswith("$$") and text.endswith("$$") else "$"
         text = text[len(delimiter):-len(delimiter)].strip()
-    if not text or "$" in text or "\n" in text or "\r" in text:
+    elif text.startswith(r"\(") and text.endswith(r"\)"):
+        text = text[2:-2].strip()
+    if not text or any(token in text for token in ("$", r"\(", r"\)", "\n", "\r")):
         raise ValueError("expected a single math expression with matched delimiters")
 
     box = re.match(r"\\boxed\s*\{", text)
@@ -81,11 +84,17 @@ def extract_final_answer(response_text: str | None, benchmark: Benchmark) -> Ext
         return ExtractionResult("missing_marker", reason="expected FINAL_ANSWER: on the last nonblank line")
     if len(markers) != 1:
         return ExtractionResult("repeated_marker", reason="found more than one final-answer marker")
-    last_line = text.rstrip().splitlines()[-1]
-    match = _FINAL_LINE.fullmatch(last_line)
+    last_line = text.rstrip().splitlines()[-1].strip(" \t")
+    match = _BOLD_LABEL.fullmatch(last_line)
+    if match is None:
+        if last_line.startswith("**FINAL_ANSWER") and last_line.endswith("**") and not last_line[-3].isspace():
+            last_line = last_line[2:-2]
+        match = _FINAL_LINE.fullmatch(last_line)
     if match is None or match[1].lstrip().startswith((":", "：", "=")):
         return ExtractionResult("malformed_marker", reason="expected FINAL_ANSWER: at the start of the last nonblank line")
     answer = match[1].strip()
+    if "**" in answer or answer.startswith("*") or answer.endswith("*"):
+        return ExtractionResult("malformed_marker", reason="expected a matched Markdown bold label or full line")
     if not answer:
         return ExtractionResult("empty_answer", reason="the final-answer marker has no answer")
     if benchmark == "math":

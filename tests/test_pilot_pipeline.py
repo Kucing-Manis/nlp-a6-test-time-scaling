@@ -280,6 +280,19 @@ def test_math_list_grouping_uses_question_format_and_never_the_reference():
     assert results[-1]["oracle_correct"] is True and changed_results[-1]["oracle_correct"] is False
 
 
+def test_truncated_response_with_valid_formatted_answer_stays_invalid():
+    pool = _pool([r"**FINAL_ANSWER:** \(\boxed{6,8,10}\)", r"FINAL_ANSWER: $\boxed{6,8,11}$"])
+    for row in pool:
+        row["benchmark"] = "math"
+    pool[0]["finish_reason"] = "length"
+    question = {**_question("6,8,10"), "benchmark": "math", "question_text": "Express your answers separated by commas."}
+    assessments, results, _, _ = pilot_evaluation.evaluate_pool(pool, [question], [1, 2])
+    assert assessments[0]["extraction_status"] == "extracted"
+    assert assessments[0]["parse_status"] == "truncated" and assessments[0]["correct"] is False
+    assert results[0]["selected_correct"] is False
+    assert results[1]["groups"] == [["q/2"]] and results[1]["oracle_correct"] is False
+
+
 def test_retries_and_unknown_tokens_are_counted(subset):
     path = _create(subset)
     sender = AsyncMock(side_effect=[

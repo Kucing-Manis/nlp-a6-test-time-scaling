@@ -16,6 +16,20 @@ from tts.answer_evaluation import (
     ("FINAL_ANSWER: 42\nFINAL_ANSWER: 42", "repeated_marker"),
     ("FINAL_ANSWER: 42\nFINAL_ANSWER: 43", "repeated_marker"),
     ("FINAL_ANSWER: 42 FINAL_ANSWER: 43", "repeated_marker"),
+    ("**FINAL_ANSWER: 42**\n**FINAL_ANSWER:** 42", "repeated_marker"),
+    ("**FINAL_ANSWER:** 42\nFINAL_ANSWER: 43", "repeated_marker"),
+    ("**FINAL_ANSWER:** 42\nOrdinary prose.", "malformed_marker"),
+    ("**FINAL_ANSWER:**", "empty_answer"),
+    ("**Final answer: 42**", "missing_marker"),
+    ("**FINAL_ANSWER: 42", "malformed_marker"),
+    ("FINAL_ANSWER: 42**", "malformed_marker"),
+    ("**FINAL_ANSWER: 42***", "malformed_marker"),
+    ("***FINAL_ANSWER: 42***", "malformed_marker"),
+    ("**FINAL_ANSWER: 42** or 43", "malformed_marker"),
+    ("** FINAL_ANSWER: 42**", "malformed_marker"),
+    ("**FINAL_ANSWER: 42 **", "malformed_marker"),
+    ("**FINAL_ANSWER: 42**", "extracted"),
+    ("**FINAL_ANSWER:** 42", "extracted"),
     ("Final answer: 42", "missing_marker"),
     ("FINAL_ANSWER = 42", "malformed_marker"),
     ("FINAL_ANSWER:: 42", "malformed_marker"),
@@ -37,6 +51,17 @@ def test_final_marker_protocol(text, status):
 def test_latex_box_preserves_nested_source_text():
     body = r"$\boxed{\frac{1}{\sqrt{2}}}$"
     assert extract_final_answer(f"Reasoning.\n FINAL_ANSWER: {body}\n\n", "math").answer_text == body
+
+
+@pytest.mark.parametrize(("line", "answer", "benchmark"), [
+    (r"**FINAL_ANSWER:** \(\boxed{5}\)", r"\(\boxed{5}\)", "math"),
+    (r"FINAL_ANSWER: \(\boxed{-\frac{3}{2}}\)", r"\(\boxed{-\frac{3}{2}}\)", "math"),
+    (r"**FINAL_ANSWER: $\boxed{48}$**", r"$\boxed{48}$", "math"),
+    ("**FINAL_ANSWER: 630**", "630", "gsm-symbolic"),
+])
+def test_formatting_seen_in_pilot(line, answer, benchmark):
+    extracted = extract_final_answer(f"Reasoning.\n  {line}\n\n", benchmark)
+    assert extracted.status == "extracted" and extracted.answer_text == answer
 
 
 def test_ordinary_final_answer_line_before_official_math_marker():
@@ -77,7 +102,12 @@ def test_unordered_number_list_candidate_comparison_and_format_scope():
     assert parse_answer("1,200", "math").status == "parsed"
 
 
-@pytest.mark.parametrize("body", [r"$\boxed{\frac{1}{2}$", r"$\boxed{1}\boxed{2}$", r"\boxed{}", r"\frac{1}{2}"])
+@pytest.mark.parametrize("body", [
+    r"$\boxed{\frac{1}{2}$", r"$\boxed{1}\boxed{2}$", r"\boxed{}", r"\frac{1}{2}",
+    r"\(\boxed{48}", r"\boxed{48}\)", r"$\boxed{48}\)", r"\(\boxed{48}$",
+    r"\(\boxed{48}\) tail", r"\(\boxed{48} tail\)", r"\(\boxed{\boxed{48}}\)",
+    r"\(\boxed{\frac{1}{2}\)", r"\(\(\boxed{48}\)\)", r"\(\boxed{48}\)\(\boxed{49}\)",
+])
 def test_invalid_boxes(body):
     result = extract_final_answer(f"FINAL_ANSWER: {body}", "math")
     assert result.status == "invalid_box"
@@ -112,6 +142,14 @@ def test_invalid_gsm_numbers(answer):
 def test_real_symbolic_comparison(candidate, reference, status):
     result = evaluate_answer(r"FINAL_ANSWER: $\boxed{" + candidate + "}$", reference, "math")
     assert result.status == status, result
+
+
+def test_inline_delimiters_preserve_symbolic_and_list_evaluation():
+    symbolic = evaluate_answer(r"**FINAL_ANSWER:** \(\boxed{-\frac{3}{2}}\)", "-1.5", "math")
+    assert symbolic.status == "equivalent", symbolic
+    numeric_list = evaluate_answer(r"**FINAL_ANSWER: \(\boxed{6,8,10}\)**", r"6, 8\text{, and }10", "math",
+                                   answer_format="increasing_numeric_list")
+    assert numeric_list.status == "equivalent", numeric_list
 
 
 @pytest.mark.parametrize("answer", [r"\frac{1}{}", r"\frac{1}{2} or 7", "42, 17", "9=42", "1/0"])
