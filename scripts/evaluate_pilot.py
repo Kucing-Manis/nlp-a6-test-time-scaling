@@ -21,11 +21,14 @@ def evaluate_run(path: Path) -> Path:
     subsamples = None
     if authorized is not None:
         prefixes = [n for n in prefixes if n <= authorized]
-        active = [row for row in candidates if row["candidate_index"] <= authorized]
+    if "subsampling" in config:
+        limit = config["candidates_per_question"] if authorized is None else authorized
+        active = [row for row in candidates if row["candidate_index"] <= limit]
         first_pending = min((row["candidate_index"] for row in active if row["execution_status"] not in FINISHED),
-                            default=authorized + 1)
+                            default=limit + 1)
         completed_pool_size = first_pending - 1
         subsamples = make_subsample_plan(completed_pool_size, prefixes, **config["subsampling"])
+    if authorized is not None:
         stage_status = {"staging": {
             "authorized_candidate_limit": authorized, "authorized_slots": len(active),
             "future_stage_slots": len(candidates) - len(active), "completed_pool_size": completed_pool_size,

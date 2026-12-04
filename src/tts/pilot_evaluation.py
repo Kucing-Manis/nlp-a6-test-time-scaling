@@ -1,6 +1,8 @@
 """Offline answer assessment and selection over saved candidate prefixes."""
 
+import re
 from collections import Counter, defaultdict
+from dataclasses import replace
 from functools import cache
 from random import Random
 
@@ -8,10 +10,23 @@ from .answer_evaluation import (
     AnswerFormat, ParsedAnswer, compare_candidates, compare_to_reference, extract_final_answer,
     parse_answer, question_answer_format,
 )
-from .pilot_run import FINISHED
+from .pilot_run import FINISHED, OLYMMATH_MODE
 
 
 EVALUATOR_FAILURES = {"timeout", "evaluator_error"}
+
+
+def parse_pilot_answer(text: str, benchmark: str, *, answer_format: AnswerFormat = "expression") -> ParsedAnswer:
+    if benchmark != OLYMMATH_MODE:
+        return parse_answer(text, benchmark, answer_format=answer_format)
+    parsed = parse_answer(text, "math")
+    if parsed.status == "parsed":
+        body = parsed.value
+        assert isinstance(body, str)
+        grouped_number = re.fullmatch(r"[+-]?[1-9][0-9]{0,2}(?:,[0-9]{3})+(?:\.[0-9]+)?", body)
+        if ("," in body and not grouped_number) or re.search(r"\\(?:[{}]|cup\b|cap\b)", body):
+            return replace(parsed, status="invalid", value=None, reason="OlymMATH development answers must be scalar")
+    return parsed
 
 
 def _parse_candidate(row: dict, answer_format: AnswerFormat) -> tuple[dict, ParsedAnswer | None]:
@@ -19,7 +34,8 @@ def _parse_candidate(row: dict, answer_format: AnswerFormat) -> tuple[dict, Pars
               "parse_status": None, "parse_reason": None}
     if row["execution_status"] != "completed":
         return result, None
-    extraction = extract_final_answer(row["content"], row["benchmark"])
+    benchmark = row["benchmark"]
+    extraction = extract_final_answer(row["content"], "math" if benchmark == OLYMMATH_MODE else benchmark)
     result.update(extraction_status=extraction.status, answer_text=extraction.answer_text)
     if row["finish_reason"] == "length":
         result.update(parse_status="truncated", parse_reason="output ended at the token limit")
@@ -27,7 +43,7 @@ def _parse_candidate(row: dict, answer_format: AnswerFormat) -> tuple[dict, Pars
     if extraction.status != "extracted":
         result.update(parse_status="extraction_failure", parse_reason=extraction.reason)
         return result, None
-    parsed = parse_answer(extraction.answer_text, row["benchmark"], answer_format=answer_format)
+    parsed = parse_pilot_answer(extraction.answer_text, benchmark, answer_format=answer_format)
     result.update(parse_status=parsed.status, parse_reason=parsed.reason)
     return result, parsed
 
@@ -166,7 +182,7 @@ def evaluate_pool(
         prepared.append((question, answer_format, parsed_pairs, selections))
 
     for question, answer_format, parsed_pairs, selections in prepared:
-        reference = parse_answer(question["reference_answer"], question["benchmark"], answer_format=answer_format)
+        reference = parse_pilot_answer(question["reference_answer"], question["benchmark"], answer_format=answer_format)
         rows = [row for row, _ in parsed_pairs]
         by_id = {row["candidate_id"]: row for row in rows}
         for row, parsed_candidate in parsed_pairs:

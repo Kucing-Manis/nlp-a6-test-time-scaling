@@ -14,7 +14,7 @@ from .deepseek import RetryPolicy
 from .jsonl import JSONLWriter, iter_jsonl
 from .pilot_data import (
     AIME_ALLOCATION, AIME_AMENDED_ELIGIBLE, AIME_ELIGIBLE, AIME_LATE_ALLOCATION, AIME_SOURCE, MATH_LEVEL5,
-    MATH_SOURCE, SOURCES, aime_example_id, aime_position_band,
+    MATH_SOURCE, OLYMMATH_SOURCE, SOURCES, aime_example_id, aime_position_band, validate_olymmath_subset,
 )
 from .request_schema import CompletionRequest, Message, RequestParameters
 
@@ -25,6 +25,7 @@ BENCHMARKS = tuple(source.benchmark for source in SOURCES)
 LEVEL5_MODE = "math-level5"
 AIME_MODE = "aime"
 AIME_LATE_MODE = "aime-late"
+OLYMMATH_MODE = "olymmath-hard"
 FINISHED = {"completed", "transient_failure", "terminal_failure"}
 PROMPT_RULE = (
     "Solve the problem using natural reasoning. End with exactly one final-answer line. "
@@ -56,6 +57,8 @@ def _mode_benchmarks(mode: str) -> tuple[str, ...]:
         return (MATH_SOURCE.benchmark,)
     if mode in (AIME_MODE, AIME_LATE_MODE):
         return (AIME_SOURCE.benchmark,)
+    if mode == OLYMMATH_MODE:
+        return (OLYMMATH_SOURCE.benchmark,)
     return BENCHMARKS
 
 
@@ -158,6 +161,8 @@ def load_subset(directory: Path, *, mode: str = "full") -> tuple[dict, list[dict
         _validate_aime_subset(metadata, ordered, mode)
         if "eligibility_amendment" in metadata and metadata.get("corrected_questions_sha256") != _digest(questions):
             raise ValueError("Corrected AIME question content differs from its manifest")
+    elif mode == OLYMMATH_MODE:
+        validate_olymmath_subset(metadata, ordered, _digest(questions))
     identity = {"manifest_sha256": _digest(manifest), "questions_sha256": _digest(questions), "metadata": metadata}
     return identity, ordered
 
@@ -167,7 +172,7 @@ def prompt_questions(rows: list[dict]) -> list[PromptQuestion]:
 
 
 def pilot_config(mode: str) -> dict:
-    if mode not in ("mini", "full", LEVEL5_MODE, AIME_MODE, AIME_LATE_MODE):
+    if mode not in ("mini", "full", LEVEL5_MODE, AIME_MODE, AIME_LATE_MODE, OLYMMATH_MODE):
         raise ValueError("Unknown pilot mode")
     mini = mode == "mini"
     late = mode == AIME_LATE_MODE
@@ -178,6 +183,9 @@ def pilot_config(mode: str) -> dict:
         prompt = PROMPT_RULE.replace("End with exactly one final-answer line.",
                                      "End with exactly one final-answer line containing one integer from 0 to 999.")
         examples["aime"] = "FINAL_ANSWER: 007"
+    elif mode == OLYMMATH_MODE:
+        prompt = PROMPT_RULE.replace("End with exactly one final-answer line.",
+                                     "End with exactly one FINAL_ANSWER line containing a single boxed LaTeX answer.")
     config = {
         "mode": mode,
         "questions_per_benchmark": 1 if mini else 20,
@@ -193,6 +201,10 @@ def pilot_config(mode: str) -> dict:
     if late:
         config.update(questions_per_benchmark=50, candidates_per_question=32, prefixes=[1, 2, 4, 8, 16, 32],
                       stage_limits=[8, 16, 32], subsampling={"seed": 42, "rounds": 100})
+        config["request_parameters"]["max_tokens"] = 8192
+    elif mode == OLYMMATH_MODE:
+        config.update(questions_per_benchmark=10, candidates_per_question=8, prefixes=[1, 2, 4, 8],
+                      subsampling={"seed": 42, "rounds": 100})
         config["request_parameters"]["max_tokens"] = 8192
     return config
 
@@ -220,7 +232,8 @@ def make_plan(questions: list[PromptQuestion], config: dict, run_id: str) -> lis
 
 def _message(question: PromptQuestion, config: dict) -> Message:
     examples = config["format_examples"]
-    example = examples.get(question.benchmark, examples["gsm"])
+    benchmark = "math" if question.benchmark == OLYMMATH_SOURCE.benchmark else question.benchmark
+    example = examples.get(benchmark, examples["gsm"])
     return Message("user", config["prompt_rule"].format(example=example, question_text=question.question_text))
 
 

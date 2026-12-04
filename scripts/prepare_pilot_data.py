@@ -5,7 +5,7 @@ from pathlib import Path
 
 from tts.pilot_data import (
     AIME_AUDIT, AIME_LATE_PROPOSAL, AIME_LATE_SUBSET, AIME_SUBSET, MATH_LEVEL5_SUBSET,
-    prepare_aime, prepare_math_level5, prepare_pilot,
+    OLYMMATH_AUDIT, OLYMMATH_SUBSET, prepare_aime, prepare_math_level5, prepare_olymmath, prepare_pilot,
 )
 from tts.pilot_run import DEFAULT_SUBSET, load_subset
 
@@ -17,12 +17,15 @@ def main() -> None:
     mode.add_argument("--math-level5", action="store_true", help="Prepare the 20-question MATH Level 5 subset.")
     mode.add_argument("--aime", action="store_true", help="Prepare the 20-question AIME subset from the local audit.")
     mode.add_argument("--aime-late", action="store_true", help="Prepare the 50-question late-position AIME subset.")
+    mode.add_argument("--olymmath-hard", action="store_true", help="Freeze the approved OlymMATH-Hard development subset.")
     args = parser.parse_args()
     requested_name = MATH_LEVEL5_SUBSET.name if args.math_level5 else DEFAULT_SUBSET.name
     if args.aime:
         requested_name = AIME_SUBSET.name
     if args.aime_late:
         requested_name = AIME_LATE_SUBSET.name
+    if args.olymmath_hard:
+        requested_name = OLYMMATH_SUBSET.name
     if args.name is not None:
         requested_name = args.name
     name = Path(requested_name)
@@ -37,7 +40,9 @@ def main() -> None:
     from datasets import __version__, load_dataset, load_from_disk
 
     try:
-        if args.aime or args.aime_late:
+        if args.olymmath_hard:
+            prepare_olymmath(output, repo_root / OLYMMATH_AUDIT)
+        elif args.aime or args.aime_late:
             prepare_aime(output, repo_root / AIME_AUDIT, load_from_disk,
                          development_root=output.parent, datasets_version=__version__,
                          previous_aime=repo_root / AIME_SUBSET if args.aime_late else None,

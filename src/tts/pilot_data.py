@@ -40,6 +40,21 @@ AIME_ALLOCATION = {"1-5": 5, "6-10": 5, "11-15": 10}
 AIME_LATE_ALLOCATION = {"1-5": 0, "6-10": 0, "11-15": 50}
 AIME_ELIGIBLE = {"1-5": 317, "6-10": 307, "11-15": 308}
 AIME_AMENDED_ELIGIBLE = {**AIME_ELIGIBLE, "11-15": 307}
+OLYMMATH_SOURCE = Source("olymmath-hard", "RUC-AIBOX/OlymMATH", "en-hard", "test",
+                         "b30d1a2812371c1675d3f1ea28b9026a3b0b4eea")
+OLYMMATH_AUDIT = Path("artifacts/dataset-audits/olymmath-hard")
+OLYMMATH_SUBSET = Path("artifacts/pilot-data/olymmath-hard-seed-42")
+OLYMMATH_FILENAME = "OlymMATH-EN-HARD.jsonl"
+OLYMMATH_SHA256 = "f43b48f5569a5e6d3068e110f8ce6c5ec641ba4d6ba06d9a91a1c944526b7be4"
+OLYMMATH_APPROVED_ROWS = (0, 12, 17, 18, 33, 34, 44, 80, 95, 97)
+OLYMMATH_AUDIT_HASHES = {
+    "source-metadata.json": "15af29089ac7581442486a234facfc9e17883ceafd4989a49228aa17412026a1",
+    "audit-summary.json": "4062f1f9a3e83bc74a30ba10254d87a71d0bfb8916d685b02f6f1c5b3fda96bb",
+    "proposed-development.json": "2fd01661f5b5cae5fab07aedfaf42e9b4e619701603348eb025e3503b7399982",
+    "answer-compatibility.json": "0861a744a4c633a3800ecbaf1d89cce9bf53e5f6fc88bb09aa7528dd1910bc82",
+}
+OLYMMATH_SUBJECTS = {"Algebra", "Combinatorics", "Geometry", "Number Theory"}
+OLYMMATH_SCALAR_TYPES = {"integer", "rational", "radical", "numeric_expression", "decimal", "symbolic_constant"}
 
 
 @dataclass(frozen=True)
@@ -187,13 +202,15 @@ def _source_manifest(source: Source, rows: Sequence, selected: list[Question]) -
     }
 
 
-def _write_subset(output: Path, questions: list[Question], manifest: dict) -> None:
+def _write_subset(output: Path, questions: list[Question], manifest: dict, *, record_content_hash=False) -> None:
     output.mkdir(parents=True, exist_ok=False)
     writer = JSONLWriter(output / "questions.jsonl")
     for question in questions:
         writer.write(asdict(question))
     if "eligibility_amendment" in manifest:
         manifest["corrected_questions_sha256"] = _sha256(writer.path)
+    if record_content_hash:
+        manifest["questions_sha256"] = _sha256(writer.path)
     with (output / "manifest.json").open("x", encoding="utf-8") as file:
         json.dump(manifest, file, indent=2)
         file.write("\n")
@@ -270,6 +287,117 @@ def aime_position_band(number: int) -> str:
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _olymmath_id(index: int) -> str:
+    return f"OlymMATH-HARD-{index}-EN"
+
+
+def prepare_olymmath(output: Path, audit: Path) -> None:
+    """Freeze the reviewed proposal against the local pinned source and audit."""
+    if output.exists():
+        raise FileExistsError(f"Output already exists: {output}")
+    source = OLYMMATH_SOURCE
+    snapshot = audit / OLYMMATH_FILENAME
+    if _sha256(snapshot) != OLYMMATH_SHA256:
+        raise ValueError("OlymMATH source hash differs from the approved snapshot")
+    for filename, expected in OLYMMATH_AUDIT_HASHES.items():
+        if _sha256(audit / filename) != expected:
+            raise ValueError(f"OlymMATH audit hash differs for {filename}")
+    metadata = json.loads((audit / "source-metadata.json").read_bytes())
+    expected_source = (source.dataset, source.config, source.split, source.revision,
+                       f"data/{OLYMMATH_FILENAME}", OLYMMATH_SHA256)
+    if tuple(metadata.get(k) for k in ("repository", "configuration", "split", "revision", "source_file", "sha256")) != expected_source:
+        raise ValueError("OlymMATH source metadata disagrees with the pinned revision or file")
+    summary = json.loads((audit / "audit-summary.json").read_bytes())
+    proposal = json.loads((audit / "proposed-development.json").read_bytes())
+    compatibility = json.loads((audit / "answer-compatibility.json").read_bytes())
+    if any(record.get("source_sha256") != OLYMMATH_SHA256 for record in (summary, proposal, compatibility)):
+        raise ValueError("OlymMATH audit reports refer to a different source")
+    if any(record.get("source_revision") != source.revision for record in (summary, proposal)):
+        raise ValueError("OlymMATH audit reports refer to a different revision")
+    raw = list(iter_jsonl(snapshot))
+    eligible = set(summary["eligible_ids"])
+    if (
+        len(raw) != 100 or len(eligible) != 90 or len(summary["eligible_ids"]) != len(eligible)
+        or eligible & set(summary["excluded_ids"])
+        or eligible | set(summary["excluded_ids"]) != {_olymmath_id(i) for i in range(len(raw))}
+    ):
+        raise ValueError("OlymMATH audit must partition the 100 rows into 90 eligible and 10 excluded")
+
+    groups = defaultdict(list)
+    for index, row in enumerate(raw):
+        if _text(row, "unique_id") != _olymmath_id(index) or _text(row, "subject") not in OLYMMATH_SUBJECTS:
+            raise ValueError(f"Invalid OlymMATH ID or subject at source row {index}")
+        if row["unique_id"] in eligible:
+            groups[row["subject"]].append(index)
+    count = len(OLYMMATH_APPROVED_ROWS)
+    allocation = {s: (count * len(indices)) // len(eligible) for s, indices in groups.items()}
+    order = sorted(groups, key=lambda s: (-(count * len(groups[s]) % len(eligible)), s))
+    for subject in order[:count - sum(allocation.values())]:
+        allocation[subject] += 1
+    rng = Random(42)
+    selected = sorted(i for s in sorted(groups) for i in rng.sample(groups[s], allocation[s]))
+    proposed_rows = [{"id": _olymmath_id(i), "subject": raw[i]["subject"], "source_row": i} for i in selected]
+    if (
+        tuple(selected) != OLYMMATH_APPROVED_ROWS or proposal["selected"] != proposed_rows
+        or proposal["seed"] != 42 or proposal["sample_counts"] != allocation
+        or proposal["eligible_counts"] != {s: len(indices) for s, indices in groups.items()}
+    ):
+        raise ValueError("OlymMATH seed-42 sample differs from the approved eligible rows")
+    by_answer_id = {item["id"]: item for item in compatibility["answers"]}
+    questions = []
+    for index in selected:
+        row = raw[index]
+        example = row["unique_id"]
+        answer = _text(row, "answer")
+        checked = by_answer_id.get(example, {})
+        representation = checked.get("representation")
+        if (
+            checked.get("answer") != answer or checked.get("subject") != row["subject"]
+            or checked.get("parse_status") != "parsed" or checked.get("self_equivalence") != "equivalent"
+            or checked.get("answer_format") != "expression" or representation not in OLYMMATH_SCALAR_TYPES
+        ):
+            raise ValueError(f"OlymMATH row {example} lacks a compatible scalar reference audit")
+        questions.append(Question(
+            question_id=f"{source.benchmark}:{example}", benchmark=source.benchmark, question_text=_text(row, "problem"),
+            reference_answer=answer, source_dataset=source.dataset, source_config=source.config, source_split=source.split,
+            source_example_id=example, source_revision=source.revision, source_row_index=index,
+            metadata={"subject": row["subject"], "evaluation_representation": representation},
+        ))
+    _write_subset(output, questions, {
+        "schema_version": 1, "seed": 42, "questions_per_benchmark": count,
+        "source_file": expected_source[-2], "source_sha256": OLYMMATH_SHA256, "audit_sha256": OLYMMATH_AUDIT_HASHES,
+        "eligible_question_count": len(eligible), "sampling": proposal["sampling"], "subject_allocation": allocation,
+        "python_version": platform.python_version(), "sources": [_source_manifest(source, raw, questions)],
+        "known_template_groups": [{"source_rows": [38, 54], "source_example_ids": [_olymmath_id(i) for i in (38, 54)]}],
+        "held_out_policy": {"allocated": False, "allow_known_template_groups_across_splits": False,
+                            "preferred_max_test_representatives_per_known_group": 1},
+    }, record_content_hash=True)
+
+
+def validate_olymmath_subset(metadata: dict, questions: list[dict], questions_sha256: str) -> None:
+    source = OLYMMATH_SOURCE
+    provenance = {"source_dataset": source.dataset, "source_config": source.config, "source_split": source.split,
+                  "source_revision": source.revision}
+    source_metadata = metadata["sources"][0]
+    if (
+        metadata.get("source_sha256") != OLYMMATH_SHA256 or metadata.get("audit_sha256") != OLYMMATH_AUDIT_HASHES
+        or metadata.get("questions_sha256") != questions_sha256 or metadata.get("seed") != 42
+        or tuple(q["source_row_index"] for q in questions) != OLYMMATH_APPROVED_ROWS
+        or any(source_metadata.get(field) != value for field, value in asdict(source).items())
+        or Counter(q["metadata"]["subject"] for q in questions) != metadata.get("subject_allocation")
+    ):
+        raise ValueError("OlymMATH subset differs from the approved source, audit or sample")
+    for q, selected in zip(questions, source_metadata["selected"], strict=True):
+        example = _olymmath_id(q["source_row_index"])
+        if (
+            q["question_id"] != f"{source.benchmark}:{example}" or q["source_example_id"] != example
+            or selected["source_row_index"] != q["source_row_index"] or selected["source_example_id"] != example
+            or any(q.get(field) != value for field, value in provenance.items())
+            or q["metadata"]["evaluation_representation"] not in OLYMMATH_SCALAR_TYPES
+        ):
+            raise ValueError("OlymMATH row provenance or reference representation differs from the manifest")
 
 
 def prepare_aime(

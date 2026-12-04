@@ -5,9 +5,9 @@ import asyncio
 from collections import Counter
 from pathlib import Path
 
-from tts.pilot_data import AIME_LATE_SUBSET, AIME_SUBSET, MATH_LEVEL5_SUBSET
+from tts.pilot_data import AIME_LATE_SUBSET, AIME_SUBSET, MATH_LEVEL5_SUBSET, OLYMMATH_SUBSET
 from tts.pilot_run import (
-    AIME_LATE_MODE, AIME_MODE, DEFAULT_SUBSET, FINISHED, LEVEL5_MODE, RUN_ROOT, create_run, generate_run, load_run,
+    AIME_LATE_MODE, AIME_MODE, DEFAULT_SUBSET, FINISHED, LEVEL5_MODE, OLYMMATH_MODE, RUN_ROOT, create_run, generate_run, load_run,
     load_subset, make_plan, pilot_config, prompt_questions, read_authorized_stage, read_candidates, untouched_slots,
     validate_stage,
 )
@@ -23,6 +23,7 @@ def main(argv=None) -> int:
     mode.add_argument("--math-level5", action="store_true", help="Plan 80 logical requests across 20 Level 5 MATH questions.")
     mode.add_argument("--aime", action="store_true", help="Plan 80 logical requests across 20 audited AIME questions.")
     mode.add_argument("--aime-late", action="store_true", help="Plan the 1,600-slot late-position AIME experiment.")
+    mode.add_argument("--olymmath-hard", action="store_true", help="Plan 80 logical requests across 10 OlymMATH-Hard questions.")
     mode.add_argument("--resume", type=Path, help="Continue the untouched slots in a saved run.")
     parser.add_argument("--stage", type=int, choices=(8, 16, 32), help="Authorize up to this candidate index per question.")
     parser.add_argument("--live", action="store_true", help="Authorize paid API requests.")
@@ -46,6 +47,8 @@ def main(argv=None) -> int:
                 run_mode, subset_path = AIME_MODE, AIME_SUBSET
             elif args.aime_late:
                 run_mode, subset_path = AIME_LATE_MODE, AIME_LATE_SUBSET
+            elif args.olymmath_hard:
+                run_mode, subset_path = OLYMMATH_MODE, OLYMMATH_SUBSET
             config = pilot_config(run_mode)
             identity, rows = load_subset(subset_path, mode=run_mode)
             questions = prompt_questions(rows)
