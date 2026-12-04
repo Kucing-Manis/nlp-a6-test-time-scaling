@@ -8,7 +8,7 @@ We compare single chain-of-thought generation, self-consistency, iterative refin
 
 ## Status
 
-Development and pilot phase. Benchmark, model settings, scaling configurations, and final evaluation protocols are subject to pilot results and team review. No experimental results are reported yet.
+Development pilots are complete for B1, M1, M2, M3-V1 and M3-V2 using DeepSeek Flash in non-thinking mode with late-position AIME and OlymMATH-Hard. The next milestone is to freeze and run the core held-out experiments. Dataset allocation, method settings and the final evaluation protocol remain provisional. Optional pretrained verifiers and adaptive comparative verification can proceed independently on development data. [Benchmark-selection milestone](docs/research-logs/2026-12-01-experimental-foundation-and-benchmark-selection.md)
 
 ## Documentation
 
@@ -17,7 +17,10 @@ Development and pilot phase. Benchmark, model settings, scaling configurations, 
 - [Research logs](docs/research-logs/README.md) — milestones, experiments, and findings.
 - [Experimental data schema](docs/data-schema.md) — request records, token usage, and JSONL logging.
 
-Implementation and reproduction instructions will be added once the evaluation harness is available.
+- [Team handoff](docs/TEAM_HANDOFF.md) — core experiment priorities, development evidence and artifact requirements.
+- [Extension workflow](docs/EXTENSION_WORKFLOW.md) — independent development and held-out isolation.
+
+The commands below reproduce development workflows. Offline replay of the saved runs requires the matching local development artifacts. The repository does not yet provide a frozen held-out manifest or a dedicated held-out runner.
 
 ## Development setup
 
@@ -183,3 +186,93 @@ $pilotRun = 'artifacts\pilot-runs\pilot-REPLACE-WITH-RUN-ID'
 ```
 
 To resume an interrupted stage, use its existing limit with `--resume` and `--live`. Later stages preserve all earlier reservations and outcomes. Each offline evaluation writes a new directory with fixed-prefix metrics and separate subsampled estimates. See the [staged run schema](docs/data-schema.md#staged-late-position-aime-runs) for pool sizes, coverage, and sampling details.
+
+### Run the OlymMATH-Hard development pilot
+
+Preparation reproduces the approved 10-question stratified draw from the local pinned English hard audit. The subset lives at `artifacts/pilot-data/olymmath-hard-seed-42/`. All selected references are scalars. The pilot uses the MATH boxed-answer protocol and keeps OlymMATH-Hard as a separate reporting benchmark.
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\prepare_pilot_data.py --olymmath-hard
+.\.venv\Scripts\python.exe .\scripts\validate_pilot_references.py artifacts/pilot-data/olymmath-hard-seed-42/questions.jsonl
+.\.venv\Scripts\python.exe .\scripts\run_pilot.py --olymmath-hard
+```
+
+The dry run previews 80 logical requests. Live generation uses DeepSeek Flash with thinking disabled, temperature 0.7, 8,192 output tokens, concurrency 5, a 60-second HTTP timeout, and up to two retries. Run with `--live` only after authorizing the requests.
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\run_pilot.py --olymmath-hard --live
+$pilotRun = 'artifacts\pilot-runs\pilot-REPLACE-WITH-RUN-ID'
+.\.venv\Scripts\python.exe .\scripts\evaluate_pilot.py $pilotRun
+
+# Use the evaluation directory printed by the evaluator.
+$pilotEval = Join-Path $pilotRun 'evaluation-REPLACE-WITH-EVALUATION-ID'
+.\.venv\Scripts\python.exe .\scripts\export_pilot_agreement.py $pilotEval (Join-Path $pilotEval 'agreement.csv')
+```
+
+To continue untouched slots after an interruption, use `run_pilot.py --resume $pilotRun --live`. Evaluation writes JSON and CSV summaries for N=1, 2, 4, and 8, with 100 seed-42 draws at each budget below the common completed pool size. The agreement export separates unanimity among valid answers from unanimity across the full budget. Rows 38 and 54 form one known template group in the subset manifest. No held-out rows are allocated.
+
+## Run the M2 unrestricted refinement pilot
+
+M2 starts from saved candidate 1. Sort all late-position AIME question IDs lexicographically, sample 10 using `Random(42)`, and emit the selected IDs in sorted order. Include all 10 OlymMATH-Hard questions in lexicographic ID order. The source configuration, logged initial prompt, model, and candidate provenance are checked against the existing pools.
+
+Each revision uses the problem, the immediate parent's solution text, and a versioned unrestricted review-and-revision prompt. A usable invalid or truncated response can still serve as the next parent. An exhausted or permanent API failure or an empty response ends that branch. Inference uses no answer grading. Offline evaluation scores the target response and the latest valid answer available by that depth. It reports unresolved evaluator outcomes and pending work separately.
+
+```powershell
+# Preview the exact 20 initial candidates and up to 60 extra calls.
+.\.venv\Scripts\python.exe .\scripts\run_m2.py
+
+# Freeze a new run offline, then copy the printed directory.
+.\.venv\Scripts\python.exe .\scripts\run_m2.py --prepare
+$m2Run = 'artifacts\refinement-runs\m2-REPLACE-WITH-RUN-ID'
+.\.venv\Scripts\python.exe .\scripts\evaluate_m2.py $m2Run
+
+# Later, authorize refinement for the prepared run.
+.\.venv\Scripts\python.exe .\scripts\run_m2.py --resume $m2Run --live
+.\.venv\Scripts\python.exe .\scripts\evaluate_m2.py $m2Run
+```
+
+The same `--resume ... --live` command continues an interrupted run. Omit `--live` to preview remaining eligible calls. `run_m2.py --live` can also create and dispatch a fresh run. Use `--max-depth 8` when creating a later D=8 plan. Existing runs retain their saved depth. The default D=4 plan uses DeepSeek Flash with thinking disabled, temperature 0.7, an 8,192-token output cap, concurrency 5, a 60-second HTTP timeout, and at most two retries per logical request. [M2 artifact schema](docs/data-schema.md#m2-unrestricted-refinement-runs)
+
+New offline evaluations emit every integer depth within the saved plan. For the matched OlymMATH-Hard follow-up, preview with `run_m2.py --olymmath-16384` and prepare with `run_m2.py --olymmath-16384 --prepare`. The variant uses the original ten 8,192-token initial responses and applies the 16,384-token cap only to fresh refinements. Use `evaluate_m2.py` on both runs, then pass the two printed evaluation directories and a new JSON output path to `compare_m2.py <original-evaluation> <variant-evaluation> <output.json>`.
+
+## Run the M3-V1 independent outcome-scoring pilot
+
+M3-V1 uses the first eight original independent generations for each of the 20 questions in the original M2 pilot. Only candidates with a valid final answer under the existing reference-free evaluator receive a verifier request. The versioned prompt gives DeepSeek Flash the problem and one complete candidate solution and asks for a brief assessment ending with a single `FINAL_SCORE:` line, followed by an integer from 0 to 100. The request uses thinking disabled, temperature 0, a 4,096-token output cap, concurrency 5, a 60-second HTTP timeout and up to two transient retries. The score is an uncalibrated ranking signal, and temperature 0 does not guarantee reproducibility.
+
+```powershell
+# Preview without writing a run or dispatching any requests.
+.\.venv\Scripts\python.exe .\scripts\run_m3.py
+
+# Freeze the pilot offline, then use the printed directory.
+.\.venv\Scripts\python.exe .\scripts\run_m3.py --prepare
+$m3Run = 'artifacts\verifier-runs\m3-v1-REPLACE-WITH-RUN-ID'
+.\.venv\Scripts\python.exe .\scripts\run_m3.py --resume $m3Run
+.\.venv\Scripts\python.exe .\scripts\evaluate_m3.py $m3Run
+
+# Later, explicitly authorize paid scoring or resume untouched requests.
+.\.venv\Scripts\python.exe .\scripts\run_m3.py --resume $m3Run --live
+.\.venv\Scripts\python.exe .\scripts\evaluate_m3.py $m3Run
+```
+
+V1 selects the candidate with the highest valid score, using earliest original candidate order for ties. With partial scoring it ranks available scores. If all scores are unavailable, it falls back to ordinary M1 on the same subset. Offline evaluation also reports group-score sum and mean, fixed prefixes from 1 through 8, and 100 shared seed-42 draws at N=1, 2 and 4. Analysis can run before scoring to check B1, M1 and oracle. Prefixes with untouched verifier requests are provisional. The resume command skips reservations with ambiguous execution and all completed or failed requests. [M3-V1 artifact schema](docs/data-schema.md#m3-v1-independent-outcome-scoring-runs)
+
+## Run the M3-V2 independent process-scoring pilot
+
+V1 prompts for an overall outcome score. V2 asks the verifier to identify the original candidate's meaningful steps and assess each step against its preceding premises. A locally valid operation can propagate an earlier error. V2 also records a separate completeness score. Primary V2-Min uses the lowest step score. Mean, geometric mean, product, last step and minimum including completeness are offline alternatives. Both verifiers obtain scores by prompting DeepSeek Flash. A trained reward model learns a scoring function from supervision. The V1 and V2 scores are uncalibrated.
+
+V2 freezes the exact V1 candidate pool and source-answer eligibility. It sends one independent prompt per eligible candidate, with JSON requested in the prompt using the same API response mode as V1. Evaluation compares with the corrected V1 snapshot on the same candidate indices. Before scoring, the offline snapshot reports the saved baselines and marks affected V2 outcomes provisional.
+
+```powershell
+# Preview or freeze a new plan offline.
+.\.venv\Scripts\python.exe .\scripts\run_m3.py --v2
+.\.venv\Scripts\python.exe .\scripts\run_m3.py --v2 --prepare
+$v2Run = 'artifacts\verifier-runs\m3-v2-REPLACE-WITH-RUN-ID'
+.\.venv\Scripts\python.exe .\scripts\run_m3.py --resume $v2Run
+.\.venv\Scripts\python.exe .\scripts\evaluate_m3.py $v2Run
+
+# Later, explicitly authorize paid verification or resume untouched requests.
+.\.venv\Scripts\python.exe .\scripts\run_m3.py --resume $v2Run --live
+.\.venv\Scripts\python.exe .\scripts\evaluate_m3.py $v2Run
+```
+
+V2 reuses M3 dispatch reservations, retries and resume protection. The development plan contains 157 logical verifier requests. [M3-V2 artifact schema](docs/data-schema.md#m3-v2-independent-process-scoring-runs)

@@ -30,3 +30,7 @@ Review this guide and the template together after the first baseline pilot. Revi
 - [2026-11-22 — Project initiation](2026-11-22-project-initiation.md): initial scope and research questions.
 - [2026-11-28 — Research design](2026-11-28-research-design.md): working design and unresolved decisions before development.
 - [2026-11-30 — API infrastructure](2026-11-30-api-infrastructure.md): completed request infrastructure and live DeepSeek smoke-test results.
+- [2026-12-01 — Experimental foundation and benchmark selection](2026-12-01-experimental-foundation-and-benchmark-selection.md) — verified suitability evidence, current AIME and OlymMATH-Hard development results, and next method work.
+- [2026-12-02 — M2 pilot and output token limit](2026-12-02-m2-output-token-limit.md) — verified integer-depth results, completed OlymMATH follow-up, and the pre-publication regression investigation.
+- [2026-12-02 — M3-V1 score-extraction correction](2026-12-02-m3-v1-score-extraction-correction.md) — strict and corrected coverage, selection results and ranking diagnostics.
+- [2026-12-02 — M3-V2 process extraction correction](2026-12-02-m3-v2-process-extraction-correction.md) — process-score audit, corrected results and resource checkpoint.
