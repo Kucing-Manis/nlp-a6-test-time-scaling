@@ -46,6 +46,12 @@ Working design updated on 4 December 2026. The dated updates below guide current
 - Freeze extension methods before any held-out access. Prefer blind execution by the core owner. Reference answers remain with the evaluator, and extension design uses development evidence.
 - Keep the 8,192-token refinement cap as the working M2 development baseline. The matched 16,384-token follow-up produced fewer OlymMATH-Hard truncations and lower adjusted D=4 accuracy. Use V1 highest-score and V2-Min as their established primary development rules. Final held-out settings remain subject to protocol freeze. [Team handoff](TEAM_HANDOFF.md)
 
+## Core held-out protocol freeze
+
+- Use 100 late-position AIME and 50 OlymMATH-Hard questions for the main run and fresh independently generated responses for the frozen repeat of 25 from each benchmark. The repeat IDs also define the latency population.
+- Share 12 original candidates across B1, M1 and the first ten slots of both verifiers. Reuse candidate 1 as the first of four M2 steps. Keep the development prompts, 8K generator and refiner, and 4K verifiers with corrected extraction policies. Use ten bulk workers by default with a five-worker fallback.
+- Reconstruct standalone latency from recorded requests at a fixed concurrency of five. Use versioned reference tariffs for standardized cost comparisons and verify provider pricing and budget before paid execution. [Core held-out schema](data-schema.md#core-held-out-runs)
+
 ## History
 
 - [Project initiation](research-logs/2026-11-22-project-initiation.md)

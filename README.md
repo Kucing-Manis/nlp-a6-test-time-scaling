@@ -8,7 +8,7 @@ We compare single chain-of-thought generation, self-consistency, iterative refin
 
 ## Status
 
-Development pilots are complete for B1, M1, M2, M3-V1 and M3-V2 using DeepSeek Flash in non-thinking mode with late-position AIME and OlymMATH-Hard. The next milestone is to freeze and run the core held-out experiments. Dataset allocation, method settings and the final evaluation protocol remain provisional. Optional pretrained verifiers and adaptive comparative verification can proceed independently on development data. [Benchmark-selection milestone](docs/research-logs/2026-12-01-experimental-foundation-and-benchmark-selection.md)
+Development pilots are complete for B1, M1, M2, M3-V1 and M3-V2 using DeepSeek Flash in non-thinking mode with late-position AIME and OlymMATH-Hard. The core held-out datasets and protocol are frozen locally. Paid execution requires a separate authorization for each stage and cohort. Optional pretrained verifiers and adaptive comparative verification can proceed independently on development data. [Benchmark-selection milestone](docs/research-logs/2026-12-01-experimental-foundation-and-benchmark-selection.md)
 
 ## Documentation
 
@@ -20,7 +20,31 @@ Development pilots are complete for B1, M1, M2, M3-V1 and M3-V2 using DeepSeek F
 - [Team handoff](docs/TEAM_HANDOFF.md) — core experiment priorities, development evidence and artifact requirements.
 - [Extension workflow](docs/EXTENSION_WORKFLOW.md) — independent development and held-out isolation.
 
-The commands below reproduce development workflows. Offline replay of the saved runs requires the matching local development artifacts. The repository does not yet provide a frozen held-out manifest or a dedicated held-out runner.
+Development replay requires the matching local development artifacts. The held-out runner requires the private freeze under `artifacts/held-out/data/` and the local resource forecast under `artifacts/held-out-planning/`.
+
+## Core held-out pipeline
+
+These PowerShell commands verify the frozen dataset and prepare separate main and repeat candidate plans offline. `prepare` prints the new experiment path. Reuse that path for every stage and resume.
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\run_heldout.py plan
+.\.venv\Scripts\python.exe .\scripts\run_heldout.py prepare
+$experiment = 'artifacts/held-out/runs/<prepared-core-id>'
+$cohort = 'main' # Change to 'repeat' for the independently generated 50-question subset.
+.\.venv\Scripts\python.exe .\scripts\run_heldout.py run $experiment --cohort $cohort --stage A
+```
+
+After separately authorizing costs and verifying provider access, use `--live` for exactly one stage. Stage A generates the original pool. Stage B refines candidate 1. Stage C scores original candidates with V1. Stage D scores the same eligible original candidates with V2. Those downstream stages require Stage A to have terminal results. Stage E evaluates saved journals locally and can report partial downstream coverage.
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\run_heldout.py run $experiment --cohort $cohort --stage A --live
+.\.venv\Scripts\python.exe .\scripts\run_heldout.py run $experiment --cohort $cohort --stage B --live
+.\.venv\Scripts\python.exe .\scripts\run_heldout.py run $experiment --cohort $cohort --stage C --live
+.\.venv\Scripts\python.exe .\scripts\run_heldout.py run $experiment --cohort $cohort --stage D --live
+.\.venv\Scripts\python.exe .\scripts\run_heldout.py run $experiment --cohort $cohort --stage E --offline
+```
+
+Repeat a stage command to resume and omit `--live` to preview it. Use `--concurrency 5` to lower dispatch concurrency from ten on any invocation. The experiment-wide `--max-logical` and `--max-attempt-reservations` limits count durable slots across both cohorts, with three reserved attempts per logical slot under the frozen retry policy. `--stop-known-usd` pauses new dispatch at the recorded standardized subtotal. In-flight calls, retries, and unknown provider usage can take realized costs above that subtotal. Check the current tariffs, balance and quota before paying. An ambiguous reservation is preserved for reconciliation. After a forced process exit, check whether an `active.lock` is stale before removing it. HTTP 402 pauses dispatch and keeps completed journals intact. [Held-out artifacts and evaluation rules](docs/data-schema.md#core-held-out-runs)
 
 ## Development setup
 
