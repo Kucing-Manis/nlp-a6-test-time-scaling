@@ -5,14 +5,22 @@ import math
 import re
 import subprocess
 import sys
+from collections import Counter
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from fractions import Fraction
+from hashlib import sha256
+from threading import Lock
+from time import perf_counter
 from typing import Literal
 
 
 Benchmark = Literal["gsm8k", "gsm-symbolic", "math", "aime"]
 AnswerFormat = Literal["expression", "numeric_list", "increasing_numeric_list"]
 DEFAULT_TIMEOUT_SECONDS = 15.0
+OFFLINE_SYMBOLIC_TIMEOUTS = (DEFAULT_TIMEOUT_SECONDS, 30.0, 60.0)
+_SYMBOLIC_SCOPE = ContextVar("symbolic_scope", default=None)
 _MARKER = re.compile(r"\bFINAL_ANSWER\b", re.IGNORECASE)
 _FINAL_LINE = re.compile(r"[ \t]*FINAL_ANSWER[ \t]*:(.*)")
 _BOLD_LABEL = re.compile(r"\*\*FINAL_ANSWER[ \t]*:\*\*(.*)")
@@ -143,27 +151,119 @@ def _parse_numeric_list(text: str, answer_format: AnswerFormat) -> tuple[Fractio
     return tuple(sorted(values))
 
 
-def _run_math(timeout_seconds: float, *answers: str, bidirectional: bool = False) -> dict:
-    if not math.isfinite(timeout_seconds) or timeout_seconds <= 0:
-        raise ValueError("timeout_seconds must be finite and positive")
+class SymbolicEvaluation:
+    """One offline snapshot's worker policy, definitive cache, and attempt diagnostics."""
+
+    def __init__(self, timeouts=OFFLINE_SYMBOLIC_TIMEOUTS):
+        self.timeouts = tuple(timeouts)
+        if (not 1 <= len(self.timeouts) <= 3 or any(not math.isfinite(t) or t <= 0 for t in self.timeouts)
+                or any(a >= b for a, b in zip(self.timeouts, self.timeouts[1:]))):
+            raise ValueError("Supply one to three positive finite, strictly increasing symbolic timeouts")
+        self.attempts = []
+        self._resolved = {}
+        self._requests = Counter()
+        self._final = Counter()
+        self._lock = Lock()
+
+    @contextmanager
+    def activate(self, question_id=None):
+        token = _SYMBOLIC_SCOPE.set((self, question_id))
+        try:
+            yield
+        finally:
+            _SYMBOLIC_SCOPE.reset(token)
+
+    def run(self, payload, operation, timeouts, question_id):
+        # Payload contains the ordered normalized inputs and comparison direction.
+        # The worker and all mathematical settings are fixed within a snapshot.
+        with self._lock:
+            self._requests[operation] += 1
+            if payload in self._resolved:
+                self._requests["cache_hits"] += 1
+                return self._resolved[payload]
+        fingerprint = sha256(payload.encode()).hexdigest()
+        for number, timeout in enumerate(timeouts, 1):
+            started = perf_counter()
+            result = _math_attempt(payload, timeout)
+            elapsed = perf_counter() - started
+            status = result["status"]
+            retryable = status == "timeout" or result.get("failure_kind") == "worker_temporarily_unavailable"
+            last = not retryable or number == len(timeouts)
+            attempt = {
+                "operation": operation, "question_id": question_id, "input_sha256": fingerprint,
+                "attempt": number, "timeout_seconds": timeout, "elapsed_seconds": elapsed,
+                "worker_compute_seconds": result.get("compute_seconds"), "status": status,
+                "failure_kind": result.get("failure_kind"),
+                "timeout_reason": result["reason"] if status == "timeout" else None,
+                "final": last, "unresolved": last and status in ("timeout", "evaluator_error"),
+            }
+            with self._lock:
+                self.attempts.append(attempt)
+                if last:
+                    self._final[status] += 1
+                    if status in ("parsed", "invalid", "equivalent", "different"):
+                        self._resolved[payload] = result
+            if last:
+                return result
+
+    def provenance(self):
+        return {
+            "policy": "bounded-symbolic-v1", "timeouts_seconds": self.timeouts,
+            "retryable": ["timeout", "worker_temporarily_unavailable"],
+            "cache": "evaluation-local definitive outcomes keyed by ordered normalized worker input and direction",
+            "requests": dict(self._requests), "final_worker_calls_by_status": dict(self._final),
+            "attempt_count": len(self.attempts), "retry_count": sum(a["attempt"] > 1 for a in self.attempts),
+            "unresolved_count": sum(a["unresolved"] for a in self.attempts),
+        }
+
+
+def _math_attempt(payload: str, timeout_seconds: float) -> dict:
     try:
+        # run() kills and waits for the direct child after a communicate timeout.
+        # The symbolic worker starts no subprocesses of its own.
         process = subprocess.run(
             [sys.executable, "-X", "utf8", "-m", "tts._math_worker"],
-            input=json.dumps({"answers": answers, "bidirectional": bidirectional}),
+            input=payload,
             capture_output=True, encoding="utf-8", errors="replace", timeout=timeout_seconds,
             check=False,
         )
         if process.returncode != 0:
-            return {"status": "evaluator_error", "reason": f"Math worker exited with code {process.returncode}: {process.stderr.strip()[-500:]}"}
-        return json.loads(process.stdout)
+            return {"status": "evaluator_error", "failure_kind": "worker_exit",
+                    "reason": f"Math worker exited with code {process.returncode}: {process.stderr.strip()[-500:]}"}
+        result = json.loads(process.stdout)
+        if not isinstance(result, dict) or result.get("status") not in (
+            "parsed", "invalid", "equivalent", "different", "evaluator_error",
+        ):
+            raise ValueError("invalid symbolic worker response")
+        if result["status"] == "evaluator_error":
+            result["failure_kind"] = "worker_evaluation"
+        return result
     except subprocess.TimeoutExpired:
-        return {"status": "timeout", "reason": f"Math worker exceeded {timeout_seconds:g} seconds"}
+        return {"status": "timeout", "failure_kind": "timeout", "reason": f"Math worker exceeded {timeout_seconds:g} seconds"}
+    except BlockingIOError as error:
+        return {"status": "evaluator_error", "failure_kind": "worker_temporarily_unavailable", "reason": str(error)}
     except (OSError, ValueError) as error:
-        return {"status": "evaluator_error", "reason": f"{type(error).__name__}: {error}"}
+        return {"status": "evaluator_error", "failure_kind": "worker_transport", "reason": f"{type(error).__name__}: {error}"}
+
+
+def _run_math(timeout_seconds: float | None, *answers: str, bidirectional: bool = False) -> dict:
+    if timeout_seconds is not None and (not math.isfinite(timeout_seconds) or timeout_seconds <= 0):
+        raise ValueError("timeout_seconds must be finite and positive")
+    payload = json.dumps({"answers": answers, "bidirectional": bidirectional})
+    scope = _SYMBOLIC_SCOPE.get()
+    if scope is None:
+        if timeout_seconds is not None:
+            return _math_attempt(payload, timeout_seconds)
+        session, question_id = SymbolicEvaluation(), None
+    else:
+        session, question_id = scope
+    operation = "parse" if len(answers) == 1 else "group" if bidirectional else "grade"
+    timeouts = session.timeouts if timeout_seconds is None else (timeout_seconds,)
+    return session.run(payload, operation, timeouts, question_id)
 
 
 def parse_answer(text: str, benchmark: Benchmark, *, answer_format: AnswerFormat = "expression",
-                 timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS) -> ParsedAnswer:
+                 timeout_seconds: float | None = None) -> ParsedAnswer:
     """Parse an isolated answer, including a reference, without extracting from prose."""
     if benchmark not in ("gsm8k", "gsm-symbolic", "math", "aime"):
         raise ValueError(f"unsupported benchmark: {benchmark}")
@@ -189,7 +289,7 @@ def parse_answer(text: str, benchmark: Benchmark, *, answer_format: AnswerFormat
 
 
 def parse_candidate(response_text: str | None, benchmark: Benchmark, *, answer_format: AnswerFormat = "expression",
-                    timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS) -> ParsedAnswer:
+                    timeout_seconds: float | None = None) -> ParsedAnswer:
     extracted = extract_final_answer(response_text, benchmark)
     if extracted.answer_text is None or extracted.status != "extracted":
         return ParsedAnswer(benchmark, "invalid", extracted.answer_text, reason=f"{extracted.status}: {extracted.reason}")
@@ -205,7 +305,7 @@ def _parse_failure(answer: ParsedAnswer, stage: Literal["candidate", "reference"
 
 
 def _compare_parsed(
-    left: ParsedAnswer, right: ParsedAnswer, *, bidirectional: bool, timeout_seconds: float,
+    left: ParsedAnswer, right: ParsedAnswer, *, bidirectional: bool, timeout_seconds: float | None,
 ) -> ComparisonResult:
     if left.benchmark != right.benchmark:
         raise ValueError("answers must belong to the same benchmark")
@@ -218,7 +318,7 @@ def _compare_parsed(
 
 
 def compare_candidates(
-    left: ParsedAnswer, right: ParsedAnswer, *, timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS,
+    left: ParsedAnswer, right: ParsedAnswer, *, timeout_seconds: float | None = None,
 ) -> ComparisonResult:
     """Require agreement in both directions for symbolic candidate comparison."""
     for answer in (left, right):
@@ -229,7 +329,7 @@ def compare_candidates(
 
 def evaluate_answer(
     response_text: str | None, reference_answer: str, benchmark: Benchmark,
-    *, answer_format: AnswerFormat = "expression", timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS,
+    *, answer_format: AnswerFormat = "expression", timeout_seconds: float | None = None,
 ) -> ComparisonResult:
     """Assess an explicit final answer against a separately parsed reference."""
     reference = parse_answer(reference_answer, benchmark, answer_format=answer_format, timeout_seconds=timeout_seconds)
@@ -242,7 +342,7 @@ def evaluate_answer(
 
 
 def compare_to_reference(
-    candidate: ParsedAnswer, reference: ParsedAnswer, *, timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS,
+    candidate: ParsedAnswer, reference: ParsedAnswer, *, timeout_seconds: float | None = None,
 ) -> ComparisonResult:
     """Grade already-parsed answers with the same policy as evaluate_answer."""
     if reference.status != "parsed":

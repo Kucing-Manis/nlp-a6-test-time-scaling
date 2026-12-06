@@ -345,10 +345,11 @@ def test_grouping_no_chaining_earliest_ambiguity_and_cached_pairs(monkeypatch):
 def test_grouping_and_parser_failures_are_unresolved(monkeypatch, failure):
     monkeypatch.setattr(pilot_evaluation, "compare_candidates", Mock(return_value=ComparisonResult(failure, reason="synthetic")))
     pool = _pool(["FINAL_ANSWER: 1", "FINAL_ANSWER: 2"])
-    _, results, _, _ = pilot_evaluation.evaluate_pool(pool, [_question("2")], [1, 2])
-    assert results[-1]["selection_status"] == "unresolved"
-    assert results[-1]["comparison_issues"][0]["status"] == failure
-    assert results[-1]["selected_correct"] is None and results[-1]["oracle_correct"] is True
+    _, results, _, _ = pilot_evaluation.evaluate_pool(pool, [_question("2")], [1, 2], subsamples={2: [[1, 2]]})
+    for result in results[1:]:
+        assert result["selection_status"] == "unresolved"
+        assert result["comparison_issues"][0]["status"] == failure
+        assert result["selected_correct"] is None and result["oracle_correct"] is True
     parse = pilot_evaluation.parse_answer
     monkeypatch.setattr(pilot_evaluation, "parse_answer", lambda text, benchmark, **kwargs: (
         ParsedAnswer(benchmark, failure, text, reason="synthetic") if text == "1" else parse(text, benchmark, **kwargs)

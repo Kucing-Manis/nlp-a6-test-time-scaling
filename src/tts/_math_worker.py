@@ -3,6 +3,7 @@
 import json
 import re
 import sys
+from time import perf_counter
 
 from latex2sympy2_extended import latex2sympy
 from latex2sympy2_extended.latex2sympy2 import ConversionConfig
@@ -82,6 +83,7 @@ def _compare(left, right, *, bidirectional: bool) -> bool:
 
 def main() -> None:
     request = json.load(sys.stdin)
+    started = perf_counter()
     try:
         values = [_parse_math(text) for text in request["answers"]]
     except InvalidMath as error:
@@ -99,6 +101,7 @@ def main() -> None:
                 result = {"status": "equivalent" if equal else "different"}
             except Exception as error:
                 result = {"status": "evaluator_error", "reason": f"{type(error).__name__}: {str(error)[:300]}"}
+    result["compute_seconds"] = perf_counter() - started
     print(json.dumps(result))
 
 

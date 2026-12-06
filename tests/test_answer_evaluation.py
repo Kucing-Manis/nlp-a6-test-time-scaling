@@ -1,3 +1,4 @@
+import json
 import subprocess
 from fractions import Fraction
 
@@ -5,7 +6,8 @@ import pytest
 
 from tts import answer_evaluation
 from tts.answer_evaluation import (
-    compare_candidates, evaluate_answer, extract_final_answer, parse_answer, parse_candidate, question_answer_format,
+    ParsedAnswer, SymbolicEvaluation, compare_candidates, compare_to_reference, evaluate_answer, extract_final_answer,
+    parse_answer, parse_candidate, question_answer_format,
 )
 
 
@@ -179,6 +181,100 @@ def test_symbolic_deadline_stops_real_subprocess():
     result = compare_candidates(answer, answer, timeout_seconds=0.001)
     assert result.status == "timeout"
     assert result.stage == "comparison"
+
+
+def test_symbolic_timeout_reaps_child_and_closes_its_pipes(monkeypatch):
+    launch = subprocess.Popen
+    children = []
+
+    def capture(*args, **kwargs):
+        child = launch(*args, **kwargs)
+        children.append(child)
+        return child
+
+    monkeypatch.setattr(subprocess, "Popen", capture)
+    assert parse_answer("42", "math", timeout_seconds=0.001).status == "timeout"
+    assert len(children) == 1 and children[0].poll() is not None
+    assert all(stream.closed for stream in (children[0].stdin, children[0].stdout, children[0].stderr))
+
+
+@pytest.mark.parametrize("recovers", [True, False])
+def test_bounded_symbolic_recovery_and_final_unresolved_state(monkeypatch, recovers):
+    calls = []
+
+    def worker(*args, **kwargs):
+        calls.append(kwargs["timeout"])
+        if recovers and kwargs["timeout"] == 30:
+            return subprocess.CompletedProcess(args, 0, '{"status":"equivalent"}', "")
+        raise subprocess.TimeoutExpired(args, kwargs["timeout"])
+
+    monkeypatch.setattr(answer_evaluation.subprocess, "run", worker)
+    answer = ParsedAnswer("math", "parsed", "42", "42")
+    scope = SymbolicEvaluation()
+    with scope.activate("synthetic"):
+        result = compare_candidates(answer, answer)
+        assert result.status == ("equivalent" if recovers else "timeout")
+        assert calls == ([15, 30] if recovers else [15, 30, 60])
+        assert scope.attempts[0]["timeout_reason"] and not scope.attempts[0]["final"]
+        assert scope.attempts[-1]["unresolved"] is not recovers
+        compare_candidates(answer, answer)
+    assert calls == ([15, 30] if recovers else [15, 30, 60] * 2)
+
+
+def test_symbolic_cache_separates_direction_and_normalizes_parse_wrappers(monkeypatch):
+    calls = []
+
+    def worker(*args, **kwargs):
+        payload = json.loads(kwargs["input"])
+        calls.append(payload)
+        status = "parsed" if len(payload["answers"]) == 1 else "different"
+        return subprocess.CompletedProcess(args, 0, json.dumps({"status": status}), "")
+
+    monkeypatch.setattr(answer_evaluation.subprocess, "run", worker)
+    scope = SymbolicEvaluation((7,))
+    with scope.activate():
+        left = parse_answer("x", "math")
+        assert parse_answer(r"$\boxed{x}$", "math").value == left.value
+        right = parse_answer("y", "math")
+        for _ in range(2):
+            assert compare_candidates(left, right).status == "different"
+            assert compare_to_reference(left, right).status == "different"
+            assert compare_to_reference(right, left).status == "different"
+    assert calls == [
+        {"answers": ["x"], "bidirectional": False}, {"answers": ["y"], "bidirectional": False},
+        {"answers": ["x", "y"], "bidirectional": True}, {"answers": ["y", "x"], "bidirectional": False},
+        {"answers": ["x", "y"], "bidirectional": False},
+    ]
+    assert scope.provenance()["requests"]["cache_hits"] == 4
+    assert {row["timeout_seconds"] for row in scope.attempts} == {7}
+
+
+def test_standalone_defers_to_an_explicit_single_timeout(monkeypatch):
+    calls = []
+
+    def worker(*args, **kwargs):
+        calls.append(kwargs["timeout"])
+        if kwargs["timeout"] == 15:
+            raise subprocess.TimeoutExpired(args, 15)
+        return subprocess.CompletedProcess(args, 0, '{"status":"parsed"}', "")
+
+    monkeypatch.setattr(answer_evaluation.subprocess, "run", worker)
+    assert parse_answer("41", "math").status == "parsed"
+    assert calls == [15, 30]
+    assert parse_answer("41", "math", timeout_seconds=15).status == "timeout"
+    assert calls == [15, 30, 15]
+
+
+@pytest.mark.parametrize("status", ["invalid", "evaluator_error"])
+def test_deterministic_symbolic_worker_failures_do_not_retry(monkeypatch, status):
+    def worker(*args, **kwargs):
+        return subprocess.CompletedProcess(args, 0, json.dumps({"status": status, "reason": "synthetic"}), "")
+
+    monkeypatch.setattr(answer_evaluation.subprocess, "run", worker)
+    scope = SymbolicEvaluation()
+    with scope.activate():
+        assert parse_answer("42", "math").status == status
+    assert scope.provenance()["attempt_count"] == 1
 
 
 def test_backend_execution_error_is_distinct_from_incorrect(monkeypatch):

@@ -2,18 +2,48 @@
 
 import re
 from collections import Counter, defaultdict
+from contextlib import contextmanager
 from dataclasses import replace
 from functools import cache
 from random import Random
+from time import perf_counter
+from uuid import uuid4
 
 from .answer_evaluation import (
-    AnswerFormat, ParsedAnswer, compare_candidates, compare_to_reference, extract_final_answer,
+    AnswerFormat, ParsedAnswer, SymbolicEvaluation, compare_candidates, compare_to_reference, extract_final_answer,
     parse_answer, question_answer_format,
 )
-from .pilot_run import FINISHED, OLYMMATH_MODE
+from .pilot_run import FINISHED, OLYMMATH_MODE, write_json, write_rows
 
 
 EVALUATOR_FAILURES = {"timeout", "evaluator_error"}
+
+
+@contextmanager
+def evaluation_snapshot(path, output_root, symbolic_timeouts):
+    """Save symbolic diagnostics even when an invariant blocks the evaluation."""
+    symbolic = SymbolicEvaluation() if symbolic_timeouts is None else SymbolicEvaluation(symbolic_timeouts)
+    output = (path if output_root is None else output_root) / f"evaluation-{uuid4().hex}"
+    output.mkdir(parents=True, exist_ok=False)
+    started = perf_counter()
+    failure = None
+    try:
+        with symbolic.activate():
+            yield output, symbolic
+    except BaseException as error:
+        failure = {"type": type(error).__name__, "message": str(error)}
+        raise
+    finally:
+        write_rows(output / "symbolic-attempts.jsonl", symbolic.attempts)
+        write_json(output / "evaluation-diagnostics.json", {
+            "source_run": path.as_posix(), "elapsed_seconds": perf_counter() - started,
+            "failure": failure, "symbolic_evaluation": symbolic.provenance(),
+        })
+
+
+def add_symbolic_timeout_option(parser):
+    parser.add_argument("--symbolic-timeouts", type=float, nargs="+", metavar="SECONDS",
+                        help="One to three increasing symbolic worker timeouts. Default: 15 30 60.")
 
 
 def parse_pilot_answer(text: str, benchmark: str, *, answer_format: AnswerFormat = "expression") -> ParsedAnswer:
@@ -166,6 +196,7 @@ def evaluate_pool(
 
         @cache
         def compare(left, right):
+            # Preserve a consistent unresolved decision across draws after recovery is exhausted.
             return compare_candidates(parsed[left], parsed[right])
 
         selections = [(None, rows[:n], select_prefix(rows[:n], compare)) for n in prefixes]
@@ -178,6 +209,8 @@ def evaluate_pool(
                     decision = {key: selected[key] for key in (
                         "n", "method", "prefix_complete", "selected_candidate_id", "selection_status", "tie",
                     )}
+                    if selected["comparison_issues"]:
+                        decision["comparison_issues"] = selected["comparison_issues"]
                     selections.append((round_number, draw, decision))
         prepared.append((question, answer_format, parsed_pairs, selections))
 

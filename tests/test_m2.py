@@ -1,5 +1,6 @@
 import asyncio
 import json
+import subprocess
 from collections import Counter
 from dataclasses import asdict
 from random import Random
@@ -9,7 +10,7 @@ import pytest
 from openai import APIConnectionError, APIStatusError
 
 from scripts import compare_m2, run_m2
-from tts import m2
+from tts import answer_evaluation, m2
 from tts.deepseek import DeepSeekClient
 from tts.jsonl import JSONLWriter, iter_jsonl
 from tts.m2_evaluation import assess_chain, evaluate_m2
@@ -257,6 +258,33 @@ def test_unsupported_reference_and_uncertain_latest_stay_unresolved(monkeypatch)
         step, {**step, "candidate_id": "revision", "candidate_index": 2, "content": "FINAL_ANSWER: 8"},
     ])
     assert outcomes[-1]["selection_status"] == "timeout" and outcomes[-1]["method_correct"] is None
+
+
+def test_saved_b1_recovers_transient_grade_and_still_rejects_unresolved(sources, tmp_path, monkeypatch):
+    path = _create(tmp_path)
+    compare_timeouts = []
+
+    def worker(*args, **kwargs):
+        if len(json.loads(kwargs["input"])["answers"]) == 1:
+            return subprocess.CompletedProcess(args, 0, '{"status":"parsed"}', "")
+        compare_timeouts.append(kwargs["timeout"])
+        if kwargs["timeout"] == 30:
+            return subprocess.CompletedProcess(args, 0, '{"status":"equivalent"}', "")
+        raise subprocess.TimeoutExpired(args, kwargs["timeout"])
+
+    monkeypatch.setattr(answer_evaluation.subprocess, "run", worker)
+    recovered = evaluate_m2(path)
+    assert json.loads((recovered / "summary.json").read_bytes())["d1_matches_saved_b1"] is True
+    assert compare_timeouts == [15, 30]
+    destination = tmp_path / "blocked"
+    with pytest.raises(ValueError, match=r"M2 D=1 differs from saved B1.*o1.*recomputed grade=timeout"):
+        evaluate_m2(path, output_root=destination, symbolic_timeouts=(1, 2))
+    failed, = destination.iterdir()
+    assert not (failed / "summary.json").exists()
+    diagnostic = json.loads((failed / "evaluation-diagnostics.json").read_bytes())
+    assert diagnostic["symbolic_evaluation"]["unresolved_count"] == 1
+    assert diagnostic["failure"]["type"] == "ValueError"
+    assert compare_timeouts[-2:] == [1, 2]
 
 
 def test_integer_depth_comparison_and_higher_limit_resume(sources, tmp_path, monkeypatch, capsys):

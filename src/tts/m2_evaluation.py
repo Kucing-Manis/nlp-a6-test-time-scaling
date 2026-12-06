@@ -5,12 +5,11 @@ import math
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
-from uuid import uuid4
 
 from .answer_evaluation import question_answer_format
 from .jsonl import iter_jsonl
 from .m2 import load_m2, trajectory_rows
-from .pilot_evaluation import EVALUATOR_FAILURES, _grade, _parse_candidate, parse_pilot_answer
+from .pilot_evaluation import EVALUATOR_FAILURES, _grade, _parse_candidate, evaluation_snapshot, parse_pilot_answer
 from .pilot_metrics import _timing, generation_metrics
 from .pilot_run import FINISHED, run_lock, write_json, write_rows
 
@@ -167,12 +166,13 @@ def _depth_summary(depth, group, candidate_rows, all_initial, all_refinements):
     }
 
 
-def saved_m1(provenance: list[dict], outcomes: list[dict]) -> list[dict]:
+def saved_m1(provenance: list[dict], outcomes: list[dict], *, baseline=None) -> list[dict]:
     """Check D=1 against the saved B1 selection, and report M1 on the same IDs."""
     first = {row["question_id"]: row for row in outcomes if row["depth"] == 1}
     by_evaluation = defaultdict(list)
     for seed in provenance:
-        by_evaluation[Path(seed["source_run"]) / seed["source_evaluation"]].append(seed)
+        directory = baseline if baseline is not None else Path(seed["source_run"]) / seed["source_evaluation"]
+        by_evaluation[directory].append(seed)
     result = []
     for directory, seeds in by_evaluation.items():
         seeds_by_id = {s["question_id"]: s for s in seeds}
@@ -181,11 +181,19 @@ def saved_m1(provenance: list[dict], outcomes: list[dict]) -> list[dict]:
             if row["question_id"] in seeds_by_id:
                 saved[row["n"]].append(row)
         b1 = {r["question_id"]: r for r in saved[1]}
-        if set(b1) != set(seeds_by_id) or len(b1) != len(saved[1]) or any(
-            row["selected_candidate_id"] != seeds_by_id[qid]["candidate_id"]
-            or row["selected_correct"] != first[qid]["method_correct"] for qid, row in b1.items()
-        ):
-            raise ValueError(f"M2 D=1 differs from saved B1 in {directory}")
+        if set(b1) != set(seeds_by_id) or len(b1) != len(saved[1]):
+            raise ValueError(f"M2 D=1 differs from saved B1 in {directory}: coverage or duplicate saved IDs")
+        for qid, row in b1.items():
+            expected = seeds_by_id[qid]["candidate_id"]
+            actual = first[qid]
+            if row["selected_candidate_id"] != expected or row["selected_correct"] != actual["method_correct"]:
+                raise ValueError(
+                    f"M2 D=1 differs from saved B1 in {directory} for {qid}: "
+                    f"saved candidate={row['selected_candidate_id']}, planned candidate={expected}, "
+                    f"saved correctness={row['selected_correct']}, recomputed correctness={actual['method_correct']}, "
+                    f"recomputed grade={actual.get('latest_correctness_status')}, "
+                    f"selection={actual.get('selection_status')}, reference={actual.get('reference_status')}"
+                )
         for n, rows in sorted(saved.items()):
             if {r["question_id"] for r in rows} != set(seeds_by_id) or len(rows) != len(seeds):
                 raise ValueError(f"Saved M1 subset coverage differs in {directory} at N={n}")
@@ -196,22 +204,28 @@ def saved_m1(provenance: list[dict], outcomes: list[dict]) -> list[dict]:
     return result
 
 
-def evaluate_m2(path: Path) -> Path:
+def evaluate_m2(path: Path, *, output_root=None, symbolic_timeouts=None, loader=None, baseline=None) -> Path:
+    with evaluation_snapshot(path, output_root, symbolic_timeouts) as (output, symbolic):
+        _evaluate_m2(path, output, symbolic, loader, baseline)
+    return output
+
+
+def _evaluate_m2(path, output, symbolic, loader, baseline):
     with run_lock(path):
-        manifest, plan, questions, initial = load_m2(path)
+        manifest, plan, questions, initial = (loader or load_m2)(path)
         chains, refinement_attempts = trajectory_rows(path, manifest, plan, questions, initial)
     assessments = []
     outcomes = []
     for qid, chain in chains.items():
-        assessed, results = assess_chain(questions[qid], chain)
+        with symbolic.activate(qid):
+            assessed, results = assess_chain(questions[qid], chain)
         assessments.extend(assessed)
         outcomes.extend(results)
     depths = list(range(1, manifest["config"]["max_depth"] + 1))
     initial_attempts = [attempt for _, attempts in initial.values() for attempt in attempts]
-    comparison = saved_m1(manifest["initial_solutions"], outcomes)
+    comparison = (saved_m1(manifest["initial_solutions"], outcomes) if baseline is None else
+                  saved_m1(manifest["initial_solutions"], outcomes, baseline=baseline))
     summaries = summarize(assessments, outcomes, initial_attempts, refinement_attempts, depths)
-    output = path / f"evaluation-{uuid4().hex}"
-    output.mkdir()
     write_rows(output / "step-evaluations.jsonl", assessments)
     write_rows(output / "depth-outcomes.jsonl", outcomes)
     with (output / "saved-b1-m1.csv").open("x", encoding="utf-8", newline="") as stream:
@@ -221,5 +235,5 @@ def evaluate_m2(path: Path) -> Path:
     write_json(output / "summary.json", {
         "run_id": manifest["run_id"], "config_id": manifest["config_id"], "method": "M2",
         "d1_matches_saved_b1": True, "by_benchmark": summaries, "saved_b1_m1": comparison,
+        "symbolic_evaluation": symbolic.provenance(),
     })
-    return output

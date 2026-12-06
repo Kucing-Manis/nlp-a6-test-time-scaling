@@ -9,13 +9,12 @@ from functools import cache
 import json
 import math
 from statistics import mean, median
-from uuid import uuid4
 
 from .answer_evaluation import compare_candidates, question_answer_format
 from . import m3, m3_process
 from .jsonl import iter_jsonl
 from .m3 import CORRECTED_SCORE_POLICY, eligibility_counts, frozen_answer, load_m3, read_verifications
-from .pilot_evaluation import _grade, make_subsample_plan, parse_pilot_answer, select_prefix
+from .pilot_evaluation import _grade, evaluation_snapshot, make_subsample_plan, parse_pilot_answer, select_prefix
 from .pilot_metrics import _ratio, generation_metrics, summarize_subsamples
 from .pilot_run import _digest, run_lock, write_json, write_rows
 
@@ -83,7 +82,7 @@ def _select_process(rows, m1, scores, compare):
     return result
 
 
-def assess_question(question, rows, answers, scores, budgets, draws, *, process=False):
+def assess_question(question, rows, answers, scores, budgets, draws, *, process=False, defer_ambiguous=False):
     """Freeze choices at each budget before reading the reference for grading."""
     by_index = {r["candidate_index"]: r for r in rows}
     normalized = {cid: replace(answer, answer_text=None) if answer else None for cid, answer in answers.items()}
@@ -99,7 +98,10 @@ def assess_question(question, rows, answers, scores, budgets, draws, *, process=
     def select(indices):
         subset = [by_index[index] for index in indices]
         selector = _select_process if process else select_scored
-        return selector(subset, select_prefix(subset, compare), scores, compare)
+        decision = selector(subset, select_prefix(subset, compare), scores, compare)
+        if defer_ambiguous and decision["score_status_counts"].get("ambiguous"):
+            decision["pending"] = True
+        return decision
 
     selections = [(tuple(range(1, n + 1)), None) for n in budgets]
     selections.extend((tuple(indices), index) for group in draws.values() for index, indices in enumerate(group, start=1))
@@ -360,9 +362,10 @@ def _process_diagnostics(rows, verified):
     }
 
 
-def _v1_baseline(manifest, draw_plan, plan):
+def _v1_baseline(manifest, draw_plan, plan, folder=None):
     pool = manifest["sources"]["frozen_v1_pool"]
-    folder = m3.M3_ROOT / pool["run_id"] / m3.V1_EVALUATION_ID
+    if folder is None:
+        folder = m3.M3_ROOT / pool["run_id"] / m3.V1_EVALUATION_ID
     files = ("summary.json", "subsample-plan.json", "candidate-results.jsonl",
              "question-results.jsonl", "subsample-results.jsonl")
     contents = {name: (folder / name).read_bytes() for name in files[:2]}
@@ -385,9 +388,15 @@ def _v1_baseline(manifest, draw_plan, plan):
     }
 
 
-def evaluate_m3(path, *, score_policy=None):
+def evaluate_m3(path, *, score_policy=None, output_root=None, symbolic_timeouts=None, loader=None, v1_evaluation=None):
+    with evaluation_snapshot(path, output_root, symbolic_timeouts) as (folder, symbolic):
+        _evaluate_m3(path, folder, symbolic, score_policy, loader, v1_evaluation)
+    return folder
+
+
+def _evaluate_m3(path, folder, symbolic, score_policy, loader, v1_evaluation):
     with run_lock(path):
-        manifest, plan, questions, originals, eligibility = load_m3(path)
+        manifest, plan, questions, originals, eligibility = (loader or load_m3)(path)
         config = manifest["config"]
         process = config["method"] == "M3-V2"
         if process:
@@ -409,7 +418,7 @@ def evaluate_m3(path, *, score_policy=None):
     draw_plan = {"pool_size": config["pool_size"], "seed": config["subsample_seed"],
                  "rounds": config["subsample_draws"], "draws": draws}
     if process:
-        baseline, baseline_outcomes, comparison_source = _v1_baseline(manifest, draw_plan, plan)
+        baseline, baseline_outcomes, comparison_source = _v1_baseline(manifest, draw_plan, plan, v1_evaluation)
     by_question = defaultdict(list)
     for item, answer in zip(plan, eligibility, strict=True):
         cid = item["candidate_id"]
@@ -419,7 +428,9 @@ def evaluate_m3(path, *, score_policy=None):
     def assess(entry):
         qid, rows = entry
         answers = {row["candidate_id"]: answer for row, answer in rows}
-        return assess_question(questions[qid], [row for row, _ in rows], answers, verified, budgets, draws, process=process)
+        with symbolic.activate(qid):
+            return assess_question(questions[qid], [row for row, _ in rows], answers, verified, budgets, draws,
+                                   process=process, defer_ambiguous=config.get("defer_ambiguous", False))
 
     candidate_results, fixed, subsamples = [], [], []
     with ThreadPoolExecutor(max_workers=3) as pool:
@@ -445,7 +456,9 @@ def evaluate_m3(path, *, score_policy=None):
                 if process:
                     v1 = baseline[row["candidate_id"]]
                     if any(row[key] != v1[key] for key in ("correct", "correctness_status")):
-                        raise ValueError("Original candidate grades differ from the corrected V1 snapshot")
+                        raise ValueError(f"Original candidate grades differ from the corrected V1 snapshot for "
+                                         f"{row['candidate_id']}: saved={v1['correctness_status']}, "
+                                         f"recomputed={row['correctness_status']}")
                     assessment.update(
                         steps=source.get("steps"), completeness_score=source.get("completeness_score"),
                         markdown_fence=source.get("markdown_fence"), v1_score=v1["score"], v1_score_status=v1["score_status"],
@@ -462,14 +475,13 @@ def evaluate_m3(path, *, score_policy=None):
                     ref = baseline_outcomes.pop((row["question_id"], row["n"], row["draw"]))
                     if (list(row["candidate_indices"]) != ref["candidate_indices"] or row["benchmark"] != ref["benchmark"]
                             or any(row[key] != ref[key] for key in ("m1_correct", "oracle_correct"))):
-                        raise ValueError("Corrected V1 baseline outcomes or draw indices are incompatible")
+                        raise ValueError(f"Corrected V1 baseline outcomes or draw indices are incompatible for "
+                                         f"{row['question_id']}, N={row['n']}, draw={row['draw']}")
                     row.update(v1=ref["m3"], v1_correct=ref["m3_correct"])
             fixed.extend(row for row in outcomes if row["draw"] is None)
             subsamples.extend(row for row in outcomes if row["draw"] is not None)
     if process and baseline_outcomes:
         raise ValueError("Corrected V1 baseline has unmatched outcomes")
-    folder = path / f"evaluation-{uuid4().hex}"
-    folder.mkdir()
     write_rows(folder / "candidate-results.jsonl", candidate_results)
     write_rows(folder / "question-results.jsonl", fixed)
     write_rows(folder / "subsample-results.jsonl", subsamples)
@@ -478,10 +490,10 @@ def evaluate_m3(path, *, score_policy=None):
     write_json(folder / "summary.json", {
         "run_id": manifest["run_id"], "config_id": manifest["config_id"], "eligibility": eligibility_counts(plan),
         "score_extraction_policy": score_policy,
+        "symbolic_evaluation": symbolic.provenance(),
         "benchmarks": _summaries(candidate_results, fixed, originals, verified, attempts, budgets, process=process),
         "actual_additional_research_usage": _resources(list(verified.values()), [a for group in attempts.values() for a in group]),
         "subsamples": {method: summarize_subsamples([{**row, "selected_correct": row[f"{method}_correct"]}
                                                      for row in subsamples]) for method in subsample_methods},
         **({"v1_comparison_source": comparison_source, "primary_method": "v2_min"} if process else {}),
     })
-    return folder
