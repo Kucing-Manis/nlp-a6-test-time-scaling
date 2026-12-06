@@ -146,8 +146,8 @@ def _plan(run_id: str, config: dict, provenance: list[dict]) -> list[dict]:
     return slots
 
 
-def create_m2(root: Path, config: dict, provenance: list[dict]) -> Path:
-    run_id = f"m2-{uuid4().hex}"
+def create_m2(root: Path, config: dict, provenance: list[dict], *, run_id=None) -> Path:
+    run_id = run_id or f"m2-{uuid4().hex}"
     path = root / run_id
     path.mkdir(parents=True)
     plan = _plan(run_id, config, provenance)
@@ -161,16 +161,17 @@ def create_m2(root: Path, config: dict, provenance: list[dict]) -> Path:
     return path
 
 
-def load_m2(path: Path):
+def load_m2(path: Path, *, expected_config=None, source=None):
     manifest = json.loads((path / "manifest.json").read_bytes())
     config = manifest["config"]
     if (
         manifest["schema_version"] != 1 or manifest["run_id"] != path.name
-        or config != configuration(config["max_depth"], variant=config.get("variant"))
+        or config != (expected_config if expected_config is not None else
+                      configuration(config["max_depth"], variant=config.get("variant")))
         or manifest["config_id"] != f"m2-{_digest(_json_bytes(config))}"
     ):
         raise ValueError("M2 configuration or run identity changed")
-    provenance, questions, initial = source_inputs(config)
+    provenance, questions, initial = source if source is not None else source_inputs(config)
     if provenance != manifest["initial_solutions"]:
         raise ValueError("M2 initial solution provenance changed")
     plan = json.loads((path / "plan.json").read_bytes())
@@ -232,9 +233,9 @@ def _client_options(config: dict) -> dict:
     }
 
 
-async def refine_run(path: Path, *, client_factory, progress=print) -> dict:
+async def refine_run(path: Path, *, client_factory, progress=print, loader=None, admit=None, workers=None) -> dict:
     with run_lock(path):
-        manifest, plan, questions, initial = load_m2(path)
+        manifest, plan, questions, initial = (loader or load_m2)(path)
         config = manifest["config"]
         trajectories, _ = trajectory_rows(path, manifest, plan, questions, initial)
         # Keep only model-visible text in the dispatch worker.
@@ -258,6 +259,9 @@ async def refine_run(path: Path, *, client_factory, progress=print) -> dict:
                             (message,), manifest["run_id"], row["question_id"], manifest["config_id"], "m2-refinement",
                             candidate_id=row["candidate_id"], request_id=row["request_id"],
                         )
+                        if admit is not None and not admit():
+                            stopped = True
+                            return
                         _durable_append(journal, {k: row[k] for k in ("request_id", "candidate_id", "parent_solution_id")})
                         final = (await client.complete(request)).final_attempt
                         progress(f"{row['question_id']} D={row['candidate_index']} {final.status}")
@@ -275,7 +279,7 @@ async def refine_run(path: Path, *, client_factory, progress=print) -> dict:
             if any(r["execution_status"] == "unfinished" for chain in trajectories.values() for r in chain):
                 async with client_factory(writer, **_client_options(config)) as client:
                     async with asyncio.TaskGroup() as group:
-                        for _ in range(config["request_parameters"]["max_concurrency"]):
+                        for _ in range(workers or config["request_parameters"]["max_concurrency"]):
                             group.create_task(worker(client))
         finally:
             trajectories, _ = trajectory_rows(path, manifest, plan, questions, initial)

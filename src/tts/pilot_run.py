@@ -212,9 +212,11 @@ def pilot_config(mode: str) -> dict:
 def make_plan(questions: list[PromptQuestion], config: dict, run_id: str) -> list[dict]:
     counts = defaultdict(int)
     plan = []
-    limit = config["questions_per_benchmark"]
+    expected = config.get("question_counts")
+    if expected is None:
+        expected = dict.fromkeys(_mode_benchmarks(config["mode"]), config["questions_per_benchmark"])
     for question in questions:
-        if counts[question.benchmark] == limit:
+        if counts[question.benchmark] == expected.get(question.benchmark, 0):
             continue
         counts[question.benchmark] += 1
         for index in range(1, config["candidates_per_question"] + 1):
@@ -224,21 +226,23 @@ def make_plan(questions: list[PromptQuestion], config: dict, run_id: str) -> lis
                 "candidate_index": index, "candidate_id": candidate_id,
                 "request_id": _digest(candidate_id.encode("utf-8")),
             })
-    benchmarks = _mode_benchmarks(config["mode"])
-    if set(counts) != set(benchmarks) or any(counts[name] != limit for name in benchmarks):
-        raise ValueError(f"Each benchmark must have at least {limit} questions")
+    if counts != expected:
+        raise ValueError("Question counts differ from the plan")
     return plan
 
 
 def _message(question: PromptQuestion, config: dict) -> Message:
+    if "benchmark_prompts" in config:
+        config = config["benchmark_prompts"][question.benchmark]
     examples = config["format_examples"]
     benchmark = "math" if question.benchmark == OLYMMATH_SOURCE.benchmark else question.benchmark
     example = examples.get(benchmark, examples["gsm"])
     return Message("user", config["prompt_rule"].format(example=example, question_text=question.question_text))
 
 
-def create_run(root: Path, subset_path: Path, identity: dict, questions: list[PromptQuestion], config: dict) -> Path:
-    run_id = f"pilot-{uuid4().hex}"
+def create_run(root: Path, subset_path: Path, identity: dict, questions: list[PromptQuestion], config: dict,
+               *, run_id=None) -> Path:
+    run_id = run_id or f"pilot-{uuid4().hex}"
     plan = make_plan(questions, config, run_id)
     path = root / run_id
     path.mkdir(parents=True)
@@ -379,10 +383,11 @@ def _durable_append(journal: JSONLWriter, record: dict) -> None:
         os.fsync(stream.fileno())
 
 
-async def generate_run(path: Path, *, client_factory, progress=print, stage: int | None = None) -> list[dict]:
+async def generate_run(path: Path, *, client_factory, progress=print, stage: int | None = None,
+                       loader=None, admit=None, workers=None) -> list[dict]:
     """Dispatch only untouched slots and drain active logical requests on HTTP 402."""
     with run_lock(path):
-        manifest, plan, rows = load_run(path)
+        manifest, plan, rows = (loader or load_run)(path)
         questions = {question.question_id: question for question in prompt_questions(rows)}
         config = manifest["config"]
         if config["mode"] == AIME_LATE_MODE and manifest["subset"]["metadata"].get("selected_validation_issues"):
@@ -415,6 +420,9 @@ async def generate_run(path: Path, *, client_factory, progress=print, stage: int
                     candidate["question_id"], manifest["config_id"], "pilot-generation",
                     candidate_id=candidate["candidate_id"], request_id=candidate["request_id"],
                 )
+                if admit is not None and not admit():
+                    stopped = True
+                    return
                 _durable_append(journal, {"request_id": request.request_id, "candidate_id": request.candidate_id})
                 result = await client.complete(request)
                 error = result.final_attempt.error
@@ -435,7 +443,7 @@ async def generate_run(path: Path, *, client_factory, progress=print, stage: int
                     )},
                 ) as client:
                     async with asyncio.TaskGroup() as group:
-                        for _ in range(min(len(untouched), parameters["max_concurrency"])):
+                        for _ in range(min(len(untouched), workers or parameters["max_concurrency"])):
                             group.create_task(worker(client))
         finally:
             candidates, _ = read_candidates(path, manifest, plan)

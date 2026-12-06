@@ -212,10 +212,14 @@ def source_inputs(config: dict) -> tuple[dict, dict, list[dict], dict]:
     return sources, questions, slots, by_candidate
 
 
-def assess_eligibility(questions: dict, originals: dict) -> list[dict]:
+def assess_eligibility(questions: dict, originals: dict, *, symbolic=None) -> list[dict]:
     def assess(row):
         answer_format = question_answer_format(questions[row["question_id"]]["question_text"], row["benchmark"])
-        result, parsed = _parse_candidate(row, answer_format)
+        if symbolic is None:
+            result, parsed = _parse_candidate(row, answer_format)
+        else:
+            with symbolic.activate(row["question_id"]):
+                result, parsed = _parse_candidate(row, answer_format)
         return {
             **{key: result[key] for key in ("candidate_id", "answer_format", "extraction_status", "answer_text",
                                            "parse_status", "parse_reason")},
@@ -260,9 +264,9 @@ def _plan(run_id: str, slots: list[dict], eligibility: list[dict]) -> list[dict]
     return plan
 
 
-def create_m3(root: Path, config: dict, sources: dict, slots: list[dict], eligibility: list[dict]) -> Path:
+def create_m3(root: Path, config: dict, sources: dict, slots: list[dict], eligibility: list[dict], *, run_id=None) -> Path:
     prefix = config["method"].lower()
-    run_id = f"{prefix}-{uuid4().hex}"
+    run_id = run_id or f"{prefix}-{uuid4().hex}"
     path = root / run_id
     plan = _plan(run_id, slots, eligibility)
     path.mkdir(parents=True)
@@ -278,24 +282,26 @@ def create_m3(root: Path, config: dict, sources: dict, slots: list[dict], eligib
     return path
 
 
-def load_m3(path: Path, *, expected_method=None):
+def load_m3(path: Path, *, expected_method=None, expected_config=None, source=None):
     manifest = json.loads((path / "manifest.json").read_bytes())
     method = manifest["config"]["method"]
     if method not in ("M3-V1", "M3-V2") or (expected_method is not None and method != expected_method):
         raise ValueError("Unexpected verifier method")
     process = method == "M3-V2"
-    config = process_configuration() if process else configuration()
+    config = expected_config if expected_config is not None else (process_configuration() if process else configuration())
     if (manifest["schema_version"] != 1 or manifest["run_id"] != path.name or manifest["config"] != config
             or not path.name.startswith(method.lower() + "-")
             or manifest["config_id"] != f"{method.lower()}-{_digest(_json_bytes(config))}"):
         raise ValueError("Verifier configuration or run identity changed")
-    if process:
+    if source is not None:
+        sources, questions, slots, originals, expected_eligibility = source
+    elif process:
         sources, questions, slots, originals, expected_eligibility = process_inputs()
     else:
         sources, questions, slots, originals = source_inputs(config)
     plan = json.loads((path / "plan.json").read_bytes())
     eligibility = list(iter_jsonl(path / "eligibility.jsonl"))
-    if ((process and eligibility != expected_eligibility) or sources != manifest["sources"]
+    if (((process or source is not None) and eligibility != expected_eligibility) or sources != manifest["sources"]
             or plan != _plan(path.name, slots, eligibility)
             or manifest["plan_sha256"] != _digest(_json_bytes(plan))
             or manifest["eligibility_sha256"] != _digest(_json_bytes(eligibility))
@@ -352,10 +358,10 @@ def eligibility_counts(plan: list[dict]) -> dict:
     return {benchmark: dict(values) for benchmark, values in counts.items()}
 
 
-async def verify_run(path: Path, *, client_factory, progress=print) -> dict:
+async def verify_run(path: Path, *, client_factory, progress=print, loader=None, admit=None, workers=None) -> dict:
     """Reserve before dispatch. Resume only entirely untouched eligible requests."""
     with run_lock(path):
-        manifest, plan, questions, originals, _ = load_m3(path)
+        manifest, plan, questions, originals, _ = (loader or load_m3)(path)
         config = manifest["config"]
         existing, _ = read_verifications(path, manifest, plan, questions, originals)
         pending = [row for row in existing.values() if row["execution_status"] == "unfinished"]
@@ -380,6 +386,9 @@ async def verify_run(path: Path, *, client_factory, progress=print) -> dict:
                                            originals[row["candidate_id"]][0]["content"])
                 request = CompletionRequest((message,), manifest["run_id"], row["question_id"], manifest["config_id"],
                                             _purpose(config), candidate_id=row["candidate_id"], request_id=row["request_id"])
+                if admit is not None and not admit():
+                    stopped = True
+                    return
                 _durable_append(journal, {"request_id": request.request_id, "candidate_id": request.candidate_id})
                 result = await client.complete(request)
                 error = result.final_attempt.error
@@ -391,6 +400,6 @@ async def verify_run(path: Path, *, client_factory, progress=print) -> dict:
 
         async with client_factory(writer, **_client_options(config)) as client:
             async with asyncio.TaskGroup() as group:
-                for _ in range(min(len(pending), config["request_parameters"]["max_concurrency"])):
+                for _ in range(min(len(pending), workers or config["request_parameters"]["max_concurrency"])):
                     group.create_task(worker(client))
         return read_verifications(path, manifest, plan, questions, originals)[0]
