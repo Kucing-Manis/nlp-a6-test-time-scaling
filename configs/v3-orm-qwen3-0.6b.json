@@ -1,0 +1,7 @@
+{
+  "model_id": "Skywork/Skywork-Reward-V2-Qwen3-0.6B",
+  "revision": "8c14a4e9e6321deaf572544339b16b8d6bbe8886",
+  "max_tokens": 8192,
+  "dtype": "bfloat16",
+  "notes": "Bradley-Terry reward model; score = logits[0][0] of AutoModelForSequenceClassification(num_labels=1); no system prompt. Apache-2.0."
+}

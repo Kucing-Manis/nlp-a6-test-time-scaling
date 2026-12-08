@@ -35,6 +35,44 @@ class OrmConfig:
         return asdict(self)
 
 
+def load_scorer(config: OrmConfig, device: str = "cuda"):
+    """Load the reward model and return ``(scorer, render)`` for :func:`score_run`.
+
+    Kept lazy so importing this module needs neither torch nor a checkpoint; the offline
+    tests exercise :func:`score_run` with a fake scorer instead.
+    """
+    import torch
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+    dtype = {
+        "float32": torch.float32,
+        "bfloat16": torch.bfloat16,
+        "float16": torch.float16,
+    }[config.dtype]
+    tokenizer = AutoTokenizer.from_pretrained(config.model_id, revision=config.revision)
+    model = AutoModelForSequenceClassification.from_pretrained(
+        config.model_id, revision=config.revision, num_labels=1, dtype=dtype
+    ).to(device).eval()
+
+    def render(conversation: list[dict], _question_id: str) -> str:
+        text = tokenizer.apply_chat_template(conversation, tokenize=False)
+        bos = tokenizer.bos_token
+        if bos is not None and text.startswith(bos):
+            text = text[len(bos):]
+        return text
+
+    def scorer(text: str) -> float:
+        enc = tokenizer(text, return_tensors="pt", truncation=True,
+                        max_length=config.max_tokens).to(device)
+        n_tokens = int(enc["input_ids"].shape[1])
+        with torch.no_grad():
+            score = float(model(**enc).logits[0][0])
+        return {"score": score, "input_tokens": n_tokens,
+                "truncated": n_tokens >= config.max_tokens}
+
+    return scorer, render
+
+
 def build_conversation(question_text: str, solution: str) -> list[dict]:
     """The two-turn conversation the reward model scores.
 
@@ -47,7 +85,7 @@ def build_conversation(question_text: str, solution: str) -> list[dict]:
 
 
 def _ordered(candidates: Iterable[Mapping]) -> list[Mapping]:
-    rows = [c for c in candidates if c.get("execution_status") == "completed"]
+    rows = [c for c in candidates if c.get("execution_status", "completed") == "completed"]
     return sorted(rows, key=lambda c: (c["question_id"], int(c["candidate_index"])))
 
 
@@ -82,7 +120,14 @@ def score_run(
         conv = build_conversation(q["question_text"], cand["content"])
         text = render(conv, qid) if render else f"{conv[0]['content']}\n{conv[1]['content']}"
         try:
-            score = float(scorer(text))
+            raw = scorer(text)
+            if isinstance(raw, Mapping):
+                score = float(raw["score"])
+                meta = {"input_tokens": raw.get("input_tokens"),
+                        "truncated": bool(raw.get("truncated", False))}
+            else:
+                score = float(raw)
+                meta = {"input_tokens": None, "truncated": False}
         except Exception as exc:  # noqa: BLE001 - one bad candidate must not kill the run
             rows.append(
                 {**base, "status": "failed", "score": None, "error": f"{type(exc).__name__}: {exc}"}
@@ -91,7 +136,7 @@ def score_run(
         if score != score:  # NaN guard: a NaN score is unusable, not a low score
             rows.append({**base, "status": "failed", "score": None, "error": "nan score"})
             continue
-        rows.append({**base, "status": "scored", "score": score, "error": None})
+        rows.append({**base, **meta, "status": "scored", "score": score, "error": None})
     return rows
 
 
@@ -143,3 +188,5 @@ def coverage(rows: Sequence[dict]) -> dict:
     scored = sum(1 for r in rows if r.get("status") == "scored")
     failed = sum(1 for r in rows if r.get("status") == "failed")
     return {"total": len(rows), "scored": scored, "failed": failed}
+
+

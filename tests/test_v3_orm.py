@@ -121,3 +121,11 @@ def test_auroc_handles_ties_and_single_class():
 def test_coverage_counts():
     rows = [{"status": "scored"}, {"status": "failed"}, {"status": "scored"}]
     assert coverage(rows) == {"total": 3, "scored": 2, "failed": 1}
+
+def test_missing_execution_status_counts_as_completed():
+    """Sanitized packets omit execution_status; those candidates must still be scored."""
+    cand = {"candidate_id": "run/q1/1", "question_id": "q1", "candidate_index": "1", "content": "a"}
+    rows = score_run(candidates=[cand], questions=QUESTIONS, scorer=lambda t: 1.0, config=CONFIG)
+    assert len(rows) == 1
+    assert rows[0]["status"] == "scored"
+
