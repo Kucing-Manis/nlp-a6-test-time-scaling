@@ -1,0 +1,9 @@
+{
+  "model_id": "E:/models/skywork-1.7b",
+  "revision": null,
+  "max_tokens": 8192,
+  "dtype": "bfloat16",
+  "upstream_model_id": "Skywork/Skywork-Reward-V2-Qwen3-1.7B",
+  "weights_sha256": "117da8e3a6c3e9c9b9b66e74d69373b8f186e7fe27be2d64e0bb18510c9a07d9",
+  "notes": "Local directory copy of the 1.7B Bradley-Terry ORM (1721M params, Qwen3 chat template). The pilot used this path because the 1.7B checkpoint was mirrored locally rather than pulled through the HF cache, so no HF revision exists; weights_sha256 of model.safetensors is the fingerprint instead. Scoring semantics identical to the 0.6B config: logits[0][0] of AutoModelForSequenceClassification(num_labels=1), no system prompt, 8192-token truncation. Apache-2.0."
+}
