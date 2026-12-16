@@ -1,9 +1,15 @@
 # Extension freeze block — local verifier extension (V3 ORM / V4 PRM) and the adaptive gate
 
-**DRAFT — pending owner sign-off.** This block is a draft for the owner. The sign-off authority and
-format are not settled (owner Kauchy and the core author still need to settle them), and the held-out
-unseal timing is undecided. Nothing here claims the core author accepted the block or that the
-held-out archive was unsealed. The held-out archive is unopened and no held-out result exists.
+**DRAFT — pending owner sign-off.** This block is a draft for the owner. The core author has
+provisionally accepted the block (2026-12-16), but the owner's final sign-off and its format are still
+pending. Nothing here claims the owner signed off or that the held-out archive was unsealed. The
+held-out archive is unopened and no held-out result exists.
+
+Revision note: commit `74b02e9` is the **pre-review version** of this block; the commit on top of
+`74b02e9` on `extension/local-verifiers` is the **modified version** (this revision adds verification
+rate vs verifier call accounting, the confirmed held-out protocol, the clean-checkout preflight and
+the recomputed 53-row hash table). The main method is unchanged. Preflight log:
+`docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md`.
 
 Task handoff: `docs/extension-freeze-task.md`. Workflow template: `docs/EXTENSION_WORKFLOW.md` §7.
 Plan: `docs/extension-plan.md` §4, §7, §8. Core handoff: `docs/TEAM_HANDOFF.md`. Schema:
@@ -34,14 +40,23 @@ not inspected (§12).
 ## 2. Code state
 
 - Branch: `extension/local-verifiers`.
-- HEAD: `f8673f736afd8405123bc5206607c43fdedadfae` ("Add reference-free V3 scoring interface and packet
-  builder", 2026-12-08; command: `git rev-parse HEAD` / `git branch --show-current`).
-- **The working tree has uncommitted changes** (`git status --short` shows 53 entries: modified
-  `.gitignore`, `AGENTS.md`, `docs/research-logs/README.md`, `scripts/export_scores.py`,
-  `scripts/make_packet.py`, `scripts/v4_combos.py`; the rest untracked extension configs, scripts,
-  source modules, tests, research logs, task handoffs and `STATUS.md`). Do **not** describe this as a
-  clean commit: the frozen file hashes below are hashes of the current working-tree bytes.
-- No commits or pushes were made by this workstream.
+- **Pre-review commit:** `74b02e917c1fc4ed2ad4ebd1fbcb1360f4b1a000` ("Document extension freeze block,
+  research logs, and status handoff", 2026-12-16), containing the extension code/configs/tests
+  (`3054570`) and the freeze block draft reviewed by the core author (provisional accept). The base
+  before the extension work is `f8673f7` ("Add reference-free V3 scoring interface and packet builder").
+- **Modified version:** the commit immediately following `74b02e9` on `extension/local-verifiers`
+  contains this revised freeze block, `scripts/report_gate_calls.py`, the preflight research log and
+  the `STATUS.md` update. `74b02e9` is the pre-review version; the new commit is the modified version.
+  No commit or push was made by the pre-review workstream.
+- **Working tree:** `git status --short` shows only three modified files deliberately excluded from
+  the commits: `.gitignore`, `AGENTS.md`, `scripts/make_packet.py`. Frozen execution does **not**
+  depend on them: a clean `git worktree` checkout of `74b02e9` (only committed files, plus the
+  gitignored `artifacts/` data inputs) reproduces every §9 offline entrypoint byte-identically to the
+  current working tree, and removing `scripts/make_packet.py` from that clean checkout does not change
+  the frozen gate run. `make_packet.py` is mentioned only in `scripts/build_extension_packet.py`'s
+  docstring (manual packet preparation), never imported or invoked by a frozen entrypoint. `.gitignore`
+  and `AGENTS.md` are ignore/discipline rules only: **无影响** (no runtime impact). All hashes below are
+  of the current file bytes (which match the committed bytes after the modified-version commit).
 
 ## 3. Model checkpoints, revisions, licenses, scoring semantics
 
@@ -154,9 +169,51 @@ V1/V2 prompted judges and generator settings (`docs/TEAM_HANDOFF.md` §4; `docs/
   no usable verifier pick falls back to the vote; non-verified questions output the vote.
 - Accuracy denominators are per benchmark (`Q_b` = 50 / 30); AIME and OlymMATH are reported
   separately, with the combined 80 only as an appendix.
-- Eligible counts and caps: AIME eligible 8, OlymMATH eligible 9 (17 total); `m_b` AIME 3/5/15/25 and
-  OlymMATH 2/3/9/15 at 5/10/30/50%; verified AIME 3/5/8/8 and OlymMATH 2/3/9/9 (pooled 5/8/17/17).
+- Eligible counts and caps (development `Q_b` = 50 / 30): AIME eligible 8, OlymMATH eligible 9
+  (17 total); `m_b` AIME 3/5/15/25 and OlymMATH 2/3/9/15 at 5/10/30/50%; verified AIME 3/5/8/8 and
+  OlymMATH 2/3/9/9 (pooled 5/8/17/17). Verification rate = verified / `Q_b`: AIME 6.0% / 10.0% /
+  16.0% / 16.0%; OlymMATH 6.7% / 10.0% / 30.0% / 30.0%; pooled appendix 6.2% / 10.0% / 21.2% / 21.2%.
+  Held-out caps use held-out `Q_b` (100 / 50), not these development values (§10).
 - `p1` = vote share of the most-voted answer group (`docs/extension-plan.md` §5).
+
+**Verification rate and verifier call counts (development, saved-score replay).** Reproduce with
+`PYTHONPATH=src .venv/Scripts/python.exe scripts/report_gate_calls.py`; data come from the frozen gate
+JSON and saved N=10 records (no labels read by the report script). Local ORM/PRM call = one
+candidate-slot scoring call per candidate slot on a verified question (10 candidate slots per verified
+question at N=10; the development exports hold a scored row for every slot, including unparseable and
+input-truncated rows). V1/V2 call = one judge call per parseable candidate slot on a verified question
+(`len(parsed_ids)`), the documented cost rule; unparseable candidates incur no call. Fallback verified
+question = a verified question where the verifier has no usable pick and the rule outputs the vote;
+reported separately from calls.
+
+| benchmark | f | Q_b | eligible | m_b | verified | rate | ORM 0.6B calls | ORM 1.7B calls | PRM min calls | V1 calls | V2 calls | fallback (all) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| AIME | 5% | 50 | 8 | 3 | 3 | 6.0% | 30 | 30 | 30 | 26 | 26 | 0 |
+| AIME | 10% | 50 | 8 | 5 | 5 | 10.0% | 50 | 50 | 50 | 46 | 46 | 0 |
+| AIME | 30% | 50 | 8 | 15 | 8 | 16.0% | 80 | 80 | 80 | 75 | 75 | 0 |
+| AIME | 50% | 50 | 8 | 25 | 8 | 16.0% | 80 | 80 | 80 | 75 | 75 | 0 |
+| OlymMATH | 5% | 30 | 9 | 2 | 2 | 6.7% | 20 | 20 | 20 | 18 | 18 | 0 |
+| OlymMATH | 10% | 30 | 9 | 3 | 3 | 10.0% | 30 | 30 | 30 | 27 | 27 | 0 |
+| OlymMATH | 30% | 30 | 9 | 9 | 9 | 30.0% | 90 | 90 | 90 | 87 | 87 | 0 |
+| OlymMATH | 50% | 30 | 9 | 15 | 9 | 30.0% | 90 | 90 | 90 | 87 | 87 | 0 |
+| pooled (appendix) | 5% | 80 | 17 | n/a | 5 | 6.2% | 50 | 50 | 50 | 44 | 44 | 0 |
+| pooled (appendix) | 10% | 80 | 17 | n/a | 8 | 10.0% | 80 | 80 | 80 | 73 | 73 | 0 |
+| pooled (appendix) | 30% | 80 | 17 | n/a | 17 | 21.2% | 170 | 170 | 170 | 162 | 162 | 0 |
+| pooled (appendix) | 50% | 80 | 17 | n/a | 17 | 21.2% | 170 | 170 | 170 | 162 | 162 | 0 |
+
+Fallback verified questions are **0** in every benchmark/fraction cell for every verifier: no verified
+question fell back to the vote for a missing verifier score on development. Call counts differ from
+verified-question counts because each question has multiple candidate slots (10 local slots; parseable
+slots for V1/V2), not because of fallback. Usable candidate slots on verified questions under
+convention B (smaller than calls where candidates are unparseable, input-truncated or lack a usable
+judge row): ORM 0.6B / ORM 1.7B AIME 25/45/73/73, OlymMATH 18/27/87/87; PRM min AIME 23/37/63/63,
+OlymMATH 15/24/83/83; V1 AIME 21/39/66/66, OlymMATH 14/22/72/72; V2 AIME 26/46/75/75, OlymMATH
+18/27/87/87.
+
+**Replay accounting.** The development table is a **saved-score replay** over already-computed local
+V3/V4 scores and V1/V2 judge scores. The call counts above are simulated gated inference consumption
+(what a fresh gated run would invoke), **not actual new API spend**; new verifier calls in this round
+= **0**.
 
 **Primary rules (pre-declared; `docs/extension-plan.md` §4, `docs/TEAM_HANDOFF.md` §2):**
 
@@ -213,6 +270,39 @@ secondary `sum` cells change (8/24 identical, 16 changed) because they now use t
 rule; `sum` is not promoted. Pick differences are recorded in §11 and the correction log
 `docs/research-logs/2026-12-16-v4-min-and-v1v2-candidate-wiring.md`.
 
+**This table is a saved-score replay.** The local V3/V4 scores and V1/V2 judge scores were computed
+earlier; replaying the frozen gate over them makes **zero new verifier calls / zero new API spend**
+this round. The call counts below are simulated gated inference consumption, not actual new spend.
+
+**Verification rate and verifier call counts (development, saved-score replay; source:
+`scripts/report_gate_calls.py` over the frozen gate JSON and saved N=10 records).** Local ORM/PRM call
+= one candidate-slot scoring call per candidate slot on a verified question (10 slots per verified
+question; the dev exports hold a scored row for every slot, including unparseable/truncated rows).
+V1/V2 call = one judge call per parseable candidate slot on a verified question (`len(parsed_ids)`).
+Fallback = verified questions with no usable verifier pick (output vote).
+
+| benchmark | f | Q_b | eligible | m_b | verified | rate | ORM 0.6B calls | ORM 1.7B calls | PRM min calls | V1 calls | V2 calls | fallback (all) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| AIME | 5% | 50 | 8 | 3 | 3 | 6.0% | 30 | 30 | 30 | 26 | 26 | 0 |
+| AIME | 10% | 50 | 8 | 5 | 5 | 10.0% | 50 | 50 | 50 | 46 | 46 | 0 |
+| AIME | 30% | 50 | 8 | 15 | 8 | 16.0% | 80 | 80 | 80 | 75 | 75 | 0 |
+| AIME | 50% | 50 | 8 | 25 | 8 | 16.0% | 80 | 80 | 80 | 75 | 75 | 0 |
+| OlymMATH | 5% | 30 | 9 | 2 | 2 | 6.7% | 20 | 20 | 20 | 18 | 18 | 0 |
+| OlymMATH | 10% | 30 | 9 | 3 | 3 | 10.0% | 30 | 30 | 30 | 27 | 27 | 0 |
+| OlymMATH | 30% | 30 | 9 | 9 | 9 | 30.0% | 90 | 90 | 90 | 87 | 87 | 0 |
+| OlymMATH | 50% | 30 | 9 | 15 | 9 | 30.0% | 90 | 90 | 90 | 87 | 87 | 0 |
+| pooled (appendix) | 5% | 80 | 17 | n/a | 5 | 6.2% | 50 | 50 | 50 | 44 | 44 | 0 |
+| pooled (appendix) | 10% | 80 | 17 | n/a | 8 | 10.0% | 80 | 80 | 80 | 73 | 73 | 0 |
+| pooled (appendix) | 30% | 80 | 17 | n/a | 17 | 21.2% | 170 | 170 | 170 | 162 | 162 | 0 |
+| pooled (appendix) | 50% | 80 | 17 | n/a | 17 | 21.2% | 170 | 170 | 170 | 162 | 162 | 0 |
+
+Fallback verified questions = **0** for every verifier in every benchmark/fraction cell (no
+missing-score fallback on the development verified sets). Calls differ from verified-question counts
+because each question carries multiple candidate slots, not because of fallback. Usable candidate
+slots under convention B: ORM 0.6B / ORM 1.7B AIME 25/45/73/73, OlymMATH 18/27/87/87; PRM min AIME
+23/37/63/63, OlymMATH 15/24/83/83; V1 AIME 21/39/66/66, OlymMATH 14/22/72/72; V2 AIME 26/46/75/75,
+OlymMATH 18/27/87/87.
+
 **AIME (`Q_b = 50`, eligible 8)**
 
 | verifier | 5% (m=3, ver=3) | 10% (m=5, ver=5) | 30% (m=15, ver=8) | 50% (m=25, ver=8) |
@@ -245,12 +335,15 @@ rule; `sum` is not promoted. Pick differences are recorded in §11 and the corre
 
 ### Baselines and coverage (convention B)
 
-- **Vote (no verifier calls):** AIME 45/50, OlymMATH 8/30, pooled 53/80. Oracle: AIME 49/50,
-  OlymMATH 18/30, pooled 67/80. Buckets (pooled 80): unanimous 20, tie 6, near 11, clear 43.
-- **All-gate (no gate; every question verified), `best`:** AIME ORM 0.6B 42/50, ORM 1.7B 44/50,
-  PRM 39/50, V1 45/50, V2 45/50; OlymMATH ORM 0.6B 9/30, ORM 1.7B 8/30, PRM 5/30, V1 13/30,
-  V2 13/30; pooled ORM 0.6B 51/80 (5+/7-), ORM 1.7B 52/80 (4+/5-), PRM 44/80 (1+/10-),
-  V1 58/80 (10+/5-), V2 58/80 (7+/2-). Source: `.../phase2-n10-b.json` (`per_benchmark`, `pooled`).
+- **Vote (0 verifier calls; saved-score replay, no new spend):** AIME 45/50, OlymMATH 8/30, pooled
+  53/80. Oracle: AIME 49/50, OlymMATH 18/30, pooled 67/80. Buckets (pooled 80): unanimous 20, tie 6,
+  near 11, clear 43.
+- **All-gate (no gate; every question verified; saved-score replay, no new spend), `best`:** AIME ORM
+  0.6B 42/50, ORM 1.7B 44/50, PRM 39/50, V1 45/50, V2 45/50; OlymMATH ORM 0.6B 9/30, ORM 1.7B 8/30,
+  PRM 5/30, V1 13/30, V2 13/30; pooled ORM 0.6B 51/80 (5+/7-), ORM 1.7B 52/80 (4+/5-), PRM 44/80
+  (1+/10-), V1 58/80 (10+/5-), V2 58/80 (7+/2-). Simulated calls on all 80 questions: ORM 0.6B /
+  ORM 1.7B / PRM min 800 candidate slots each; V1 / V2 772 judge calls each. Source:
+  `.../phase2-n10-b.json` (`per_benchmark`, `pooled`).
 - **Coverage by reason under B** (`.../phase2-n10-b.json` `coverage`; convention-B log):
 
 | verifier | usable slots / 800 | unparseable | truncated | other output failures |
@@ -331,7 +424,9 @@ rule; `sum` is not promoted. Pick differences are recorded in §11 and the corre
 - Zero-cost local analysis: all stage 1/4/5 gate tables, labels merge, rechecks, the offline V4-min
   derivation (`scripts/derive_v4_min_exports.py`: reads existing rows, sets `score = min`; no GPU,
   no API, no rescoring) and this freeze block are offline with zero API cost (no GPU for the gate
-  tables; stage 3 GPU time above has zero API cost). The 2026-12-16 freeze update spent nothing.
+  tables; stage 3 GPU time above has zero API cost). The 2026-12-16 freeze update and this revision
+  spent nothing: the verification-rate/call table is a saved-score replay (simulated gated inference
+  consumption), not actual new API spend, and new verifier calls in this round = **0**.
 
 ## 8. Test commands and actual test results
 
@@ -348,15 +443,20 @@ Development reproduction / checks (all offline; commands from the repository roo
 | `tests/test_v4_prm.py` (updated for default primary `min`) | **19 passed** (2026-12-16) | run output |
 | `scripts/phase3_gate_tau_v1v2_candidate.py` | acceptance 58/59 PASS, 1 FAIL (handoff's "8 V1" pick-difference count vs actual 1 under `best`; diagnosed to secondary `sum`), two runs byte-identical | `docs/research-logs/2026-12-16-v1v2-gtau-candidate-recheck.md` |
 | `scripts/phase3_gate_confidence.py`, `scripts/phase3_gate_confidence_per_benchmark.py` | acceptance 52/52 PASS, 170/170 PASS; deterministic | their research logs (`2026-12-16-confidence-gate-gonly.md`, `2026-12-16-confidence-gate-per-benchmark.md`) |
+| Clean `git worktree` checkout of `74b02e9` + gitignored `artifacts/` (no working-tree edits), all §9 offline entrypoints | gate 54/54 PASS; `gate-tau-v1v2` 58/59 PASS (1 known FAIL); `check_dev_scores` PASS; `check_n10_determinism` PASS; two pytest files **22 passed**; all outputs byte-identical to current (`04bf4dea…`/`57328bd8…`, `80cfdf9c…`, `32b7a32c…`/`90cb6c69…`); removing `make_packet.py` from the clean checkout left the gate run unchanged | `docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md` |
+| `scripts/report_gate_calls.py` | offline verification-rate/call/fallback report from frozen gate JSON + saved records; zero new verifier calls | `docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md`; §5/§6 tables |
 
-The pytest count is the recorded 2026-12-10 result; it was not re-run in this documentation-only
-task.
+The full-suite pytest count (375) is the recorded 2026-12-10 result; the 2026-12-16 preflight re-ran
+the two named test files only (22 passed in the clean checkout and in the current working tree).
 
 **Held-out: not run.** The archive is sealed and no held-out test result exists.
 
 ## 9. Changed files and reproducibility commands
 
-Extension files (uncommitted working tree; see `git status --short`): configs
+Extension files committed across `3054570` (extension code/configs/tests), `74b02e9` (freeze block
+pre-review version, task handoffs, research logs, `STATUS.md`) and the modified-version commit on top
+of `74b02e9` (this revision, `scripts/report_gate_calls.py`, the preflight research log, `STATUS.md`
+update): configs
 (`configs/v3-orm-qwen3-0.6b.json`, `configs/v3-orm-qwen3-1.7b.json`,
 `configs/v4-prm-sharp-step.json` — updated to `primary: min`); scripts
 (`scripts/build_extension_pool.py`, `scripts/run_extension_generation.py`,
@@ -369,13 +469,18 @@ Extension files (uncommitted working tree; see `git status --short`): configs
 `scripts/phase3_gate_tau.py`, `scripts/phase3_gate_per_benchmark.py` — updated to read V4-min
 single-value exports and use candidate-level V1/V2, `scripts/phase3_gate_confidence.py`,
 `scripts/phase3_gate_confidence_per_benchmark.py`,
-`scripts/phase3_gate_tau_v1v2_candidate.py`, `scripts/v3_combos_symbolic.py`,
-`scripts/v4_combos.py`); source (`src/tts/v3_orm.py`, `src/tts/v4_prm.py` — default primary now
+`scripts/phase3_gate_tau_v1v2_candidate.py`, `scripts/report_gate_calls.py`,
+`scripts/v3_combos_symbolic.py`, `scripts/v4_combos.py`); source (`src/tts/v3_orm.py`, `src/tts/v4_prm.py` — default primary now
 `min`, `src/tts/extension_pool.py`, `src/tts/extension_scores.py`, `src/tts/extension_m2.py`);
 tests (`tests/test_extension_pool.py`, `tests/test_v4_prm.py` — updated for default `min`); docs
 (this file, task handoffs, research logs); `STATUS.md`; local artifacts under `artifacts/` (not
 committed). Old mean V4 exports, the old `gate-gonly-per-benchmark-b.json`/`.md`, and earlier logs
 were **not modified**.
+
+Working tree still has three modified files outside both commits: `.gitignore`, `AGENTS.md`,
+`scripts/make_packet.py`. They are not required by frozen execution (clean-checkout verification and
+the `make_packet.py` removal test in §2/§8); `.gitignore` and `AGENTS.md` are ignore/discipline rules
+only — **无影响** (no runtime impact).
 
 Key reproducibility commands (repository root):
 
@@ -403,16 +508,17 @@ E:\a6-gpu\Scripts\python.exe scripts\export_scores.py --packet artifacts\packets
 # checks
 .\.venv\Scripts\python.exe scripts\check_dev_scores.py
 .\.venv\Scripts\python.exe scripts\check_n10_determinism.py
-.\.venv\Scripts\python.exe -m pytest -p no:cacheprovider tests\test_v4_prm.py -q
+.\.venv\Scripts\python.exe scripts\report_gate_calls.py
+.\.venv\Scripts\python.exe -m pytest -p no:cacheprovider tests\test_v4_prm.py tests\test_extension_pool.py -q
 ```
 
 ### Hash table (computed on current working-tree bytes; command and verification)
 
-Exact hash command (Git Bash; two consecutive runs gave identical output for all 51 files):
+Exact hash command (Git Bash; two consecutive runs gave identical output for all 53 files):
 
 ```bash
 cd "D:/my_world/学习/NLP/a6"
-FILES="scripts/phase3_gate_per_benchmark.py scripts/phase3_gate_tau.py scripts/phase2_n10_b.py scripts/phase2_n10_extras.py scripts/phase2_buckets.py scripts/v3_combos_symbolic.py scripts/v4_combos.py scripts/phase3_gate_tau_v1v2_candidate.py scripts/phase3_gate_confidence.py scripts/phase3_gate_confidence_per_benchmark.py scripts/export_scores.py scripts/build_extension_packet.py scripts/build_extension_pool.py scripts/run_extension_generation.py scripts/run_extension_m2.py scripts/run_extension_scores.py scripts/derive_v4_min_exports.py src/tts/v3_orm.py src/tts/v4_prm.py src/tts/answer_evaluation.py src/tts/pilot_evaluation.py src/tts/extension_pool.py src/tts/extension_scores.py src/tts/extension_m2.py configs/v3-orm-qwen3-0.6b.json configs/v3-orm-qwen3-1.7b.json configs/v4-prm-sharp-step.json tests/test_v4_prm.py artifacts/extension-scores-n10-v4min/n10-aime-prm/scores.jsonl artifacts/extension-scores-n10-v4min/n10-aime-prm/manifest.json artifacts/extension-scores-n10-v4min/n10-olymmath-prm/scores.jsonl artifacts/extension-scores-n10-v4min/n10-olymmath-prm/manifest.json artifacts/extension-scores-n10/phase2-b/gate-gonly-per-benchmark-b-v4min-v1v2candidate.json artifacts/extension-scores-n10/logs/gate-gonly-per-benchmark-b-v4min-v1v2candidate.md artifacts/extension-scores-n10/logs/probe-v4-min-v1v2.json artifacts/extension-scores-n10/phase2-b/gate-gonly-per-benchmark-b.json artifacts/extension-scores-n10/phase2-b/phase2-n10-b.json artifacts/extension-scores-n10/phase2-b/gate-tau-b.json artifacts/extension-scores-n10/phase2-b/gate-tau-v1v2-candidate-b.json artifacts/extension-scores-n10/phase2-b/gate-confidence-b.json artifacts/extension-scores-n10/phase2-b/gate-confidence-per-benchmark-b.json artifacts/extension-scores-n10/n10-aime-prm/scores.jsonl artifacts/extension-scores-n10/n10-aime-prm/manifest.json artifacts/extension-scores-n10/n10-olymmath-prm/scores.jsonl artifacts/extension-scores-n10/n10-olymmath-prm/manifest.json docs/research-logs/2026-12-16-per-benchmark-gate-gonly.md docs/research-logs/2026-12-16-n10-strict-b-gate-tau.md docs/research-logs/2026-12-16-v1v2-gtau-candidate-recheck.md docs/research-logs/2026-12-16-v4-min-and-v1v2-candidate-wiring.md docs/research-logs/2026-12-16-confidence-gate-gonly.md docs/research-logs/2026-12-16-confidence-gate-per-benchmark.md"
+FILES="scripts/phase3_gate_per_benchmark.py scripts/phase3_gate_tau.py scripts/phase2_n10_b.py scripts/phase2_n10_extras.py scripts/phase2_buckets.py scripts/v3_combos_symbolic.py scripts/v4_combos.py scripts/phase3_gate_tau_v1v2_candidate.py scripts/phase3_gate_confidence.py scripts/phase3_gate_confidence_per_benchmark.py scripts/export_scores.py scripts/build_extension_packet.py scripts/build_extension_pool.py scripts/run_extension_generation.py scripts/run_extension_m2.py scripts/run_extension_scores.py scripts/derive_v4_min_exports.py scripts/report_gate_calls.py src/tts/v3_orm.py src/tts/v4_prm.py src/tts/answer_evaluation.py src/tts/pilot_evaluation.py src/tts/extension_pool.py src/tts/extension_scores.py src/tts/extension_m2.py configs/v3-orm-qwen3-0.6b.json configs/v3-orm-qwen3-1.7b.json configs/v4-prm-sharp-step.json tests/test_v4_prm.py artifacts/extension-scores-n10-v4min/n10-aime-prm/scores.jsonl artifacts/extension-scores-n10-v4min/n10-aime-prm/manifest.json artifacts/extension-scores-n10-v4min/n10-olymmath-prm/scores.jsonl artifacts/extension-scores-n10-v4min/n10-olymmath-prm/manifest.json artifacts/extension-scores-n10/phase2-b/gate-gonly-per-benchmark-b-v4min-v1v2candidate.json artifacts/extension-scores-n10/logs/gate-gonly-per-benchmark-b-v4min-v1v2candidate.md artifacts/extension-scores-n10/logs/probe-v4-min-v1v2.json artifacts/extension-scores-n10/phase2-b/gate-gonly-per-benchmark-b.json artifacts/extension-scores-n10/phase2-b/phase2-n10-b.json artifacts/extension-scores-n10/phase2-b/gate-tau-b.json artifacts/extension-scores-n10/phase2-b/gate-tau-v1v2-candidate-b.json artifacts/extension-scores-n10/phase2-b/gate-confidence-b.json artifacts/extension-scores-n10/phase2-b/gate-confidence-per-benchmark-b.json artifacts/extension-scores-n10/n10-aime-prm/scores.jsonl artifacts/extension-scores-n10/n10-aime-prm/manifest.json artifacts/extension-scores-n10/n10-olymmath-prm/scores.jsonl artifacts/extension-scores-n10/n10-olymmath-prm/manifest.json docs/research-logs/2026-12-16-per-benchmark-gate-gonly.md docs/research-logs/2026-12-16-n10-strict-b-gate-tau.md docs/research-logs/2026-12-16-v1v2-gtau-candidate-recheck.md docs/research-logs/2026-12-16-v4-min-and-v1v2-candidate-wiring.md docs/research-logs/2026-12-16-confidence-gate-gonly.md docs/research-logs/2026-12-16-confidence-gate-per-benchmark.md docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md"
 sha256sum $FILES
 stat -c "%s %n" $FILES
 ```
@@ -436,6 +542,7 @@ stat -c "%s %n" $FILES
 | `scripts/run_extension_m2.py` | 2840 | `2019b9e561391e526a930b41f2c126dc7b2b3d5a917561cfd4015a12a008fc04` |
 | `scripts/run_extension_scores.py` | 5898 | `418cdb3c282cd3d4063423476422e8abc40c813f2aefee4f1100c136ec3861a5` |
 | `scripts/derive_v4_min_exports.py` | 4629 | `82353735a03a58e66c068854bee6aa6ae57ec2a63cad5c68891012c509875284` |
+| `scripts/report_gate_calls.py` | 10013 | `bf5be9d4e7dd012e4fcf53a7cedc096cf46b695cbc4d5377d92aac87f675f9b0` |
 | `src/tts/v3_orm.py` | 7444 | `843d4671e1f4058c28f0a7072d4bf6ae99698ea78885605be8af6a4abb7e0210` |
 | `src/tts/v4_prm.py` | 10466 | `bce565dc4e65e778eccfee64c4a0155b7f8e9eb3f459613a4e6a8eb8cdfbf04b` |
 | `src/tts/answer_evaluation.py` | 17880 | `24665a30a7dd5ceed45db272058443cbfac3b4fae19c3aacca3aea26f96ff238` |
@@ -470,14 +577,18 @@ stat -c "%s %n" $FILES
 | `docs/research-logs/2026-12-16-v4-min-and-v1v2-candidate-wiring.md` | 10786 | `ad0b41e77bc6e9dd3a3f8b0bd07fe01ea3eaaea44fde7be05616a976a7ebdfba` |
 | `docs/research-logs/2026-12-16-confidence-gate-gonly.md` | 9252 | `f35cc0fc4da3fb5dc61033416b3393b3f61b2eecdde28ccc90f3fab4fcf1113c` |
 | `docs/research-logs/2026-12-16-confidence-gate-per-benchmark.md` | 10112 | `7654678c017a7bddd560b5bfaa6c0e8fd3da56239b56cddfd45681fc2a1fad9e` |
+| `docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md` | 7815 | `ac7339835765f24beb6dbfba2a09abee54fffefec398fc62e5853aa860e40a60` |
 
-All 51 hashes were computed on the current files and verified (`sha256sum` output matched
-the table twice). The old mean V4 exports (`artifacts/extension-scores-n10/n10-{aime,olymmath}-prm/`)
-are included above with their unchanged hashes; the new V4-min exports
-(`artifacts/extension-scores-n10-v4min/`), the new frozen table JSON/markdown, the probe JSON, the
-new correction log and the updated scripts/config/tests are included with their current hashes.
-Note: `configs/v3-orm-qwen3-1.7b.json`, `configs/v4-prm-sharp-step.json` and the extension scripts
-are untracked in the working tree; hashes are of current bytes.
+All 53 hashes were computed on the current files and verified (`sha256sum` output matched
+the table twice). The 51 pre-review rows are unchanged from `74b02e9`; two rows were added in the
+modified version (`scripts/report_gate_calls.py` and
+`docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md`). The old mean V4 exports
+(`artifacts/extension-scores-n10/n10-{aime,olymmath}-prm/`) are included above with their unchanged
+hashes; the new V4-min exports (`artifacts/extension-scores-n10-v4min/`), the new frozen table
+JSON/markdown, the probe JSON, the new correction log and the updated scripts/config/tests are
+included with their current hashes. Commit `74b02e9` is the pre-review version of this block; the
+child commit on `extension/local-verifiers` is the modified version. Hashes are of the committed
+bytes (the three excluded working-tree files are not in the table).
 
 ## 10. Frozen evaluation entrypoint/config and required input schema
 
@@ -521,24 +632,34 @@ are untracked in the working tree; hashes are of current bytes.
 - **Exclude**: references/reference answers, correctness labels, oracle outcomes, other method
   scores/results, answer-key metadata (`docs/TEAM_HANDOFF.md` §6; `docs/data-schema.md`; the
   `FORBIDDEN` field set in `scripts/export_scores.py`).
-- Expected held-out main size/split: **150 questions = 100 AIME + 50 OlymMATH-Hard**, per
-  `docs/data-schema.md` §"Core held-out runs" ("The main plan includes 100 AIME and 50
-  OlymMATH-Hard questions."). The actual frozen packet is the core owner's to freeze/provide.
-  Note: `docs/TEAM_HANDOFF.md` §6 still says the provisional test allocation was "150 fresh AIME +
-  50 OlymMATH, not yet finalized" — a disagreement with `docs/data-schema.md`; flagged in §11.
+- **Confirmed held-out protocol (core author, 2026-12-16):**
+  - **Main blind test: 100 AIME + 50 OlymMATH-Hard = 150 questions.**
+  - **Independent repeat: 25 AIME + 25 OlymMATH-Hard = 50 questions**, all drawn from the main cohort
+    (25 of the 100 AIME and 25 of the 50 OlymMATH-Hard main questions).
+  - `docs/TEAM_HANDOFF.md` §6's provisional 200-question wording (150 fresh AIME + 50 OlymMATH, not
+    yet finalized) is **voided** by core author confirmation.
+  - **Held-out `Q_b`:** AIME 100, OlymMATH-Hard 50 (separate from development `Q_b` 50 / 30). Held-out
+    cost caps `m_b = ceil(f * Q_b / 100)` at shared f = 5/10/30/50%: **AIME 5/10/30/50**;
+    **OlymMATH-Hard 3/5/15/25**. Development caps remain AIME 3/5/15/25, OlymMATH 2/3/9/15.
+  - The actual frozen packet is the core owner's to freeze/provide; the held-out package is sent only
+    after final freeze approval (§12).
 - Output interface: return per-question selected answer and whether the gate fired (per-question
   gate decisions carry no label information and are acceptable per `docs/extension-plan.md` §8);
   the core owner grades against references and returns aggregate accuracy, coverage and call count;
   no per-question correctness. Aggregate results only.
-- Division of labour: core owner supplies the sanitized packet and the V1/V2 per-candidate scores
-  (if the frozen rule consumes them); the extension computes local V3/V4 scores under the frozen
-  configs; the core owner grades.
+- **Blind-test division of labour — accepted (core author, 2026-12-16).** Core owner supplies the
+  sanitized packet and the V1/V2 per-candidate scores; the extension computes local V3/V4 scores under
+  the frozen configs; the core owner grades against references and returns aggregate accuracy,
+  coverage and call count (no per-question correctness). The held-out package is sent only after final
+  freeze approval; before that it is unsealed and unread (§12).
 
 ## 11. Known failures and pending decisions
 
-- **Sign-off authority/format — pending.** The owner (Kauchy) and core author have not settled who
-  signs this freeze block or in what format; this document is a DRAFT pending owner sign-off.
-- **Held-out unseal timing — pending.** No decision has been made; the archive stays sealed.
+- **Sign-off authority/format — pending owner sign-off.** The core author has provisionally accepted
+  the block (2026-12-16); the owner's final sign-off and its format are still pending, so this document
+  remains **DRAFT — pending owner sign-off**.
+- **Held-out package timing.** The held-out package is sent only after final freeze approval; before
+  that it is unsealed and unread, and no held-out access has occurred (§12).
 - **V1/V2 tie-break wiring — resolved in the development entrypoint.** Owner decision 2026-12-16:
   the per-benchmark G-only entrypoint uses the documented candidate-level rule for V1/V2.
   `scripts/phase3_gate_per_benchmark.py` now builds V1/V2 through
@@ -576,10 +697,21 @@ are untracked in the working tree; hashes are of current bytes.
   (`artifacts/teammate-dev/development/manifest.json`:
   `v2_exact_source_text_step_boundaries_recorded: false`; `artifacts/teammate-dev/development/README.md`),
   and V4 uses markdown/regex segmentation; this is a known confound (`docs/TEAM_HANDOFF.md` §2).
-- **Held-out split disagreement.** `docs/data-schema.md` §"Core held-out runs" states the main plan
-  includes 100 AIME + 50 OlymMATH-Hard; `docs/TEAM_HANDOFF.md` §6 says the provisional test
-  allocation was "150 fresh AIME + 50 OlymMATH, not yet finalized". The actual frozen packet is the
-  core owner's to provide; the disagreement is retained here rather than resolved by assumption.
+- **Held-out protocol — confirmed by core author (2026-12-16), supersedes the earlier wording
+  disagreement.** Main blind test 100 AIME + 50 OlymMATH-Hard = 150; independent repeat 25 AIME + 25
+  OlymMATH-Hard drawn from the main cohort; `docs/TEAM_HANDOFF.md` §6's provisional 200-question
+  wording is voided. Held-out `Q_b` 100 / 50 and caps AIME 5/10/30/50, OlymMATH 3/5/15/25 are separate
+  from development `Q_b` 50 / 30 and caps AIME 3/5/15/25, OlymMATH 2/3/9/15.
+- **Freeze execution independence — verified (2026-12-16).** Clean `git worktree` of `74b02e9`
+  reproduces all §9 offline entrypoints byte-identically; `scripts/make_packet.py` is not a runtime
+  dependency (docstring mention only; removal test passed); `.gitignore` and `AGENTS.md` are
+  ignore/discipline rules with no runtime impact (**无影响**). The three excluded working-tree files
+  stay uncommitted.
+- **Verification rate vs call counts — clarified (2026-12-16).** §5/§6 report per-benchmark/fraction
+  `Q_b`, eligible, `m_b`, verified, verification rate and per-verifier call counts from the frozen gate
+  JSON/records (`scripts/report_gate_calls.py`); fallback verified questions are 0 everywhere; the
+  development table is a saved-score replay (simulated gated inference consumption, not new API spend,
+  new verifier calls this round = 0).
 - **Exploratory results not frozen.** The low-confidence gate experiments (global and
   per-benchmark) are exploratory and not part of the frozen rule; `G+τ` is secondary. Neither is
   promoted.
@@ -595,7 +727,8 @@ are untracked in the working tree; hashes are of current bytes.
 
 **None.** `artifacts/teammate-dev/a6-adaptive-verification-held-out.zip` was never opened or
 extracted; `artifacts/held-out/` does not exist; no held-out candidate, score, label or result was
-inspected. Held-out test results: none.
+inspected. The held-out package is sent only after final freeze approval; it has not been sent yet,
+and until then it stays unsealed and unread. Held-out test results: none.
 
 ## 13. Copy-ready handback message to the core author
 
@@ -607,8 +740,13 @@ consult a verifier. Development-only; held-out sealed. Freeze block draft pendin
 docs/extension-freeze.md.
 
 Code branch and exact commit (if committed):
-Branch extension/local-verifiers, HEAD f8673f736afd8405123bc5206607c43fdedadfae (2026-12-08).
-Working tree has uncommitted changes; frozen file SHA-256 hashes are in docs/extension-freeze.md §9.
+Branch extension/local-verifiers; pre-review commit 74b02e9 (2026-12-16) is the version reviewed and
+provisionally accepted by the core author; the modified version is the child commit of 74b02e9 on the
+branch (this revised block, call-count report script, preflight log, STATUS update). Working tree has
+only three excluded files modified (.gitignore, AGENTS.md, scripts/make_packet.py); frozen execution
+was verified from a clean checkout of 74b02e9 and does not depend on them (make_packet.py is a
+docstring mention only; .gitignore/AGENTS.md have no runtime impact). Frozen file SHA-256 hashes are
+in docs/extension-freeze.md §9 (53 rows).
 
 Model checkpoint, revision, license and scoring semantics:
 - ORM 0.6B: Skywork/Skywork-Reward-V2-Qwen3-0.6B, revision 8c14a4e9e6321deaf572544339b16b8d6bbe8886;
@@ -660,6 +798,13 @@ Per-benchmark G-only table (correct/Q; full cells in docs/extension-freeze.md §
 AIME 30%/50%: ORM 0.6B 44/50, ORM 1.7B 46/50, PRM min 43/50, V1 46/50, V2 46/50; OlymMATH 30%/50%:
 ORM 0.6B 7/30, ORM 1.7B 7/30, PRM min 5/30, V1 10/30, V2 10/30; combined 51/53/48/56/56. 5%/10%
 cells and baselines (vote AIME 45/50, OlymMATH 8/30, pooled 53/80; all-gate and coverage) are in §6.
+Verification rate vs call counts (saved-score replay; §5/§6): AIME Q_b=50 eligible=8, verified
+3/5/8/8 at 5/10/30/50% (rates 6.0/10.0/16.0/16.0%), simulated calls ORM/PRM 30/50/80/80, V1/V2
+26/46/75/75; OlymMATH Q_b=30 eligible=9, verified 2/3/9/9 (6.7/10.0/30.0/30.0%), calls ORM/PRM
+20/30/90/90, V1/V2 18/27/87/87; pooled verified 5/8/17/17. Fallback verified questions = 0 everywhere;
+calls differ from verified-question counts because of multiple candidate slots, not fallback. Dev table
+is a saved-score replay (simulated gated inference consumption, not actual new API spend; new verifier
+calls this round = 0).
 Limitations: development-only, in-sample, small n, 220 new labels await your re-grade, V2/V4
 step-boundary confound, no significance claim beyond pre-declared procedure, V4 frozen to min with
 the pilot min-artefact limitation retained; V1/V2 best table unchanged 24/24 cells, secondary sum
@@ -672,28 +817,35 @@ exports 0.352-0.938 s/cand, sum load+score 1,391.1 s (~23.2 min), zero API cost;
 nightly 2,640 calls score-equality 6/6 PASS. API (2026-12-10 expansion): 1,630 logical calls,
 0 failures, 0 retries; 156,928 / 4,729,186 / 2,676,595 cached/uncached/output tokens;
 tariff-implied estimate USD 2.2978 / CNY 16.32 at reference-off-peak-v1 tariff and assumed 7.1
-CNY/USD (estimate, not a bill); all analysis offline zero API cost.
+CNY/USD (estimate, not a bill); all analysis offline zero API cost. This revision's saved-score replay
+makes 0 new verifier/API calls and incurs 0 new spend; the §5/§6 call counts are simulated gated
+inference consumption.
 
 Test commands and actual test results:
 check_dev_scores.py -> RESULT: PASS; check_n10_determinism.py -> RESULT: PASS (6/6, 0 mismatches,
-max|d| 0.000000); pytest -p no:cacheprovider (recorded 2026-12-10) 375 passed;
-phase3_gate_per_benchmark.py (updated) acceptance 54/54 PASS, two runs byte-identical; V4 best
-12/12 cells and V1/V2 best 24/24 cells identical to old table; derive_v4_min_exports.py 800/800
-rows score == min, two runs byte-identical; pytest tests/test_v4_prm.py 19 passed;
+max|d| 0.000000); pytest -p no:cacheprovider (recorded 2026-12-10) 375 passed; pytest
+tests/test_extension_pool.py tests/test_v4_prm.py 22 passed (2026-12-16, current and clean 74b02e9
+checkout); phase3_gate_per_benchmark.py (updated) acceptance 54/54 PASS, two runs byte-identical;
+V4 best 12/12 cells and V1/V2 best 24/24 cells identical to old table; derive_v4_min_exports.py
+800/800 rows score == min, two runs byte-identical; pytest tests/test_v4_prm.py 19 passed;
 phase3_gate_tau_v1v2_candidate.py acceptance 58/59 PASS, 1 FAIL on handoff's 8 V1 count (actual 1
-V1/1 V2 under best; 8 only under secondary sum), diagnosed and reported.
+V1/1 V2 under best; 8 only under secondary sum), diagnosed and reported; clean 74b02e9 worktree
+reproduced every §9 entrypoint byte-identically (gate 04bf4dea…, md 57328bd8…, gate-tau 80cfdf9c…,
+v1v2 32b7a32c…/md 90cb6c69…) and removing make_packet.py did not change the gate run.
 Held-out: not run (sealed; no results).
 
 Changed files and reproducibility commands:
 Extension configs/scripts/src/tests/docs listed in docs/extension-freeze.md §9 with the exact
-sha256sum/stat command and 51-row hash table (updated scripts/phase3_gate_per_benchmark.py,
-scripts/derive_v4_min_exports.py, configs/v4-prm-sharp-step.json primary=min, src/tts/v4_prm.py
-default min, tests/test_v4_prm.py, new V4-min exports, new frozen table JSON/markdown, probe JSON,
-correction log; old mean exports and old table included unchanged). Key commands:
-PYTHONPATH=src, .\.venv\Scripts\python.exe scripts\derive_v4_min_exports.py (offline V4-min);
+sha256sum/stat command and 53-row hash table (51 pre-review rows unchanged + scripts/report_gate_calls.py
++ docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md; updated
+scripts/phase3_gate_per_benchmark.py, scripts/derive_v4_min_exports.py, configs/v4-prm-sharp-step.json
+primary=min, src/tts/v4_prm.py default min, tests/test_v4_prm.py, new V4-min exports, new frozen table
+JSON/markdown, probe JSON, correction log; old mean exports and old table included unchanged). Key
+commands: PYTHONPATH=src, .\.venv\Scripts\python.exe scripts\derive_v4_min_exports.py (offline V4-min);
 scripts/phase3_gate_per_benchmark.py (new primary table); scripts/export_scores.py --verifier
 orm|prm --config configs/... for local V3/V4 scoring; scripts/phase2_n10_b.py for convention-B
-coverage; scripts/phase3_gate_tau_v1v2_candidate.py for the V1/V2 recheck.
+coverage; scripts/phase3_gate_tau_v1v2_candidate.py for the V1/V2 recheck;
+scripts/report_gate_calls.py for the verification-rate/call table.
 
 Frozen evaluation entrypoint/config and required input schema:
 Development reproduction: scripts/phase3_gate_per_benchmark.py (dev-table script, not a sanitized
@@ -706,25 +858,34 @@ write per-question selected answer + gate-fired flag). Required sanitized input:
 candidate_index, benchmark, score_status, score_available, raw_score; V1 0-100 outcome rating, V2
 minimum step rating; no steps needed for selection); reference-free eligibility/parse status if
 supplied. Exclude references, correctness, oracle, other method scores/results, answer-key
-metadata. Expected main size/split: 150 = 100 AIME + 50 OlymMATH-Hard per docs/data-schema.md
-"Core held-out runs" (TEAM_HANDOFF §6 has a different provisional wording; packet is the core
-owner's to freeze/provide). Output: per-question selected answer + whether gate fired; core owner
-grades and returns aggregate accuracy, coverage, call count; no per-question correctness. Core
-owner supplies sanitized packet and V1/V2 scores; extension computes local V3/V4 scores.
+metadata. Confirmed held-out protocol (core author 2026-12-16): main blind test 150 = 100 AIME + 50
+OlymMATH-Hard; independent repeat 25 AIME + 25 OlymMATH-Hard drawn from the main cohort;
+TEAM_HANDOFF §6 200-question provisional wording voided; held-out Q_b 100/50 with caps AIME
+5/10/30/50 and OlymMATH 3/5/15/25 (separate from dev Q_b 50/30 and caps 3/5/15/25, 2/3/9/15); packet
+is the core owner's to freeze/provide and is sent only after final freeze approval. Output:
+per-question selected answer + whether gate fired; core owner grades and returns aggregate accuracy,
+coverage, call count; no per-question correctness. Core owner supplies sanitized packet and V1/V2
+scores; extension computes local V3/V4 scores.
 
 Known failures and pending decisions:
-DRAFT pending owner sign-off; sign-off authority/format undecided (Kauchy + core author); held-out
-unseal timing undecided. V4 frozen to min: config primary=min, v4_prm default min, new offline-
-derived V4-min exports score==min, frozen table V4 cells unchanged 12/12; pilot finding that min
-is an artefact of long solutions retained as known limitation; old mean exports retained unchanged.
-V1/V2 candidate-level rule wired into per-benchmark G-only entrypoint: best 24/24 cells identical,
-pick differences best 1 V1 + 1 V2, sum 8 V1 + 4 V2; secondary sum V1/V2 cells changed (not
-promoted); sanitized held-out runner still pending. 220 new candidate labels await core owner
-re-grade. V2/V4 step-boundary confound. Held-out split wording disagreement (data-schema 100 AIME
-+ 50 OlymMATH-Hard vs TEAM_HANDOFF provisional 150 AIME + 50 OlymMATH). Exploratory low-confidence
-gates and G+tau are not frozen.
+DRAFT pending owner sign-off; core author provisionally accepted (2026-12-16); owner final
+sign-off/format still pending. Held-out package is sent only after final freeze approval; unsealed and
+unread before that. V4 frozen to min: config primary=min, v4_prm default min, new offline-derived
+V4-min exports score==min, frozen table V4 cells unchanged 12/12; pilot finding that min is an
+artefact of long solutions retained as known limitation; old mean exports retained unchanged. V1/V2
+candidate-level rule wired into per-benchmark G-only entrypoint: best 24/24 cells identical, pick
+differences best 1 V1 + 1 V2, sum 8 V1 + 4 V2; secondary sum V1/V2 cells changed (not promoted);
+sanitized held-out runner still pending. 220 new candidate labels await core owner re-grade. V2/V4
+step-boundary confound. Held-out protocol confirmed: main 100 AIME + 50 OlymMATH-Hard = 150;
+independent repeat 25 + 25 from main cohort; TEAM_HANDOFF §6 200-question wording voided; held-out
+Q_b 100/50 and caps AIME 5/10/30/50, OlymMATH 3/5/15/25 separate from dev 50/30. Freeze execution
+verified from clean 74b02e9 checkout; make_packet.py not a runtime dependency; .gitignore/AGENTS.md
+no runtime impact. Dev table is a saved-score replay; new verifier calls this round = 0. Exploratory
+low-confidence gates and G+tau are not frozen.
 
 Held-out access status (none / sanitized after freeze / exposed; explain):
 None. The held-out archive artifacts/teammate-dev/a6-adaptive-verification-held-out.zip is unopened;
-artifacts/held-out/ does not exist; no held-out candidate, score, label or result was inspected.
+artifacts/held-out/ does not exist; no held-out candidate, score, label or result was inspected. The
+held-out package is sent only after final freeze approval; it has not been sent yet and stays
+unsealed/unread until then.
 ```

@@ -507,3 +507,43 @@ Changes:
   held-out unseal timing remain pending; held-out status none.
 
 NEXT: send updated freeze block to the core author
+
+## 2026-12-16 — Freeze preflight: clean checkout, verification rate vs call counts, held-out protocol (offline)
+
+Post-provisional-accept revision; `docs/extension-freeze.md` remains DRAFT — pending owner sign-off
+and the main method is unchanged. Offline, zero API/GPU spend, no generation/re-scoring; held-out
+archive unopened and `artifacts/held-out/` does not exist. Core author provisionally accepted the
+block (2026-12-16).
+
+Clean-checkout verification (`git worktree add --detach D:/tmp/a6_clean_74b02e9 74b02e9`; only
+committed files plus a junction to the gitignored `artifacts/` data; `PYTHONPATH=src`, repo `.venv`):
+- `phase3_gate_per_benchmark.py` acceptance 54/54 PASS, JSON `04bf4dea…` and md `57328bd8…`
+  byte-identical to current; `phase3_gate_tau.py` `gate-tau-b.json` `80cfdf9c…` identical;
+  `phase3_gate_tau_v1v2_candidate.py` 58/59 PASS (1 known FAIL), JSON `32b7a32c…` / md `90cb6c69…`
+  identical; `check_dev_scores.py` PASS; `check_n10_determinism.py` PASS; two pytest files 22 passed
+  (142.61 s).
+- `scripts/make_packet.py` is **not** a runtime dependency: referenced only in
+  `build_extension_packet.py` docstring; removing it from the clean checkout still gave gate 54/54
+  PASS and identical hashes. `.gitignore` / `AGENTS.md` are ignore/discipline rules: 无影响 (no
+  runtime impact). The three excluded working-tree files remain uncommitted.
+
+Verification rate vs calls (`scripts/report_gate_calls.py`, from frozen gate JSON + saved records):
+AIME Q_b=50 eligible=8 verified 3/5/8/8 (rate 6.0/10.0/16.0/16.0%), calls ORM/PRM 30/50/80/80,
+V1/V2 26/46/75/75; OlymMATH Q_b=30 eligible=9 verified 2/3/9/9 (6.7/10.0/30.0/30.0%), calls
+ORM/PRM 20/30/90/90, V1/V2 18/27/87/87; pooled verified 5/8/17/17. Fallback verified questions 0
+everywhere; calls differ from verified-question counts by candidate slots, not fallback. Dev table
+is a saved-score replay (simulated gated inference consumption, not new API spend); new verifier
+calls this round = 0.
+
+Held-out protocol confirmed (core author): main blind test 100 AIME + 50 OlymMATH-Hard = 150;
+independent repeat 25 AIME + 25 OlymMATH-Hard drawn from main cohort; TEAM_HANDOFF §6 200-question
+provisional wording voided. Held-out Q_b 100/50, caps AIME 5/10/30/50 and OlymMATH 3/5/15/25
+(separate from dev 50/30 and caps 3/5/15/25, 2/3/9/15). Blind-test division accepted; held-out
+package sent only after final freeze approval, unsealed/unread before that.
+
+Docs: `docs/extension-freeze.md` revised (53-row hash table: 51 pre-review rows + new
+`scripts/report_gate_calls.py` + new preflight log
+`docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md`); `74b02e9` is the
+pre-review version, the new commit on top is the modified version.
+
+NEXT: send revised freeze block to the core author / owner sign-off
