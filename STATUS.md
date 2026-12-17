@@ -547,3 +547,37 @@ Docs: `docs/extension-freeze.md` revised (53-row hash table: 51 pre-review rows 
 pre-review version, the new commit on top is the modified version.
 
 NEXT: send revised freeze block to the core author / owner sign-off
+
+## 2026-12-17 — Integrity check: CRLF/mixed line endings vs hash convention (offline)
+
+Read-only probe first (`artifacts/integrity-probe-2026-12-17/{probe,probe_7_files,probe_table_consistency,summary}.json`
+and `runs/` logs; gitignored). Offline, no API/GPU, held-out untouched; `.gitignore`, `AGENTS.md`,
+`scripts/make_packet.py` untouched.
+
+Findings:
+- `scripts/v3_combos_symbolic.py`: working tree 6409 B / `f4332b9a…` (3 CRLF lines, 175-177);
+  `git cat-file blob` at 4da6f05 / 74b02e9 / f8673f7 all 6406 B / `42541813…`; old table matched
+  disk bytes. `src/tts/v3_orm.py`: working tree 7444 B / `843d4671…` (2 CRLF lines, 191-192); blob
+  all three commits 7442 B / `53b779a6…`; old table matched disk bytes.
+- Both git status/diff clean; `core.autocrlf=true`; `git ls-files --eol` = `i/lf w/mixed`;
+  no attributes; UTF-8, no BOM, final newline; every working-tree line == blob line or blob line+CR;
+  LF-normalized bytes == commit blobs. All 7 table mismatches vs HEAD blobs: these 2 mixed-CRLF +
+  5 pure-CRLF (`scripts/v4_combos.py`, `scripts/export_scores.py`, `src/tts/answer_evaluation.py`,
+  `src/tts/pilot_evaluation.py`, `src/tts/extension_pool.py`); other 29 tracked rows match both; all
+  17 local-only artifact rows match disk.
+- Classification: line-ending/format difference (not implementation difference; not stale content).
+- Clean `git worktree` at 4da6f05 (LF blobs) vs current working tree (mixed CRLF), each run twice:
+  gate 54/54 PASS, v1v2 58/59 PASS (1 known FAIL), check_dev_scores PASS, check_n10_determinism
+  PASS, two pytest files 22 passed (clean 151.37 s / current 159.81 s); all outputs byte-identical
+  across clean/current and both runs and equal existing artifacts (`04bf4dea…`/`57328bd8…`,
+  `80cfdf9c…`, `32b7a32c…`/`90cb6c69…`).
+
+Resolution (new commit child of 4da6f05, not amend, no push):
+- `docs/extension-freeze.md` §9 states the hash convention: Git-tracked files use raw bytes of
+  `git cat-file blob <commit>:<path>`; local-only artifacts use disk bytes; no CRLF/LF normalization.
+  54-row table recomputed: 36 tracked rows blob bytes (7 changed from disk hashes), 18 local-only
+  rows disk bytes, new recheck log row added; §8/§11/§13 and history updated; DRAFT unchanged.
+- New log `docs/research-logs/2026-12-17-hash-convention-eol-recheck.md`; README index updated.
+- No source/config/test/artifact content changed; frozen method and results unchanged.
+
+NEXT: send hash-convention update to the core author

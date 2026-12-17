@@ -5,11 +5,14 @@ provisionally accepted the block (2026-12-16), but the owner's final sign-off an
 pending. Nothing here claims the owner signed off or that the held-out archive was unsealed. The
 held-out archive is unopened and no held-out result exists.
 
-Revision note: commit `74b02e9` is the **pre-review version** of this block; the commit on top of
-`74b02e9` on `extension/local-verifiers` is the **modified version** (this revision adds verification
-rate vs verifier call accounting, the confirmed held-out protocol, the clean-checkout preflight and
-the recomputed 53-row hash table). The main method is unchanged. Preflight log:
-`docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md`.
+Revision note: commit `74b02e9` is the **pre-review version** of this block; commit `4da6f05` is the
+first **modified version** (verification rate vs verifier call accounting, confirmed held-out
+protocol, clean-checkout preflight, 53-row table); the commit on top of `4da6f05` on
+`extension/local-verifiers` is the **second modified version** (hash-convention clarification and
+recomputed 54-row table; line-ending/format only, no implementation change). The main method is
+unchanged. Preflight log:
+`docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md`; integrity/EOL recheck log:
+`docs/research-logs/2026-12-17-hash-convention-eol-recheck.md`.
 
 Task handoff: `docs/extension-freeze-task.md`. Workflow template: `docs/EXTENSION_WORKFLOW.md` §7.
 Plan: `docs/extension-plan.md` §4, §7, §8. Core handoff: `docs/TEAM_HANDOFF.md`. Schema:
@@ -44,19 +47,26 @@ not inspected (§12).
   research logs, and status handoff", 2026-12-16), containing the extension code/configs/tests
   (`3054570`) and the freeze block draft reviewed by the core author (provisional accept). The base
   before the extension work is `f8673f7` ("Add reference-free V3 scoring interface and packet builder").
-- **Modified version:** the commit immediately following `74b02e9` on `extension/local-verifiers`
-  contains this revised freeze block, `scripts/report_gate_calls.py`, the preflight research log and
-  the `STATUS.md` update. `74b02e9` is the pre-review version; the new commit is the modified version.
-  No commit or push was made by the pre-review workstream.
+- **Modified versions:** commit `4da6f05` (child of `74b02e9`) added `scripts/report_gate_calls.py`,
+  the preflight research log, the `STATUS.md` update and the verification-rate/held-out protocol
+  revision. The commit immediately following `4da6f05` on `extension/local-verifiers` is this second
+  modified version: it states the hash convention (Git-tracked files hashed on
+  `git cat-file blob <commit>:<path>` raw bytes; local-only artifacts hashed on disk bytes; no CRLF
+  conversion or LF normalization) and recomputes the 54-row hash table; it changes no implementation
+  or result. `74b02e9` is the pre-review version; `4da6f05` and the new commit are the modified
+  versions. No commit or push was made by the pre-review workstream.
 - **Working tree:** `git status --short` shows only three modified files deliberately excluded from
   the commits: `.gitignore`, `AGENTS.md`, `scripts/make_packet.py`. Frozen execution does **not**
-  depend on them: a clean `git worktree` checkout of `74b02e9` (only committed files, plus the
-  gitignored `artifacts/` data inputs) reproduces every §9 offline entrypoint byte-identically to the
-  current working tree, and removing `scripts/make_packet.py` from that clean checkout does not change
-  the frozen gate run. `make_packet.py` is mentioned only in `scripts/build_extension_packet.py`'s
-  docstring (manual packet preparation), never imported or invoked by a frozen entrypoint. `.gitignore`
-  and `AGENTS.md` are ignore/discipline rules only: **无影响** (no runtime impact). All hashes below are
-  of the current file bytes (which match the committed bytes after the modified-version commit).
+  depend on them: a clean `git worktree` checkout of `74b02e9`/`4da6f05` (only committed files, plus
+  the gitignored `artifacts/` data inputs) reproduces every §9 offline entrypoint byte-identically to
+  the current working tree, and removing `scripts/make_packet.py` from that clean checkout does not
+  change the frozen gate run. `make_packet.py` is mentioned only in
+  `scripts/build_extension_packet.py`'s docstring (manual packet preparation), never imported or
+  invoked by a frozen entrypoint. `.gitignore` and `AGENTS.md` are ignore/discipline rules only:
+  **无影响** (no runtime impact). Seven Git-tracked table files show CRLF/mixed working-tree bytes
+  under `core.autocrlf=true` while their commit blobs are LF; LF-normalized bytes are identical and
+  all offline results are byte-identical (integrity recheck log). Hashes below follow the §9
+  convention (tracked = blob bytes; local-only artifacts = disk bytes).
 
 ## 3. Model checkpoints, revisions, licenses, scoring semantics
 
@@ -444,19 +454,21 @@ Development reproduction / checks (all offline; commands from the repository roo
 | `scripts/phase3_gate_tau_v1v2_candidate.py` | acceptance 58/59 PASS, 1 FAIL (handoff's "8 V1" pick-difference count vs actual 1 under `best`; diagnosed to secondary `sum`), two runs byte-identical | `docs/research-logs/2026-12-16-v1v2-gtau-candidate-recheck.md` |
 | `scripts/phase3_gate_confidence.py`, `scripts/phase3_gate_confidence_per_benchmark.py` | acceptance 52/52 PASS, 170/170 PASS; deterministic | their research logs (`2026-12-16-confidence-gate-gonly.md`, `2026-12-16-confidence-gate-per-benchmark.md`) |
 | Clean `git worktree` checkout of `74b02e9` + gitignored `artifacts/` (no working-tree edits), all §9 offline entrypoints | gate 54/54 PASS; `gate-tau-v1v2` 58/59 PASS (1 known FAIL); `check_dev_scores` PASS; `check_n10_determinism` PASS; two pytest files **22 passed**; all outputs byte-identical to current (`04bf4dea…`/`57328bd8…`, `80cfdf9c…`, `32b7a32c…`/`90cb6c69…`); removing `make_packet.py` from the clean checkout left the gate run unchanged | `docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md` |
+| Integrity/EOL recheck: clean `git worktree` of `4da6f05` (LF blobs) vs current working tree (7 tracked files with CRLF/mixed bytes), each run twice | gate 54/54 PASS; `gate-tau-v1v2` 58/59 PASS (1 known FAIL); `check_dev_scores` PASS; `check_n10_determinism` PASS; two pytest files **22 passed** (clean 151.37 s / current 159.81 s); all outputs byte-identical across clean/current and both runs and match existing artifacts (`04bf4dea…`/`57328bd8…`, `80cfdf9c…`, `32b7a32c…`/`90cb6c69…`) | `docs/research-logs/2026-12-17-hash-convention-eol-recheck.md` |
 | `scripts/report_gate_calls.py` | offline verification-rate/call/fallback report from frozen gate JSON + saved records; zero new verifier calls | `docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md`; §5/§6 tables |
 
-The full-suite pytest count (375) is the recorded 2026-12-10 result; the 2026-12-16 preflight re-ran
-the two named test files only (22 passed in the clean checkout and in the current working tree).
+The full-suite pytest count (375) is the recorded 2026-12-10 result; the 2026-12-16 preflight and the
+2026-12-17 integrity recheck re-ran the two named test files only (22 passed in clean and current).
 
 **Held-out: not run.** The archive is sealed and no held-out test result exists.
 
 ## 9. Changed files and reproducibility commands
 
 Extension files committed across `3054570` (extension code/configs/tests), `74b02e9` (freeze block
-pre-review version, task handoffs, research logs, `STATUS.md`) and the modified-version commit on top
-of `74b02e9` (this revision, `scripts/report_gate_calls.py`, the preflight research log, `STATUS.md`
-update): configs
+pre-review version, task handoffs, research logs, `STATUS.md`), `4da6f05` (first modified version:
+`scripts/report_gate_calls.py`, preflight research log, verification accounting/held-out protocol,
+`STATUS.md` update) and the second modified-version commit on top of `4da6f05` (hash convention +
+integrity recheck log + `STATUS.md` update): configs
 (`configs/v3-orm-qwen3-0.6b.json`, `configs/v3-orm-qwen3-1.7b.json`,
 `configs/v4-prm-sharp-step.json` — updated to `primary: min`); scripts
 (`scripts/build_extension_pool.py`, `scripts/run_extension_generation.py`,
@@ -512,15 +524,39 @@ E:\a6-gpu\Scripts\python.exe scripts\export_scores.py --packet artifacts\packets
 .\.venv\Scripts\python.exe -m pytest -p no:cacheprovider tests\test_v4_prm.py tests\test_extension_pool.py -q
 ```
 
-### Hash table (computed on current working-tree bytes; command and verification)
+### Hash table (new convention 2026-12-17: Git blob bytes for tracked files, disk bytes for local-only artifacts)
 
-Exact hash command (Git Bash; two consecutive runs gave identical output for all 53 files):
+**Hash convention (2026-12-17).** Git-tracked files are hashed on the raw bytes of
+`git cat-file blob <commit>:<path>` for the commit containing this revision (the 36 tracked rows are
+unchanged between `4da6f05` and this commit, so `HEAD` after committing gives the same blobs).
+Local-only `artifacts/` files (gitignored, not in Git) are hashed on disk bytes. **No CRLF
+conversion and no LF normalization.** `core.autocrlf=true` makes some tracked working-tree files
+show CRLF/mixed line endings while the commit blob is LF: 7 tracked rows were affected (5 pure CRLF:
+`scripts/v4_combos.py`, `scripts/export_scores.py`, `src/tts/answer_evaluation.py`,
+`src/tts/pilot_evaluation.py`, `src/tts/extension_pool.py`; 2 mixed CRLF:
+`scripts/v3_combos_symbolic.py` lines 175-177, `src/tts/v3_orm.py` lines 191-192). LF-normalized
+working-tree bytes equal the blobs and all offline outputs/tests are identical (integrity log
+`docs/research-logs/2026-12-17-hash-convention-eol-recheck.md`). The table has 54 rows: 51 pre-review
+rows from `74b02e9`, 2 rows added in `4da6f05`, and this recheck log; 36 tracked rows use blob bytes
+(7 recomputed from the old disk hashes) and 18 local-only rows use disk bytes.
+
+Exact hash command (Git Bash; two consecutive runs gave identical output for all 54 files):
 
 ```bash
 cd "D:/my_world/学习/NLP/a6"
-FILES="scripts/phase3_gate_per_benchmark.py scripts/phase3_gate_tau.py scripts/phase2_n10_b.py scripts/phase2_n10_extras.py scripts/phase2_buckets.py scripts/v3_combos_symbolic.py scripts/v4_combos.py scripts/phase3_gate_tau_v1v2_candidate.py scripts/phase3_gate_confidence.py scripts/phase3_gate_confidence_per_benchmark.py scripts/export_scores.py scripts/build_extension_packet.py scripts/build_extension_pool.py scripts/run_extension_generation.py scripts/run_extension_m2.py scripts/run_extension_scores.py scripts/derive_v4_min_exports.py scripts/report_gate_calls.py src/tts/v3_orm.py src/tts/v4_prm.py src/tts/answer_evaluation.py src/tts/pilot_evaluation.py src/tts/extension_pool.py src/tts/extension_scores.py src/tts/extension_m2.py configs/v3-orm-qwen3-0.6b.json configs/v3-orm-qwen3-1.7b.json configs/v4-prm-sharp-step.json tests/test_v4_prm.py artifacts/extension-scores-n10-v4min/n10-aime-prm/scores.jsonl artifacts/extension-scores-n10-v4min/n10-aime-prm/manifest.json artifacts/extension-scores-n10-v4min/n10-olymmath-prm/scores.jsonl artifacts/extension-scores-n10-v4min/n10-olymmath-prm/manifest.json artifacts/extension-scores-n10/phase2-b/gate-gonly-per-benchmark-b-v4min-v1v2candidate.json artifacts/extension-scores-n10/logs/gate-gonly-per-benchmark-b-v4min-v1v2candidate.md artifacts/extension-scores-n10/logs/probe-v4-min-v1v2.json artifacts/extension-scores-n10/phase2-b/gate-gonly-per-benchmark-b.json artifacts/extension-scores-n10/phase2-b/phase2-n10-b.json artifacts/extension-scores-n10/phase2-b/gate-tau-b.json artifacts/extension-scores-n10/phase2-b/gate-tau-v1v2-candidate-b.json artifacts/extension-scores-n10/phase2-b/gate-confidence-b.json artifacts/extension-scores-n10/phase2-b/gate-confidence-per-benchmark-b.json artifacts/extension-scores-n10/n10-aime-prm/scores.jsonl artifacts/extension-scores-n10/n10-aime-prm/manifest.json artifacts/extension-scores-n10/n10-olymmath-prm/scores.jsonl artifacts/extension-scores-n10/n10-olymmath-prm/manifest.json docs/research-logs/2026-12-16-per-benchmark-gate-gonly.md docs/research-logs/2026-12-16-n10-strict-b-gate-tau.md docs/research-logs/2026-12-16-v1v2-gtau-candidate-recheck.md docs/research-logs/2026-12-16-v4-min-and-v1v2-candidate-wiring.md docs/research-logs/2026-12-16-confidence-gate-gonly.md docs/research-logs/2026-12-16-confidence-gate-per-benchmark.md docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md"
-sha256sum $FILES
-stat -c "%s %n" $FILES
+COMMIT=HEAD   # the commit containing this revision (child of 4da6f05)
+FILES="scripts/phase3_gate_per_benchmark.py scripts/phase3_gate_tau.py scripts/phase2_n10_b.py scripts/phase2_n10_extras.py scripts/phase2_buckets.py scripts/v3_combos_symbolic.py scripts/v4_combos.py scripts/phase3_gate_tau_v1v2_candidate.py scripts/phase3_gate_confidence.py scripts/phase3_gate_confidence_per_benchmark.py scripts/export_scores.py scripts/build_extension_packet.py scripts/build_extension_pool.py scripts/run_extension_generation.py scripts/run_extension_m2.py scripts/run_extension_scores.py scripts/derive_v4_min_exports.py scripts/report_gate_calls.py src/tts/v3_orm.py src/tts/v4_prm.py src/tts/answer_evaluation.py src/tts/pilot_evaluation.py src/tts/extension_pool.py src/tts/extension_scores.py src/tts/extension_m2.py configs/v3-orm-qwen3-0.6b.json configs/v3-orm-qwen3-1.7b.json configs/v4-prm-sharp-step.json tests/test_v4_prm.py artifacts/extension-scores-n10-v4min/n10-aime-prm/scores.jsonl artifacts/extension-scores-n10-v4min/n10-aime-prm/manifest.json artifacts/extension-scores-n10-v4min/n10-olymmath-prm/scores.jsonl artifacts/extension-scores-n10-v4min/n10-olymmath-prm/manifest.json artifacts/extension-scores-n10/phase2-b/gate-gonly-per-benchmark-b-v4min-v1v2candidate.json artifacts/extension-scores-n10/logs/gate-gonly-per-benchmark-b-v4min-v1v2candidate.md artifacts/extension-scores-n10/logs/probe-v4-min-v1v2.json artifacts/extension-scores-n10/phase2-b/gate-gonly-per-benchmark-b.json artifacts/extension-scores-n10/phase2-b/phase2-n10-b.json artifacts/extension-scores-n10/phase2-b/gate-tau-b.json artifacts/extension-scores-n10/phase2-b/gate-tau-v1v2-candidate-b.json artifacts/extension-scores-n10/phase2-b/gate-confidence-b.json artifacts/extension-scores-n10/phase2-b/gate-confidence-per-benchmark-b.json artifacts/extension-scores-n10/n10-aime-prm/scores.jsonl artifacts/extension-scores-n10/n10-aime-prm/manifest.json artifacts/extension-scores-n10/n10-olymmath-prm/scores.jsonl artifacts/extension-scores-n10/n10-olymmath-prm/manifest.json docs/research-logs/2026-12-16-per-benchmark-gate-gonly.md docs/research-logs/2026-12-16-n10-strict-b-gate-tau.md docs/research-logs/2026-12-16-v1v2-gtau-candidate-recheck.md docs/research-logs/2026-12-16-v4-min-and-v1v2-candidate-wiring.md docs/research-logs/2026-12-16-confidence-gate-gonly.md docs/research-logs/2026-12-16-confidence-gate-per-benchmark.md docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md docs/research-logs/2026-12-17-hash-convention-eol-recheck.md"
+for f in $FILES; do
+  if git cat-file -e "$COMMIT:$f" 2>/dev/null; then
+    h=$(git cat-file blob "$COMMIT:$f" | sha256sum | cut -d' ' -f1)
+    s=$(git cat-file blob "$COMMIT:$f" | wc -c | tr -d ' ')
+    printf '%s\t%s\tblob\t%s\n' "$h" "$s" "$f"
+  else
+    h=$(sha256sum "$f" | cut -d' ' -f1)
+    s=$(stat -c '%s' "$f")
+    printf '%s\t%s\tdisk\t%s\n' "$h" "$s" "$f"
+  fi
+done
 ```
 
 | File | bytes | SHA-256 |
@@ -530,12 +566,12 @@ stat -c "%s %n" $FILES
 | `scripts/phase2_n10_b.py` | 14099 | `eda5a14d2e27dd9b97ef30f2f60d1d1ca13f06e676b549ce409d2ce7e9bfd4eb` |
 | `scripts/phase2_n10_extras.py` | 13431 | `ace9aa72884cc7c150f4626e3f16eb2f92fc3ff5c5066aa22dc3bcd7976dbf95` |
 | `scripts/phase2_buckets.py` | 46102 | `6bb485b09f5b286a0553970d185458da00cd1a2c9a446b48ddbc994c2e3a5891` |
-| `scripts/v3_combos_symbolic.py` | 6409 | `f4332b9af30a32479c02bb5a99b4a23b8050a9a87f4424f28fe1951f13f98a69` |
-| `scripts/v4_combos.py` | 4663 | `b3b9d2bea3fd467e6882e5dde1a86778406e21fbe346abbd8de223472e34d09c` |
+| `scripts/v3_combos_symbolic.py` | 6406 | `42541813164ea0123f9b84f2c8652a7e84a7bf5fc66617e8f4c2353a0e6b6495` |
+| `scripts/v4_combos.py` | 4546 | `ee9069cc3ffe2b4cf2717134856cf4b61e04c6555c317a5147887ee1d631b20a` |
 | `scripts/phase3_gate_tau_v1v2_candidate.py` | 28581 | `3140741083a42891fc0ddd080266aeb06473195d34409dd0ddb12b1cb860bb85` |
 | `scripts/phase3_gate_confidence.py` | 27304 | `0d87a97e67d95cc630bbcc6514da124c2ed478268005e8ff1d0057be3143b26d` |
 | `scripts/phase3_gate_confidence_per_benchmark.py` | 26532 | `fd440511a48869f8a408b1d229d57e69b88ad398f45c2d93bb6649f7188add62` |
-| `scripts/export_scores.py` | 11717 | `dc72aa5a197e7dc650d17502478d8a55a55a8bd7469d7fa678908fb4bd58c3f4` |
+| `scripts/export_scores.py` | 11405 | `1071be9708660ad36454acde481604740babf9f8aafb8e218b16ef969f00b989` |
 | `scripts/build_extension_packet.py` | 2181 | `7a8499d7b9fad455d3a6278459f3a53b3910789fa4945fae1b93f54ecdb3f2df` |
 | `scripts/build_extension_pool.py` | 10566 | `bae2b1b41de509a3134614c799f1b3e5a870b6164a265399eea400d83c466e6c` |
 | `scripts/run_extension_generation.py` | 5757 | `f12299538f8ed5a2716d1149f8f5a6b6660b55d206d2e5fc98522922e0d323c5` |
@@ -543,11 +579,11 @@ stat -c "%s %n" $FILES
 | `scripts/run_extension_scores.py` | 5898 | `418cdb3c282cd3d4063423476422e8abc40c813f2aefee4f1100c136ec3861a5` |
 | `scripts/derive_v4_min_exports.py` | 4629 | `82353735a03a58e66c068854bee6aa6ae57ec2a63cad5c68891012c509875284` |
 | `scripts/report_gate_calls.py` | 10013 | `bf5be9d4e7dd012e4fcf53a7cedc096cf46b695cbc4d5377d92aac87f675f9b0` |
-| `src/tts/v3_orm.py` | 7444 | `843d4671e1f4058c28f0a7072d4bf6ae99698ea78885605be8af6a4abb7e0210` |
+| `src/tts/v3_orm.py` | 7442 | `53b779a6c8ee2f69ae4b40d192ce8fe34f9ae97000258dc7ef128497836de211` |
 | `src/tts/v4_prm.py` | 10466 | `bce565dc4e65e778eccfee64c4a0155b7f8e9eb3f459613a4e6a8eb8cdfbf04b` |
-| `src/tts/answer_evaluation.py` | 17880 | `24665a30a7dd5ceed45db272058443cbfac3b4fae19c3aacca3aea26f96ff238` |
-| `src/tts/pilot_evaluation.py` | 13289 | `dec819dafb4e4622929607403e9a73599dd8c8d37b55d6348687fe8de4f50fdd` |
-| `src/tts/extension_pool.py` | 21247 | `d3b5277e9d0f91fa0239f650fbde7ddc5405b3eb9e4d5e4969944df2ec25b1a2` |
+| `src/tts/answer_evaluation.py` | 17528 | `3b021619cc47dcc1fbe15f9e1f5f818ff4a760fcec528c0b38b82a6f08db1298` |
+| `src/tts/pilot_evaluation.py` | 13025 | `1dee5dfab7adc8a95ac1db2b0d800d13f1dbe679f9de22dfc0cfe49e83a3e7bc` |
+| `src/tts/extension_pool.py` | 20835 | `7e617a6a95a62957106ae83e0a607466cb14f0e9f7a6109dd1d9b112778ac204` |
 | `src/tts/extension_scores.py` | 10456 | `2fce1068c0aa8c0752378667188405d4c82c4645ce04fb39e1ab63a8c778a724` |
 | `src/tts/extension_m2.py` | 4523 | `38baf8e2725d42b5bcb7c3623696f2f84727a6d8dd1de3a75ecfd3103e6aced1` |
 | `configs/v3-orm-qwen3-0.6b.json` | 306 | `e849f1f6abee05a74f54817505208e161f30b0ae05e23943c10c4b9162984b74` |
@@ -578,17 +614,23 @@ stat -c "%s %n" $FILES
 | `docs/research-logs/2026-12-16-confidence-gate-gonly.md` | 9252 | `f35cc0fc4da3fb5dc61033416b3393b3f61b2eecdde28ccc90f3fab4fcf1113c` |
 | `docs/research-logs/2026-12-16-confidence-gate-per-benchmark.md` | 10112 | `7654678c017a7bddd560b5bfaa6c0e8fd3da56239b56cddfd45681fc2a1fad9e` |
 | `docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md` | 7815 | `ac7339835765f24beb6dbfba2a09abee54fffefec398fc62e5853aa860e40a60` |
+| `docs/research-logs/2026-12-17-hash-convention-eol-recheck.md` | 7461 | `17cb7051a88b2325b512a02fc710c4e3ee4160aa2ad8770dc3a546031036d9fd` |
 
-All 53 hashes were computed on the current files and verified (`sha256sum` output matched
-the table twice). The 51 pre-review rows are unchanged from `74b02e9`; two rows were added in the
-modified version (`scripts/report_gate_calls.py` and
-`docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md`). The old mean V4 exports
-(`artifacts/extension-scores-n10/n10-{aime,olymmath}-prm/`) are included above with their unchanged
-hashes; the new V4-min exports (`artifacts/extension-scores-n10-v4min/`), the new frozen table
-JSON/markdown, the probe JSON, the new correction log and the updated scripts/config/tests are
-included with their current hashes. Commit `74b02e9` is the pre-review version of this block; the
-child commit on `extension/local-verifiers` is the modified version. Hashes are of the committed
-bytes (the three excluded working-tree files are not in the table).
+All 54 hashes were computed under the 2026-12-17 convention and verified twice (`sha256sum` output
+matched the table both times). History of the rows: 51 pre-review rows from `74b02e9`; 2 rows added in
+`4da6f05` (`scripts/report_gate_calls.py` and
+`docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md`); 1 row added in this second
+modified version (`docs/research-logs/2026-12-17-hash-convention-eol-recheck.md`). Of the 36
+Git-tracked rows, 7 were recomputed from the old disk hashes to the commit-blob hashes (CRLF/mixed
+line endings only: `scripts/v3_combos_symbolic.py`, `scripts/v4_combos.py`, `scripts/export_scores.py`,
+`src/tts/v3_orm.py`, `src/tts/answer_evaluation.py`, `src/tts/pilot_evaluation.py`,
+`src/tts/extension_pool.py`); the other 29 tracked rows are identical under both conventions. The 18
+local-only artifact rows keep their disk-byte hashes: the old mean V4 exports
+(`artifacts/extension-scores-n10/n10-{aime,olymmath}-prm/`), the new V4-min exports
+(`artifacts/extension-scores-n10-v4min/`), the frozen table JSON/markdown, the probe JSON, the
+gate-tau/confidence JSONs and the earlier logs. Commit `74b02e9` is the pre-review version; `4da6f05`
+and the commit containing this revision are the modified versions. The three excluded working-tree
+files are not in the table.
 
 ## 10. Frozen evaluation entrypoint/config and required input schema
 
@@ -712,6 +754,14 @@ bytes (the three excluded working-tree files are not in the table).
   JSON/records (`scripts/report_gate_calls.py`); fallback verified questions are 0 everywhere; the
   development table is a saved-score replay (simulated gated inference consumption, not new API spend,
   new verifier calls this round = 0).
+- **Hash convention / line endings — resolved (2026-12-17).** Core-author integrity check found 7
+  tracked table mismatches: 5 pure-CRLF files and 2 mixed-CRLF files (`scripts/v3_combos_symbolic.py`
+  lines 175-177, `src/tts/v3_orm.py` lines 191-192) under `core.autocrlf=true`. Git status/diff are
+  clean; LF-normalized working-tree bytes equal the commit blobs; all offline checks and tests from
+  clean `4da6f05` blobs and from the mixed working tree are byte-identical (two runs each). This is a
+  line-ending/format difference, not an implementation difference. The table now hashes Git-tracked
+  files on `git cat-file blob <commit>:<path>` raw bytes and local-only artifacts on disk bytes
+  (§9).
 - **Exploratory results not frozen.** The low-confidence gate experiments (global and
   per-benchmark) are exploratory and not part of the frozen rule; `G+τ` is secondary. Neither is
   promoted.
@@ -741,12 +791,14 @@ docs/extension-freeze.md.
 
 Code branch and exact commit (if committed):
 Branch extension/local-verifiers; pre-review commit 74b02e9 (2026-12-16) is the version reviewed and
-provisionally accepted by the core author; the modified version is the child commit of 74b02e9 on the
-branch (this revised block, call-count report script, preflight log, STATUS update). Working tree has
-only three excluded files modified (.gitignore, AGENTS.md, scripts/make_packet.py); frozen execution
-was verified from a clean checkout of 74b02e9 and does not depend on them (make_packet.py is a
-docstring mention only; .gitignore/AGENTS.md have no runtime impact). Frozen file SHA-256 hashes are
-in docs/extension-freeze.md §9 (53 rows).
+provisionally accepted by the core author; 4da6f05 is the first modified version (verification
+accounting + held-out protocol); the second modified version is the child commit of 4da6f05 on the
+branch (hash-convention clarification + recomputed 54-row table; line-ending/format only). Working
+tree has only three excluded files modified (.gitignore, AGENTS.md, scripts/make_packet.py); frozen
+execution was verified from clean checkouts of 74b02e9/4da6f05 and does not depend on them
+(make_packet.py is a docstring mention only; .gitignore/AGENTS.md have no runtime impact). Frozen
+file SHA-256 hashes are in docs/extension-freeze.md §9 (54 rows; tracked = Git blob raw bytes,
+local-only artifacts = disk bytes, no CRLF/LF normalization).
 
 Model checkpoint, revision, license and scoring semantics:
 - ORM 0.6B: Skywork/Skywork-Reward-V2-Qwen3-0.6B, revision 8c14a4e9e6321deaf572544339b16b8d6bbe8886;
@@ -831,13 +883,18 @@ V4 best 12/12 cells and V1/V2 best 24/24 cells identical to old table; derive_v4
 phase3_gate_tau_v1v2_candidate.py acceptance 58/59 PASS, 1 FAIL on handoff's 8 V1 count (actual 1
 V1/1 V2 under best; 8 only under secondary sum), diagnosed and reported; clean 74b02e9 worktree
 reproduced every §9 entrypoint byte-identically (gate 04bf4dea…, md 57328bd8…, gate-tau 80cfdf9c…,
-v1v2 32b7a32c…/md 90cb6c69…) and removing make_packet.py did not change the gate run.
+v1v2 32b7a32c…/md 90cb6c69…) and removing make_packet.py did not change the gate run; clean 4da6f05
+worktree (LF blobs) vs current working tree (7 tracked files with CRLF/mixed bytes), each run twice,
+produced byte-identical outputs matching existing artifacts and pytest 22 passed both (151.37 s clean
+/ 159.81 s current).
 Held-out: not run (sealed; no results).
 
 Changed files and reproducibility commands:
 Extension configs/scripts/src/tests/docs listed in docs/extension-freeze.md §9 with the exact
-sha256sum/stat command and 53-row hash table (51 pre-review rows unchanged + scripts/report_gate_calls.py
-+ docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md; updated
+hash command and 54-row hash table (51 pre-review rows + scripts/report_gate_calls.py +
+docs/research-logs/2026-12-16-freeze-preflight-and-heldout-protocol.md +
+docs/research-logs/2026-12-17-hash-convention-eol-recheck.md; 7 tracked rows recomputed to Git blob
+bytes for CRLF/mixed line endings; 18 local-only artifact rows disk bytes; updated
 scripts/phase3_gate_per_benchmark.py, scripts/derive_v4_min_exports.py, configs/v4-prm-sharp-step.json
 primary=min, src/tts/v4_prm.py default min, tests/test_v4_prm.py, new V4-min exports, new frozen table
 JSON/markdown, probe JSON, correction log; old mean exports and old table included unchanged). Key
@@ -879,9 +936,12 @@ sanitized held-out runner still pending. 220 new candidate labels await core own
 step-boundary confound. Held-out protocol confirmed: main 100 AIME + 50 OlymMATH-Hard = 150;
 independent repeat 25 + 25 from main cohort; TEAM_HANDOFF §6 200-question wording voided; held-out
 Q_b 100/50 and caps AIME 5/10/30/50, OlymMATH 3/5/15/25 separate from dev 50/30. Freeze execution
-verified from clean 74b02e9 checkout; make_packet.py not a runtime dependency; .gitignore/AGENTS.md
-no runtime impact. Dev table is a saved-score replay; new verifier calls this round = 0. Exploratory
-low-confidence gates and G+tau are not frozen.
+verified from clean 74b02e9/4da6f05 checkouts; make_packet.py not a runtime dependency;
+.gitignore/AGENTS.md no runtime impact. Hash convention clarified 2026-12-17: 7 tracked mismatches
+were CRLF/mixed line endings only (5 pure + 2 mixed), LF-normalized bytes equal commit blobs, clean vs
+working-tree outputs and tests byte-identical; table now hashes tracked files on Git blob raw bytes
+and local-only artifacts on disk bytes (54 rows). Dev table is a saved-score replay; new verifier
+calls this round = 0. Exploratory low-confidence gates and G+tau are not frozen.
 
 Held-out access status (none / sanitized after freeze / exposed; explain):
 None. The held-out archive artifacts/teammate-dev/a6-adaptive-verification-held-out.zip is unopened;
