@@ -581,3 +581,51 @@ Resolution (new commit child of 4da6f05, not amend, no push):
 - No source/config/test/artifact content changed; frozen method and results unchanged.
 
 NEXT: send hash-convention update to the core author
+
+## 2026-12-17 — Held-out unseal, local V3/V4 scoring, and blind predictions
+
+Core author formally approved `484ddba96156b10f133e3f67c96aece5ccdf4bf6` as the frozen version
+and approved unsealing the sanitized held-out package (`docs/extension-freeze-signoff.md` records
+the approval and the 54-row frozen hash table; frozen block unchanged). G only with tie/near bucket
+filter; G+tau not run; no paid API; no push.
+
+Held-out archive `artifacts/teammate-dev/a6-adaptive-verification-held-out.zip` sha256
+`cf22a9ac0416a2e98f4db6cbadadcb27dcaa5a0b9ad9a74914defc8e79cff720` matched its sidecar and was
+extracted to the new `artifacts/held-out/` (original zip untouched); all 12 members passed
+`SHA256SUMS.txt`. Counts: main 150 (100 AIME + 50 OlymMATH-Hard), 1,800 candidates (12/q, N=10
+prefix 1,500); repeat 50 (25+25), 600 candidates (12/q, N=10 prefix 500); core V1/V2 rows
+1,500/500 each. Sanitization scan found no forbidden/reference/correctness/oracle/other-method
+fields. Repeat IDs subset main; repeat candidate contents fresh (0 identical); question text same.
+File hashes/line counts in `artifacts/held-out/intake.json` and the research log.
+
+Reference-free parse cache (same rule as `v3_combos_symbolic.parsed_groups`): main 1,431 parsed /
+69 invalid, repeat 481 / 19, 0 mismatches vs core `slot-status` parse flag. Gate depends only on
+candidate answer groups; verified union over f=5/10/30/50%: main AIME 11/100, OlymMATH-Hard 18/50;
+repeat AIME 1/25, OlymMATH-Hard 6/25 (36 questions, 360 candidate slots per local verifier).
+
+Local V3/V4 scoring on `E:/a6-gpu` (RTX 3060 6 GB; GPU probe + 2-candidate canaries per config;
+`HF_HOME=E:/hf`): frozen `scripts/export_scores.py` with the three frozen configs
+(`config_sha256` e849f1f6… / 3124556d… / 6ff9efe4…, PRM primary=min), no API. Scoring restricted to
+the verified-union packets (`artifacts/held-out/packets-verified/`) because non-verified questions
+never read local scores; completed full-packet main AIME ORM 0.6B run (1,000 candidates) reused.
+Manifests in `artifacts/held-out/local-scores/<cohort>/<benchmark>-<verifier>/manifest.json`;
+all scored, 0 failed, PRM score==min.
+
+New runner `scripts/run_heldout_blind.py` (reuses frozen candidate-level V1/V2 path and gate logic)
+and `tests/test_heldout_blind.py` (5 passed synthetic tests incl. reduced-score equivalence). Two
+consecutive real runs byte-identical (predictions/summaries/manifests):
+- main: `artifacts/held-out/predictions/run1/main-predictions.jsonl`, 3,000 rows, sha256
+  `b8972fe65a5defb27b5cf99c2ffedf5bc626e84b1c31def3c0293929153bb9d1`
+- repeat: `artifacts/held-out/predictions/run1/repeat-predictions.jsonl`, 1,000 rows, sha256
+  `3309b519cb302842f74427b6ad86762c02fbf61fc535c2fb955e24343735a957`
+Predictions contain selected candidate/answer and gate-fired only; no correctness labels/grades.
+Summary (Q_b/eligible/m_b/verified/rate and per-verifier simulated calls, saved-score replay, zero
+new API calls): main AIME 5/10/30/50% verified 5/10/11/11 (5/10/11/11%); main OlymMATH-Hard
+3/5/15/18 (6/10/30/36%); repeat AIME 1/1/1/1 (4%); repeat OlymMATH-Hard 2/3/6/6 (8/12/24/24%);
+fallback 0 everywhere. Full table in the research log.
+
+New commit on top of `484ddba` (not amend, not push) adds the runner, tests, signoff doc, research
+log, README index entry and this STATUS append. Frozen files unchanged; `.gitignore`, `AGENTS.md`,
+`scripts/make_packet.py` remain the only unstaged working-tree modifications.
+
+NEXT: deliver main and repeat predictions to the core author for private grading
