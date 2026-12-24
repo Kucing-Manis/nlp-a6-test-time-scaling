@@ -1,0 +1,13 @@
+cohort,benchmark,method,calls,load_seconds,score_seconds,load_plus_score_seconds,per_call_seconds_median,per_call_seconds_p95,sum_rounded_call_seconds,device,gpu_memory_gb,batch_size,local_verifier_api_usd,byte_identical_to_blind_score_bundle,split
+main,aime,orm_0.6b,1000,15.6,506.3,521.9,0.4085,1.245,505.87,NVIDIA GeForce RTX 3060 Laptop GPU,6.0,1,0,True,held_out
+main,aime,orm_1.7b,1000,17.5,607.1,624.6,0.525,1.357,606.669,NVIDIA GeForce RTX 3060 Laptop GPU,6.0,1,0,False,held_out
+main,aime,prm,1000,13.9,410.8,424.7,0.385,0.749,410.729,NVIDIA GeForce RTX 3060 Laptop GPU,6.0,1,0,False,held_out
+main,olymmath-hard,orm_0.6b,500,10.1,225.3,235.4,0.3685,1.063,225.162,NVIDIA GeForce RTX 3060 Laptop GPU,6.0,1,0,False,held_out
+main,olymmath-hard,orm_1.7b,500,14.0,423.7,437.7,0.723,1.857,423.518,NVIDIA GeForce RTX 3060 Laptop GPU,6.0,1,0,False,held_out
+main,olymmath-hard,prm,500,15.0,242.5,257.5,0.47,0.857,242.451,NVIDIA GeForce RTX 3060 Laptop GPU,6.0,1,0,False,held_out
+repeat,aime,orm_0.6b,250,10.4,94.4,104.80000000000001,0.334,0.85,94.305,NVIDIA GeForce RTX 3060 Laptop GPU,6.0,1,0,False,held_out
+repeat,aime,orm_1.7b,250,12.6,150.3,162.9,0.5675,1.251,150.207,NVIDIA GeForce RTX 3060 Laptop GPU,6.0,1,0,False,held_out
+repeat,aime,prm,250,13.6,108.5,122.1,0.3925,0.794,108.465,NVIDIA GeForce RTX 3060 Laptop GPU,6.0,1,0,False,held_out
+repeat,olymmath-hard,orm_0.6b,250,9.3,107.5,116.8,0.3785,0.937,107.395,NVIDIA GeForce RTX 3060 Laptop GPU,6.0,1,0,False,held_out
+repeat,olymmath-hard,orm_1.7b,250,13.8,201.6,215.4,0.726,1.623,201.474,NVIDIA GeForce RTX 3060 Laptop GPU,6.0,1,0,False,held_out
+repeat,olymmath-hard,prm,250,12.3,113.7,126.0,0.448,0.744,113.67,NVIDIA GeForce RTX 3060 Laptop GPU,6.0,1,0,False,held_out

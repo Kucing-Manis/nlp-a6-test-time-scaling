@@ -1,0 +1,3 @@
+# Preserve the reviewed aggregate bytes across Git checkout settings.
+data/*.csv -text
+data/*.json -text

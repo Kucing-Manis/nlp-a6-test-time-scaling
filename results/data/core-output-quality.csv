@@ -1,0 +1,17 @@
+cohort,benchmark,stage,outputs,truncated,truncation_rate,other_invalid,other_invalid_rate,status_counts,split
+main,aime,A,1200,14,0.011666666666666667,39,0.0325,"{""extraction_failure"": 24, ""invalid"": 15, ""parsed"": 1147, ""truncated"": 14}",held_out
+main,olymmath-hard,A,600,23,0.03833333333333333,12,0.02,"{""extraction_failure"": 5, ""invalid"": 7, ""parsed"": 565, ""truncated"": 23}",held_out
+main,aime,B,300,22,0.07333333333333333,5,0.016666666666666666,"{""extraction_failure"": 1, ""invalid"": 4, ""parsed"": 273, ""truncated"": 22}",held_out
+main,olymmath-hard,B,150,43,0.2866666666666667,7,0.04666666666666667,"{""invalid"": 7, ""parsed"": 100, ""truncated"": 43}",held_out
+main,aime,C,961,84,0.08740894901144641,13,0.013527575442247659,"{""malformed_score"": 3, ""missing_score"": 1, ""scored"": 864, ""truncated"": 84, ""unexpected_trailing_output"": 9}",held_out
+main,olymmath-hard,C,470,96,0.20425531914893616,7,0.014893617021276596,"{""malformed_score"": 3, ""missing_score"": 1, ""scored"": 367, ""truncated"": 96, ""unexpected_trailing_output"": 3}",held_out
+main,aime,D,961,0,0.0,8,0.008324661810613945,"{""invalid_json"": 8, ""scored"": 953}",held_out
+main,olymmath-hard,D,470,0,0.0,1,0.002127659574468085,"{""invalid_json"": 1, ""scored"": 469}",held_out
+repeat,aime,A,300,0,0.0,11,0.03666666666666667,"{""extraction_failure"": 6, ""invalid"": 5, ""parsed"": 289}",held_out
+repeat,olymmath-hard,A,300,4,0.013333333333333334,7,0.023333333333333334,"{""extraction_failure"": 6, ""invalid"": 1, ""parsed"": 289, ""truncated"": 4}",held_out
+repeat,aime,B,75,5,0.06666666666666667,4,0.05333333333333334,"{""extraction_failure"": 4, ""parsed"": 66, ""truncated"": 5}",held_out
+repeat,olymmath-hard,B,75,20,0.26666666666666666,6,0.08,"{""invalid"": 6, ""parsed"": 49, ""truncated"": 20}",held_out
+repeat,aime,C,241,22,0.0912863070539419,2,0.008298755186721992,"{""scored"": 217, ""truncated"": 22, ""unexpected_trailing_output"": 2}",held_out
+repeat,olymmath-hard,C,240,58,0.24166666666666667,5,0.020833333333333332,"{""malformed_score"": 1, ""missing_score"": 1, ""scored"": 177, ""truncated"": 58, ""unexpected_trailing_output"": 3}",held_out
+repeat,aime,D,241,0,0.0,0,0.0,"{""scored"": 241}",held_out
+repeat,olymmath-hard,D,240,1,0.004166666666666667,0,0.0,"{""scored"": 239, ""truncated"": 1}",held_out

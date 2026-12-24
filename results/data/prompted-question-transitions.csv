@@ -1,0 +1,17 @@
+cohort,benchmark,support,questions,v1_or_baseline_correct,v2_or_comparator_correct,v2_improvement,v2_regression,both_correct,both_incorrect,difference_pp,mcnemar_exact_p,split
+main,aime,frozen,100,92,92,3,3,89,5,0.0,1.0,held_out
+main,aime,common_all_questions,100,92,90,2,4,88,6,-2.0,0.6875,held_out
+main,aime,common_nonempty,100,92,90,2,4,88,6,-2.0,0.6875,held_out
+main,aime,common_has_correct,96,92,90,2,4,88,2,-2.0833333333333335,0.6875,held_out
+main,olymmath-hard,frozen,50,27,29,4,2,25,19,4.0,0.6875,held_out
+main,olymmath-hard,common_all_questions,50,27,28,3,2,25,20,2.0,1.0,held_out
+main,olymmath-hard,common_nonempty,50,27,28,3,2,25,20,2.0,1.0,held_out
+main,olymmath-hard,common_has_correct,37,27,28,3,2,25,7,2.7027027027027026,1.0,held_out
+repeat,aime,frozen,25,23,23,0,0,23,2,0.0,1.0,held_out
+repeat,aime,common_all_questions,25,23,23,0,0,23,2,0.0,1.0,held_out
+repeat,aime,common_nonempty,25,23,23,0,0,23,2,0.0,1.0,held_out
+repeat,aime,common_has_correct,24,23,23,0,0,23,1,0.0,1.0,held_out
+repeat,olymmath-hard,frozen,25,11,15,5,1,10,9,16.0,0.21875,held_out
+repeat,olymmath-hard,common_all_questions,25,11,15,4,0,11,10,16.0,0.125,held_out
+repeat,olymmath-hard,common_nonempty,25,11,15,4,0,11,10,16.0,0.125,held_out
+repeat,olymmath-hard,common_has_correct,18,11,15,4,0,11,3,22.22222222222222,0.125,held_out

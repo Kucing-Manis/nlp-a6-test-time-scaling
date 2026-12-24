@@ -1,0 +1,13 @@
+cohort,benchmark,segmentation,candidates,correct_candidates,usable_candidates,truncated_candidates,correct_truncated_candidates,capped_candidates,dropped_steps_total,median_total_steps,median_completion_tokens,median_min_usable,split
+main,aime,all,1000,770,903,61,31,238,1282,10.0,2329.5,0.8255897164344788,held_out
+main,aime,blank_line,366,283,298,61,31,96,1282,68.5,2313.0,0.7909038960933685,held_out
+main,aime,markdown_step_header,634,487,605,0,0,142,0,8.0,2337.0,0.8340692520141602,held_out
+main,olymmath-hard,all,500,205,440,34,15,214,728,10.0,3351.0,0.8384151458740234,held_out
+main,olymmath-hard,blank_line,142,64,107,34,15,58,728,76.0,3215.0,0.8193157911300659,held_out
+main,olymmath-hard,markdown_step_header,358,141,333,0,0,156,0,8.0,3384.5,0.8484706878662109,held_out
+repeat,aime,all,250,198,225,17,9,56,461,11.0,2605.0,0.8175744414329529,held_out
+repeat,aime,blank_line,96,75,75,17,9,29,461,76.0,2777.0,0.777637779712677,held_out
+repeat,aime,markdown_step_header,154,123,150,0,0,27,0,8.0,2405.0,0.82754847407341,held_out
+repeat,olymmath-hard,all,250,94,223,19,5,112,223,10.0,3432.0,0.8469578623771667,held_out
+repeat,olymmath-hard,blank_line,67,24,47,19,5,37,223,74,3685,0.8255897164344788,held_out
+repeat,olymmath-hard,markdown_step_header,183,70,176,0,0,75,0,9,3327,0.851428359746933,held_out

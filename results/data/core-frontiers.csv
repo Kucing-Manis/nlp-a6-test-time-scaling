@@ -1,0 +1,815 @@
+population,benchmark,objective,configuration,method,budget,questions,correct,accuracy,resource_value,known_usd,no_cache_known_usd,mean_latency_s,median_latency_s,p95_latency_s,nondominated,dominated_by,preceding_frontier_configuration,delta_accuracy_pp,delta_objective_resource,gain_pp_per_objective_unit,split
+main_full,aime,known_usd_per_question,M1 1,M1,1,100,76,0.76,0.001596774,0.1596774,0.1596774,,,,True,,,,,,held_out
+main_full,aime,known_usd_per_question,B1 1,B1,1,100,76,0.76,0.001596774,0.1596774,0.1596774,,,,True,,,,,,held_out
+main_full,aime,known_usd_per_question,M1 2,M1,2,100,78,0.78,0.00321224517,0.321224517,0.3213552,,,,True,,M2 1,2.0000000000000018,0.00161547117,1238.0289027380177,held_out
+main_full,aime,known_usd_per_question,M1 3,M1,3,100,86,0.86,0.00476499234,0.476499234,0.4767606,,,,False,M2 2,,,,,held_out
+main_full,aime,known_usd_per_question,M1 4,M1,4,100,90,0.9,0.00632250951,0.632250951,0.632643,,,,True,,M2 3,1.0000000000000009,0.00134317011,744.5073357089526,held_out
+main_full,aime,known_usd_per_question,M1 5,M1,5,100,90,0.9,0.00784615068,0.784615068,0.7851378,,,,False,M1 4; M2 4,,,,,held_out
+main_full,aime,known_usd_per_question,M1 6,M1,6,100,89,0.89,0.00948137985,0.948137985,0.9487914,,,,False,M1 4; M1 5; M2 3; M2 4; M3-V1 3; M3-V2 3; M3-V2 4,,,,,held_out
+main_full,aime,known_usd_per_question,M1 7,M1,7,100,90,0.9,0.01111618302,1.111618302,1.1124024,,,,False,M1 4; M1 5; M2 4; M3-V1 4; M3-V2 4,,,,,held_out
+main_full,aime,known_usd_per_question,M1 8,M1,8,100,91,0.91,0.01264425219,1.264425219,1.26534,,,,False,M3-V1 4; M3-V2 4,,,,,held_out
+main_full,aime,known_usd_per_question,M1 9,M1,9,100,88,0.88,0.01421846736,1.421846736,1.4228922,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M2 3; M2 4; M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_full,aime,known_usd_per_question,M1 10,M1,10,100,90,0.9,0.01586302053,1.586302053,1.5874782,,,,False,M1 4; M1 5; M1 7; M1 8; M2 4; M3-V1 4; M3-V1 5; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+main_full,aime,known_usd_per_question,M1 11,M1,11,100,89,0.89,0.0175078497,1.75078497,1.7520918,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 10; M2 3; M2 4; M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+main_full,aime,known_usd_per_question,M1 12,M1,12,100,90,0.9,0.01904941287,1.904941287,1.9063788,,,,False,M1 4; M1 5; M1 7; M1 8; M1 10; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_full,aime,known_usd_per_question,M2 1,M2,1,100,76,0.76,0.001596774,0.1596774,0.1596774,,,,True,,,,,,held_out
+main_full,aime,known_usd_per_question,M2 2,M2,2,100,86,0.86,0.003487014,0.3487014,0.3487014,,,,True,,M1 2,7.9999999999999964,0.00027476883,29115.384012080252,held_out
+main_full,aime,known_usd_per_question,M2 3,M2,3,100,89,0.89,0.0049793394,0.49793394,0.4981221,,,,True,,M2 2,3.0000000000000027,0.0014923254,2010.285424345121,held_out
+main_full,aime,known_usd_per_question,M2 4,M2,4,100,90,0.9,0.00641203674,0.641203674,0.64188105,,,,False,M1 4,,,,,held_out
+main_full,aime,known_usd_per_question,M3-V1 1,M3-V1,1,100,76,0.76,0.002726877,0.2726877,0.2726877,,,,False,M1 1; B1 1; M2 1; M3-V2 1,,,,,held_out
+main_full,aime,known_usd_per_question,M3-V1 2,M3-V1,2,100,83,0.83,0.00553353567,0.553353567,0.55395465,,,,False,M1 3; M2 2; M2 3; M3-V2 2,,,,,held_out
+main_full,aime,known_usd_per_question,M3-V1 3,M3-V1,3,100,89,0.89,0.00825586896,0.825586896,0.82712775,,,,False,M1 4; M1 5; M2 3; M2 4; M3-V2 3,,,,,held_out
+main_full,aime,known_usd_per_question,M3-V1 4,M3-V1,4,100,91,0.91,0.01088069943,1.088069943,1.0905882,,,,False,M3-V2 4,,,,,held_out
+main_full,aime,known_usd_per_question,M3-V1 5,M3-V1,5,100,91,0.91,0.01357463442,1.357463442,1.36101555,,,,False,M1 8; M3-V1 4; M3-V2 4,,,,,held_out
+main_full,aime,known_usd_per_question,M3-V1 6,M3-V1,6,100,91,0.91,0.01639918359,1.639918359,1.64454195,,,,False,M1 8; M3-V1 4; M3-V1 5; M3-V2 4,,,,,held_out
+main_full,aime,known_usd_per_question,M3-V1 7,M3-V1,7,100,92,0.92,0.0191762436,1.91762436,1.92333825,,,,True,,M3-V2 4,1.0000000000000009,0.01015958769,98.42919127360777,held_out
+main_full,aime,known_usd_per_question,M3-V1 8,M3-V1,8,100,91,0.91,0.02182927995,2.182927995,2.189751,,,,False,M1 8; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 4; M3-V2 8; M3-V2 9,,,,,held_out
+main_full,aime,known_usd_per_question,M3-V1 9,M3-V1,9,100,91,0.91,0.0245727078,2.45727078,2.4652029,,,,False,M1 8; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 4; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_full,aime,known_usd_per_question,M3-V1 10,M3-V1,10,100,92,0.92,0.02731351677,2.731351677,2.7402612,,,,False,M3-V1 7; M3-V2 10,,,,,held_out
+main_full,aime,known_usd_per_question,M3-V2 1,M3-V2,1,100,76,0.76,0.00225157164,0.225157164,0.2269635,,,,False,M1 1; B1 1; M2 1,,,,,held_out
+main_full,aime,known_usd_per_question,M3-V2 2,M3-V2,2,100,84,0.84,0.00454380951,0.454380951,0.45876405,,,,False,M2 2,,,,,held_out
+main_full,aime,known_usd_per_question,M3-V2 3,M3-V2,3,100,89,0.89,0.00678049428,0.678049428,0.68566785,,,,False,M1 4; M2 3; M2 4,,,,,held_out
+main_full,aime,known_usd_per_question,M3-V2 4,M3-V2,4,100,91,0.91,0.00901665591,0.901665591,0.9125946,,,,True,,M1 4,1.0000000000000009,0.0026941464,371.1750779393432,held_out
+main_full,aime,known_usd_per_question,M3-V2 5,M3-V2,5,100,90,0.9,0.01119904692,1.119904692,1.134276,,,,False,M1 4; M1 5; M1 7; M2 4; M3-V1 4; M3-V2 4,,,,,held_out
+main_full,aime,known_usd_per_question,M3-V2 6,M3-V2,6,100,90,0.9,0.01347010641,1.347010641,1.3647678,,,,False,M1 4; M1 5; M1 7; M1 8; M2 4; M3-V1 4; M3-V2 4; M3-V2 5,,,,,held_out
+main_full,aime,known_usd_per_question,M3-V2 7,M3-V2,7,100,90,0.9,0.01580398194,1.580398194,1.6016541,,,,False,M1 4; M1 5; M1 7; M1 8; M2 4; M3-V1 4; M3-V1 5; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_full,aime,known_usd_per_question,M3-V2 8,M3-V2,8,100,91,0.91,0.01800002649,1.800002649,1.82481375,,,,False,M1 8; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 4,,,,,held_out
+main_full,aime,known_usd_per_question,M3-V2 9,M3-V2,9,100,91,0.91,0.02021370336,2.021370336,2.049699,,,,False,M1 8; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 4; M3-V2 8,,,,,held_out
+main_full,aime,known_usd_per_question,M3-V2 10,M3-V2,10,100,92,0.92,0.02252070267,2.252070267,2.28374715,,,,False,M3-V1 7,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M1 1,M1,1,100,76,0.76,0.001596774,0.1596774,0.1596774,,,,True,,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,B1 1,B1,1,100,76,0.76,0.001596774,0.1596774,0.1596774,,,,True,,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M1 2,M1,2,100,78,0.78,0.003213552,0.321224517,0.3213552,,,,True,,M2 1,2.0000000000000018,0.001616778,1237.0282129024529,held_out
+main_full,aime,no_cache_known_usd_per_question,M1 3,M1,3,100,86,0.86,0.004767606,0.476499234,0.4767606,,,,False,M2 2,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M1 4,M1,4,100,90,0.9,0.00632643,0.632250951,0.632643,,,,True,,M2 3,1.0000000000000009,0.001345209,743.3789098942996,held_out
+main_full,aime,no_cache_known_usd_per_question,M1 5,M1,5,100,90,0.9,0.007851378,0.784615068,0.7851378,,,,False,M1 4; M2 4,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M1 6,M1,6,100,89,0.89,0.009487914,0.948137985,0.9487914,,,,False,M1 4; M1 5; M2 3; M2 4; M3-V1 3; M3-V2 3; M3-V2 4,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M1 7,M1,7,100,90,0.9,0.011124024,1.111618302,1.1124024,,,,False,M1 4; M1 5; M2 4; M3-V1 4; M3-V2 4,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M1 8,M1,8,100,91,0.91,0.0126534,1.264425219,1.26534,,,,False,M3-V1 4; M3-V2 4,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M1 9,M1,9,100,88,0.88,0.014228922,1.421846736,1.4228922,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M2 3; M2 4; M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M1 10,M1,10,100,90,0.9,0.015874782,1.586302053,1.5874782,,,,False,M1 4; M1 5; M1 7; M1 8; M2 4; M3-V1 4; M3-V1 5; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M1 11,M1,11,100,89,0.89,0.017520918,1.75078497,1.7520918,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 10; M2 3; M2 4; M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M1 12,M1,12,100,90,0.9,0.019063788,1.904941287,1.9063788,,,,False,M1 4; M1 5; M1 7; M1 8; M1 10; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M2 1,M2,1,100,76,0.76,0.001596774,0.1596774,0.1596774,,,,True,,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M2 2,M2,2,100,86,0.86,0.003487014,0.3487014,0.3487014,,,,True,,M1 2,7.9999999999999964,0.000273462,29254.521652002826,held_out
+main_full,aime,no_cache_known_usd_per_question,M2 3,M2,3,100,89,0.89,0.004981221,0.49793394,0.4981221,,,,True,,M2 2,3.0000000000000027,0.001494207,2007.7539457384437,held_out
+main_full,aime,no_cache_known_usd_per_question,M2 4,M2,4,100,90,0.9,0.0064188105,0.641203674,0.64188105,,,,False,M1 4,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V1 1,M3-V1,1,100,76,0.76,0.002726877,0.2726877,0.2726877,,,,False,M1 1; B1 1; M2 1; M3-V2 1,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V1 2,M3-V1,2,100,83,0.83,0.0055395465,0.553353567,0.55395465,,,,False,M1 3; M2 2; M2 3; M3-V2 2,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V1 3,M3-V1,3,100,89,0.89,0.0082712775,0.825586896,0.82712775,,,,False,M1 4; M1 5; M2 3; M2 4; M3-V2 3,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V1 4,M3-V1,4,100,91,0.91,0.010905882,1.088069943,1.0905882,,,,False,M3-V2 4,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V1 5,M3-V1,5,100,91,0.91,0.0136101555,1.357463442,1.36101555,,,,False,M1 8; M3-V1 4; M3-V2 4,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V1 6,M3-V1,6,100,91,0.91,0.0164454195,1.639918359,1.64454195,,,,False,M1 8; M3-V1 4; M3-V1 5; M3-V2 4,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V1 7,M3-V1,7,100,92,0.92,0.0192333825,1.91762436,1.92333825,,,,True,,M3-V2 4,1.0000000000000009,0.0101074365,98.93705491001609,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V1 8,M3-V1,8,100,91,0.91,0.02189751,2.182927995,2.189751,,,,False,M1 8; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 4; M3-V2 8; M3-V2 9,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V1 9,M3-V1,9,100,91,0.91,0.024652029,2.45727078,2.4652029,,,,False,M1 8; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 4; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V1 10,M3-V1,10,100,92,0.92,0.027402612,2.731351677,2.7402612,,,,False,M3-V1 7; M3-V2 10,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V2 1,M3-V2,1,100,76,0.76,0.002269635,0.225157164,0.2269635,,,,False,M1 1; B1 1; M2 1,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V2 2,M3-V2,2,100,84,0.84,0.0045876405,0.454380951,0.45876405,,,,False,M2 2,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V2 3,M3-V2,3,100,89,0.89,0.0068566785,0.678049428,0.68566785,,,,False,M1 4; M2 3; M2 4,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V2 4,M3-V2,4,100,91,0.91,0.009125946,0.901665591,0.9125946,,,,True,,M1 4,1.0000000000000009,0.002799516,357.2046025098627,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V2 5,M3-V2,5,100,90,0.9,0.01134276,1.119904692,1.134276,,,,False,M1 4; M1 5; M1 7; M2 4; M3-V1 4; M3-V2 4,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V2 6,M3-V2,6,100,90,0.9,0.013647678,1.347010641,1.3647678,,,,False,M1 4; M1 5; M1 7; M1 8; M2 4; M3-V1 4; M3-V1 5; M3-V2 4; M3-V2 5,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V2 7,M3-V2,7,100,90,0.9,0.016016541,1.580398194,1.6016541,,,,False,M1 4; M1 5; M1 7; M1 8; M1 10; M2 4; M3-V1 4; M3-V1 5; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V2 8,M3-V2,8,100,91,0.91,0.0182481375,1.800002649,1.82481375,,,,False,M1 8; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 4,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V2 9,M3-V2,9,100,91,0.91,0.02049699,2.021370336,2.049699,,,,False,M1 8; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 4; M3-V2 8,,,,,held_out
+main_full,aime,no_cache_known_usd_per_question,M3-V2 10,M3-V2,10,100,92,0.92,0.0228374715,2.252070267,2.28374715,,,,False,M3-V1 7,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M1 1,M1,1,50,18,0.36,0.002436687,0.12183435,0.12183435,,,,True,,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,B1 1,B1,1,50,18,0.36,0.002436687,0.12183435,0.12183435,,,,True,,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M1 2,M1,2,50,19,0.38,0.00461584968,0.230792484,0.2308113,,,,True,,M2 1,2.0000000000000018,0.00217916268,917.7837058039199,held_out
+main_full,olymmath-hard,known_usd_per_question,M1 3,M1,3,50,22,0.44,0.00690434436,0.345217218,0.34525485,,,,False,M2 2; M3-V2 2,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M1 4,M1,4,50,26,0.52,0.00915233904,0.457616952,0.4576734,,,,True,,M2 2,6.0,0.00278222604,2156.5465615439357,held_out
+main_full,olymmath-hard,known_usd_per_question,M1 5,M1,5,50,27,0.54,0.01124872572,0.562436286,0.56251155,,,,False,M2 3,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M1 6,M1,6,50,27,0.54,0.0133820844,0.66910422,0.6691983,,,,False,M1 5; M2 3; M2 4; M3-V2 4,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M1 7,M1,7,50,29,0.58,0.01556146308,0.778073154,0.77818605,,,,False,M2 4,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M1 8,M1,8,50,31,0.62,0.01786141776,0.893070888,0.8932026,,,,True,,M2 4,4.0000000000000036,0.00566893452,705.5999651941655,held_out
+main_full,olymmath-hard,known_usd_per_question,M1 9,M1,9,50,30,0.6,0.02013232044,1.006616022,1.00676655,,,,False,M1 8,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M1 10,M1,10,50,30,0.6,0.02253024312,1.126512156,1.1266815,,,,False,M1 8; M1 9,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M1 11,M1,11,50,30,0.6,0.0248046138,1.24023069,1.24041885,,,,False,M1 8; M1 9; M1 10,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M1 12,M1,12,50,29,0.58,0.02711536848,1.355768424,1.3559754,,,,False,M1 7; M1 8; M1 9; M1 10; M1 11; M2 4; M3-V2 7; M3-V2 8,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M2 1,M2,1,50,18,0.36,0.002436687,0.12183435,0.12183435,,,,True,,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M2 2,M2,2,50,23,0.46,0.006370113,0.31850565,0.31850565,,,,True,,M3-V2 2,2.0000000000000018,0.00017111496,11688.0487831105,held_out
+main_full,olymmath-hard,known_usd_per_question,M2 3,M2,3,50,27,0.54,0.00940050888,0.470025444,0.4712673,,,,True,,M1 4,2.0000000000000018,0.00024816984,8058.997015914591,held_out
+main_full,olymmath-hard,known_usd_per_question,M2 4,M2,4,50,29,0.58,0.01219248324,0.609624162,0.61090365,,,,True,,M2 3,3.9999999999999925,0.00279197436,1432.6779132742438,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V1 1,M3-V1,1,50,18,0.36,0.003822387,0.19111935,0.19111935,,,,False,M1 1; B1 1; M2 1; M3-V2 1,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V1 2,M3-V1,2,50,20,0.4,0.00740129124,0.370064562,0.37040325,,,,False,M1 3; M2 2; M3-V2 2,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V1 3,M3-V1,3,50,23,0.46,0.01120370688,0.560185344,0.5609568,,,,False,M1 4; M2 2; M2 3; M3-V2 3,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V1 4,M3-V1,4,50,26,0.52,0.01504364916,0.752182458,0.75334905,,,,False,M1 4; M1 5; M1 6; M2 3; M2 4; M3-V2 3; M3-V2 4,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V1 5,M3-V1,5,50,27,0.54,0.0187847778,0.93923889,0.94083825,,,,False,M1 5; M1 6; M1 7; M1 8; M2 3; M2 4; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V1 6,M3-V1,6,50,28,0.56,0.02260371012,1.130185506,1.13223645,,,,False,M1 7; M1 8; M1 9; M1 10; M2 4; M3-V2 6; M3-V2 7,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V1 7,M3-V1,7,50,28,0.56,0.0262448148,1.31224074,1.3147809,,,,False,M1 7; M1 8; M1 9; M1 10; M1 11; M2 4; M3-V1 6; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V1 8,M3-V1,8,50,28,0.56,0.03001076352,1.500538176,1.503624,,,,False,M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V1 6; M3-V1 7; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V1 9,M3-V1,9,50,27,0.54,0.03374051016,1.687025508,1.6905441,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V1 10,M3-V1,10,50,27,0.54,0.03765290076,1.882645038,1.88653995,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V2 1,M3-V2,1,50,18,0.36,0.00324719892,0.162359946,0.16318785,,,,False,M1 1; B1 1; M2 1,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V2 2,M3-V2,2,50,22,0.44,0.00619899804,0.309949902,0.31188795,,,,True,,M1 2,6.0,0.00158314836,3789.9164421962323,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V2 3,M3-V2,3,50,26,0.52,0.0093629766,0.46814883,0.47134755,,,,False,M1 4,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V2 4,M3-V2,4,50,27,0.54,0.01250355696,0.625177848,0.6298254,,,,False,M1 5; M2 3; M2 4,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V2 5,M3-V2,5,50,27,0.54,0.01544129604,0.772064802,0.77823645,,,,False,M1 5; M1 6; M2 3; M2 4; M3-V2 4,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V2 6,M3-V2,6,50,28,0.56,0.01843615884,0.921807942,0.92957895,,,,False,M1 7; M1 8; M2 4,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V2 7,M3-V2,7,50,29,0.58,0.02148005196,1.074002598,1.08335415,,,,False,M1 7; M1 8; M1 9; M2 4,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V2 8,M3-V2,8,50,29,0.58,0.02467629948,1.233814974,1.24484115,,,,False,M1 7; M1 8; M1 9; M1 10; M2 4; M3-V2 7,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V2 9,M3-V2,9,50,29,0.58,0.0277323342,1.38661671,1.39912935,,,,False,M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V2 7; M3-V2 8,,,,,held_out
+main_full,olymmath-hard,known_usd_per_question,M3-V2 10,M3-V2,10,50,29,0.58,0.03098820696,1.549410348,1.5634659,,,,False,M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M1 1,M1,1,50,18,0.36,0.002436687,0.12183435,0.12183435,,,,True,,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,B1 1,B1,1,50,18,0.36,0.002436687,0.12183435,0.12183435,,,,True,,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M1 2,M1,2,50,19,0.38,0.004616226,0.230792484,0.2308113,,,,True,,M2 1,2.0000000000000018,0.002179539,917.6252409339781,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M1 3,M1,3,50,22,0.44,0.006905097,0.345217218,0.34525485,,,,False,M2 2; M3-V2 2,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M1 4,M1,4,50,26,0.52,0.009153468,0.457616952,0.4576734,,,,True,,M2 2,6.0,0.002783355,2155.671842075481,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M1 5,M1,5,50,27,0.54,0.011250231,0.562436286,0.56251155,,,,False,M2 3,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M1 6,M1,6,50,27,0.54,0.013383966,0.66910422,0.6691983,,,,False,M1 5; M2 3; M2 4; M3-V2 4,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M1 7,M1,7,50,29,0.58,0.015563721,0.778073154,0.77818605,,,,False,M2 4,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M1 8,M1,8,50,31,0.62,0.017864052,0.893070888,0.8932026,,,,True,,M2 4,4.0000000000000036,0.005645979,708.4688058528031,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M1 9,M1,9,50,30,0.6,0.020135331,1.006616022,1.00676655,,,,False,M1 8,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M1 10,M1,10,50,30,0.6,0.02253363,1.126512156,1.1266815,,,,False,M1 8; M1 9,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M1 11,M1,11,50,30,0.6,0.024808377,1.24023069,1.24041885,,,,False,M1 8; M1 9; M1 10,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M1 12,M1,12,50,29,0.58,0.027119508,1.355768424,1.3559754,,,,False,M1 7; M1 8; M1 9; M1 10; M1 11; M2 4; M3-V2 7; M3-V2 8,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M2 1,M2,1,50,18,0.36,0.002436687,0.12183435,0.12183435,,,,True,,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M2 2,M2,2,50,23,0.46,0.006370113,0.31850565,0.31850565,,,,True,,M3-V2 2,2.0000000000000018,0.000132354,15110.99022318934,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M2 3,M2,3,50,27,0.54,0.009425346,0.470025444,0.4712673,,,,True,,M1 4,2.0000000000000018,0.000271878,7356.240666769661,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M2 4,M2,4,50,29,0.58,0.012218073,0.609624162,0.61090365,,,,True,,M2 3,3.9999999999999925,0.002792727,1432.2918065389106,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V1 1,M3-V1,1,50,18,0.36,0.003822387,0.19111935,0.19111935,,,,False,M1 1; B1 1; M2 1; M3-V2 1,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V1 2,M3-V1,2,50,20,0.4,0.007408065,0.370064562,0.37040325,,,,False,M1 3; M2 2; M3-V2 2,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V1 3,M3-V1,3,50,23,0.46,0.011219136,0.560185344,0.5609568,,,,False,M1 4; M2 2; M2 3; M3-V2 3,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V1 4,M3-V1,4,50,26,0.52,0.015066981,0.752182458,0.75334905,,,,False,M1 4; M1 5; M1 6; M2 3; M2 4; M3-V2 3; M3-V2 4,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V1 5,M3-V1,5,50,27,0.54,0.018816765,0.93923889,0.94083825,,,,False,M1 5; M1 6; M1 7; M1 8; M2 3; M2 4; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V1 6,M3-V1,6,50,28,0.56,0.022644729,1.130185506,1.13223645,,,,False,M1 7; M1 8; M1 9; M1 10; M2 4; M3-V2 6; M3-V2 7,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V1 7,M3-V1,7,50,28,0.56,0.026295618,1.31224074,1.3147809,,,,False,M1 7; M1 8; M1 9; M1 10; M1 11; M2 4; M3-V1 6; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V1 8,M3-V1,8,50,28,0.56,0.03007248,1.500538176,1.503624,,,,False,M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V1 6; M3-V1 7; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V1 9,M3-V1,9,50,27,0.54,0.033810882,1.687025508,1.6905441,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V1 10,M3-V1,10,50,27,0.54,0.037730799,1.882645038,1.88653995,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V2 1,M3-V2,1,50,18,0.36,0.003263757,0.162359946,0.16318785,,,,False,M1 1; B1 1; M2 1,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V2 2,M3-V2,2,50,22,0.44,0.006237759,0.309949902,0.31188795,,,,True,,M1 2,6.0,0.001621533,3700.202216051107,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V2 3,M3-V2,3,50,26,0.52,0.009426951,0.46814883,0.47134755,,,,False,M1 4; M2 3,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V2 4,M3-V2,4,50,27,0.54,0.012596508,0.625177848,0.6298254,,,,False,M1 5; M2 3; M2 4,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V2 5,M3-V2,5,50,27,0.54,0.015564729,0.772064802,0.77823645,,,,False,M1 5; M1 6; M1 7; M2 3; M2 4; M3-V2 4,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V2 6,M3-V2,6,50,28,0.56,0.018591579,0.921807942,0.92957895,,,,False,M1 7; M1 8; M2 4,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V2 7,M3-V2,7,50,29,0.58,0.021667083,1.074002598,1.08335415,,,,False,M1 7; M1 8; M1 9; M2 4,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V2 8,M3-V2,8,50,29,0.58,0.024896823,1.233814974,1.24484115,,,,False,M1 7; M1 8; M1 9; M1 10; M1 11; M2 4; M3-V2 7,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V2 9,M3-V2,9,50,29,0.58,0.027982587,1.38661671,1.39912935,,,,False,M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V2 7; M3-V2 8,,,,,held_out
+main_full,olymmath-hard,no_cache_known_usd_per_question,M3-V2 10,M3-V2,10,50,29,0.58,0.031269318,1.549410348,1.5634659,,,,False,M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,aime,known_usd_per_question,B1 1,B1,1,25,21,0.84,0.001601988,0.0400497,0.0400497,,,,True,,,,,,held_out
+main_matched,aime,known_usd_per_question,M1 1,M1,1,25,21,0.84,0.001601988,0.0400497,0.0400497,,,,True,,,,,,held_out
+main_matched,aime,known_usd_per_question,M1 2,M1,2,25,21,0.84,0.00321494436,0.080373609,0.0804108,,,,False,B1 1; M1 1; M2 1; M3-V1 1; M3-V2 1,,,,,held_out
+main_matched,aime,known_usd_per_question,M1 3,M1,3,25,24,0.96,0.00485451672,0.121362918,0.1214373,,,,False,M2 3; M3-V2 2,,,,,held_out
+main_matched,aime,known_usd_per_question,M1 4,M1,4,25,24,0.96,0.00647073708,0.161768427,0.16188,,,,False,M1 3; M2 3; M2 4; M3-V1 2; M3-V2 2,,,,,held_out
+main_matched,aime,known_usd_per_question,M1 5,M1,5,25,22,0.88,0.00803079744,0.200769936,0.2009187,,,,False,M1 3; M1 4; M2 2; M2 3; M2 4; M3-V1 2; M3-V2 2; M3-V2 3,,,,,held_out
+main_matched,aime,known_usd_per_question,M1 6,M1,6,25,23,0.92,0.0098730258,0.246825645,0.2470116,,,,False,M1 3; M1 4; M2 2; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V2 2; M3-V2 3; M3-V2 4,,,,,held_out
+main_matched,aime,known_usd_per_question,M1 7,M1,7,25,23,0.92,0.01163207016,0.290801754,0.2910249,,,,False,M1 3; M1 4; M1 6; M2 2; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,aime,known_usd_per_question,M1 8,M1,8,25,23,0.92,0.01315437852,0.328859463,0.3291198,,,,False,M1 3; M1 4; M1 6; M1 7; M2 2; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,aime,known_usd_per_question,M1 9,M1,9,25,23,0.92,0.01475617488,0.368904372,0.3692019,,,,False,M1 3; M1 4; M1 6; M1 7; M1 8; M2 2; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_matched,aime,known_usd_per_question,M1 10,M1,10,25,23,0.92,0.01652688324,0.413172081,0.4135068,,,,False,M1 3; M1 4; M1 6; M1 7; M1 8; M1 9; M2 2; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_matched,aime,known_usd_per_question,M1 11,M1,11,25,23,0.92,0.0182343276,0.45585819,0.4562301,,,,False,M1 3; M1 4; M1 6; M1 7; M1 8; M1 9; M1 10; M2 2; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+main_matched,aime,known_usd_per_question,M1 12,M1,12,25,23,0.92,0.01985493996,0.496373499,0.4967826,,,,False,M1 3; M1 4; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M2 2; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,aime,known_usd_per_question,M2 1,M2,1,25,21,0.84,0.001601988,0.0400497,0.0400497,,,,True,,,,,,held_out
+main_matched,aime,known_usd_per_question,M2 2,M2,2,25,23,0.92,0.00354105,0.08852625,0.08852625,,,,True,,M2 1,8.000000000000007,0.001939062,4125.706140391595,held_out
+main_matched,aime,known_usd_per_question,M2 3,M2,3,25,24,0.96,0.00482393808,0.120598452,0.1206549,,,,False,M3-V2 2,,,,,held_out
+main_matched,aime,known_usd_per_question,M2 4,M2,4,25,24,0.96,0.00625628616,0.156407154,0.15652005,,,,False,M1 3; M2 3; M3-V1 2; M3-V2 2,,,,,held_out
+main_matched,aime,known_usd_per_question,M3-V1 1,M3-V1,1,25,21,0.84,0.002885376,0.0721344,0.0721344,,,,False,B1 1; M1 1; M2 1; M3-V2 1,,,,,held_out
+main_matched,aime,known_usd_per_question,M3-V1 2,M3-V1,2,25,24,0.96,0.00576020244,0.144005061,0.1440987,,,,False,M1 3; M2 3; M3-V2 2,,,,,held_out
+main_matched,aime,known_usd_per_question,M3-V1 3,M3-V1,3,25,25,1.0,0.00859983576,0.214995894,0.2153337,,,,False,M3-V2 3,,,,,held_out
+main_matched,aime,known_usd_per_question,M3-V1 4,M3-V1,4,25,25,1.0,0.01136172708,0.284043177,0.28462515,,,,False,M3-V1 3; M3-V2 3; M3-V2 4,,,,,held_out
+main_matched,aime,known_usd_per_question,M3-V1 5,M3-V1,5,25,25,1.0,0.0139606644,0.34901661,0.34984275,,,,False,M3-V1 3; M3-V1 4; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,aime,known_usd_per_question,M3-V1 6,M3-V1,6,25,25,1.0,0.01694293836,0.423573459,0.42462495,,,,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+main_matched,aime,known_usd_per_question,M3-V1 7,M3-V1,7,25,25,1.0,0.01978573104,0.494643276,0.49595775,,,,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,aime,known_usd_per_question,M3-V1 8,M3-V1,8,25,24,0.96,0.02252161044,0.563040261,0.56465535,,,,False,M1 3; M1 4; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,aime,known_usd_per_question,M3-V1 9,M3-V1,9,25,24,0.96,0.02531263248,0.632815812,0.6347127,,,,False,M1 3; M1 4; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,aime,known_usd_per_question,M3-V1 10,M3-V1,10,25,24,0.96,0.0281070138,0.702675345,0.7048164,,,,False,M1 3; M1 4; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,aime,known_usd_per_question,M3-V2 1,M3-V2,1,25,21,0.84,0.00232038,0.0580095,0.0584799,,,,False,B1 1; M1 1; M2 1,,,,,held_out
+main_matched,aime,known_usd_per_question,M3-V2 2,M3-V2,2,25,24,0.96,0.00461981796,0.115495449,0.1166616,,,,True,,M2 2,3.9999999999999925,0.00107876796,3707.9336319925483,held_out
+main_matched,aime,known_usd_per_question,M3-V2 3,M3-V2,3,25,25,1.0,0.00700957752,0.175239438,0.1772895,,,,True,,M3-V2 2,4.0000000000000036,0.00238975956,1673.8085567068529,held_out
+main_matched,aime,known_usd_per_question,M3-V2 4,M3-V2,4,25,25,1.0,0.009349221,0.233730525,0.23660805,,,,False,M3-V1 3; M3-V2 3,,,,,held_out
+main_matched,aime,known_usd_per_question,M3-V2 5,M3-V2,5,25,25,1.0,0.01159047384,0.289761846,0.29348565,,,,False,M3-V1 3; M3-V1 4; M3-V2 3; M3-V2 4,,,,,held_out
+main_matched,aime,known_usd_per_question,M3-V2 6,M3-V2,6,25,25,1.0,0.01406870124,0.351717531,0.35621235,,,,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,aime,known_usd_per_question,M3-V2 7,M3-V2,7,25,25,1.0,0.01656421608,0.414105402,0.4194465,,,,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_matched,aime,known_usd_per_question,M3-V2 8,M3-V2,8,25,25,1.0,0.018785547,0.469638675,0.4758825,,,,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+main_matched,aime,known_usd_per_question,M3-V2 9,M3-V2,9,25,25,1.0,0.02106618984,0.526654746,0.53374485,,,,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,aime,known_usd_per_question,M3-V2 10,M3-V2,10,25,25,1.0,0.02356632396,0.589158099,0.59705685,,,,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,B1 1,B1,1,25,21,0.84,0.001601988,0.0400497,0.0400497,,,,True,,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M1 1,M1,1,25,21,0.84,0.001601988,0.0400497,0.0400497,,,,True,,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M1 2,M1,2,25,21,0.84,0.003216432,0.080373609,0.0804108,,,,False,B1 1; M1 1; M2 1; M3-V1 1; M3-V2 1,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M1 3,M1,3,25,24,0.96,0.004857492,0.121362918,0.1214373,,,,False,M2 3; M3-V2 2,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M1 4,M1,4,25,24,0.96,0.0064752,0.161768427,0.16188,,,,False,M1 3; M2 3; M2 4; M3-V1 2; M3-V2 2,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M1 5,M1,5,25,22,0.88,0.008036748,0.200769936,0.2009187,,,,False,M1 3; M1 4; M2 2; M2 3; M2 4; M3-V1 2; M3-V2 2; M3-V2 3,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M1 6,M1,6,25,23,0.92,0.009880464,0.246825645,0.2470116,,,,False,M1 3; M1 4; M2 2; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V2 2; M3-V2 3; M3-V2 4,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M1 7,M1,7,25,23,0.92,0.011640996,0.290801754,0.2910249,,,,False,M1 3; M1 4; M1 6; M2 2; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V2 2; M3-V2 3; M3-V2 4,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M1 8,M1,8,25,23,0.92,0.013164792,0.328859463,0.3291198,,,,False,M1 3; M1 4; M1 6; M1 7; M2 2; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M1 9,M1,9,25,23,0.92,0.014768076,0.368904372,0.3692019,,,,False,M1 3; M1 4; M1 6; M1 7; M1 8; M2 2; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M1 10,M1,10,25,23,0.92,0.016540272,0.413172081,0.4135068,,,,False,M1 3; M1 4; M1 6; M1 7; M1 8; M1 9; M2 2; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M1 11,M1,11,25,23,0.92,0.018249204,0.45585819,0.4562301,,,,False,M1 3; M1 4; M1 6; M1 7; M1 8; M1 9; M1 10; M2 2; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M1 12,M1,12,25,23,0.92,0.019871304,0.496373499,0.4967826,,,,False,M1 3; M1 4; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M2 2; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M2 1,M2,1,25,21,0.84,0.001601988,0.0400497,0.0400497,,,,True,,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M2 2,M2,2,25,23,0.92,0.00354105,0.08852625,0.08852625,,,,True,,M2 1,8.000000000000007,0.001939062,4125.706140391595,held_out
+main_matched,aime,no_cache_known_usd_per_question,M2 3,M2,3,25,24,0.96,0.004826196,0.120598452,0.1206549,,,,False,M3-V2 2,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M2 4,M2,4,25,24,0.96,0.006260802,0.156407154,0.15652005,,,,False,M1 3; M2 3; M3-V1 2; M3-V2 2,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V1 1,M3-V1,1,25,21,0.84,0.002885376,0.0721344,0.0721344,,,,False,B1 1; M1 1; M2 1; M3-V2 1,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V1 2,M3-V1,2,25,24,0.96,0.005763948,0.144005061,0.1440987,,,,False,M1 3; M2 3; M3-V2 2,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V1 3,M3-V1,3,25,25,1.0,0.008613348,0.214995894,0.2153337,,,,False,M3-V2 3,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V1 4,M3-V1,4,25,25,1.0,0.011385006,0.284043177,0.28462515,,,,False,M3-V1 3; M3-V2 3; M3-V2 4,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V1 5,M3-V1,5,25,25,1.0,0.01399371,0.34901661,0.34984275,,,,False,M3-V1 3; M3-V1 4; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V1 6,M3-V1,6,25,25,1.0,0.016984998,0.423573459,0.42462495,,,,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V1 7,M3-V1,7,25,25,1.0,0.01983831,0.494643276,0.49595775,,,,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V1 8,M3-V1,8,25,24,0.96,0.022586214,0.563040261,0.56465535,,,,False,M1 3; M1 4; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V1 9,M3-V1,9,25,24,0.96,0.025388508,0.632815812,0.6347127,,,,False,M1 3; M1 4; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V1 10,M3-V1,10,25,24,0.96,0.028192656,0.702675345,0.7048164,,,,False,M1 3; M1 4; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V2 1,M3-V2,1,25,21,0.84,0.002339196,0.0580095,0.0584799,,,,False,B1 1; M1 1; M2 1,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V2 2,M3-V2,2,25,24,0.96,0.004666464,0.115495449,0.1166616,,,,True,,M2 2,3.9999999999999925,0.001125414,3554.2475924415307,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V2 3,M3-V2,3,25,25,1.0,0.00709158,0.175239438,0.1772895,,,,True,,M3-V2 2,4.0000000000000036,0.002425116,1649.405636678824,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V2 4,M3-V2,4,25,25,1.0,0.009464322,0.233730525,0.23660805,,,,False,M3-V1 3; M3-V2 3,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V2 5,M3-V2,5,25,25,1.0,0.011739426,0.289761846,0.29348565,,,,False,M3-V1 3; M3-V1 4; M3-V2 3; M3-V2 4,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V2 6,M3-V2,6,25,25,1.0,0.014248494,0.351717531,0.35621235,,,,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V2 7,M3-V2,7,25,25,1.0,0.01677786,0.414105402,0.4194465,,,,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V2 8,M3-V2,8,25,25,1.0,0.0190353,0.469638675,0.4758825,,,,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V2 9,M3-V2,9,25,25,1.0,0.021349794,0.526654746,0.53374485,,,,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,aime,no_cache_known_usd_per_question,M3-V2 10,M3-V2,10,25,25,1.0,0.023882274,0.589158099,0.59705685,,,,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,B1 1,B1,1,25,21,0.84,9.545680000006687,0.0400497,0.0400497,9.545680000006687,8.672000000020489,16.10999999998603,True,,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M1 1,M1,1,25,21,0.84,9.545680000006687,0.0400497,0.0400497,9.545680000006687,8.672000000020489,16.10999999998603,True,,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M1 2,M1,2,25,21,0.84,11.110640000004787,0.080373609,0.0804108,11.110640000004787,9.60899999999674,21.03200000000652,False,B1 1; M1 1; M2 1,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M1 3,M1,3,25,24,0.96,11.878160000005737,0.121362918,0.1214373,11.878160000005737,10.578000000037719,21.125,True,,M2 1,12.0,2.33247999999905,5.144738647278814,held_out
+main_matched,aime,estimated_latency_mean_s,M1 4,M1,4,25,24,0.96,12.323160000008066,0.161768427,0.16188,12.323160000008066,10.85899999999674,24.81300000002375,False,M1 3,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M1 5,M1,5,25,22,0.88,12.515040000004229,0.200769936,0.2009187,12.515040000004229,10.85899999999674,24.81300000002375,False,M1 3; M1 4,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M1 6,M1,6,25,23,0.92,18.48940000000177,0.246825645,0.2470116,18.48940000000177,18.092999999935273,37.76600000000326,False,M1 3; M1 4; M2 2; M3-V1 2; M3-V1 3; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M1 7,M1,7,25,23,0.92,20.401919999993407,0.290801754,0.2910249,20.401919999993407,21.64199999999255,37.76600000000326,False,M1 3; M1 4; M1 6; M2 2; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M1 8,M1,8,25,23,0.92,21.290479999990204,0.328859463,0.3291198,21.290479999990204,22.31300000002375,38.71899999998277,False,M1 3; M1 4; M1 6; M1 7; M2 2; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M1 9,M1,9,25,23,0.92,22.04867999999551,0.368904372,0.3692019,22.04867999999551,22.32799999997951,38.71899999998277,False,M1 3; M1 4; M1 6; M1 7; M1 8; M2 2; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M1 10,M1,10,25,23,0.92,24.383880000002684,0.413172081,0.4135068,24.383880000002684,22.82799999997951,44.8760000000475,False,M1 3; M1 4; M1 6; M1 7; M1 8; M1 9; M2 2; M2 3; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M1 11,M1,11,25,23,0.92,28.556440000010188,0.45585819,0.4562301,28.556440000010188,26.96799999999348,50.5449999999837,False,M1 3; M1 4; M1 6; M1 7; M1 8; M1 9; M1 10; M2 2; M2 3; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M1 12,M1,12,25,23,0.92,30.247520000017246,0.496373499,0.4967826,30.247520000017246,30.68800000002375,55.48400000005495,False,M1 3; M1 4; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M2 2; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M2 1,M2,1,25,21,0.84,9.545680000006687,0.0400497,0.0400497,9.545680000006687,8.672000000020489,16.10999999998603,True,,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M2 2,M2,2,25,23,0.92,18.235520000003746,0.08852625,0.08852625,18.235520000003746,14.827999999979511,47.81300000002375,False,M1 3; M1 4; M3-V1 2; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M2 3,M2,3,25,24,0.96,23.12484000000637,0.120598452,0.1206549,23.12484000000637,19.028999999980442,55.07900000002701,False,M1 3; M1 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M2 4,M2,4,25,24,0.96,29.64996000000974,0.156407154,0.15652005,29.64996000000974,23.201999999932013,80.56400000001304,False,M1 3; M1 4; M2 3; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V1 1,M3-V1,1,25,21,0.84,15.170080000010785,0.0721344,0.0721344,15.170080000010785,14.014999999955762,24.594000000040978,False,B1 1; M1 1; M1 2; M1 3; M1 4; M1 5; M2 1; M3-V2 1,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V1 2,M3-V1,2,25,24,0.96,17.348160000008065,0.144005061,0.1440987,17.348160000008065,18.173000000067987,26.68699999997625,False,M1 3; M1 4; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V1 3,M3-V1,3,25,25,1.0,18.430640000004786,0.214995894,0.2153337,18.430640000004786,21.655999999959022,29.68800000002375,False,M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V1 4,M3-V1,4,25,25,1.0,18.883200000009964,0.284043177,0.28462515,18.883200000009964,21.89100000000326,29.68800000002375,False,M3-V1 3; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V1 5,M3-V1,5,25,25,1.0,18.939360000004527,0.34901661,0.34984275,18.939360000004527,21.89100000000326,29.68800000002375,False,M3-V1 3; M3-V1 4; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V1 6,M3-V1,6,25,25,1.0,24.444280000003054,0.423573459,0.42462495,24.444280000003054,24.15700000000652,37.76600000000326,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V1 7,M3-V1,7,25,25,1.0,26.858680000000167,0.494643276,0.49595775,26.858680000000167,29.09399999998277,41.95299999997951,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V1 8,M3-V1,8,25,24,0.96,28.31876000000164,0.563040261,0.56465535,28.31876000000164,30.68800000002375,42.20299999997951,False,M1 3; M1 4; M2 3; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V1 9,M3-V1,9,25,24,0.96,31.064399999994784,0.632815812,0.6347127,31.064399999994784,32.28200000000652,50.12599999998929,False,M1 3; M1 4; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V1 10,M3-V1,10,25,24,0.96,34.37372000000673,0.702675345,0.7048164,34.37372000000673,37.88899999996647,54.25099999998929,False,M1 3; M1 4; M2 3; M2 4; M3-V1 2; M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V2 1,M3-V2,1,25,21,0.84,13.255720000013243,0.0580095,0.0584799,13.255720000013243,12.842999999935273,20.56299999996554,False,B1 1; M1 1; M1 2; M1 3; M1 4; M1 5; M2 1,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V2 2,M3-V2,2,25,24,0.96,15.460520000008401,0.115495449,0.1166616,15.460520000008401,14.46899999998277,24.71899999998277,False,M1 3; M1 4,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V2 3,M3-V2,3,25,25,1.0,16.499960000007412,0.175239438,0.1772895,16.499960000007412,14.906000000075437,25.2960000000312,True,,M1 3,4.0000000000000036,4.621800000001675,0.8654636721620482,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V2 4,M3-V2,4,25,25,1.0,17.031880000007803,0.233730525,0.23660805,17.031880000007803,15.89100000000326,29.48499999998603,False,M3-V2 3,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V2 5,M3-V2,5,25,25,1.0,17.202560000009836,0.289761846,0.29348565,17.202560000009836,15.89100000000326,29.48499999998603,False,M3-V2 3; M3-V2 4,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V2 6,M3-V2,6,25,25,1.0,22.28747999999905,0.351717531,0.35621235,22.28747999999905,23.248999999952503,37.90700000000652,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V2 7,M3-V2,7,25,25,1.0,24.27444000000367,0.414105402,0.4194465,24.27444000000367,23.844000000040978,40.65600000001723,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V2 8,M3-V2,8,25,25,1.0,25.849959999991114,0.469638675,0.4758825,25.849959999991114,26.68699999997625,42.34399999998277,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V2 9,M3-V2,9,25,25,1.0,27.635039999997243,0.526654746,0.53374485,27.635039999997243,26.85999999998603,42.59400000004098,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,aime,estimated_latency_mean_s,M3-V2 10,M3-V2,10,25,25,1.0,31.047639999997337,0.589158099,0.59705685,31.047639999997337,30.89100000000326,49.42300000006799,False,M3-V1 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,aime,known_usd_per_question,B1 1,B1,1,25,19,0.76,0.00173223636,0.043305909,0.0433431,,,,True,,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M1 1,M1,1,25,19,0.76,0.00173223636,0.043305909,0.0433431,,,,True,,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M1 2,M1,2,25,19,0.76,0.00335925672,0.083981418,0.0840558,,,,False,B1 1; M1 1; M2 1; M3-V1 1; M3-V2 1,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M1 3,M1,3,25,22,0.88,0.00498606108,0.124651527,0.1247631,,,,False,M3-V2 2,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M1 4,M1,4,25,23,0.92,0.00656148144,0.164037036,0.1641858,,,,False,M2 3,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M1 5,M1,5,25,23,0.92,0.0081512538,0.203781345,0.2039673,,,,False,M1 4; M2 3; M2 4; M3-V2 3,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M1 6,M1,6,25,24,0.96,0.00954897816,0.238724454,0.2389476,,,,True,,M2 3,3.9999999999999925,0.00404874564,987.9603105914039,held_out
+repeat_matched,aime,known_usd_per_question,M1 7,M1,7,25,24,0.96,0.01106288652,0.276572163,0.2768325,,,,False,M1 6,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M1 8,M1,8,25,24,0.96,0.01258015488,0.314503872,0.3148014,,,,False,M1 6; M1 7,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M1 9,M1,9,25,24,0.96,0.01424401524,0.356100381,0.3564351,,,,False,M1 6; M1 7; M1 8,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M1 10,M1,10,25,24,0.96,0.0159628596,0.39907149,0.3994434,,,,False,M1 6; M1 7; M1 8; M1 9,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M1 11,M1,11,25,24,0.96,0.01740959196,0.435239799,0.4356489,,,,False,M1 6; M1 7; M1 8; M1 9; M1 10,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M1 12,M1,12,25,24,0.96,0.01901758032,0.475439508,0.4758858,,,,False,M1 6; M1 7; M1 8; M1 9; M1 10; M1 11,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M2 1,M2,1,25,19,0.76,0.00173223636,0.043305909,0.0433431,,,,True,,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M2 2,M2,2,25,21,0.84,0.00386440044,0.096610011,0.09670365,,,,True,,M2 1,7.9999999999999964,0.00213216408,3752.056455242411,held_out
+repeat_matched,aime,known_usd_per_question,M2 3,M2,3,25,23,0.92,0.00550023252,0.137505813,0.1376559,,,,True,,M3-V2 2,4.0000000000000036,0.00073344348,5453.72630485447,held_out
+repeat_matched,aime,known_usd_per_question,M2 4,M2,4,25,23,0.92,0.0068231526,0.170578815,0.17078535,,,,False,M1 4; M2 3,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V1 1,M3-V1,1,25,19,0.76,0.0028338474,0.070846185,0.0711468,,,,False,B1 1; M1 1; M2 1; M3-V2 1,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V1 2,M3-V1,2,25,20,0.8,0.00553402608,0.138350652,0.13891425,,,,False,M1 3; M2 2; M2 3; M3-V2 2,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V1 3,M3-V1,3,25,21,0.84,0.00836116212,0.209029053,0.20987445,,,,False,M1 3; M1 4; M1 5; M2 2; M2 3; M2 4; M3-V2 2; M3-V2 3,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V1 4,M3-V1,4,25,23,0.92,0.0110809008,0.27702252,0.2781309,,,,False,M1 4; M1 5; M1 6; M1 7; M2 3; M2 4; M3-V2 3; M3-V2 4,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V1 5,M3-V1,5,25,23,0.92,0.01395618684,0.348904671,0.35029485,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M2 3; M2 4; M3-V1 4; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V1 6,M3-V1,6,25,23,0.92,0.0166309608,0.41577402,0.41738955,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V1 7,M3-V1,7,25,23,0.92,0.01912570548,0.478142637,0.48002115,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V1 8,M3-V1,8,25,23,0.92,0.02173869552,0.543467388,0.5456277,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V1 9,M3-V1,9,25,23,0.92,0.0244793382,0.611983455,0.61440675,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V1 10,M3-V1,10,25,23,0.92,0.0272820516,0.68205129,0.6847752,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V2 1,M3-V2,1,25,19,0.76,0.00248672556,0.062168139,0.06305205,,,,False,B1 1; M1 1; M2 1,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V2 2,M3-V2,2,25,22,0.88,0.00476678904,0.119169726,0.1208811,,,,True,,M2 2,4.0000000000000036,0.0009023886,4432.680111428716,held_out
+repeat_matched,aime,known_usd_per_question,M3-V2 3,M3-V2,3,25,23,0.92,0.00712764396,0.178191099,0.1808052,,,,False,M1 4; M2 3; M2 4,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V2 4,M3-V2,4,25,23,0.92,0.00941483688,0.235370922,0.23888775,,,,False,M1 4; M1 5; M2 3; M2 4; M3-V2 3,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V2 5,M3-V2,5,25,23,0.92,0.0116701338,0.291753345,0.2961729,,,,False,M1 4; M1 5; M1 6; M1 7; M2 3; M2 4; M3-V1 4; M3-V2 3; M3-V2 4,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V2 6,M3-V2,6,25,23,0.92,0.01364047656,0.341011914,0.3462213,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M2 3; M2 4; M3-V1 4; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V2 7,M3-V2,7,25,23,0.92,0.0158028054,0.395070135,0.4011258,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V2 8,M3-V2,8,25,23,0.92,0.0179505996,0.44876499,0.45568575,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V2 9,M3-V2,9,25,23,0.92,0.02034130188,0.508532547,0.51637485,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,aime,known_usd_per_question,M3-V2 10,M3-V2,10,25,23,0.92,0.0227712108,0.56928027,0.5780253,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,B1 1,B1,1,25,19,0.76,0.001733724,0.043305909,0.0433431,,,,True,,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M1 1,M1,1,25,19,0.76,0.001733724,0.043305909,0.0433431,,,,True,,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M1 2,M1,2,25,19,0.76,0.003362232,0.083981418,0.0840558,,,,False,B1 1; M1 1; M2 1; M3-V1 1; M3-V2 1,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M1 3,M1,3,25,22,0.88,0.004990524,0.124651527,0.1247631,,,,False,M3-V2 2,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M1 4,M1,4,25,23,0.92,0.006567432,0.164037036,0.1641858,,,,False,M2 3,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M1 5,M1,5,25,23,0.92,0.008158692,0.203781345,0.2039673,,,,False,M1 4; M2 3; M2 4; M3-V2 3,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M1 6,M1,6,25,24,0.96,0.009557904,0.238724454,0.2389476,,,,True,,M2 3,3.9999999999999925,0.004051668,987.2477211854458,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M1 7,M1,7,25,24,0.96,0.0110733,0.276572163,0.2768325,,,,False,M1 6,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M1 8,M1,8,25,24,0.96,0.012592056,0.314503872,0.3148014,,,,False,M1 6; M1 7,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M1 9,M1,9,25,24,0.96,0.014257404,0.356100381,0.3564351,,,,False,M1 6; M1 7; M1 8,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M1 10,M1,10,25,24,0.96,0.015977736,0.39907149,0.3994434,,,,False,M1 6; M1 7; M1 8; M1 9,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M1 11,M1,11,25,24,0.96,0.017425956,0.435239799,0.4356489,,,,False,M1 6; M1 7; M1 8; M1 9; M1 10,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M1 12,M1,12,25,24,0.96,0.019035432,0.475439508,0.4758858,,,,False,M1 6; M1 7; M1 8; M1 9; M1 10; M1 11,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M2 1,M2,1,25,19,0.76,0.001733724,0.043305909,0.0433431,,,,True,,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M2 2,M2,2,25,21,0.84,0.003868146,0.096610011,0.09670365,,,,True,,M2 1,7.9999999999999964,0.002134422,3748.087304197575,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M2 3,M2,3,25,23,0.92,0.005506236,0.137505813,0.1376559,,,,True,,M3-V2 2,4.0000000000000036,0.000670992,5961.322936786137,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M2 4,M2,4,25,23,0.92,0.006831414,0.170578815,0.17078535,,,,False,M1 4; M2 3,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V1 1,M3-V1,1,25,19,0.76,0.002845872,0.070846185,0.0711468,,,,False,B1 1; M1 1; M2 1; M3-V2 1,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V1 2,M3-V1,2,25,20,0.8,0.00555657,0.138350652,0.13891425,,,,False,M1 3; M2 2; M2 3; M3-V2 2,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V1 3,M3-V1,3,25,21,0.84,0.008394978,0.209029053,0.20987445,,,,False,M1 3; M1 4; M1 5; M2 2; M2 3; M2 4; M3-V2 2; M3-V2 3,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V1 4,M3-V1,4,25,23,0.92,0.011125236,0.27702252,0.2781309,,,,False,M1 4; M1 5; M1 6; M1 7; M2 3; M2 4; M3-V2 3; M3-V2 4,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V1 5,M3-V1,5,25,23,0.92,0.014011794,0.348904671,0.35029485,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M2 3; M2 4; M3-V1 4; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V1 6,M3-V1,6,25,23,0.92,0.016695582,0.41577402,0.41738955,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V1 7,M3-V1,7,25,23,0.92,0.019200846,0.478142637,0.48002115,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V1 8,M3-V1,8,25,23,0.92,0.021825108,0.543467388,0.5456277,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V1 9,M3-V1,9,25,23,0.92,0.02457627,0.611983455,0.61440675,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V1 10,M3-V1,10,25,23,0.92,0.027391008,0.68205129,0.6847752,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V2 1,M3-V2,1,25,19,0.76,0.002522082,0.062168139,0.06305205,,,,False,B1 1; M1 1; M2 1,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V2 2,M3-V2,2,25,22,0.88,0.004835244,0.119169726,0.1208811,,,,True,,M2 2,4.0000000000000036,0.000967098,4136.0854846147995,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V2 3,M3-V2,3,25,23,0.92,0.007232208,0.178191099,0.1808052,,,,False,M1 4; M2 3; M2 4,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V2 4,M3-V2,4,25,23,0.92,0.00955551,0.235370922,0.23888775,,,,False,M1 4; M1 5; M2 3; M2 4; M3-V2 3,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V2 5,M3-V2,5,25,23,0.92,0.011846916,0.291753345,0.2961729,,,,False,M1 4; M1 5; M1 6; M1 7; M2 3; M2 4; M3-V1 4; M3-V2 3; M3-V2 4,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V2 6,M3-V2,6,25,23,0.92,0.013848852,0.341011914,0.3462213,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M2 3; M2 4; M3-V1 4; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V2 7,M3-V2,7,25,23,0.92,0.016045032,0.395070135,0.4011258,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V2 8,M3-V2,8,25,23,0.92,0.01822743,0.44876499,0.45568575,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V2 9,M3-V2,9,25,23,0.92,0.020654994,0.508532547,0.51637485,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,aime,no_cache_known_usd_per_question,M3-V2 10,M3-V2,10,25,23,0.92,0.023121012,0.56928027,0.5780253,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,B1 1,B1,1,25,19,0.76,10.9399599999981,0.043305909,0.0433431,10.9399599999981,9.311999999976251,22.34299999999348,True,,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M1 1,M1,1,25,19,0.76,10.9399599999981,0.043305909,0.0433431,10.9399599999981,9.311999999976251,22.34299999999348,True,,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M1 2,M1,2,25,19,0.76,11.621839999998919,0.083981418,0.0840558,11.621839999998919,11.172000000020489,22.34299999999348,False,B1 1; M1 1; M2 1,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M1 3,M1,3,25,22,0.88,11.964320000000297,0.124651527,0.1247631,11.964320000000297,12.0,22.35899999999674,True,,M2 1,12.0,1.024360000002197,11.714631574811845,held_out
+repeat_matched,aime,estimated_latency_mean_s,M1 4,M1,4,25,23,0.92,12.358079999994953,0.164037036,0.1641858,12.358079999994953,12.10999999998603,22.35899999999674,True,,M1 3,4.0000000000000036,0.393759999994656,10.158472165924143,held_out
+repeat_matched,aime,estimated_latency_mean_s,M1 5,M1,5,25,23,0.92,12.622559999995865,0.203781345,0.2039673,12.622559999995865,12.5,24.60999999998603,False,M1 4,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M1 6,M1,6,25,24,0.96,16.10679999999935,0.238724454,0.2389476,16.10679999999935,16.34399999998277,28.32799999997951,True,,M1 4,3.9999999999999925,3.748720000004397,1.06703087987241,held_out
+repeat_matched,aime,estimated_latency_mean_s,M1 7,M1,7,25,24,0.96,18.355479999997186,0.276572163,0.2768325,18.355479999997186,17.76500000001397,34.59299999993527,False,M1 6,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M1 8,M1,8,25,24,0.96,19.591999999997206,0.314503872,0.3148014,19.591999999997206,19.34399999998277,35.11000000004424,False,M1 6; M1 7,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M1 9,M1,9,25,24,0.96,21.865120000001042,0.356100381,0.3564351,21.865120000001042,20.67200000002049,36.59400000004098,False,M1 6; M1 7; M1 8,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M1 10,M1,10,25,24,0.96,24.295719999999275,0.39907149,0.3994434,24.295719999999275,24.10899999999674,43.90600000001723,False,M1 6; M1 7; M1 8; M1 9,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M1 11,M1,11,25,24,0.96,26.15115999999689,0.435239799,0.4356489,26.15115999999689,26.79700000002049,47.64199999999255,False,M1 6; M1 7; M1 8; M1 9; M1 10,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M1 12,M1,12,25,24,0.96,27.887880000006408,0.475439508,0.4758858,27.887880000006408,26.859000000054948,55.29599999997299,False,M1 6; M1 7; M1 8; M1 9; M1 10; M1 11,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M2 1,M2,1,25,19,0.76,10.9399599999981,0.043305909,0.0433431,10.9399599999981,9.311999999976251,22.34299999999348,True,,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M2 2,M2,2,25,21,0.84,19.61132000000449,0.096610011,0.09670365,19.61132000000449,16.15700000000652,47.10899999999674,False,M1 3; M1 4; M1 5; M1 6; M1 7; M1 8; M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M2 3,M2,3,25,23,0.92,25.59568000000203,0.137505813,0.1376559,25.59568000000203,18.65700000000652,62.42300000000978,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M2 4,M2,4,25,23,0.92,30.98324000000488,0.170578815,0.17078535,30.98324000000488,24.07900000002701,77.73399999999674,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V1 1,M3-V1,1,25,19,0.76,14.89799999999348,0.070846185,0.0711468,14.89799999999348,14.765999999945052,25.654999999969732,False,B1 1; M1 1; M1 2; M1 3; M1 4; M1 5; M2 1; M3-V2 1,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V1 2,M3-V1,2,25,20,0.8,16.086799999994692,0.138350652,0.13891425,16.086799999994692,15.34399999998277,28.76600000000326,False,M1 3; M1 4; M1 5; M3-V2 2; M3-V2 3; M3-V2 4,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V1 3,M3-V1,3,25,21,0.84,17.028640000000596,0.209029053,0.20987445,17.028640000000596,15.905999999959022,28.76600000000326,False,M1 3; M1 4; M1 5; M1 6; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V1 4,M3-V1,4,25,23,0.92,17.73059999999823,0.27702252,0.2781309,17.73059999999823,17.5789999999688,28.76600000000326,False,M1 4; M1 5; M1 6; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V1 5,M3-V1,5,25,23,0.92,17.97811999999918,0.348904671,0.35029485,17.97811999999918,18.733999999938533,28.76600000000326,False,M1 4; M1 5; M1 6; M3-V1 4; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V1 6,M3-V1,6,25,23,0.92,22.71184000000125,0.41577402,0.41738955,22.71184000000125,25.29599999997299,34.18699999997625,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V1 7,M3-V1,7,25,23,0.92,24.203759999996983,0.478142637,0.48002115,24.203759999996983,26.06299999996554,38.17200000002049,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V1 8,M3-V1,8,25,23,0.92,26.39555999999633,0.543467388,0.5456277,26.39555999999633,29.31199999997625,38.7970000000787,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M2 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V1 9,M3-V1,9,25,23,0.92,28.776799999992363,0.611983455,0.61440675,28.776799999992363,31.70300000003772,42.90700000000652,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V1 10,M3-V1,10,25,23,0.92,32.37172000000253,0.68205129,0.6847752,32.37172000000253,34.18799999996554,51.31400000001304,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V2 1,M3-V2,1,25,19,0.76,14.207399999999907,0.062168139,0.06305205,14.207399999999907,13.327999999979511,27.48399999999674,False,B1 1; M1 1; M1 2; M1 3; M1 4; M1 5; M2 1,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V2 2,M3-V2,2,25,22,0.88,14.942479999994394,0.119169726,0.1208811,14.942479999994394,14.73399999999674,27.48399999999674,False,M1 3; M1 4; M1 5,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V2 3,M3-V2,3,25,23,0.92,15.33683999999892,0.178191099,0.1808052,15.33683999999892,15.4539999999688,27.48399999999674,False,M1 4; M1 5,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V2 4,M3-V2,4,25,23,0.92,15.856839999991935,0.235370922,0.23888775,15.856839999991935,15.796999999962281,27.48399999999674,False,M1 4; M1 5; M3-V2 3,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V2 5,M3-V2,5,25,23,0.92,16.219359999988228,0.291753345,0.2961729,16.219359999988228,16.23499999998603,29.42199999996228,False,M1 4; M1 5; M1 6; M3-V2 3; M3-V2 4,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V2 6,M3-V2,6,25,23,0.92,19.38111999999499,0.341011914,0.3462213,19.38111999999499,19.405999999959022,31.42099999997299,False,M1 4; M1 5; M1 6; M1 7; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V2 7,M3-V2,7,25,23,0.92,21.643559999996796,0.395070135,0.4011258,21.643559999996796,21.51500000001397,37.78199999994831,False,M1 4; M1 5; M1 6; M1 7; M1 8; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V2 8,M3-V2,8,25,23,0.92,23.305720000008588,0.44876499,0.45568575,23.305720000008588,23.765000000072177,38.21900000004098,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V2 9,M3-V2,9,25,23,0.92,26.349279999991413,0.508532547,0.51637485,26.349279999991413,25.81099999998696,40.5470000000787,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M2 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,aime,estimated_latency_mean_s,M3-V2 10,M3-V2,10,25,23,0.92,28.939280000000725,0.56928027,0.5780253,28.939280000000725,28.969000000040978,48.65600000001723,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,B1 1,B1,1,25,9,0.36,0.002392572,0.0598143,0.0598143,,,,True,,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M1 1,M1,1,25,9,0.36,0.002392572,0.0598143,0.0598143,,,,True,,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M1 2,M1,2,25,9,0.36,0.004644696,0.1161174,0.1161174,,,,False,B1 1; M1 1; M2 1; M3-V1 1; M3-V2 1,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M1 3,M1,3,25,11,0.44,0.006946476,0.1736619,0.1736619,,,,False,M2 2,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M1 4,M1,4,25,14,0.56,0.009216288,0.2304072,0.2304072,,,,True,,M2 2,12.000000000000005,0.002420898,4956.838330239442,held_out
+main_matched,olymmath-hard,known_usd_per_question,M1 5,M1,5,25,15,0.6,0.011196852,0.2799213,0.2799213,,,,True,,M1 4,3.9999999999999925,0.001980564,2019.626732587279,held_out
+main_matched,olymmath-hard,known_usd_per_question,M1 6,M1,6,25,15,0.6,0.013206,0.33015,0.33015,,,,False,M1 5,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M1 7,M1,7,25,16,0.64,0.015383532,0.3845883,0.3845883,,,,True,,M1 5,4.0000000000000036,0.00418668,955.4109700287587,held_out
+main_matched,olymmath-hard,known_usd_per_question,M1 8,M1,8,25,16,0.64,0.017404896,0.4351224,0.4351224,,,,False,M1 7,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M1 9,M1,9,25,16,0.64,0.019591308,0.4897827,0.4897827,,,,False,M1 7; M1 8,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M1 10,M1,10,25,17,0.68,0.021867144,0.5466786,0.5466786,,,,True,,M1 7,4.0000000000000036,0.006483612,616.9400636558763,held_out
+main_matched,olymmath-hard,known_usd_per_question,M1 11,M1,11,25,17,0.68,0.024032052,0.6008013,0.6008013,,,,False,M1 10,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M1 12,M1,12,25,17,0.68,0.026305992,0.6576498,0.6576498,,,,False,M1 10; M1 11,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M2 1,M2,1,25,9,0.36,0.002392572,0.0598143,0.0598143,,,,True,,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M2 2,M2,2,25,11,0.44,0.00679539,0.16988475,0.16988475,,,,True,,M3-V2 2,3.9999999999999982,0.000468336,8540.876635577872,held_out
+main_matched,olymmath-hard,known_usd_per_question,M2 3,M2,3,25,12,0.48,0.00978668736,0.244667184,0.244686,,,,False,M1 4; M3-V2 3,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M2 4,M2,4,25,14,0.56,0.01265253672,0.316313418,0.31635105,,,,False,M1 4; M1 5,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V1 1,M3-V1,1,25,9,0.36,0.00413796,0.103449,0.103449,,,,False,B1 1; M1 1; M2 1; M3-V2 1,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V1 2,M3-V1,2,25,8,0.32,0.00783902424,0.195975606,0.19614495,,,,False,B1 1; M1 1; M1 2; M1 3; M2 1; M2 2; M3-V1 1; M3-V2 1; M3-V2 2,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V1 3,M3-V1,3,25,10,0.4,0.0116127072,0.29031768,0.290694,,,,False,M1 3; M1 4; M1 5; M2 2; M2 3; M3-V2 2; M3-V2 3,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V1 4,M3-V1,4,25,12,0.48,0.01554332016,0.388583004,0.3891663,,,,False,M1 4; M1 5; M1 6; M1 7; M2 3; M2 4; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V1 5,M3-V1,5,25,13,0.52,0.01923300048,0.480825012,0.4816341,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M2 4; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V1 6,M3-V1,6,25,14,0.56,0.0227287968,0.56821992,0.5692548,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M2 4; M3-V2 6; M3-V2 7,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V1 7,M3-V1,7,25,14,0.56,0.02643126384,0.660781596,0.6620799,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V1 6; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V1 8,M3-V1,8,25,14,0.56,0.02975114952,0.743778738,0.74532165,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V1 6; M3-V1 7; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V1 9,M3-V1,9,25,14,0.56,0.03356863248,0.839215812,0.8409657,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V1 10,M3-V1,10,25,14,0.56,0.03730160544,0.932540136,0.934497,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V2 1,M3-V2,1,25,9,0.36,0.00331018464,0.082754616,0.0832062,,,,False,B1 1; M1 1; M2 1,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V2 2,M3-V2,2,25,10,0.4,0.006327054,0.15817635,0.15911715,,,,True,,M2 1,4.0000000000000036,0.003934482,1016.6522556209441,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V2 3,M3-V2,3,25,12,0.48,0.00944165352,0.236041338,0.23758425,,,,False,M1 4,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V2 4,M3-V2,4,25,13,0.52,0.01260622056,0.315155514,0.31743225,,,,False,M1 4; M1 5,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V2 5,M3-V2,5,25,13,0.52,0.01541453496,0.385363374,0.38839275,,,,False,M1 4; M1 5; M1 6; M1 7; M2 4; M3-V2 4,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V2 6,M3-V2,6,25,14,0.56,0.01825158144,0.456289536,0.460128,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M2 4,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V2 7,M3-V2,7,25,15,0.6,0.02133095928,0.533273982,0.53794035,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V2 8,M3-V2,8,25,15,0.6,0.02422237512,0.605559378,0.61105365,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M3-V2 7,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V2 9,M3-V2,9,25,15,0.6,0.02724091416,0.681022854,0.68725095,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,olymmath-hard,known_usd_per_question,M3-V2 10,M3-V2,10,25,15,0.6,0.030455796,0.7613949,0.7684509,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,B1 1,B1,1,25,9,0.36,0.002392572,0.0598143,0.0598143,,,,True,,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M1 1,M1,1,25,9,0.36,0.002392572,0.0598143,0.0598143,,,,True,,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M1 2,M1,2,25,9,0.36,0.004644696,0.1161174,0.1161174,,,,False,B1 1; M1 1; M2 1; M3-V1 1; M3-V2 1,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M1 3,M1,3,25,11,0.44,0.006946476,0.1736619,0.1736619,,,,False,M2 2,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M1 4,M1,4,25,14,0.56,0.009216288,0.2304072,0.2304072,,,,True,,M2 2,12.000000000000005,0.002420898,4956.838330239442,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M1 5,M1,5,25,15,0.6,0.011196852,0.2799213,0.2799213,,,,True,,M1 4,3.9999999999999925,0.001980564,2019.626732587279,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M1 6,M1,6,25,15,0.6,0.013206,0.33015,0.33015,,,,False,M1 5,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M1 7,M1,7,25,16,0.64,0.015383532,0.3845883,0.3845883,,,,True,,M1 5,4.0000000000000036,0.00418668,955.4109700287587,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M1 8,M1,8,25,16,0.64,0.017404896,0.4351224,0.4351224,,,,False,M1 7,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M1 9,M1,9,25,16,0.64,0.019591308,0.4897827,0.4897827,,,,False,M1 7; M1 8,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M1 10,M1,10,25,17,0.68,0.021867144,0.5466786,0.5466786,,,,True,,M1 7,4.0000000000000036,0.006483612,616.9400636558763,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M1 11,M1,11,25,17,0.68,0.024032052,0.6008013,0.6008013,,,,False,M1 10,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M1 12,M1,12,25,17,0.68,0.026305992,0.6576498,0.6576498,,,,False,M1 10; M1 11,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M2 1,M2,1,25,9,0.36,0.002392572,0.0598143,0.0598143,,,,True,,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M2 2,M2,2,25,11,0.44,0.00679539,0.16988475,0.16988475,,,,True,,M3-V2 2,3.9999999999999982,0.000430704,9287.120621122624,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M2 3,M2,3,25,12,0.48,0.00978744,0.244667184,0.244686,,,,False,M1 4; M3-V2 3,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M2 4,M2,4,25,14,0.56,0.012654042,0.316313418,0.31635105,,,,False,M1 4; M1 5,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 1,M3-V1,1,25,9,0.36,0.00413796,0.103449,0.103449,,,,False,B1 1; M1 1; M2 1; M3-V2 1,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 2,M3-V1,2,25,8,0.32,0.007845798,0.195975606,0.19614495,,,,False,B1 1; M1 1; M1 2; M1 3; M2 1; M2 2; M3-V1 1; M3-V2 1; M3-V2 2,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 3,M3-V1,3,25,10,0.4,0.01162776,0.29031768,0.290694,,,,False,M1 3; M1 4; M1 5; M2 2; M2 3; M3-V2 2; M3-V2 3,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 4,M3-V1,4,25,12,0.48,0.015566652,0.388583004,0.3891663,,,,False,M1 4; M1 5; M1 6; M1 7; M2 3; M2 4; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 5,M3-V1,5,25,13,0.52,0.019265364,0.480825012,0.4816341,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M2 4; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 6,M3-V1,6,25,14,0.56,0.022770192,0.56821992,0.5692548,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M2 4; M3-V2 6; M3-V2 7,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 7,M3-V1,7,25,14,0.56,0.026483196,0.660781596,0.6620799,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V1 6; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 8,M3-V1,8,25,14,0.56,0.029812866,0.743778738,0.74532165,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V1 6; M3-V1 7; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 9,M3-V1,9,25,14,0.56,0.033638628,0.839215812,0.8409657,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 10,M3-V1,10,25,14,0.56,0.03737988,0.932540136,0.934497,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 1,M3-V2,1,25,9,0.36,0.003328248,0.082754616,0.0832062,,,,False,B1 1; M1 1; M2 1,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 2,M3-V2,2,25,10,0.4,0.006364686,0.15817635,0.15911715,,,,True,,M2 1,4.0000000000000036,0.003972114,1007.0204430185045,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 3,M3-V2,3,25,12,0.48,0.00950337,0.236041338,0.23758425,,,,False,M1 4,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 4,M3-V2,4,25,13,0.52,0.01269729,0.315155514,0.31743225,,,,False,M1 4; M1 5; M2 4,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 5,M3-V2,5,25,13,0.52,0.01553571,0.385363374,0.38839275,,,,False,M1 4; M1 5; M1 6; M1 7; M2 4; M3-V2 4,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 6,M3-V2,6,25,14,0.56,0.01840512,0.456289536,0.460128,,,,False,M1 4; M1 5; M1 6; M1 7; M1 8; M2 4,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 7,M3-V2,7,25,15,0.6,0.021517614,0.533273982,0.53794035,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 8,M3-V2,8,25,15,0.6,0.024442146,0.605559378,0.61105365,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M3-V2 7,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 9,M3-V2,9,25,15,0.6,0.027490038,0.681022854,0.68725095,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 10,M3-V2,10,25,15,0.6,0.030738036,0.7613949,0.7684509,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,B1 1,B1,1,25,9,0.36,14.643119999992196,0.0598143,0.0598143,14.643119999992196,13.188000000023749,27.96899999998277,True,,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M1 1,M1,1,25,9,0.36,14.643119999992196,0.0598143,0.0598143,14.643119999992196,13.188000000023749,27.96899999998277,True,,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M1 2,M1,2,25,9,0.36,16.901279999993275,0.1161174,0.1161174,16.901279999993275,14.797000000020489,28.264999999955762,False,B1 1; M1 1; M2 1,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M1 3,M1,3,25,11,0.44,17.517519999993965,0.1736619,0.1736619,17.517519999993965,16.29699999996228,28.264999999955762,True,,M2 1,8.000000000000002,2.874400000001769,2.7831895352056355,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M1 4,M1,4,25,14,0.56,18.574360000002198,0.2304072,0.2304072,18.574360000002198,17.20300000003772,28.264999999955762,True,,M1 3,12.000000000000005,1.056840000008233,11.354604291951974,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M1 5,M1,5,25,15,0.6,18.635600000000558,0.2799213,0.2799213,18.635600000000558,17.20300000003772,28.264999999955762,True,,M1 4,3.9999999999999925,0.06123999999836,65.31678641585748,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M1 6,M1,6,25,15,0.6,22.34300000000978,0.33015,0.33015,22.34300000000978,21.873999999952503,34.75,False,M1 5,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M1 7,M1,7,25,16,0.64,25.649919999991543,0.3845883,0.3845883,25.649919999991543,24.029999999969732,39.85899999999674,True,,M1 5,4.0000000000000036,7.014319999990985,0.5702619783535887,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M1 8,M1,8,25,16,0.64,27.272640000001992,0.4351224,0.4351224,27.272640000001992,26.40700000000652,39.85899999999674,False,M1 7,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M1 9,M1,9,25,16,0.64,30.208319999997038,0.4897827,0.4897827,30.208319999997038,28.625,50.42199999996228,False,M1 7; M1 8,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M1 10,M1,10,25,17,0.68,33.00644000000786,0.5466786,0.5466786,33.00644000000786,31.45199999999022,50.42199999996228,True,,M1 7,4.0000000000000036,7.356520000016317,0.5437353531277195,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M1 11,M1,11,25,17,0.68,35.966799999999346,0.6008013,0.6008013,35.966799999999346,34.43699999997625,51.15600000001723,False,M1 10,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M1 12,M1,12,25,17,0.68,39.23936000001617,0.6576498,0.6576498,39.23936000001617,37.90600000007544,60.09399999998277,False,M1 10; M1 11,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M2 1,M2,1,25,9,0.36,14.643119999992196,0.0598143,0.0598143,14.643119999992196,13.188000000023749,27.96899999998277,True,,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M2 2,M2,2,25,11,0.44,34.741759999990464,0.16988475,0.16988475,34.741759999990464,34.56199999997625,54.67199999996228,False,M1 3; M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M2 3,M2,3,25,12,0.48,45.94807999999728,0.244667184,0.244686,45.94807999999728,42.0,77.89000000001397,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V1 10; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M2 4,M2,4,25,14,0.56,58.39231999999378,0.316313418,0.31635105,58.39231999999378,53.35899999993853,94.92200000002049,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V1 10; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 1,M3-V1,1,25,9,0.36,21.73375999998767,0.103449,0.103449,21.73375999998767,21.530999999959022,30.938000000081956,False,B1 1; M1 1; M1 2; M1 3; M1 4; M1 5; M2 1; M3-V2 1; M3-V2 2; M3-V2 3,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 2,M3-V1,2,25,8,0.32,23.505599999988917,0.195975606,0.19614495,23.505599999988917,24.014999999955762,31.25,False,B1 1; M1 1; M1 2; M1 3; M1 4; M1 5; M1 6; M2 1; M3-V1 1; M3-V2 1; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 3,M3-V1,3,25,10,0.4,24.347479999989737,0.29031768,0.290694,24.347479999989737,25.40699999994831,32.46799999999348,False,M1 3; M1 4; M1 5; M1 6; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 4,M3-V1,4,25,12,0.48,25.579959999988787,0.388583004,0.3891663,25.579959999988787,25.68699999997625,34.42199999996228,False,M1 4; M1 5; M1 6; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 5,M3-V1,5,25,13,0.52,25.892479999989735,0.480825012,0.4816341,25.892479999989735,25.95299999997951,34.42199999996228,False,M1 4; M1 5; M1 6; M1 7; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 6,M3-V1,6,25,14,0.56,30.95679999999469,0.56821992,0.5692548,30.95679999999469,30.64100000000326,45.96799999999348,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M3-V2 6; M3-V2 7,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 7,M3-V1,7,25,14,0.56,34.593559999971184,0.660781596,0.6620799,34.593559999971184,34.31300000002375,46.65599999995902,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M3-V1 6; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 8,M3-V1,8,25,14,0.56,36.70243999999249,0.743778738,0.74532165,36.70243999999249,36.04699999996228,53.78100000001723,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M3-V1 6; M3-V1 7; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 9,M3-V1,9,25,14,0.56,41.02092000000644,0.839215812,0.8409657,41.02092000000644,39.330000000074506,58.46899999998277,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 10,M3-V1,10,25,14,0.56,43.953159999984784,0.932540136,0.934497,43.953159999984784,42.5,61.68799999996554,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 1,M3-V2,1,25,9,0.36,18.893039999988396,0.082754616,0.0832062,18.893039999988396,17.607999999949243,27.96899999998277,False,B1 1; M1 1; M1 2; M1 3; M1 4; M1 5; M2 1,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 2,M3-V2,2,25,10,0.4,20.928719999988097,0.15817635,0.15911715,20.928719999988097,19.15600000001723,31.25,False,M1 3; M1 4; M1 5,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 3,M3-V2,3,25,12,0.48,21.687399999990593,0.236041338,0.23758425,21.687399999990593,20.890999999945052,32.26600000000326,False,M1 4; M1 5,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 4,M3-V2,4,25,13,0.52,22.922399999999907,0.315155514,0.31743225,22.922399999999907,22.93699999997625,32.26600000000326,False,M1 4; M1 5; M1 6,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 5,M3-V2,5,25,13,0.52,23.087360000000334,0.385363374,0.38839275,23.087360000000334,22.93699999997625,32.26600000000326,False,M1 4; M1 5; M1 6; M3-V2 4,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 6,M3-V2,6,25,14,0.56,26.9462000000081,0.456289536,0.460128,26.9462000000081,26.391000000061467,38.60900000005495,False,M1 4; M1 5; M1 6; M1 7,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 7,M3-V2,7,25,15,0.6,30.56003999999026,0.533273982,0.53794035,30.56003999999026,28.93700000003446,43.81199999997625,False,M1 5; M1 6; M1 7; M1 8; M1 9,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 8,M3-V2,8,25,15,0.6,32.388960000004154,0.605559378,0.61105365,32.388960000004154,30.89100000000326,43.81199999997625,False,M1 5; M1 6; M1 7; M1 8; M1 9; M3-V2 7,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 9,M3-V2,9,25,15,0.6,35.75456000000704,0.681022854,0.68725095,35.75456000000704,34.04800000006799,53.26600000000326,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 10,M3-V2,10,25,15,0.6,39.2056400000141,0.7613949,0.7684509,39.2056400000141,38.12500000005821,54.92199999996228,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,B1 1,B1,1,25,8,0.32,0.002182692,0.0545673,0.0545673,,,,True,,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M1 1,M1,1,25,8,0.32,0.002182692,0.0545673,0.0545673,,,,True,,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M1 2,M1,2,25,8,0.32,0.004425624,0.1106406,0.1106406,,,,False,B1 1; M1 1; M2 1; M3-V1 1; M3-V2 1,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M1 3,M1,3,25,9,0.36,0.006543684,0.1635921,0.1635921,,,,False,M2 2; M3-V2 2,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M1 4,M1,4,25,10,0.4,0.008681904,0.2170476,0.2170476,,,,False,M2 2,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M1 5,M1,5,25,11,0.44,0.01084554,0.2711385,0.2711385,,,,False,M2 2; M2 3; M3-V2 3,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M1 6,M1,6,25,13,0.52,0.012986136,0.3246534,0.3246534,,,,False,M2 4; M3-V2 4,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M1 7,M1,7,25,12,0.48,0.015121356,0.3780339,0.3780339,,,,False,M1 6; M2 2; M2 3; M2 4; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M1 8,M1,8,25,13,0.52,0.017078976,0.4269744,0.4269744,,,,False,M1 6; M2 4; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M1 9,M1,9,25,12,0.48,0.019363308,0.4840827,0.4840827,,,,False,M1 6; M1 7; M1 8; M2 2; M2 3; M2 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M1 10,M1,10,25,12,0.48,0.021690048,0.5422512,0.5422512,,,,False,M1 6; M1 7; M1 8; M1 9; M2 2; M2 3; M2 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M1 11,M1,11,25,12,0.48,0.023928468,0.5982117,0.5982117,,,,False,M1 6; M1 7; M1 8; M1 9; M1 10; M2 2; M2 3; M2 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M1 12,M1,12,25,12,0.48,0.025990512,0.6497628,0.6497628,,,,False,M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M2 2; M2 3; M2 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M2 1,M2,1,25,8,0.32,0.002182692,0.0545673,0.0545673,,,,True,,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M2 2,M2,2,25,12,0.48,0.00585382536,0.146345634,0.14636445,,,,True,,M2 1,15.999999999999998,0.00367113336,4358.327097112048,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M2 3,M2,3,25,12,0.48,0.00875782872,0.218945718,0.21898335,,,,False,M2 2,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M2 4,M2,4,25,13,0.52,0.01162427208,0.290606802,0.29066325,,,,True,,M2 2,4.0000000000000036,0.00577044672,693.1872338646259,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V1 1,M3-V1,1,25,8,0.32,0.00364854168,0.091213542,0.09145815,,,,False,B1 1; M1 1; M2 1; M3-V2 1,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V1 2,M3-V1,2,25,9,0.36,0.00734391264,0.183597816,0.1840494,,,,False,M1 3; M2 2; M3-V2 2,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V1 3,M3-V1,3,25,10,0.4,0.01127070168,0.281767542,0.28248255,,,,False,M1 4; M1 5; M2 2; M2 3; M3-V2 3,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V1 4,M3-V1,4,25,11,0.44,0.01508445936,0.377111484,0.3780711,,,,False,M1 5; M1 6; M2 2; M2 3; M2 4; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V1 5,M3-V1,5,25,12,0.48,0.01918558104,0.479639526,0.48084375,,,,False,M1 6; M1 7; M1 8; M2 2; M2 3; M2 4; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V1 6,M3-V1,6,25,11,0.44,0.02280222672,0.570055668,0.5715045,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M2 2; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V1 7,M3-V1,7,25,11,0.44,0.0263401764,0.65850441,0.66019785,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 2; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V1 8,M3-V1,8,25,11,0.44,0.02977923672,0.744480918,0.74640015,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 2; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V1 9,M3-V1,9,25,11,0.44,0.03361727232,0.840431808,0.8425392,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 2; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V1 10,M3-V1,10,25,11,0.44,0.03743166528,0.935791632,0.938106,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 2; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V2 1,M3-V2,1,25,8,0.32,0.00299975376,0.074993844,0.0757653,,,,False,B1 1; M1 1; M2 1,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V2 2,M3-V2,2,25,9,0.36,0.00603360216,0.150840054,0.15236415,,,,False,M2 2,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V2 3,M3-V2,3,25,12,0.48,0.00899456736,0.224864184,0.227235,,,,False,M2 2; M2 3,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V2 4,M3-V2,4,25,13,0.52,0.01200621192,0.300155298,0.30339165,,,,False,M2 4,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V2 5,M3-V2,5,25,14,0.56,0.01504937976,0.376234494,0.38029875,,,,True,,M2 4,4.0000000000000036,0.00342510768,1167.846495266976,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V2 6,M3-V2,6,25,14,0.56,0.01808343024,0.452085756,0.4569591,,,,False,M3-V2 5,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V2 7,M3-V2,7,25,14,0.56,0.02103322872,0.525830718,0.53151315,,,,False,M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V2 8,M3-V2,8,25,15,0.6,0.0238150572,0.59537643,0.60186795,,,,True,,M3-V2 5,3.9999999999999925,0.00876567744,456.3252557922086,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V2 9,M3-V2,9,25,15,0.6,0.0268971756,0.67242939,0.67967355,,,,False,M3-V2 8,,,,,held_out
+repeat_matched,olymmath-hard,known_usd_per_question,M3-V2 10,M3-V2,10,25,15,0.6,0.03009073272,0.752268318,0.76030275,,,,False,M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,B1 1,B1,1,25,8,0.32,0.002182692,0.0545673,0.0545673,,,,True,,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M1 1,M1,1,25,8,0.32,0.002182692,0.0545673,0.0545673,,,,True,,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M1 2,M1,2,25,8,0.32,0.004425624,0.1106406,0.1106406,,,,False,B1 1; M1 1; M2 1; M3-V1 1; M3-V2 1,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M1 3,M1,3,25,9,0.36,0.006543684,0.1635921,0.1635921,,,,False,M2 2; M3-V2 2,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M1 4,M1,4,25,10,0.4,0.008681904,0.2170476,0.2170476,,,,False,M2 2,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M1 5,M1,5,25,11,0.44,0.01084554,0.2711385,0.2711385,,,,False,M2 2; M2 3; M3-V2 3,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M1 6,M1,6,25,13,0.52,0.012986136,0.3246534,0.3246534,,,,False,M2 4; M3-V2 4,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M1 7,M1,7,25,12,0.48,0.015121356,0.3780339,0.3780339,,,,False,M1 6; M2 2; M2 3; M2 4; M3-V2 3; M3-V2 4,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M1 8,M1,8,25,13,0.52,0.017078976,0.4269744,0.4269744,,,,False,M1 6; M2 4; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M1 9,M1,9,25,12,0.48,0.019363308,0.4840827,0.4840827,,,,False,M1 6; M1 7; M1 8; M2 2; M2 3; M2 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M1 10,M1,10,25,12,0.48,0.021690048,0.5422512,0.5422512,,,,False,M1 6; M1 7; M1 8; M1 9; M2 2; M2 3; M2 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M1 11,M1,11,25,12,0.48,0.023928468,0.5982117,0.5982117,,,,False,M1 6; M1 7; M1 8; M1 9; M1 10; M2 2; M2 3; M2 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M1 12,M1,12,25,12,0.48,0.025990512,0.6497628,0.6497628,,,,False,M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M2 2; M2 3; M2 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M2 1,M2,1,25,8,0.32,0.002182692,0.0545673,0.0545673,,,,True,,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M2 2,M2,2,25,12,0.48,0.005854578,0.146345634,0.14636445,,,,True,,M2 1,15.999999999999998,0.003671886,4357.433754751645,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M2 3,M2,3,25,12,0.48,0.008759334,0.218945718,0.21898335,,,,False,M2 2,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M2 4,M2,4,25,13,0.52,0.01162653,0.290606802,0.29066325,,,,True,,M2 2,4.0000000000000036,0.005771952,693.0064560481451,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 1,M3-V1,1,25,8,0.32,0.003658326,0.091213542,0.09145815,,,,False,B1 1; M1 1; M2 1; M3-V2 1,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 2,M3-V1,2,25,9,0.36,0.007361976,0.183597816,0.1840494,,,,False,M1 3; M2 2; M3-V2 2,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 3,M3-V1,3,25,10,0.4,0.011299302,0.281767542,0.28248255,,,,False,M1 4; M1 5; M2 2; M2 3; M3-V2 3,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 4,M3-V1,4,25,11,0.44,0.015122844,0.377111484,0.3780711,,,,False,M1 5; M1 6; M1 7; M2 2; M2 3; M2 4; M3-V2 3; M3-V2 4,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 5,M3-V1,5,25,12,0.48,0.01923375,0.479639526,0.48084375,,,,False,M1 6; M1 7; M1 8; M2 2; M2 3; M2 4; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 6,M3-V1,6,25,11,0.44,0.02286018,0.570055668,0.5715045,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M2 2; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 7,M3-V1,7,25,11,0.44,0.026407914,0.65850441,0.66019785,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 2; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 8,M3-V1,8,25,11,0.44,0.029856006,0.744480918,0.74640015,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 2; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 9,M3-V1,9,25,11,0.44,0.033701568,0.840431808,0.8425392,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 2; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V1 10,M3-V1,10,25,11,0.44,0.03752424,0.935791632,0.938106,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 2; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 1,M3-V2,1,25,8,0.32,0.003030612,0.074993844,0.0757653,,,,False,B1 1; M1 1; M2 1,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 2,M3-V2,2,25,9,0.36,0.006094566,0.150840054,0.15236415,,,,False,M2 2,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 3,M3-V2,3,25,12,0.48,0.0090894,0.224864184,0.227235,,,,False,M2 2; M2 3,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 4,M3-V2,4,25,13,0.52,0.012135666,0.300155298,0.30339165,,,,False,M2 4,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 5,M3-V2,5,25,14,0.56,0.01521195,0.376234494,0.38029875,,,,True,,M2 4,4.0000000000000036,0.00358542,1115.6294102225131,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 6,M3-V2,6,25,14,0.56,0.018278364,0.452085756,0.4569591,,,,False,M3-V2 5,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 7,M3-V2,7,25,14,0.56,0.021260526,0.525830718,0.53151315,,,,False,M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 8,M3-V2,8,25,15,0.6,0.024074718,0.59537643,0.60186795,,,,True,,M3-V2 5,3.9999999999999925,0.008862768,451.3262673692905,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 9,M3-V2,9,25,15,0.6,0.027186942,0.67242939,0.67967355,,,,False,M3-V2 8,,,,,held_out
+repeat_matched,olymmath-hard,no_cache_known_usd_per_question,M3-V2 10,M3-V2,10,25,15,0.6,0.03041211,0.752268318,0.76030275,,,,False,M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,B1 1,B1,1,25,8,0.32,14.150519999996758,0.0545673,0.0545673,14.150519999996758,13.827999999979511,21.389999999955762,True,,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M1 1,M1,1,25,8,0.32,14.150519999996758,0.0545673,0.0545673,14.150519999996758,13.827999999979511,21.389999999955762,True,,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M1 2,M1,2,25,8,0.32,16.20808000000194,0.1106406,0.1106406,16.20808000000194,16.35899999999674,23.18699999997625,False,B1 1; M1 1; M2 1,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M1 3,M1,3,25,9,0.36,17.548120000006165,0.1635921,0.1635921,17.548120000006165,16.54700000002049,28.360000000044238,True,,M2 1,3.9999999999999982,3.397600000009407,1.177301624672982,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M1 4,M1,4,25,10,0.4,17.848720000002068,0.2170476,0.2170476,17.848720000002068,17.32800000003772,28.360000000044238,True,,M1 3,4.0000000000000036,0.300599999995903,13.306719893727616,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M1 5,M1,5,25,11,0.44,19.340600000005214,0.2711385,0.2711385,19.340600000005214,17.889999999955762,30.89000000001397,True,,M1 4,3.9999999999999982,1.491880000003146,2.6811807920151507,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M1 6,M1,6,25,13,0.52,24.523120000003836,0.3246534,0.3246534,24.523120000003836,22.32800000003772,34.92200000002049,False,M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M1 7,M1,7,25,12,0.48,27.68700000000652,0.3780339,0.3780339,27.68700000000652,27.82800000003772,39.875,False,M1 6; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M1 8,M1,8,25,13,0.52,28.669400000006426,0.4269744,0.4269744,28.669400000006426,27.952999999921303,39.875,False,M1 6; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M1 9,M1,9,25,12,0.48,30.953040000004695,0.4840827,0.4840827,30.953040000004695,29.79700000002049,47.40600000001723,False,M1 6; M1 7; M1 8; M2 2; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M1 10,M1,10,25,12,0.48,34.0769600000116,0.5422512,0.5422512,34.0769600000116,34.563000000081956,47.59400000004098,False,M1 6; M1 7; M1 8; M1 9; M2 2; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M1 11,M1,11,25,12,0.48,37.71483999999473,0.5982117,0.5982117,37.71483999999473,36.29599999997299,56.43699999997625,False,M1 6; M1 7; M1 8; M1 9; M1 10; M2 2; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M1 12,M1,12,25,12,0.48,40.31919999998994,0.6497628,0.6497628,40.31919999998994,37.40799999999581,62.34199999994598,False,M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M2 2; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M2 1,M2,1,25,8,0.32,14.150519999996758,0.0545673,0.0545673,14.150519999996758,13.827999999979511,21.389999999955762,True,,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M2 2,M2,2,25,12,0.48,30.76359999999404,0.146345634,0.14636445,30.76359999999404,31.860000000044238,49.59299999999348,False,M1 6; M1 7; M1 8; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M2 3,M2,3,25,12,0.48,42.362879999990106,0.218945718,0.21898335,42.362879999990106,40.01599999994505,69.07699999993201,False,M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 2; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M2 4,M2,4,25,13,0.52,54.43475999999093,0.290606802,0.29066325,54.43475999999093,48.87499999994179,89.73399999999674,False,M1 6; M1 8; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 1,M3-V1,1,25,8,0.32,20.00355999999447,0.091213542,0.09145815,20.00355999999447,19.264999999955762,29.31199999997625,False,B1 1; M1 1; M1 2; M1 3; M1 4; M1 5; M2 1; M3-V2 1,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 2,M3-V1,2,25,9,0.36,21.910560000000988,0.183597816,0.1840494,21.910560000000988,21.89100000000326,29.31199999997625,False,M1 3; M1 4; M1 5; M3-V2 2,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 3,M3-V1,3,25,10,0.4,24.62824000000721,0.281767542,0.28248255,24.62824000000721,23.04599999997299,32.75,False,M1 4; M1 5; M1 6; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 4,M3-V1,4,25,11,0.44,25.375080000008456,0.377111484,0.3780711,25.375080000008456,24.17199999996228,32.75,False,M1 5; M1 6; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 5,M3-V1,5,25,12,0.48,27.40452000001678,0.479639526,0.48084375,27.40452000001678,26.984000000054948,36.89199999999255,False,M1 6; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 6,M3-V1,6,25,11,0.44,31.693960000004154,0.570055668,0.5715045,31.693960000004154,30.782000000064727,44.23499999998603,False,M1 5; M1 6; M1 7; M1 8; M1 9; M2 2; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 7,M3-V1,7,25,11,0.44,34.787520000003276,0.65850441,0.66019785,34.787520000003276,34.03099999995902,44.23499999998603,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M2 2; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 8,M3-V1,8,25,11,0.44,37.007480000008364,0.744480918,0.74640015,37.007480000008364,35.68800000002375,46.54700000002049,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M2 2; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 9,M3-V1,9,25,11,0.44,40.83064000000246,0.840431808,0.8425392,40.83064000000246,40.4210000000312,57.0470000000787,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 2; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V1 10,M3-V1,10,25,11,0.44,45.23755999998888,0.935791632,0.938106,45.23755999998888,41.25099999998929,64.43800000008196,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 2; M2 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 1,M3-V2,1,25,8,0.32,18.533560000001454,0.074993844,0.0757653,18.533560000001454,18.23399999999674,27.014999999955762,False,B1 1; M1 1; M1 2; M1 3; M1 4; M2 1,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 2,M3-V2,2,25,9,0.36,20.586760000002105,0.150840054,0.15236415,20.586760000002105,20.73399999999674,28.360000000044238,False,M1 3; M1 4; M1 5,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 3,M3-V2,3,25,12,0.48,21.956160000006204,0.224864184,0.227235,21.956160000006204,21.20299999997951,28.360000000044238,True,,M1 5,3.9999999999999982,2.61556000000099,1.5293092110287985,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 4,M3-V2,4,25,13,0.52,22.37744000000181,0.300155298,0.30339165,22.37744000000181,21.861000000033528,28.360000000044238,True,,M3-V2 3,4.0000000000000036,0.421279999995606,9.49487276880394,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 5,M3-V2,5,25,14,0.56,24.179440000005997,0.376234494,0.38029875,24.179440000005997,22.657000000064727,35.7960000000312,True,,M3-V2 4,4.0000000000000036,1.802000000004187,2.21975582685389,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 6,M3-V2,6,25,14,0.56,29.206160000001546,0.452085756,0.4569591,29.206160000001546,28.32799999997951,40.51600000000326,False,M3-V2 5,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 7,M3-V2,7,25,14,0.56,32.078200000009964,0.525830718,0.53151315,32.078200000009964,31.43700000003446,44.04700000002049,False,M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 8,M3-V2,8,25,15,0.6,33.42316000001272,0.59537643,0.60186795,33.42316000001272,32.655999999900814,44.04700000002049,True,,M3-V2 5,3.9999999999999925,9.243720000006723,0.43272621844853404,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 9,M3-V2,9,25,15,0.6,35.96176000000676,0.67242939,0.67967355,35.96176000000676,35.62500000005821,48.06200000003446,False,M3-V2 8,,,,,held_out
+repeat_matched,olymmath-hard,estimated_latency_mean_s,M3-V2 10,M3-V2,10,25,15,0.6,40.12772000001743,0.752268318,0.76030275,40.12772000001743,39.97100000001956,53.64100000000326,False,M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,combined,known_usd_per_question,B1 1,B1,1,50,30,0.6,0.00199728,0.099864,0.099864,,,,True,,,,,,held_out
+main_matched,combined,known_usd_per_question,M1 1,M1,1,50,30,0.6,0.00199728,0.099864,0.099864,,,,True,,,,,,held_out
+main_matched,combined,known_usd_per_question,M1 2,M1,2,50,30,0.6,0.00392982018,0.196491009,0.1965282,,,,False,B1 1; M1 1; M2 1; M3-V1 1; M3-V2 1,,,,,held_out
+main_matched,combined,known_usd_per_question,M1 3,M1,3,50,35,0.7,0.00590049636,0.295024818,0.2950992,,,,True,,M2 2,1.9999999999999907,0.00073227636,2731.2092937152725,held_out
+main_matched,combined,known_usd_per_question,M1 4,M1,4,50,38,0.76,0.00784351254,0.392175627,0.3922872,,,,True,,M2 3,4.0000000000000036,0.00053819982,7432.183830905041,held_out
+main_matched,combined,known_usd_per_question,M1 5,M1,5,50,37,0.74,0.00961382472,0.480691236,0.48084,,,,False,M1 4; M2 4; M3-V2 3,,,,,held_out
+main_matched,combined,known_usd_per_question,M1 6,M1,6,50,38,0.76,0.0115395129,0.576975645,0.5771616,,,,False,M1 4; M2 4; M3-V2 4,,,,,held_out
+main_matched,combined,known_usd_per_question,M1 7,M1,7,50,39,0.78,0.01350780108,0.675390054,0.6756132,,,,True,,M1 4,2.0000000000000018,0.00566428854,353.08935727345585,held_out
+main_matched,combined,known_usd_per_question,M1 8,M1,8,50,39,0.78,0.01527963726,0.763981863,0.7642422,,,,False,M1 7,,,,,held_out
+main_matched,combined,known_usd_per_question,M1 9,M1,9,50,39,0.78,0.01717374144,0.858687072,0.8589846,,,,False,M1 7; M1 8; M3-V2 6,,,,,held_out
+main_matched,combined,known_usd_per_question,M1 10,M1,10,50,40,0.8,0.01919701362,0.959850681,0.9601854,,,,False,M3-V2 7,,,,,held_out
+main_matched,combined,known_usd_per_question,M1 11,M1,11,50,40,0.8,0.0211331898,1.05665949,1.0570314,,,,False,M1 10; M3-V2 7,,,,,held_out
+main_matched,combined,known_usd_per_question,M1 12,M1,12,50,40,0.8,0.02308046598,1.154023299,1.1544324,,,,False,M1 10; M1 11; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,combined,known_usd_per_question,M2 1,M2,1,50,30,0.6,0.00199728,0.099864,0.099864,,,,True,,,,,,held_out
+main_matched,combined,known_usd_per_question,M2 2,M2,2,50,34,0.68,0.00516822,0.258411,0.258411,,,,True,,M2 1,8.000000000000007,0.00317094,2522.911187218934,held_out
+main_matched,combined,known_usd_per_question,M2 3,M2,3,50,36,0.72,0.00730531272,0.365265636,0.3653409,,,,True,,M1 3,2.0000000000000018,0.00140481636,1423.6736252131927,held_out
+main_matched,combined,known_usd_per_question,M2 4,M2,4,50,38,0.76,0.00945441144,0.472720572,0.4728711,,,,False,M1 4,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V1 1,M3-V1,1,50,30,0.6,0.003511668,0.1755834,0.1755834,,,,False,B1 1; M1 1; M2 1; M3-V2 1,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V1 2,M3-V1,2,50,32,0.64,0.00679961334,0.339980667,0.34024365,,,,False,M1 3; M2 2; M3-V2 2,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V1 3,M3-V1,3,50,35,0.7,0.01010627148,0.505313574,0.5060277,,,,False,M1 3; M1 4; M1 5; M2 3; M2 4; M3-V2 3,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V1 4,M3-V1,4,50,37,0.74,0.01345252362,0.672626181,0.67379145,,,,False,M1 4; M1 5; M1 6; M2 4; M3-V2 3; M3-V2 4,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V1 5,M3-V1,5,50,38,0.76,0.01659683244,0.829841622,0.83147685,,,,False,M1 4; M1 6; M1 7; M1 8; M2 4; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V1 6,M3-V1,6,50,39,0.78,0.01983586758,0.991793379,0.99387975,,,,False,M1 7; M1 8; M1 9; M1 10; M3-V2 6; M3-V2 7,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V1 7,M3-V1,7,50,39,0.78,0.02310849744,1.155424872,1.15803765,,,,False,M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M3-V1 6; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V1 8,M3-V1,8,50,38,0.76,0.02613637998,1.306818999,1.309977,,,,False,M1 4; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V1 9,M3-V1,9,50,38,0.76,0.02944063248,1.472031624,1.4756784,,,,False,M1 4; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V1 10,M3-V1,10,50,38,0.76,0.03270430962,1.635215481,1.6393134,,,,False,M1 4; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V2 1,M3-V2,1,50,30,0.6,0.00281528232,0.140764116,0.1416861,,,,False,B1 1; M1 1; M2 1,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V2 2,M3-V2,2,50,34,0.68,0.00547343598,0.273671799,0.27577875,,,,False,M2 2,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V2 3,M3-V2,3,50,37,0.74,0.00822561552,0.411280776,0.41487375,,,,False,M1 4,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V2 4,M3-V2,4,50,38,0.76,0.01097772078,0.548886039,0.5540403,,,,False,M1 4; M2 4,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V2 5,M3-V2,5,50,38,0.76,0.0135025044,0.67512522,0.6818784,,,,False,M1 4; M1 6; M2 4; M3-V2 4,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V2 6,M3-V2,6,50,39,0.78,0.01616014134,0.808007067,0.81634035,,,,False,M1 7; M1 8,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V2 7,M3-V2,7,50,40,0.8,0.01894758768,0.947379384,0.95738685,,,,True,,M1 7,2.0000000000000018,0.0054397866,367.66148142649604,held_out
+main_matched,combined,known_usd_per_question,M3-V2 8,M3-V2,8,50,40,0.8,0.02150396106,1.075198053,1.08693615,,,,False,M1 10; M1 11; M3-V2 7,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V2 9,M3-V2,9,50,40,0.8,0.024153552,1.2076776,1.2209958,,,,False,M1 10; M1 11; M1 12; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,combined,known_usd_per_question,M3-V2 10,M3-V2,10,50,40,0.8,0.02701105998,1.350552999,1.36550775,,,,False,M1 10; M1 11; M1 12; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,B1 1,B1,1,50,30,0.6,0.00199728,0.099864,0.099864,,,,True,,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M1 1,M1,1,50,30,0.6,0.00199728,0.099864,0.099864,,,,True,,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M1 2,M1,2,50,30,0.6,0.003930564,0.196491009,0.1965282,,,,False,B1 1; M1 1; M2 1; M3-V1 1; M3-V2 1,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M1 3,M1,3,50,35,0.7,0.005901984,0.295024818,0.2950992,,,,True,,M2 2,1.9999999999999907,0.000733764,2725.672014435146,held_out
+main_matched,combined,no_cache_known_usd_per_question,M1 4,M1,4,50,38,0.76,0.007845744,0.392175627,0.3922872,,,,True,,M2 3,4.0000000000000036,0.000538926,7422.169277414717,held_out
+main_matched,combined,no_cache_known_usd_per_question,M1 5,M1,5,50,37,0.74,0.0096168,0.480691236,0.48084,,,,False,M1 4; M2 4; M3-V2 3,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M1 6,M1,6,50,38,0.76,0.011543232,0.576975645,0.5771616,,,,False,M1 4; M2 4; M3-V2 4,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M1 7,M1,7,50,39,0.78,0.013512264,0.675390054,0.6756132,,,,True,,M1 4,2.0000000000000018,0.00566652,352.95031165512546,held_out
+main_matched,combined,no_cache_known_usd_per_question,M1 8,M1,8,50,39,0.78,0.015284844,0.763981863,0.7642422,,,,False,M1 7,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M1 9,M1,9,50,39,0.78,0.017179692,0.858687072,0.8589846,,,,False,M1 7; M1 8; M3-V2 6,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M1 10,M1,10,50,40,0.8,0.019203708,0.959850681,0.9601854,,,,False,M3-V2 7,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M1 11,M1,11,50,40,0.8,0.021140628,1.05665949,1.0570314,,,,False,M1 10; M3-V2 7,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M1 12,M1,12,50,40,0.8,0.023088648,1.154023299,1.1544324,,,,False,M1 10; M1 11; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M2 1,M2,1,50,30,0.6,0.00199728,0.099864,0.099864,,,,True,,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M2 2,M2,2,50,34,0.68,0.00516822,0.258411,0.258411,,,,True,,M2 1,8.000000000000007,0.00317094,2522.911187218934,held_out
+main_matched,combined,no_cache_known_usd_per_question,M2 3,M2,3,50,36,0.72,0.007306818,0.365265636,0.3653409,,,,True,,M1 3,2.0000000000000018,0.001404834,1423.6557486507315,held_out
+main_matched,combined,no_cache_known_usd_per_question,M2 4,M2,4,50,38,0.76,0.009457422,0.472720572,0.4728711,,,,False,M1 4,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V1 1,M3-V1,1,50,30,0.6,0.003511668,0.1755834,0.1755834,,,,False,B1 1; M1 1; M2 1; M3-V2 1,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V1 2,M3-V1,2,50,32,0.64,0.006804873,0.339980667,0.34024365,,,,False,M1 3; M2 2; M3-V2 2,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V1 3,M3-V1,3,50,35,0.7,0.010120554,0.505313574,0.5060277,,,,False,M1 3; M1 4; M1 5; M2 3; M2 4; M3-V2 3,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V1 4,M3-V1,4,50,37,0.74,0.013475829,0.672626181,0.67379145,,,,False,M1 4; M1 5; M1 6; M2 4; M3-V2 3; M3-V2 4,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V1 5,M3-V1,5,50,38,0.76,0.016629537,0.829841622,0.83147685,,,,False,M1 4; M1 6; M1 7; M1 8; M2 4; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V1 6,M3-V1,6,50,39,0.78,0.019877595,0.991793379,0.99387975,,,,False,M1 7; M1 8; M1 9; M1 10; M3-V2 6; M3-V2 7,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V1 7,M3-V1,7,50,39,0.78,0.023160753,1.155424872,1.15803765,,,,False,M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M3-V1 6; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V1 8,M3-V1,8,50,38,0.76,0.02619954,1.306818999,1.309977,,,,False,M1 4; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V1 9,M3-V1,9,50,38,0.76,0.029513568,1.472031624,1.4756784,,,,False,M1 4; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V1 10,M3-V1,10,50,38,0.76,0.032786268,1.635215481,1.6393134,,,,False,M1 4; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V2 1,M3-V2,1,50,30,0.6,0.002833722,0.140764116,0.1416861,,,,False,B1 1; M1 1; M2 1,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V2 2,M3-V2,2,50,34,0.68,0.005515575,0.273671799,0.27577875,,,,False,M2 2,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V2 3,M3-V2,3,50,37,0.74,0.008297475,0.411280776,0.41487375,,,,False,M1 4,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V2 4,M3-V2,4,50,38,0.76,0.011080806,0.548886039,0.5540403,,,,False,M1 4; M2 4,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V2 5,M3-V2,5,50,38,0.76,0.013637568,0.67512522,0.6818784,,,,False,M1 4; M1 6; M1 7; M2 4; M3-V2 4,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V2 6,M3-V2,6,50,39,0.78,0.016326807,0.808007067,0.81634035,,,,False,M1 7; M1 8,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V2 7,M3-V2,7,50,40,0.8,0.019147737,0.947379384,0.95738685,,,,True,,M1 7,2.0000000000000018,0.005635473,354.8947887781561,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V2 8,M3-V2,8,50,40,0.8,0.021738723,1.075198053,1.08693615,,,,False,M1 10; M1 11; M3-V2 7,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V2 9,M3-V2,9,50,40,0.8,0.024419916,1.2076776,1.2209958,,,,False,M1 10; M1 11; M1 12; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,combined,no_cache_known_usd_per_question,M3-V2 10,M3-V2,10,50,40,0.8,0.027310155,1.350552999,1.36550775,,,,False,M1 10; M1 11; M1 12; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,B1 1,B1,1,50,30,0.6,12.09439999999944,0.099864,0.099864,12.09439999999944,12.663999999989755,22.04700000002049,True,,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M1 1,M1,1,50,30,0.6,12.09439999999944,0.099864,0.099864,12.09439999999944,12.663999999989755,22.04700000002049,True,,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M1 2,M1,2,50,30,0.6,14.005959999999032,0.196491009,0.1965282,14.005959999999032,13.147999999986496,27.96899999998277,False,B1 1; M1 1; M2 1,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M1 3,M1,3,50,35,0.7,14.69783999999985,0.295024818,0.2950992,14.69783999999985,13.436999999976251,27.96899999998277,True,,M2 1,9.999999999999998,2.60344000000041,3.8410718126780043,held_out
+main_matched,combined,estimated_latency_mean_s,M1 4,M1,4,50,38,0.76,15.448760000005132,0.392175627,0.3922872,15.448760000005132,14.91400000001886,27.96899999998277,True,,M1 3,6.000000000000005,0.750920000005282,7.990198689551218,held_out
+main_matched,combined,estimated_latency_mean_s,M1 5,M1,5,50,37,0.74,15.575320000002394,0.480691236,0.48084,15.575320000002394,15.070000000006985,27.96899999998277,False,M1 4,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M1 6,M1,6,50,38,0.76,20.416200000005773,0.576975645,0.5771616,20.416200000005773,20.422000000049593,35.07800000003772,False,M1 4; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M1 7,M1,7,50,39,0.78,23.025919999992475,0.675390054,0.6756132,23.025919999992475,22.312500000029104,38.71899999998277,True,,M1 4,2.0000000000000018,7.577159999987343,0.26395113736589204,held_out
+main_matched,combined,estimated_latency_mean_s,M1 8,M1,8,50,39,0.78,24.281559999996098,0.763981863,0.7642422,24.281559999996098,23.945999999996275,39.85899999999674,False,M1 7,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M1 9,M1,9,50,39,0.78,26.128499999996276,0.858687072,0.8589846,26.128499999996276,25.773500000010245,47.78099999995902,False,M1 7; M1 8; M3-V2 6,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M1 10,M1,10,50,40,0.8,28.69516000000527,0.959850681,0.9601854,28.69516000000527,28.90649999998277,47.78099999995902,False,M3-V2 7,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M1 11,M1,11,50,40,0.8,32.26162000000477,1.05665949,1.0570314,32.26162000000477,33.220000000001164,51.15600000001723,False,M1 10; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M1 12,M1,12,50,40,0.8,34.743440000016705,1.154023299,1.1544324,34.743440000016705,34.570500000030734,60.09399999998277,False,M1 10; M1 11; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M2 1,M2,1,50,30,0.6,12.09439999999944,0.099864,0.099864,12.09439999999944,12.663999999989755,22.04700000002049,True,,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M2 2,M2,2,50,34,0.68,26.488639999997105,0.258411,0.258411,26.488639999997105,26.804000000003725,48.03099999995902,False,M1 3; M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M3-V1 3; M3-V1 4; M3-V1 5; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M2 3,M2,3,50,36,0.72,34.536460000001824,0.365265636,0.3653409,34.536460000001824,34.132000000041444,66.15700000000652,False,M1 4; M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M2 4,M2,4,50,38,0.76,44.02114000000176,0.472720572,0.4728711,44.02114000000176,42.93000000005122,89.32800000003772,False,M1 4; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V1 10; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V1 1,M3-V1,1,50,30,0.6,18.451919999999227,0.1755834,0.1755834,18.451919999999227,18.102000000042608,29.17099999997299,False,B1 1; M1 1; M1 2; M1 3; M1 4; M1 5; M2 1; M3-V2 1; M3-V2 2,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V1 2,M3-V1,2,50,32,0.64,20.42687999999849,0.339980667,0.34024365,20.42687999999849,21.881999999983236,30.938000000081956,False,M1 3; M1 4; M1 5; M1 6; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V1 3,M3-V1,3,50,35,0.7,21.38905999999726,0.505313574,0.5060277,21.38905999999726,22.3980000000156,32.46799999999348,False,M1 3; M1 4; M1 5; M1 6; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V1 4,M3-V1,4,50,37,0.74,22.231579999999376,0.672626181,0.67379145,22.231579999999376,23.546500000025844,32.71899999998277,False,M1 4; M1 5; M1 6; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V1 5,M3-V1,5,50,38,0.76,22.415919999997133,0.829841622,0.83147685,22.415919999997133,23.889999999984866,32.71899999998277,False,M1 4; M1 6; M3-V2 4; M3-V2 5,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V1 6,M3-V1,6,50,39,0.78,27.700539999998874,0.991793379,0.99387975,27.700539999998874,29.452499999984866,40.63999999995576,False,M1 7; M1 8; M1 9; M3-V2 6; M3-V2 7,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V1 7,M3-V1,7,50,39,0.78,30.726119999985677,1.155424872,1.15803765,30.726119999985677,32.125499999994645,45.74999999994179,False,M1 7; M1 8; M1 9; M1 10; M3-V1 6; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V1 8,M3-V1,8,50,38,0.76,32.51059999999707,1.306818999,1.309977,32.51059999999707,33.14850000003935,46.65599999995902,False,M1 4; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V1 9,M3-V1,9,50,38,0.76,36.042660000000616,1.472031624,1.4756784,36.042660000000616,36.812999999994645,58.46899999998277,False,M1 4; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V1 10,M3-V1,10,50,38,0.76,39.16343999999575,1.635215481,1.6393134,39.16343999999575,40.10899999999674,59.13999999995576,False,M1 4; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V2 1,M3-V2,1,50,30,0.6,16.07438000000082,0.140764116,0.1416861,16.07438000000082,16.42949999999837,26.78200000000652,False,B1 1; M1 1; M1 2; M1 3; M1 4; M1 5; M2 1,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V2 2,M3-V2,2,50,34,0.68,18.19461999999825,0.273671799,0.27577875,18.19461999999825,18.141000000032363,30.29799999995157,False,M1 3; M1 4; M1 5,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V2 3,M3-V2,3,50,37,0.74,19.093679999999004,0.411280776,0.41487375,19.093679999999004,18.625000000029104,32.26600000000326,False,M1 4; M1 5,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V2 4,M3-V2,4,50,38,0.76,19.977140000003857,0.548886039,0.5540403,19.977140000003857,19.80449999999837,32.26600000000326,False,M1 4,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V2 5,M3-V2,5,50,38,0.76,20.144960000005085,0.67512522,0.6818784,20.144960000005085,19.86699999999837,32.26600000000326,False,M1 4; M3-V2 4,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V2 6,M3-V2,6,50,39,0.78,24.616840000003577,0.808007067,0.81634035,24.616840000003577,24.68699999997625,38.5,False,M1 7; M1 8,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V2 7,M3-V2,7,50,40,0.8,27.417239999996966,0.947379384,0.95738685,27.417239999996966,26.789999999979045,42.34399999998277,True,,M1 7,2.0000000000000018,4.391320000004491,0.4554439211895185,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V2 8,M3-V2,8,50,40,0.8,29.119459999997634,1.075198053,1.08693615,29.119459999997634,29.187499999970896,43.81199999997625,False,M1 10; M3-V2 7,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V2 9,M3-V2,9,50,40,0.8,31.694800000002143,1.2076776,1.2209958,31.694800000002143,30.898500000010245,52.32900000002701,False,M1 10; M3-V2 7; M3-V2 8,,,,,held_out
+main_matched,combined,estimated_latency_mean_s,M3-V2 10,M3-V2,10,50,40,0.8,35.12664000000572,1.350552999,1.36550775,35.12664000000572,35.788999999989755,53.26600000000326,False,M1 10; M1 11; M1 12; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,combined,known_usd_per_question,B1 1,B1,1,50,27,0.54,0.00195746418,0.097873209,0.0979104,,,,True,,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M1 1,M1,1,50,27,0.54,0.00195746418,0.097873209,0.0979104,,,,True,,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M1 2,M1,2,50,27,0.54,0.00389244036,0.194622018,0.1946964,,,,False,B1 1; M1 1; M2 1; M3-V1 1; M3-V2 1,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M1 3,M1,3,50,31,0.62,0.00576487254,0.288243627,0.2883552,,,,False,M2 2; M3-V2 2,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M1 4,M1,4,50,33,0.66,0.00762169272,0.381084636,0.3812334,,,,False,M2 2; M2 3,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M1 5,M1,5,50,34,0.68,0.0094983969,0.474919845,0.4751058,,,,False,M2 3; M2 4; M3-V2 3,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M1 6,M1,6,50,37,0.74,0.01126755708,0.563377854,0.563601,,,,True,,M2 4,2.0000000000000018,0.00204384474,978.547910640219,held_out
+repeat_matched,combined,known_usd_per_question,M1 7,M1,7,50,36,0.72,0.01309212126,0.654606063,0.6548664,,,,False,M1 6; M2 4; M3-V2 4,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M1 8,M1,8,50,37,0.74,0.01482956544,0.741478272,0.7417758,,,,False,M1 6; M3-V2 5,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M1 9,M1,9,50,36,0.72,0.01680366162,0.840183081,0.8405178,,,,False,M1 6; M1 7; M1 8; M2 4; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M1 10,M1,10,50,36,0.72,0.0188264538,0.94132269,0.9416946,,,,False,M1 6; M1 7; M1 8; M1 9; M2 4; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M1 11,M1,11,50,36,0.72,0.02066902998,1.033451499,1.0338606,,,,False,M1 6; M1 7; M1 8; M1 9; M1 10; M2 4; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M1 12,M1,12,50,36,0.72,0.02250404616,1.125202308,1.1256486,,,,False,M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M2 4; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M2 1,M2,1,50,27,0.54,0.00195746418,0.097873209,0.0979104,,,,True,,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M2 2,M2,2,50,33,0.66,0.0048591129,0.242955645,0.2430681,,,,True,,M2 1,12.0,0.00290164872,4135.579857509423,held_out
+repeat_matched,combined,known_usd_per_question,M2 3,M2,3,50,35,0.7,0.00712903062,0.356451531,0.35663925,,,,True,,M2 2,3.9999999999999925,0.00226991772,1762.1784105901393,held_out
+repeat_matched,combined,known_usd_per_question,M2 4,M2,4,50,36,0.72,0.00922371234,0.461185617,0.4614486,,,,True,,M2 3,2.0000000000000018,0.00209468172,954.7989944744454,held_out
+repeat_matched,combined,known_usd_per_question,M3-V1 1,M3-V1,1,50,27,0.54,0.00324119454,0.162059727,0.16260495,,,,False,B1 1; M1 1; M2 1; M3-V2 1,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M3-V1 2,M3-V1,2,50,29,0.58,0.00643896936,0.321948468,0.32296365,,,,False,M1 3; M2 2; M3-V2 2,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M3-V1 3,M3-V1,3,50,31,0.62,0.0098159319,0.490796595,0.492357,,,,False,M1 3; M1 4; M1 5; M2 2; M2 3; M2 4; M3-V2 2; M3-V2 3,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M3-V1 4,M3-V1,4,50,34,0.68,0.01308268008,0.654134004,0.656202,,,,False,M1 5; M1 6; M2 3; M2 4; M3-V2 3; M3-V2 4,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M3-V1 5,M3-V1,5,50,35,0.7,0.01657088394,0.828544197,0.8311386,,,,False,M1 6; M1 7; M1 8; M2 3; M2 4; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M3-V1 6,M3-V1,6,50,34,0.68,0.01971659376,0.985829688,0.98889405,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M3-V1 7,M3-V1,7,50,34,0.68,0.02273294094,1.136647047,1.140219,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M3-V1 8,M3-V1,8,50,34,0.68,0.02575896612,1.287948306,1.29202785,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M3-V1 9,M3-V1,9,50,34,0.68,0.02904830526,1.452415263,1.45694595,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M3-V1 10,M3-V1,10,50,34,0.68,0.03235685844,1.617842922,1.6228812,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M3-V2 1,M3-V2,1,50,27,0.54,0.00274323966,0.137161983,0.13881735,,,,False,B1 1; M1 1; M2 1,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M3-V2 2,M3-V2,2,50,31,0.62,0.0054001956,0.27000978,0.27324525,,,,False,M2 2,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M3-V2 3,M3-V2,3,50,35,0.7,0.00806110566,0.403055283,0.4080402,,,,False,M2 3,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M3-V2 4,M3-V2,4,50,36,0.72,0.0107105244,0.53552622,0.5422794,,,,False,M2 4,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M3-V2 5,M3-V2,5,50,37,0.74,0.01335975678,0.667987839,0.67647165,,,,False,M1 6,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M3-V2 6,M3-V2,6,50,37,0.74,0.0158619534,0.79309767,0.8031804,,,,False,M1 6; M1 8; M3-V2 5,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M3-V2 7,M3-V2,7,50,37,0.74,0.01841801706,0.920900853,0.93263895,,,,False,M1 6; M1 8; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M3-V2 8,M3-V2,8,50,38,0.76,0.0208828284,1.04414142,1.0575537,,,,True,,M1 6,2.0000000000000018,0.00961527132,208.00245083463767,held_out
+repeat_matched,combined,known_usd_per_question,M3-V2 9,M3-V2,9,50,38,0.76,0.02361923874,1.180961937,1.1960484,,,,False,M3-V2 8,,,,,held_out
+repeat_matched,combined,known_usd_per_question,M3-V2 10,M3-V2,10,50,38,0.76,0.02643097176,1.321548588,1.33832805,,,,False,M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,B1 1,B1,1,50,27,0.54,0.001958208,0.097873209,0.0979104,,,,True,,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M1 1,M1,1,50,27,0.54,0.001958208,0.097873209,0.0979104,,,,True,,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M1 2,M1,2,50,27,0.54,0.003893928,0.194622018,0.1946964,,,,False,B1 1; M1 1; M2 1; M3-V1 1; M3-V2 1,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M1 3,M1,3,50,31,0.62,0.005767104,0.288243627,0.2883552,,,,False,M2 2; M3-V2 2,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M1 4,M1,4,50,33,0.66,0.007624668,0.381084636,0.3812334,,,,False,M2 2; M2 3,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M1 5,M1,5,50,34,0.68,0.009502116,0.474919845,0.4751058,,,,False,M2 3; M2 4; M3-V2 3,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M1 6,M1,6,50,37,0.74,0.01127202,0.563377854,0.563601,,,,True,,M2 4,2.0000000000000018,0.002043048,978.9295209902076,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M1 7,M1,7,50,36,0.72,0.013097328,0.654606063,0.6548664,,,,False,M1 6; M2 4; M3-V2 4,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M1 8,M1,8,50,37,0.74,0.014835516,0.741478272,0.7417758,,,,False,M1 6; M3-V2 5,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M1 9,M1,9,50,36,0.72,0.016810356,0.840183081,0.8405178,,,,False,M1 6; M1 7; M1 8; M2 4; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M1 10,M1,10,50,36,0.72,0.018833892,0.94132269,0.9416946,,,,False,M1 6; M1 7; M1 8; M1 9; M2 4; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M1 11,M1,11,50,36,0.72,0.020677212,1.033451499,1.0338606,,,,False,M1 6; M1 7; M1 8; M1 9; M1 10; M2 4; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M1 12,M1,12,50,36,0.72,0.022512972,1.125202308,1.1256486,,,,False,M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M2 4; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M2 1,M2,1,50,27,0.54,0.001958208,0.097873209,0.0979104,,,,True,,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M2 2,M2,2,50,33,0.66,0.004861362,0.242955645,0.2430681,,,,True,,M2 1,12.0,0.002903154,4133.435566973023,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M2 3,M2,3,50,35,0.7,0.007132785,0.356451531,0.35663925,,,,True,,M2 2,3.9999999999999925,0.002271423,1761.0106087681568,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M2 4,M2,4,50,36,0.72,0.009228972,0.461185617,0.4614486,,,,True,,M2 3,2.0000000000000018,0.002096187,954.1133496200491,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V1 1,M3-V1,1,50,27,0.54,0.003252099,0.162059727,0.16260495,,,,False,B1 1; M1 1; M2 1; M3-V2 1,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V1 2,M3-V1,2,50,29,0.58,0.006459273,0.321948468,0.32296365,,,,False,M1 3; M2 2; M3-V2 2,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V1 3,M3-V1,3,50,31,0.62,0.00984714,0.490796595,0.492357,,,,False,M1 3; M1 4; M1 5; M2 2; M2 3; M2 4; M3-V2 2; M3-V2 3,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V1 4,M3-V1,4,50,34,0.68,0.01312404,0.654134004,0.656202,,,,False,M1 5; M1 6; M1 7; M2 3; M2 4; M3-V2 3; M3-V2 4,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V1 5,M3-V1,5,50,35,0.7,0.016622772,0.828544197,0.8311386,,,,False,M1 6; M1 7; M1 8; M2 3; M2 4; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V1 6,M3-V1,6,50,34,0.68,0.019777881,0.985829688,0.98889405,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V1 7,M3-V1,7,50,34,0.68,0.02280438,1.136647047,1.140219,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V1 8,M3-V1,8,50,34,0.68,0.025840557,1.287948306,1.29202785,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V1 9,M3-V1,9,50,34,0.68,0.029138919,1.452415263,1.45694595,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V1 10,M3-V1,10,50,34,0.68,0.032457624,1.617842922,1.6228812,,,,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M2 4; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V2 1,M3-V2,1,50,27,0.54,0.002776347,0.137161983,0.13881735,,,,False,B1 1; M1 1; M2 1,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V2 2,M3-V2,2,50,31,0.62,0.005464905,0.27000978,0.27324525,,,,False,M2 2,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V2 3,M3-V2,3,50,35,0.7,0.008160804,0.403055283,0.4080402,,,,False,M2 3,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V2 4,M3-V2,4,50,36,0.72,0.010845588,0.53552622,0.5422794,,,,False,M2 4,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V2 5,M3-V2,5,50,37,0.74,0.013529433,0.667987839,0.67647165,,,,False,M1 6,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V2 6,M3-V2,6,50,37,0.74,0.016063608,0.79309767,0.8031804,,,,False,M1 6; M1 8; M3-V2 5,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V2 7,M3-V2,7,50,37,0.74,0.018652779,0.920900853,0.93263895,,,,False,M1 6; M1 8; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V2 8,M3-V2,8,50,38,0.76,0.021151074,1.04414142,1.0575537,,,,True,,M1 6,2.0000000000000018,0.009879054,202.44853403979792,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V2 9,M3-V2,9,50,38,0.76,0.023920968,1.180961937,1.1960484,,,,False,M3-V2 8,,,,,held_out
+repeat_matched,combined,no_cache_known_usd_per_question,M3-V2 10,M3-V2,10,50,38,0.76,0.026766561,1.321548588,1.33832805,,,,False,M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,B1 1,B1,1,50,27,0.54,12.54523999999743,0.097873209,0.0979104,12.54523999999743,12.109500000020489,22.34299999999348,True,,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M1 1,M1,1,50,27,0.54,12.54523999999743,0.097873209,0.0979104,12.54523999999743,12.109500000020489,22.34299999999348,True,,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M1 2,M1,2,50,27,0.54,13.914960000000429,0.194622018,0.1946964,13.914960000000429,12.944999999977881,23.18699999997625,False,B1 1; M1 1; M2 1,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M1 3,M1,3,50,31,0.62,14.756220000003232,0.288243627,0.2883552,14.756220000003232,13.796999999991385,27.85899999999674,True,,M2 1,7.9999999999999964,2.210980000005802,3.6183050050109014,held_out
+repeat_matched,combined,estimated_latency_mean_s,M1 4,M1,4,50,33,0.66,15.10339999999851,0.381084636,0.3812334,15.10339999999851,15.171999999991385,27.85899999999674,True,,M1 3,4.0000000000000036,0.347179999995278,11.521401002518601,held_out
+repeat_matched,combined,estimated_latency_mean_s,M1 5,M1,5,50,34,0.68,15.981580000000541,0.474919845,0.4751058,15.981580000000541,16.1875,28.360000000044238,True,,M1 4,2.0000000000000018,0.878180000002031,2.277437427401417,held_out
+repeat_matched,combined,estimated_latency_mean_s,M1 6,M1,6,50,37,0.74,20.31496000000159,0.563377854,0.563601,20.31496000000159,20.836000000010245,32.64100000000326,False,M3-V2 5,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M1 7,M1,7,50,36,0.72,23.021240000001853,0.654606063,0.6548664,23.021240000001853,22.875,39.0,False,M1 6; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M1 8,M1,8,50,37,0.74,24.130700000001816,0.741478272,0.7417758,24.130700000001816,24.984000000025844,39.0,False,M1 6; M3-V2 5,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M1 9,M1,9,50,36,0.72,26.40908000000287,0.840183081,0.8405178,26.40908000000287,27.42200000002049,44.26600000000326,False,M1 6; M1 7; M1 8; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M1 10,M1,10,50,36,0.72,29.18634000000544,0.94132269,0.9416946,29.18634000000544,29.05399999997462,47.59400000004098,False,M1 6; M1 7; M1 8; M1 9; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M1 11,M1,11,50,36,0.72,31.932999999995808,1.033451499,1.0338606,31.932999999995808,32.953499999974156,49.79599999997299,False,M1 6; M1 7; M1 8; M1 9; M1 10; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M1 12,M1,12,50,36,0.72,34.103539999998176,1.125202308,1.1256486,34.103539999998176,33.80499999996391,58.53200000000652,False,M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M2 1,M2,1,50,27,0.54,12.54523999999743,0.097873209,0.0979104,12.54523999999743,12.109500000020489,22.34299999999348,True,,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M2 2,M2,2,50,33,0.66,25.187459999999263,0.242955645,0.2430681,25.187459999999263,23.101499999989755,49.59299999999348,False,M1 4; M1 5; M1 6; M1 7; M1 8; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M2 3,M2,3,50,35,0.7,33.979279999996066,0.356451531,0.35663925,33.979279999996066,31.67149999999674,65.81199999997625,False,M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M2 4,M2,4,50,36,0.72,42.70899999999791,0.461185617,0.4614486,42.70899999999791,41.382500000006985,88.52999999991152,False,M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V1 1,M3-V1,1,50,27,0.54,17.450779999993973,0.162059727,0.16260495,17.450779999993973,17.35099999999511,29.31199999997625,False,B1 1; M1 1; M1 2; M1 3; M1 4; M1 5; M2 1; M3-V2 1,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V1 2,M3-V1,2,50,29,0.58,18.99867999999784,0.321948468,0.32296365,18.99867999999784,19.031500000011874,29.31199999997625,False,M1 3; M1 4; M1 5; M3-V2 2; M3-V2 3,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V1 3,M3-V1,3,50,31,0.62,20.8284400000039,0.490796595,0.492357,20.8284400000039,21.460499999986496,31.639999999955762,False,M1 3; M1 4; M1 5; M1 6; M3-V2 2; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V1 4,M3-V1,4,50,34,0.68,21.552840000003343,0.654134004,0.656202,21.552840000003343,22.28149999998277,31.639999999955762,False,M1 5; M1 6; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V1 5,M3-V1,5,50,35,0.7,22.69132000000798,0.828544197,0.8311386,22.69132000000798,22.75,36.84400000004098,False,M1 6; M3-V2 3; M3-V2 4; M3-V2 5,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V1 6,M3-V1,6,50,34,0.68,27.2029000000027,0.985829688,0.98889405,27.2029000000027,28.055500000045868,42.54699999996228,False,M1 5; M1 6; M1 7; M1 8; M1 9; M3-V1 4; M3-V1 5; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V1 7,M3-V1,7,50,34,0.68,29.49564000000013,1.136647047,1.140219,29.49564000000013,30.89849999998114,43.18800000002375,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M3-V1 4; M3-V1 5; M3-V1 6; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V1 8,M3-V1,8,50,34,0.68,31.701520000002347,1.287948306,1.29202785,31.701520000002347,33.04549999992014,46.17300000006799,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V1 9,M3-V1,9,50,34,0.68,34.80371999999741,1.452415263,1.45694595,34.80371999999741,35.6634999999078,50.09400000004098,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V1 10,M3-V1,10,50,34,0.68,38.80463999999571,1.617842922,1.6228812,38.80463999999571,40.344000000011874,63.76600000000326,False,M1 5; M1 6; M1 7; M1 8; M1 9; M1 10; M1 11; M1 12; M2 3; M3-V1 4; M3-V1 5; M3-V1 6; M3-V1 7; M3-V1 8; M3-V1 9; M3-V2 3; M3-V2 4; M3-V2 5; M3-V2 6; M3-V2 7; M3-V2 8; M3-V2 9; M3-V2 10,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V2 1,M3-V2,1,50,27,0.54,16.37048000000068,0.137161983,0.13881735,16.37048000000068,15.820999999996275,27.48399999999674,False,B1 1; M1 1; M1 2; M1 3; M1 4; M1 5; M2 1,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V2 2,M3-V2,2,50,31,0.62,17.76461999999825,0.27000978,0.27324525,17.76461999999825,18.038999999989755,28.360000000044238,False,M1 3; M1 4; M1 5,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V2 3,M3-V2,3,50,35,0.7,18.64650000000256,0.403055283,0.4080402,18.64650000000256,18.39049999997951,28.360000000044238,True,,M1 5,1.9999999999999907,2.664920000002019,0.7504915719790747,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V2 4,M3-V2,4,50,36,0.72,19.11713999999687,0.53552622,0.5422794,19.11713999999687,18.663999999989755,28.360000000044238,True,,M3-V2 3,2.0000000000000018,0.47063999999431,4.2495325514707245,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V2 5,M3-V2,5,50,37,0.74,20.199399999997112,0.667987839,0.67647165,20.199399999997112,19.39049999997951,32.67200000002049,True,,M3-V2 4,2.0000000000000018,1.082260000000242,1.847984772605062,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V2 6,M3-V2,6,50,37,0.74,24.293639999998266,0.79309767,0.8031804,24.293639999998266,25.484000000025844,36.5,False,M1 6; M1 8; M3-V2 5,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V2 7,M3-V2,7,50,37,0.74,26.86088000000338,0.920900853,0.93263895,26.86088000000338,26.42200000002049,42.5,False,M1 6; M1 8; M3-V2 5; M3-V2 6,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V2 8,M3-V2,8,50,38,0.76,28.364440000010653,1.04414142,1.0575537,28.364440000010653,29.210499999986496,42.5,True,,M3-V2 5,2.0000000000000018,8.16504000001354,0.2449467485764534,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V2 9,M3-V2,9,50,38,0.76,31.155519999999086,1.180961937,1.1960484,31.155519999999086,31.851499999989755,47.53100000001723,False,M3-V2 8,,,,,held_out
+repeat_matched,combined,estimated_latency_mean_s,M3-V2 10,M3-V2,10,50,38,0.76,34.53350000000908,1.321548588,1.33832805,34.53350000000908,34.92200000002049,53.06300000002375,False,M3-V2 8; M3-V2 9,,,,,held_out
