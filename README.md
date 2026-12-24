@@ -34,13 +34,47 @@ Original-pool and M2 trajectory oracles measure headroom using reference grades.
 | [results/](results/) | Reviewed aggregate CSV and JSON, provenance, metric definitions, and verification instructions |
 | [tests/](tests/) | Offline regression tests with synthetic or mocked inputs |
 
-Verify the result bundle with Python 3.12:
+## Reproduce the paper from aggregates
+
+Use Python 3.12 from the repository root. The checks and table use the standard library. Figure rendering uses the [reviewed plotting requirements](scripts/reproduce/requirements.txt). These steps use only the [committed results](results/README.md) and plotting code. They require no model weights, API credentials, GPU, or private experiment data. Installing dependencies requires package access or a local wheel cache.
+
+### Environment setup
+
+Windows PowerShell:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Linux or macOS:
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
+
+### Aggregate verification and manuscript outputs
 
 ```text
 python results/verify.py
+python scripts/reproduce/main_table.py
+python -m pip install -r scripts/reproduce/requirements.txt
+python scripts/reproduce/render_manuscript.py
+python scripts/reproduce/render.py
+python scripts/reproduce/render_compact.py
 ```
 
-See [reproduction instructions](docs/reproduction.md) for aggregate-only checks, existing figure inputs, and authorized private replay. The private checkout keeps the manuscript figure package under `artifacts/paper-publication/`. Raw benchmark data, reference answers, candidate outputs, and journals are kept in private, ignored storage.
+The verifier checks 40 payloads and 5,025 rows across 38 tables. The table command writes the matched N=10 accuracy comparison to `artifacts/reproduction/matched-n10.md`. The three figure commands write the main layouts, original publication layouts and compact appendix layouts under `artifacts/reproduction/{manuscript,figures,compact}/`. See the [reproduction guide](docs/reproduction.md) for figure provenance and [data acquisition](docs/data-and-models.md) for the limits of exact historical replay.
+
+### Offline regression tests
+
+For development and the offline suite, install the project and test dependencies into the activated environment. The tests use synthetic inputs and mocks. Use the dedicated Windows procedure below when running in the sandbox.
+
+```text
+python -m pip install -e ".[dev]"
+python -m pytest -p no:cacheprovider
+```
 
 ### Windows workspace-write sandbox
 
