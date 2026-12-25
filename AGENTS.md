@@ -1,5 +1,9 @@
 # Repository instructions
 
+## Start here for extension work
+
+Branch `extension/local-verifiers`. Read [docs/extension-plan.md](docs/extension-plan.md) first: it records the current phase, the decisions already taken, and what is blocked. Phase 1 is specified in [docs/extension-phase1-scoring-task.md](docs/extension-phase1-scoring-task.md). The core experiments and their frozen evaluation policy are unchanged by this branch.
+
 ## Research context
 
 Read [docs/decisions.md](docs/decisions.md) before implementing experimental methods. Treat provisional choices as configurable, not finalized. Ask before changing the research protocol or expanding the requested scope.

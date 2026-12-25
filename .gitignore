@@ -231,3 +231,6 @@ __marimo__/
 
 # Local experiment artifacts (retain manifests and small summaries separately)
 /artifacts/
+
+# Third-party agent scratch (automation memory, not project output)
+.workbuddy-ai/
