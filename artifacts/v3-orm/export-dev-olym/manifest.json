@@ -1,0 +1,26 @@
+{
+  "method": "v3-orm",
+  "model_id": "Skywork/Skywork-Reward-V2-Qwen3-0.6B",
+  "model_revision": "8c14a4e9e6321deaf572544339b16b8d6bbe8886",
+  "config": {
+    "model_id": "Skywork/Skywork-Reward-V2-Qwen3-0.6B",
+    "revision": "8c14a4e9e6321deaf572544339b16b8d6bbe8886",
+    "max_tokens": 8192,
+    "dtype": "bfloat16"
+  },
+  "config_sha256": "e849f1f6abee05a74f54817505208e161f30b0ae05e23943c10c4b9162984b74",
+  "packet": "artifacts\\packets\\dev-olymmath",
+  "questions": 10,
+  "candidates": 80,
+  "coverage": {
+    "total": 80,
+    "scored": 80,
+    "failed": 0
+  },
+  "load_seconds": 5.5,
+  "score_seconds": 34.7,
+  "seconds_per_candidate": 0.434,
+  "device": "cuda",
+  "python": "3.13.13",
+  "platform": "Windows-10-10.0.19045-SP0"
+}

@@ -1,0 +1,482 @@
+[
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1986:aime:13/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1986:aime:13/1",
+    "question_id": "aime:1986:aime:13",
+    "request_id": "846d9f5a212a1b01ea4a7771e8e1768c78f42be18575b17eca0367f105fbbf62"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1986:aime:13/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1986:aime:13/D2",
+    "question_id": "aime:1986:aime:13",
+    "request_id": "7ad436b450e9c97d5e1ba843996262efeecb5080c9383ae620a11d7d4e605e67"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1986:aime:13/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1986:aime:13/D3",
+    "question_id": "aime:1986:aime:13",
+    "request_id": "98cf95c7047616cde24cc87d1a961cd4cefe616955ac24468660ad5008f41cf3"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1987:aime:12/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1987:aime:12/1",
+    "question_id": "aime:1987:aime:12",
+    "request_id": "17110b7871a452bc0177e97a137c49e63fd1c4ba2cbcba05c9469989c17f2f7c"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1987:aime:12/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1987:aime:12/D2",
+    "question_id": "aime:1987:aime:12",
+    "request_id": "0ae45d2b3789b287b966d097f8e59b5e658ec12c8c47f19cf31d2a3a0f7d1c43"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1987:aime:12/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1987:aime:12/D3",
+    "question_id": "aime:1987:aime:12",
+    "request_id": "05bb0eff9906c4efabd3f87781677e4e3a1af9d4cbe81b0286ed57efa685e40b"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1988:aime:11/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:11/1",
+    "question_id": "aime:1988:aime:11",
+    "request_id": "7254e6daed6c5f8d9ee1ec19f77e2073b072ebfdb7105b56d7598708e442bd53"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1988:aime:11/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1988:aime:11/D2",
+    "question_id": "aime:1988:aime:11",
+    "request_id": "3c3123785ca2d16adcd8c8c0fa352dd42a388f1f2830270a106e13ec6baabe38"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1988:aime:11/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1988:aime:11/D3",
+    "question_id": "aime:1988:aime:11",
+    "request_id": "2e6254c8d3582cb99e5dc74918472b58a8747193fd3afb233301c18e70835400"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1988:aime:13/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:13/1",
+    "question_id": "aime:1988:aime:13",
+    "request_id": "cc7949b06c4e545c7335a5c948b5531a99f42c911885617af61e73c5983c5393"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1988:aime:13/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1988:aime:13/D2",
+    "question_id": "aime:1988:aime:13",
+    "request_id": "6ddde3c96d4a35183d823827882da03148ebf33486697257e7705b4f75b0e2f3"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1988:aime:13/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1988:aime:13/D3",
+    "question_id": "aime:1988:aime:13",
+    "request_id": "89b838aae8b28bf2ee7979a07d26f81190a08998bad414df767baa50f777669f"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1990:aime:12/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1990:aime:12/1",
+    "question_id": "aime:1990:aime:12",
+    "request_id": "3cb3e46043ab4a76a26fee98f9c0c68baa5fe8e7092a4ced84f9463ff131afec"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1990:aime:12/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1990:aime:12/D2",
+    "question_id": "aime:1990:aime:12",
+    "request_id": "302fd3ffb614322120674f0a71db699238d17f556202cf90f6162e28aadcef29"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1990:aime:12/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1990:aime:12/D3",
+    "question_id": "aime:1990:aime:12",
+    "request_id": "c73c58a6081b8083340e8b843091cafb940b6251c834bbfbfafe88c7cd2643b2"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1998:aime:13/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1998:aime:13/1",
+    "question_id": "aime:1998:aime:13",
+    "request_id": "a22bac15dc8040b64ce959c7249337140f50a41d7ea9a43b2f7596974b0b516c"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1998:aime:13/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1998:aime:13/D2",
+    "question_id": "aime:1998:aime:13",
+    "request_id": "d7baed8e33c78a7391b6595ea841db6179504456464c92ad0acad919f44931ea"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1998:aime:13/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1998:aime:13/D3",
+    "question_id": "aime:1998:aime:13",
+    "request_id": "4259692f915e051dcf724a8191629d5aabbfed2eb4cde7f4a5d498e32982de97"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1999:aime:14/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1999:aime:14/1",
+    "question_id": "aime:1999:aime:14",
+    "request_id": "8971529021304b2fd7378e4dbc1d3956931b7fb43323443714bd5d39203dd537"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1999:aime:14/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1999:aime:14/D2",
+    "question_id": "aime:1999:aime:14",
+    "request_id": "426b4a527565dd6cecf84de65446f254570423e136e04777790715b7837abcce"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1999:aime:14/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:1999:aime:14/D3",
+    "question_id": "aime:1999:aime:14",
+    "request_id": "7d9569f60df02b6658612571c1a7676d463a3825fff1212671d892da76fedc5d"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:2000:aime-ii:12/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2000:aime-ii:12/1",
+    "question_id": "aime:2000:aime-ii:12",
+    "request_id": "e9d3c06c7d94b75c69a0a3b10adfaf64ee97741b0fc8a2c3ed8dc840e2a8a004"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:2000:aime-ii:12/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:2000:aime-ii:12/D2",
+    "question_id": "aime:2000:aime-ii:12",
+    "request_id": "4eab1b6dd4f51ca5264b84c09d68d189ff60b94d588b15e20a9824ba3cc6abd7"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:2000:aime-ii:12/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:2000:aime-ii:12/D3",
+    "question_id": "aime:2000:aime-ii:12",
+    "request_id": "8d1841ca7ea4f427edc0455c74e7d14eeb8389c33a2a8cda78d063fdac80d0ef"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:2011:aime-ii:14/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2011:aime-ii:14/1",
+    "question_id": "aime:2011:aime-ii:14",
+    "request_id": "ab693f10bcd8c3be5ad204d15763ab0ea4e796e3676c48d7c92053313e1b9acc"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:2011:aime-ii:14/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:2011:aime-ii:14/D2",
+    "question_id": "aime:2011:aime-ii:14",
+    "request_id": "d2dcd6e0fe26c32f4b3db7c794553a2994e06af11f7ec5ccfcb3c6eafaad3d4d"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:2011:aime-ii:14/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:2011:aime-ii:14/D3",
+    "question_id": "aime:2011:aime-ii:14",
+    "request_id": "5e889ee493e24d50179260c509c382c8fbaf5f4281cd05db74de1358c686ba31"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:2016:aime-i:14/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2016:aime-i:14/1",
+    "question_id": "aime:2016:aime-i:14",
+    "request_id": "d6990519d4cb03fa940173a0d1b964c48c7be3121f357584b3fbd96df4ff649b"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:2016:aime-i:14/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:2016:aime-i:14/D2",
+    "question_id": "aime:2016:aime-i:14",
+    "request_id": "4aabe496dcd78a932576653cd7498e891b69931db60374a4dd382fbd3452d0b6"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:2016:aime-i:14/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/aime:2016:aime-i:14/D3",
+    "question_id": "aime:2016:aime-i:14",
+    "request_id": "6b9b75a400ae5247aebd55daf8da8529263c21ac39c20150c1940000b224d8d2"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-0-EN/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-0-EN/1",
+    "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+    "request_id": "ec10ec0109c0edaf697fedaccfa305489632fd67eafe0ce8702aad393c2f47fa"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-0-EN/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-0-EN/D2",
+    "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+    "request_id": "cacb884e15d97bf1599aad3b656bf7f6ea8d8417a8f7c99b2ac3d6a75402ac1c"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-0-EN/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-0-EN/D3",
+    "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+    "request_id": "3fef723b4dfe55dded064ed4545ff242707d3539c3f8e779ad7928a2abf0af95"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-12-EN/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-12-EN/1",
+    "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+    "request_id": "12ea46493ad5de00aac371126cc4eb7ca49fc285d37710b7c3974963892b82fe"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-12-EN/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-12-EN/D2",
+    "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+    "request_id": "2856f33c1b6da71e1672ef8996c1727fdcfdee11d4f7d1fc973430c7a9795ed4"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-12-EN/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-12-EN/D3",
+    "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+    "request_id": "145fca8bed3c721cb5495d9c40c0947f2b6579a1ae26cd32aa0c917220741474"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-17-EN/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-17-EN/1",
+    "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+    "request_id": "bd3b39913129117f5cafb9776cbb61b4a4f7bca65916c10049c17dc67a80ee25"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-17-EN/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-17-EN/D2",
+    "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+    "request_id": "29703386fd5cfbea0c992cdce0306b321066d83de40e1a668d5d0a013f085f2b"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-17-EN/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-17-EN/D3",
+    "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+    "request_id": "087c9739575e56e8fbdb1b6cd7bb6a47bb2e7fcfe5fe619046fbf294fe8a79aa"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-18-EN/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-18-EN/1",
+    "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+    "request_id": "239401fe09378efe66c660e7fa28b3e13b83fd519a5d3e0ee5be6106739fcb24"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-18-EN/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-18-EN/D2",
+    "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+    "request_id": "dafaa91002db9581e4f3e21cca10178fc7b8238eb681912d3e0b7e3cf6953859"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-18-EN/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-18-EN/D3",
+    "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+    "request_id": "9ddfe81f99ad184e55dca9af102eefc817f44aed9a20cace5d1db3be91c6ae9f"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-33-EN/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-33-EN/1",
+    "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+    "request_id": "1ebf5d21dce33adf25414205f0632554b98acedd9aed469e92407d162eaec3ff"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-33-EN/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-33-EN/D2",
+    "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+    "request_id": "8c696b8de19cb0b51d573e1f84bcf940a5abe1577210c31e3881b773b9541f39"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-33-EN/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-33-EN/D3",
+    "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+    "request_id": "869aea9aeff723d87ec9b8b3d7d031f4cbcdde4d7df4b94b21220ed1ccfe864e"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-34-EN/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-34-EN/1",
+    "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+    "request_id": "fc807f734631eb81af164860fd5cbcc3aac599d2307585ff44d48a2c365bc7db"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-34-EN/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-34-EN/D2",
+    "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+    "request_id": "63ee7fa38f458b171e9cf8869e0d4361083647e7599098df7536c84b950f7658"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-34-EN/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-34-EN/D3",
+    "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+    "request_id": "09e9426a414936e51666d14e36d7234a80e8d5ca4b3c3fe986e9d46062a621da"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-44-EN/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-44-EN/1",
+    "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+    "request_id": "2dab6bc8aab4399e4eeb65ee2fd6902981c5fe8d05b8d36c909a6068024c49cb"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-44-EN/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-44-EN/D2",
+    "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+    "request_id": "32c72ffb2172f410196eee40d458f3b4511b02ca6ed3bde8a6621c8a5c941cef"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-44-EN/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-44-EN/D3",
+    "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+    "request_id": "2857d6fff4e300fd794e79d2fa917f4f64ec0738dfcf80d45de2b84e56c364ce"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-80-EN/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-80-EN/1",
+    "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+    "request_id": "22dbbd308d41e29d550e078f2098d124b911cfcd5b8a1ea8832c79a8275455ba"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-80-EN/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-80-EN/D2",
+    "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+    "request_id": "6dc75e205c2a13a9e9e0293a56b3c41ab721ba15bf310824ac63a1476a8f71b3"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-80-EN/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-80-EN/D3",
+    "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+    "request_id": "7b37ba29ed9f049f7ce2af881e77f414154b5911d25d5b9b015b50bf00240162"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-95-EN/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-95-EN/1",
+    "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+    "request_id": "256c87a082da625efc2fc2fbba9e072f58f4ed7876a11e3f9376cf4e55de3b46"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-95-EN/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-95-EN/D2",
+    "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+    "request_id": "5bd39115f98eff254f157f9c203117c468f7867885a59f440c1f6fb26fd385c6"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-95-EN/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-95-EN/D3",
+    "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+    "request_id": "e47c0c05a752bf74e19e0c3436a4f43b898df8c358695fd66bac64e73c591ed5"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-97-EN/D2",
+    "candidate_index": 2,
+    "parent_solution_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-97-EN/1",
+    "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+    "request_id": "985c9a5e61abb414cc586f5db5ed0ecb1b7439f3ae602f5a8435080927ca28db"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-97-EN/D3",
+    "candidate_index": 3,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-97-EN/D2",
+    "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+    "request_id": "f8ee27b1b32d061a098ebc51453adeee54c4bf2760eecd08b917ac0b4424bb33"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-97-EN/D4",
+    "candidate_index": 4,
+    "parent_solution_id": "m2-ab2dffe7b8a049478d5bb918511a9c43/olymmath-hard:OlymMATH-HARD-97-EN/D3",
+    "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+    "request_id": "43e5ceb4728efd9ee8c39640a7406c42cba7a25ab089ea7a243150ae078ce6e7"
+  }
+]

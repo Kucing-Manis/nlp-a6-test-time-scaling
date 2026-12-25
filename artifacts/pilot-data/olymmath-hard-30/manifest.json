@@ -1,0 +1,251 @@
+{
+  "benchmark": "olymmath-hard",
+  "build_command": "python scripts/build_extension_pool.py --source artifacts/external/OlymMATH-EN-HARD.jsonl --exclusions artifacts/teammate-dev/development/olymmath-exclusions.json --legacy artifacts/pilot-data/olymmath-hard-seed-42 --out artifacts/pilot-data/olymmath-hard-30",
+  "disjointness_checks": {
+    "new_vs_existing": 0,
+    "new_vs_frozen_main": 0,
+    "new_vs_previously_excluded": 0
+  },
+  "existing_development_question_ids": [
+    "olymmath-hard:OlymMATH-HARD-0-EN",
+    "olymmath-hard:OlymMATH-HARD-12-EN",
+    "olymmath-hard:OlymMATH-HARD-17-EN",
+    "olymmath-hard:OlymMATH-HARD-18-EN",
+    "olymmath-hard:OlymMATH-HARD-33-EN",
+    "olymmath-hard:OlymMATH-HARD-34-EN",
+    "olymmath-hard:OlymMATH-HARD-44-EN",
+    "olymmath-hard:OlymMATH-HARD-80-EN",
+    "olymmath-hard:OlymMATH-HARD-95-EN",
+    "olymmath-hard:OlymMATH-HARD-97-EN"
+  ],
+  "frozen_main_question_ids_count": 50,
+  "legacy_subset": {
+    "byte_identical_rows": 10,
+    "note": "The ten existing rows are copied verbatim; their question_id and text are unchanged.",
+    "path": "artifacts/pilot-data/olymmath-hard-seed-42",
+    "questions_sha256": "7212d126811729e38fdd97686b322f269b94bd244e7a67930e1f43c1e0371b7f"
+  },
+  "new_question_ids": [
+    "olymmath-hard:OlymMATH-HARD-9-EN",
+    "olymmath-hard:OlymMATH-HARD-20-EN",
+    "olymmath-hard:OlymMATH-HARD-23-EN",
+    "olymmath-hard:OlymMATH-HARD-30-EN",
+    "olymmath-hard:OlymMATH-HARD-41-EN",
+    "olymmath-hard:OlymMATH-HARD-42-EN",
+    "olymmath-hard:OlymMATH-HARD-45-EN",
+    "olymmath-hard:OlymMATH-HARD-48-EN",
+    "olymmath-hard:OlymMATH-HARD-52-EN",
+    "olymmath-hard:OlymMATH-HARD-55-EN",
+    "olymmath-hard:OlymMATH-HARD-58-EN",
+    "olymmath-hard:OlymMATH-HARD-60-EN",
+    "olymmath-hard:OlymMATH-HARD-78-EN",
+    "olymmath-hard:OlymMATH-HARD-81-EN",
+    "olymmath-hard:OlymMATH-HARD-90-EN",
+    "olymmath-hard:OlymMATH-HARD-91-EN",
+    "olymmath-hard:OlymMATH-HARD-93-EN",
+    "olymmath-hard:OlymMATH-HARD-94-EN",
+    "olymmath-hard:OlymMATH-HARD-98-EN",
+    "olymmath-hard:OlymMATH-HARD-99-EN"
+  ],
+  "previously_excluded_count": 20,
+  "question_ids": [
+    "olymmath-hard:OlymMATH-HARD-0-EN",
+    "olymmath-hard:OlymMATH-HARD-9-EN",
+    "olymmath-hard:OlymMATH-HARD-12-EN",
+    "olymmath-hard:OlymMATH-HARD-17-EN",
+    "olymmath-hard:OlymMATH-HARD-18-EN",
+    "olymmath-hard:OlymMATH-HARD-20-EN",
+    "olymmath-hard:OlymMATH-HARD-23-EN",
+    "olymmath-hard:OlymMATH-HARD-30-EN",
+    "olymmath-hard:OlymMATH-HARD-33-EN",
+    "olymmath-hard:OlymMATH-HARD-34-EN",
+    "olymmath-hard:OlymMATH-HARD-41-EN",
+    "olymmath-hard:OlymMATH-HARD-42-EN",
+    "olymmath-hard:OlymMATH-HARD-44-EN",
+    "olymmath-hard:OlymMATH-HARD-45-EN",
+    "olymmath-hard:OlymMATH-HARD-48-EN",
+    "olymmath-hard:OlymMATH-HARD-52-EN",
+    "olymmath-hard:OlymMATH-HARD-55-EN",
+    "olymmath-hard:OlymMATH-HARD-58-EN",
+    "olymmath-hard:OlymMATH-HARD-60-EN",
+    "olymmath-hard:OlymMATH-HARD-78-EN",
+    "olymmath-hard:OlymMATH-HARD-80-EN",
+    "olymmath-hard:OlymMATH-HARD-81-EN",
+    "olymmath-hard:OlymMATH-HARD-90-EN",
+    "olymmath-hard:OlymMATH-HARD-91-EN",
+    "olymmath-hard:OlymMATH-HARD-93-EN",
+    "olymmath-hard:OlymMATH-HARD-94-EN",
+    "olymmath-hard:OlymMATH-HARD-95-EN",
+    "olymmath-hard:OlymMATH-HARD-97-EN",
+    "olymmath-hard:OlymMATH-HARD-98-EN",
+    "olymmath-hard:OlymMATH-HARD-99-EN"
+  ],
+  "questions": 30,
+  "questions_sha256": "04b399aeafdf2c90fea901279c4456b1aabced7ee544db27dff9acc0c2e99d4e",
+  "representation_note": "metadata.evaluation_representation is derived locally from the pinned answer string; the dataset audit copy referenced by the exclusions file is absent from this checkout. The field is provenance only and is never read by scoring.",
+  "rows": [
+    {
+      "group": "existing",
+      "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+      "source_row_index": 0
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-9-EN",
+      "source_row_index": 9
+    },
+    {
+      "group": "existing",
+      "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+      "source_row_index": 12
+    },
+    {
+      "group": "existing",
+      "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+      "source_row_index": 17
+    },
+    {
+      "group": "existing",
+      "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+      "source_row_index": 18
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-20-EN",
+      "source_row_index": 20
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-23-EN",
+      "source_row_index": 23
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-30-EN",
+      "source_row_index": 30
+    },
+    {
+      "group": "existing",
+      "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+      "source_row_index": 33
+    },
+    {
+      "group": "existing",
+      "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+      "source_row_index": 34
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-41-EN",
+      "source_row_index": 41
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-42-EN",
+      "source_row_index": 42
+    },
+    {
+      "group": "existing",
+      "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+      "source_row_index": 44
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-45-EN",
+      "source_row_index": 45
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-48-EN",
+      "source_row_index": 48
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-52-EN",
+      "source_row_index": 52
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-55-EN",
+      "source_row_index": 55
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-58-EN",
+      "source_row_index": 58
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-60-EN",
+      "source_row_index": 60
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-78-EN",
+      "source_row_index": 78
+    },
+    {
+      "group": "existing",
+      "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+      "source_row_index": 80
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-81-EN",
+      "source_row_index": 81
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-90-EN",
+      "source_row_index": 90
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-91-EN",
+      "source_row_index": 91
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-93-EN",
+      "source_row_index": 93
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-94-EN",
+      "source_row_index": 94
+    },
+    {
+      "group": "existing",
+      "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+      "source_row_index": 95
+    },
+    {
+      "group": "existing",
+      "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+      "source_row_index": 97
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-98-EN",
+      "source_row_index": 98
+    },
+    {
+      "group": "new",
+      "question_id": "olymmath-hard:OlymMATH-HARD-99-EN",
+      "source_row_index": 99
+    }
+  ],
+  "schema_version": 1,
+  "slots_per_question": 10,
+  "source": {
+    "config": "en-hard",
+    "dataset": "RUC-AIBOX/OlymMATH",
+    "local_copy": "artifacts/external/OlymMATH-EN-HARD.jsonl",
+    "pinned_raw_url": "https://huggingface.co/datasets/RUC-AIBOX/OlymMATH/resolve/b30d1a2812371c1675d3f1ea28b9026a3b0b4eea/data/OlymMATH-EN-HARD.jsonl",
+    "revision": "b30d1a2812371c1675d3f1ea28b9026a3b0b4eea",
+    "source_file": "data/OlymMATH-EN-HARD.jsonl",
+    "source_row_count": 100,
+    "source_sha256": "f43b48f5569a5e6d3068e110f8ce6c5ec641ba4d6ba06d9a91a1c944526b7be4",
+    "split": "test"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "cohort": "extension-n10",
+  "config_id": "m3-v2-43af38ba7949236e8f31a4788e8632e0e46abdb7c6ecc847f1a3a5fbe14116f2",
+  "failed": 0,
+  "ineligible": 25,
+  "method": "M3-V2",
+  "n": 10,
+  "pool": {
+    "existing_question_ids": [
+      "olymmath-hard:OlymMATH-HARD-0-EN",
+      "olymmath-hard:OlymMATH-HARD-12-EN",
+      "olymmath-hard:OlymMATH-HARD-17-EN",
+      "olymmath-hard:OlymMATH-HARD-18-EN",
+      "olymmath-hard:OlymMATH-HARD-33-EN",
+      "olymmath-hard:OlymMATH-HARD-34-EN",
+      "olymmath-hard:OlymMATH-HARD-44-EN",
+      "olymmath-hard:OlymMATH-HARD-80-EN",
+      "olymmath-hard:OlymMATH-HARD-95-EN",
+      "olymmath-hard:OlymMATH-HARD-97-EN"
+    ],
+    "new_question_ids": [
+      "olymmath-hard:OlymMATH-HARD-9-EN",
+      "olymmath-hard:OlymMATH-HARD-20-EN",
+      "olymmath-hard:OlymMATH-HARD-23-EN",
+      "olymmath-hard:OlymMATH-HARD-30-EN",
+      "olymmath-hard:OlymMATH-HARD-41-EN",
+      "olymmath-hard:OlymMATH-HARD-42-EN",
+      "olymmath-hard:OlymMATH-HARD-45-EN",
+      "olymmath-hard:OlymMATH-HARD-48-EN",
+      "olymmath-hard:OlymMATH-HARD-52-EN",
+      "olymmath-hard:OlymMATH-HARD-55-EN",
+      "olymmath-hard:OlymMATH-HARD-58-EN",
+      "olymmath-hard:OlymMATH-HARD-60-EN",
+      "olymmath-hard:OlymMATH-HARD-78-EN",
+      "olymmath-hard:OlymMATH-HARD-81-EN",
+      "olymmath-hard:OlymMATH-HARD-90-EN",
+      "olymmath-hard:OlymMATH-HARD-91-EN",
+      "olymmath-hard:OlymMATH-HARD-93-EN",
+      "olymmath-hard:OlymMATH-HARD-94-EN",
+      "olymmath-hard:OlymMATH-HARD-98-EN",
+      "olymmath-hard:OlymMATH-HARD-99-EN"
+    ],
+    "path": "artifacts/pilot-data/olymmath-hard-30",
+    "questions_sha256": "04b399aeafdf2c90fea901279c4456b1aabced7ee544db27dff9acc0c2e99d4e"
+  },
+  "rows": 640,
+  "run_id": "m3-v2-349c0e3fde684879867ae122d1ae9432",
+  "score_policy": "process-json-v2",
+  "scored": 615,
+  "scores_sha256": "ae351e0e528d985cc10e4dd1c5bd93122b716ecfb983e53805fd01e7c1a5d7f2"
+}

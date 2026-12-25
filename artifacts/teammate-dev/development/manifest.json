@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "release": "pre-freeze-inventory-and-development",
+  "extension": {
+    "ref": "origin/extension/local-verifiers",
+    "commit": "f8673f736afd8405123bc5206607c43fdedadfae",
+    "packet_builder_sha256": "34a0b75c65ad76e56426754e04c6bb961bbdc901849b0a503a599494be71f974"
+  },
+  "complete_handoff_sha256": "7bf622cd7abfacf8c53e2a59d0324860e2820baaeb88ff76d31e3ecbcac9412f",
+  "packets": {},
+  "scores": {
+    "development": {
+      "coverage": {
+        "v1": {
+          "questions": 20,
+          "prefix_n": 8,
+          "by_benchmark": {
+            "aime": {
+              "scored": 75,
+              "truncated": 4,
+              "ineligible": 1
+            },
+            "olymmath-hard": {
+              "scored": 60,
+              "truncated": 17,
+              "malformed_score": 1,
+              "ineligible": 2
+            }
+          },
+          "slots": 160,
+          "scores_available": 135
+        },
+        "v2": {
+          "questions": 20,
+          "prefix_n": 8,
+          "by_benchmark": {
+            "aime": {
+              "scored": 79,
+              "ineligible": 1
+            },
+            "olymmath-hard": {
+              "scored": 77,
+              "invalid_json": 1,
+              "ineligible": 2
+            }
+          },
+          "slots": 160,
+          "scores_available": 156
+        }
+      },
+      "sources": {
+        "v1": {
+          "verifier_run_id": "m3-v1-136ebcd32e2844af8a2054ad9e30318f",
+          "config_id": "m3-v1-45f829db0c14de0c73351bede50911d7065d3300d7f3b172f83a282fad227ca0",
+          "source_evaluation_id": "evaluation-0d0e3b0f18944be0a2460faab7f96a91",
+          "source": {
+            "path": "artifacts/verifier-runs/m3-v1-136ebcd32e2844af8a2054ad9e30318f/evaluation-0d0e3b0f18944be0a2460faab7f96a91/candidate-results.jsonl",
+            "sha256": "233e6769283df50dd1ec280202b977745d72a56a3264242d9caae7d38d7dadf4"
+          },
+          "parser_policy": "conservative-v2",
+          "baseline_parser_policy": "strict-v1"
+        },
+        "v2": {
+          "verifier_run_id": "m3-v2-8a729918178249a4ace95beab2e57ca2",
+          "config_id": "m3-v2-170e47ea1fa15ea7c511a1f9edb61961b7e38df94e2915f4dc6078463fa98e26",
+          "source_evaluation_id": "evaluation-57b28614551e4a5d942c86d438a1bca6",
+          "source": {
+            "path": "artifacts/verifier-runs/m3-v2-8a729918178249a4ace95beab2e57ca2/evaluation-57b28614551e4a5d942c86d438a1bca6/candidate-results.jsonl",
+            "sha256": "4faf3f4b09c15ce565d5ea1f0c7a918f653b5a8b7d94354cd6873fdc23bd2621"
+          },
+          "parser_policy": "process-json-v2",
+          "baseline_parser_policy": "process-json-v1"
+        }
+      }
+    }
+  },
+  "v2_exact_source_text_step_boundaries_recorded": false,
+  "validation": {
+    "checked_inputs_matched_local_sources_and_complete_handoff": true,
+    "olymmath_partition_agreed_with_frozen_audit": true,
+    "main_ids_disjoint_from_frozen_development_inventory": true,
+    "repeat_question_ids_are_a_proper_subset_of_main": true,
+    "development_main_and_repeat_candidate_ids_are_pairwise_disjoint": true,
+    "candidate_identifiers_indices_and_prefix_coverage_verified": true,
+    "packet_builder_output_compared_to_original_projection": false,
+    "score_values_and_statuses_replayed_from_saved_verifier_responses": true,
+    "saved_verifier_prompts_matched_question_and_candidate_text_templates": true,
+    "structured_payloads_projected_to_sanitized_fields": true
+  },
+  "files": {
+    "olymmath-exclusions.json": {
+      "bytes": 7840,
+      "sha256": "95aa91a2d1d42d5594c40164381513f5ebd6acb560628b495af7ba6f61f0b1b1"
+    },
+    "scores/development/v1.jsonl": {
+      "bytes": 163467,
+      "sha256": "eb0f9925117eacedf652d784eec2977dd0af2a91cae649d3b9c4fb0b02167cae"
+    },
+    "scores/development/v2.jsonl": {
+      "bytes": 377825,
+      "sha256": "75857a0ac9c9fefda4dfa7150be5bf38ba648839714dd29ecd645df27abf6c86"
+    },
+    "README.md": {
+      "bytes": 3526,
+      "sha256": "24a6491890b87e8fbeaa366d6b46df2a68e7f7d17b2b8bc2a28639f512e09f3b"
+    }
+  }
+}

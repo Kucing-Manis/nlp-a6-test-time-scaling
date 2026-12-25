@@ -1,0 +1,23 @@
+{
+  "elapsed_seconds": 0.5922776999941561,
+  "failure": null,
+  "source_run": "D:/my_world/学习/NLP/a6/artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+  "symbolic_evaluation": {
+    "attempt_count": 0,
+    "cache": "evaluation-local definitive outcomes keyed by ordered normalized worker input and direction",
+    "final_worker_calls_by_status": {},
+    "policy": "bounded-symbolic-v1",
+    "requests": {},
+    "retry_count": 0,
+    "retryable": [
+      "timeout",
+      "worker_temporarily_unavailable"
+    ],
+    "timeouts_seconds": [
+      15.0,
+      30.0,
+      60.0
+    ],
+    "unresolved_count": 0
+  }
+}

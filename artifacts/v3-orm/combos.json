@@ -1,0 +1,110 @@
+[
+  {
+    "n": 1,
+    "questions": 10,
+    "oracle": 3,
+    "M1_vote": 3,
+    "V3_orm": 3,
+    "vote_then_orm": 3,
+    "score_sum": 3,
+    "score_mean": 3,
+    "count_x_mean": 3,
+    "pool": "OlymMATH"
+  },
+  {
+    "n": 2,
+    "questions": 10,
+    "oracle": 7,
+    "M1_vote": 3,
+    "V3_orm": 5,
+    "vote_then_orm": 5,
+    "score_sum": 5,
+    "score_mean": 5,
+    "count_x_mean": 5,
+    "pool": "OlymMATH"
+  },
+  {
+    "n": 4,
+    "questions": 10,
+    "oracle": 7,
+    "M1_vote": 4,
+    "V3_orm": 5,
+    "vote_then_orm": 5,
+    "score_sum": 5,
+    "score_mean": 5,
+    "count_x_mean": 5,
+    "pool": "OlymMATH"
+  },
+  {
+    "n": 8,
+    "questions": 10,
+    "oracle": 8,
+    "M1_vote": 4,
+    "V3_orm": 4,
+    "vote_then_orm": 5,
+    "score_sum": 5,
+    "score_mean": 3,
+    "count_x_mean": 5,
+    "pool": "OlymMATH"
+  },
+  {
+    "n": 1,
+    "questions": 50,
+    "oracle": 41,
+    "M1_vote": 41,
+    "V3_orm": 41,
+    "vote_then_orm": 41,
+    "score_sum": 41,
+    "score_mean": 41,
+    "count_x_mean": 41,
+    "pool": "AIME"
+  },
+  {
+    "n": 2,
+    "questions": 50,
+    "oracle": 45,
+    "M1_vote": 41,
+    "V3_orm": 42,
+    "vote_then_orm": 42,
+    "score_sum": 42,
+    "score_mean": 42,
+    "count_x_mean": 42,
+    "pool": "AIME"
+  },
+  {
+    "n": 4,
+    "questions": 50,
+    "oracle": 47,
+    "M1_vote": 43,
+    "V3_orm": 43,
+    "vote_then_orm": 44,
+    "score_sum": 44,
+    "score_mean": 42,
+    "count_x_mean": 44,
+    "pool": "AIME"
+  },
+  {
+    "n": 8,
+    "questions": 50,
+    "oracle": 49,
+    "M1_vote": 44,
+    "V3_orm": 43,
+    "vote_then_orm": 46,
+    "score_sum": 45,
+    "score_mean": 41,
+    "count_x_mean": 45,
+    "pool": "AIME"
+  },
+  {
+    "n": 16,
+    "questions": 50,
+    "oracle": 49,
+    "M1_vote": 47,
+    "V3_orm": 42,
+    "vote_then_orm": 47,
+    "score_sum": 49,
+    "score_mean": 35,
+    "count_x_mean": 49,
+    "pool": "AIME"
+  }
+]

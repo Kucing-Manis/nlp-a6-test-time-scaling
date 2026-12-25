@@ -1,0 +1,31 @@
+=== dev-aime prm
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "memory_gb": 6.0
+  }
+}
+=== dev-aime orm 0.6b
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "memory_gb": 6.0
+  }
+}
+=== dev-aime orm 1.7b
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "memory_gb": 6.0
+  }
+}
+=== dev-olymmath orm 0.6b
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "memory_gb": 6.0
+  }
+}
+=== dev-olymmath orm 1.7b
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "memory_gb": 6.0
+  }
+}
+=== done

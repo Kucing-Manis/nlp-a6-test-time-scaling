@@ -1,0 +1,109 @@
+D:\my_world\ѧϰ\NLP\a6\scripts\v3_pilot.py:7: SyntaxWarning: invalid escape sequence '\.'
+  .\.venv\Scripts\python.exe scripts\v3_pilot.py --out artifacts/v3-orm/pilot-1
+model=E:\models\skywork-1.7b  candidates=800  torch=2.14.1+cu126
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   3%|��         | 9/311 [00:00<00:03, 82.26it/s]
+Loading weights:   6%|��         | 18/311 [00:00<00:03, 83.49it/s]
+Loading weights:   9%|��         | 27/311 [00:00<00:07, 38.65it/s]
+Loading weights:  11%|��         | 33/311 [00:00<00:06, 40.74it/s]
+Loading weights:  13%|����        | 41/311 [00:00<00:05, 45.92it/s]
+Loading weights:  15%|����        | 47/311 [00:01<00:06, 43.90it/s]
+Loading weights:  20%|����        | 62/311 [00:01<00:04, 62.24it/s]
+Loading weights:  40%|��������      | 124/311 [00:01<00:00, 188.25it/s]
+Loading weights:  48%|����������     | 148/311 [00:01<00:01, 116.95it/s]
+Loading weights:  54%|������������    | 167/311 [00:01<00:01, 106.55it/s]
+Loading weights: 100%|��������������������| 311/311 [00:01<00:00, 165.24it/s]
+loaded, params=1721M
+  10/800     4.7s    473 ms/cand
+  20/800     8.6s    429 ms/cand
+  30/800    13.1s    437 ms/cand
+  40/800    18.0s    451 ms/cand
+  50/800    25.0s    501 ms/cand
+  60/800    35.2s    587 ms/cand
+  70/800    40.9s    584 ms/cand
+  80/800    44.2s    552 ms/cand
+  90/800    47.4s    526 ms/cand
+  100/800    49.6s    496 ms/cand
+  110/800    51.6s    469 ms/cand
+  120/800    54.0s    450 ms/cand
+  130/800    56.7s    436 ms/cand
+  140/800    59.7s    426 ms/cand
+  150/800    64.6s    431 ms/cand
+  160/800    72.6s    454 ms/cand
+  170/800    81.6s    480 ms/cand
+  180/800    87.9s    488 ms/cand
+  190/800    91.5s    482 ms/cand
+  200/800    99.0s    495 ms/cand
+  210/800   106.6s    508 ms/cand
+  220/800   113.8s    517 ms/cand
+  230/800   120.7s    525 ms/cand
+  240/800   125.9s    525 ms/cand
+  250/800   128.1s    513 ms/cand
+  260/800   134.1s    516 ms/cand
+  270/800   149.9s    555 ms/cand
+  280/800   155.9s    557 ms/cand
+  290/800   158.6s    547 ms/cand
+  300/800   161.4s    538 ms/cand
+  310/800   169.3s    546 ms/cand
+  320/800   181.0s    566 ms/cand
+  330/800   196.3s    595 ms/cand
+  340/800   211.7s    623 ms/cand
+  350/800   223.5s    638 ms/cand
+  360/800   233.9s    650 ms/cand
+  370/800   242.6s    656 ms/cand
+  380/800   250.4s    659 ms/cand
+  390/800   258.5s    663 ms/cand
+  400/800   265.3s    663 ms/cand
+  410/800   272.3s    664 ms/cand
+  420/800   278.9s    664 ms/cand
+  430/800   282.5s    657 ms/cand
+  440/800   290.1s    659 ms/cand
+  450/800   297.0s    660 ms/cand
+  460/800   302.4s    657 ms/cand
+  470/800   309.1s    658 ms/cand
+  480/800   316.1s    659 ms/cand
+  490/800   323.4s    660 ms/cand
+  500/800   331.2s    662 ms/cand
+  510/800   341.1s    669 ms/cand
+  520/800   347.3s    668 ms/cand
+  530/800   353.4s    667 ms/cand
+  540/800   361.4s    669 ms/cand
+  550/800   369.7s    672 ms/cand
+  560/800   376.0s    672 ms/cand
+  570/800   388.5s    682 ms/cand
+  580/800   397.4s    685 ms/cand
+  590/800   400.4s    679 ms/cand
+  600/800   408.3s    681 ms/cand
+  610/800   417.5s    684 ms/cand
+  620/800   427.2s    689 ms/cand
+  630/800   432.9s    687 ms/cand
+  640/800   435.9s    681 ms/cand
+  650/800   444.3s    684 ms/cand
+  660/800   452.9s    686 ms/cand
+  670/800   463.7s    692 ms/cand
+  680/800   470.9s    692 ms/cand
+  690/800   475.8s    690 ms/cand
+  700/800   483.3s    690 ms/cand
+  710/800   489.5s    689 ms/cand
+  720/800   495.0s    687 ms/cand
+  730/800   504.5s    691 ms/cand
+  740/800   519.3s    702 ms/cand
+  750/800   536.4s    715 ms/cand
+  760/800   549.6s    723 ms/cand
+  770/800   562.0s    730 ms/cand
+  780/800   574.4s    736 ms/cand
+  790/800   582.2s    737 ms/cand
+  800/800   585.9s    732 ms/cand
+
+AUROC (score vs correct) = 0.7931   correct rate = 596/800
+Selection accuracy @N=16: 44/50
+{
+  "model": "E:\\models\\skywork-1.7b",
+  "candidates": 800,
+  "questions": 50,
+  "auroc": 0.7931347874720358,
+  "selection_correct": 44,
+  "seconds": 585.9,
+  "truncated": 18
+}

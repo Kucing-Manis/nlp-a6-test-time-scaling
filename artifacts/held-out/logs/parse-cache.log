@@ -1,0 +1,21 @@
+{
+ "cohort": "main",
+ "source": "computed",
+ "candidates": 1500,
+ "parse_mismatches": 0,
+ "parse_mismatch_details": [],
+ "seconds": 252.0,
+ "parsed": 1431,
+ "invalid": 69
+}
+{
+ "cohort": "repeat",
+ "source": "computed",
+ "candidates": 500,
+ "parse_mismatches": 0,
+ "parse_mismatch_details": [],
+ "seconds": 129.1,
+ "parsed": 481,
+ "invalid": 19
+}
+PARSE_CACHE_DONE

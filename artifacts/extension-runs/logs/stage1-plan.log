@@ -1,0 +1,62 @@
+# Stage 1 dry plan | 2026-12-09T18:17:12Z | zero API calls
+
+## Pool
+rows=30 distinct_ids=30 existing=10 new=20
+questions_sha256=04b399aeafdf2c90fea901279c4456b1aabced7ee544db27dff9acc0c2e99d4e
+legacy_lines_byte_identical=10/10
+source_sha256=f43b48f5569a5e6d3068e110f8ce6c5ec641ba4d6ba06d9a91a1c944526b7be4
+disjointness={'new_vs_existing': 0, 'new_vs_frozen_main': 0, 'new_vs_previously_excluded': 0}
+
+## Generation
+extension-olymmath-hard | 80 questions | 220 planned logical requests | slots 9-10 (existing) / 1-10 (new)
+deepseek-flash | thinking disabled | temperature 0.7 | 8192 max output tokens | concurrency 5 | 2 retries | 60 s HTTP timeout
+Slot ledger (question -> candidate indices to request)
+  existing (slots 1-8 reused, untouched):
+    olymmath-hard:OlymMATH-HARD-0-EN -> [9, 10]
+    olymmath-hard:OlymMATH-HARD-12-EN -> [9, 10]
+    olymmath-hard:OlymMATH-HARD-17-EN -> [9, 10]
+    olymmath-hard:OlymMATH-HARD-18-EN -> [9, 10]
+    olymmath-hard:OlymMATH-HARD-33-EN -> [9, 10]
+    olymmath-hard:OlymMATH-HARD-34-EN -> [9, 10]
+    olymmath-hard:OlymMATH-HARD-44-EN -> [9, 10]
+    olymmath-hard:OlymMATH-HARD-80-EN -> [9, 10]
+    olymmath-hard:OlymMATH-HARD-95-EN -> [9, 10]
+    olymmath-hard:OlymMATH-HARD-97-EN -> [9, 10]
+  new:
+    olymmath-hard:OlymMATH-HARD-9-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-20-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-23-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-30-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-41-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-42-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-45-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-48-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-52-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-55-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-58-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-60-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-78-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-81-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-90-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-91-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-93-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-94-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-98-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-99-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  totals: generation 220 | refinement 180 | V1 slots 640 | V2 slots 640
+Dry run. Add --live to authorize paid inference.
+
+## M2
+M2 extension | 60 questions | 180 planned refinements | D=4 | depths [1, 2, 4]
+deepseek-flash | thinking disabled | temperature 0.7 | 8192 output tokens | concurrency 5 | 2 retries | 60 s HTTP timeout
+Per benchmark: {'aime': 120, 'olymmath-hard': 60} | 60 questions x [3] depths
+Dry run. Add --live to authorize paid refinement.
+
+## V1/V2
+V1 outcome | 640 planned slots | 80 questions (60 at slots 1-10, 20 at slots 9-10) | policy conservative-v2
+  deepseek-flash | thinking disabled | temperature 0.0 | 4096 output tokens | concurrency 5 | 2 retries
+V2 process | 640 planned slots | 80 questions (60 at slots 1-10, 20 at slots 9-10) | policy process-json-v2
+  deepseek-flash | thinking disabled | temperature 0.0 | 4096 output tokens | concurrency 5 | 2 retries
+Per benchmark: {'aime': 420, 'olymmath-hard': 220}
+Eligibility is evaluated after generation: a candidate whose own answer does not parse gets no verifier request and stays in the denominator as unscored.
+Dry run. Add --live --method v1|v2 to authorize paid scoring.

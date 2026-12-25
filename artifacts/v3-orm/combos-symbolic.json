@@ -1,0 +1,62 @@
+[
+  {
+    "questions": 10,
+    "oracle": 7,
+    "vote": 4,
+    "orm": 4,
+    "vote_then_orm": 5,
+    "score_sum": 5,
+    "score_mean": 4,
+    "count_x_mean": 5,
+    "pool": "olym",
+    "n": 4
+  },
+  {
+    "questions": 10,
+    "oracle": 8,
+    "vote": 4,
+    "orm": 4,
+    "vote_then_orm": 5,
+    "score_sum": 5,
+    "score_mean": 4,
+    "count_x_mean": 5,
+    "pool": "olym",
+    "n": 8
+  },
+  {
+    "questions": 50,
+    "oracle": 47,
+    "vote": 44,
+    "orm": 44,
+    "vote_then_orm": 45,
+    "score_sum": 45,
+    "score_mean": 41,
+    "count_x_mean": 45,
+    "pool": "aime",
+    "n": 4
+  },
+  {
+    "questions": 50,
+    "oracle": 49,
+    "vote": 45,
+    "orm": 45,
+    "vote_then_orm": 47,
+    "score_sum": 47,
+    "score_mean": 44,
+    "count_x_mean": 47,
+    "pool": "aime",
+    "n": 8
+  },
+  {
+    "questions": 50,
+    "oracle": 49,
+    "vote": 45,
+    "orm": 44,
+    "vote_then_orm": 45,
+    "score_sum": 47,
+    "score_mean": 38,
+    "count_x_mean": 47,
+    "pool": "aime",
+    "n": 16
+  }
+]

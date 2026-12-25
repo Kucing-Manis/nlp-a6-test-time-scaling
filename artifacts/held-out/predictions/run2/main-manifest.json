@@ -1,0 +1,103 @@
+{
+  "cohort": "main",
+  "config_sha256": {
+    "orm_0.6b": "e849f1f6abee05a74f54817505208e161f30b0ae05e23943c10c4b9162984b74",
+    "orm_1.7b": "3124556dc75ddd70c42befc5f5124486e2cae1abc0ad20725ff1b7326b280f22",
+    "prm": "6ff9efe475fde7c93de240bcd1fc775a8d32a27055219869fcc02e7ca4adbd60"
+  },
+  "frozen_commit": "484ddba96156b10f133e3f67c96aece5ccdf4bf6",
+  "inputs": {
+    "local_scores": {
+      "aime-orm-0.6b": {
+        "config_sha256": "e849f1f6abee05a74f54817505208e161f30b0ae05e23943c10c4b9162984b74",
+        "failed_rows": 0,
+        "manifest_sha256": "a4ae253bc51855c7388de931219149c67d6d30becb92415f63ddd029c9a2d475",
+        "questions_covered": 100,
+        "required_candidates": 110,
+        "rows": 1000,
+        "scores_sha256": "9fec679c26d216e445bf1a5ead8724916627bc61de33bc05372b0590cc3badb1",
+        "truncated_rows": 15,
+        "usable": 985
+      },
+      "aime-orm-1.7b": {
+        "config_sha256": "3124556dc75ddd70c42befc5f5124486e2cae1abc0ad20725ff1b7326b280f22",
+        "failed_rows": 0,
+        "manifest_sha256": "f41bdd3926f235e173f5d6ed6150c1374f058333e0c306ec67fe13de66460ad6",
+        "questions_covered": 11,
+        "required_candidates": 110,
+        "rows": 110,
+        "scores_sha256": "57052295766ac51f8aff9243daa35d20b3ca27d9b9f02bc5b7ac303e6962b0dd",
+        "truncated_rows": 4,
+        "usable": 106
+      },
+      "aime-prm": {
+        "config_sha256": "6ff9efe475fde7c93de240bcd1fc775a8d32a27055219869fcc02e7ca4adbd60",
+        "failed_rows": 0,
+        "manifest_sha256": "626045515532bb0f6b8d349c430fc0ff8c3fac0c37e85b1a2e1f590e1fd1ac15",
+        "questions_covered": 11,
+        "required_candidates": 110,
+        "rows": 110,
+        "scores_sha256": "d1b6321fbbe68ee0a565f39fc064cb7281dfbc9a551245aa7601a752e6e9f505",
+        "truncated_rows": 14,
+        "usable": 96
+      },
+      "olymmath-hard-orm-0.6b": {
+        "config_sha256": "e849f1f6abee05a74f54817505208e161f30b0ae05e23943c10c4b9162984b74",
+        "failed_rows": 0,
+        "manifest_sha256": "c52761c76c3520538e9f1614e029d06bf2bf96645615b27c77ed7aaa41d4d432",
+        "questions_covered": 18,
+        "required_candidates": 180,
+        "rows": 180,
+        "scores_sha256": "06012f52befc09d1127f55e0497cee17d89a191eea0b5f91a3dcc6e3fef7be02",
+        "truncated_rows": 16,
+        "usable": 164
+      },
+      "olymmath-hard-orm-1.7b": {
+        "config_sha256": "3124556dc75ddd70c42befc5f5124486e2cae1abc0ad20725ff1b7326b280f22",
+        "failed_rows": 0,
+        "manifest_sha256": "0d6b6988abf93434c14e65997aaee99e6397f9182e2c64b18ce1e54cf2f0eb8a",
+        "questions_covered": 18,
+        "required_candidates": 180,
+        "rows": 180,
+        "scores_sha256": "07a0d35ee91ec8a643fd397f8214d74932643c5641acd29e4ba83c720c4b610e",
+        "truncated_rows": 16,
+        "usable": 164
+      },
+      "olymmath-hard-prm": {
+        "config_sha256": "6ff9efe475fde7c93de240bcd1fc775a8d32a27055219869fcc02e7ca4adbd60",
+        "failed_rows": 0,
+        "manifest_sha256": "a79de667c18940072d25f6cab0da3c9c7e0b5bb1cd286f3a61ab24d9e03746d1",
+        "questions_covered": 18,
+        "required_candidates": 180,
+        "rows": 180,
+        "scores_sha256": "1a6b0eeb78f17f197f4ffe5d4227c7aab0b5f767e53212a08cf0602bf3570b5a",
+        "truncated_rows": 21,
+        "usable": 159
+      }
+    },
+    "packets/candidates.jsonl": "54b1c989bc0e8c67b1779d185b9659168cfdce431fc60495ce6a8951681482d5",
+    "packets/questions.jsonl": "a5c858614b4a470fea324e9bea80d059fadcc602265474ff5c07b353b1834f5c",
+    "packets/slot-status.jsonl": "076a3526bcf5a899c7d700b97e3093366e1ce0373538567fd6ea9b9de1b488ff",
+    "scores/v1.jsonl": "8e3a3eb1a055d47cfc19150e5b07c6d976ac3b6370a9183606b6fb1da3d09c1f",
+    "scores/v2.jsonl": "f596a04dcb76ddc5cfbb080039ae4dbecc6402018a87c8f3259f69308f21a538"
+  },
+  "outputs": {
+    "predictions_path": "main-predictions.jsonl",
+    "predictions_rows": 3000,
+    "predictions_sha256": "b8972fe65a5defb27b5cf99c2ffedf5bc626e84b1c31def3c0293929153bb9d1",
+    "summary_path": "main-summary.json",
+    "summary_sha256": "9ea333e112fbea244a0aa74a6f47934400b7f6a1cfefc8e972ff989d27656856"
+  },
+  "parse": {
+    "candidates": 1500,
+    "parse_map_sha256": "73ab609ec6d12805f95952f302c0f29b3e80a95a61cc48da3dd9e2823e404bc1",
+    "parse_mismatch_details": [],
+    "parse_mismatches_vs_slot_status": 0
+  },
+  "row_counts": {
+    "per_question_verifier_fraction": 20,
+    "predictions": 3000,
+    "questions": 150
+  },
+  "runner": "scripts/run_heldout_blind.py"
+}

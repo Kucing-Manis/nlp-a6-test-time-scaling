@@ -1,0 +1,38 @@
+model=ZaandaTeika/Qwen2.5-Math-1.5B-SHARP-Step candidates=80 device=cuda
+E:\a6-gpu\Lib\site-packages\transformers\configuration_utils.py:732: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/342 [00:00<?, ?it/s]
+Loading weights:   1%|          | 2/342 [00:00<00:18, 18.59it/s]
+Loading weights:   1%|          | 4/342 [00:00<00:20, 16.54it/s]
+Loading weights:   3%|��         | 11/342 [00:00<00:08, 38.05it/s]
+Loading weights:  13%|����        | 43/342 [00:00<00:02, 114.82it/s]
+Loading weights:  16%|����        | 54/342 [00:00<00:03, 74.70it/s] 
+Loading weights:  18%|����        | 62/342 [00:01<00:05, 50.79it/s]
+Loading weights:  20%|����        | 69/342 [00:01<00:05, 47.18it/s]
+Loading weights:  23%|������       | 77/342 [00:01<00:05, 49.85it/s]
+Loading weights:  29%|������       | 100/342 [00:01<00:03, 78.98it/s]
+Loading weights: 100%|��������������������| 342/342 [00:01<00:00, 207.05it/s]
+loaded; step token id=151665
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+E:\a6-gpu\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+  10/80    5.4s    545 ms/cand
+  20/80   11.7s    584 ms/cand
+  30/80   16.8s    559 ms/cand
+  40/80   21.8s    545 ms/cand
+  50/80   28.3s    565 ms/cand
+  60/80   33.0s    550 ms/cand
+  70/80   38.6s    552 ms/cand
+  80/80   43.9s    549 ms/cand
+{
+  "model": "ZaandaTeika/Qwen2.5-Math-1.5B-SHARP-Step",
+  "candidates": 80,
+  "scored": 80,
+  "truncated": 3,
+  "steps_dropped": 3,
+  "chars_capped": 35,
+  "median_steps": 12,
+  "seconds": 43.9
+}

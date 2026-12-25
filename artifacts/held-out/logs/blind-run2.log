@@ -1,0 +1,18 @@
+main: questions=150 predictions=3000 parse_source=cache parse_mismatches=0 sha256=b8972fe65a5defb27b5cf99c2ffedf5bc626e84b1c31def3c0293929153bb9d1
+  aime f=5% Q_b=100 eligible=11 m_b=5 verified=5 rate=5.0%
+  aime f=10% Q_b=100 eligible=11 m_b=10 verified=10 rate=10.0%
+  aime f=30% Q_b=100 eligible=11 m_b=30 verified=11 rate=11.0%
+  aime f=50% Q_b=100 eligible=11 m_b=50 verified=11 rate=11.0%
+  olymmath-hard f=5% Q_b=50 eligible=18 m_b=3 verified=3 rate=6.0%
+  olymmath-hard f=10% Q_b=50 eligible=18 m_b=5 verified=5 rate=10.0%
+  olymmath-hard f=30% Q_b=50 eligible=18 m_b=15 verified=15 rate=30.0%
+  olymmath-hard f=50% Q_b=50 eligible=18 m_b=25 verified=18 rate=36.0%
+repeat: questions=50 predictions=1000 parse_source=cache parse_mismatches=0 sha256=3309b519cb302842f74427b6ad86762c02fbf61fc535c2fb955e24343735a957
+  aime f=5% Q_b=25 eligible=1 m_b=2 verified=1 rate=4.0%
+  aime f=10% Q_b=25 eligible=1 m_b=3 verified=1 rate=4.0%
+  aime f=30% Q_b=25 eligible=1 m_b=8 verified=1 rate=4.0%
+  aime f=50% Q_b=25 eligible=1 m_b=13 verified=1 rate=4.0%
+  olymmath-hard f=5% Q_b=25 eligible=6 m_b=2 verified=2 rate=8.0%
+  olymmath-hard f=10% Q_b=25 eligible=6 m_b=3 verified=3 rate=12.0%
+  olymmath-hard f=30% Q_b=25 eligible=6 m_b=8 verified=6 rate=24.0%
+  olymmath-hard f=50% Q_b=25 eligible=6 m_b=13 verified=6 rate=24.0%

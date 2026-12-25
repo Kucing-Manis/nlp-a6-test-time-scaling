@@ -1,0 +1,4595 @@
+{
+  "convention": "B",
+  "n": 10,
+  "questions": 80,
+  "gate": {
+    "allowed_buckets": [
+      "tie",
+      "near"
+    ],
+    "eligible": 17,
+    "eligible_by_benchmark": {
+      "aime": 8,
+      "olymmath": 9
+    },
+    "fractions": {
+      "30": {
+        "m": 24,
+        "verified": 17
+      },
+      "50": {
+        "m": 40,
+        "verified": 17
+      },
+      "70": {
+        "m": 56,
+        "verified": 17
+      }
+    }
+  },
+  "tau_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0,
+    3.0,
+    5.0,
+    10.0,
+    100.0,
+    "inf"
+  ],
+  "verifiers": {
+    "orm_0.6b": {
+      "best": {
+        "30": {
+          "g_only": {
+            "correct": 51,
+            "questions": 80,
+            "fixes": 2,
+            "breaks": 4,
+            "changed": 10,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 51,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 4,
+                "changed": 10,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 2,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 2,
+                "changed": 5,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 2,
+                "changed": 5,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "inf",
+            "dev_best": {
+              "correct": 53,
+              "questions": 80,
+              "fixes": 0,
+              "breaks": 0,
+              "changed": 0,
+              "verified": 17
+            },
+            "plateau": [
+              "1.25",
+              "1.5",
+              "3.0",
+              "5.0",
+              "10.0",
+              "100.0",
+              "inf"
+            ],
+            "cv": {
+              "held_out_correct": 52,
+              "questions": 80,
+              "accuracy": 0.65,
+              "selected_tau": {
+                "1.5": 1,
+                "inf": 79
+              }
+            },
+            "vs_g_only": {
+              "better": 4,
+              "worse": 2,
+              "discordant": 6,
+              "one_sided_p": 0.34375
+            }
+          }
+        },
+        "50": {
+          "g_only": {
+            "correct": 51,
+            "questions": 80,
+            "fixes": 2,
+            "breaks": 4,
+            "changed": 10,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 51,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 4,
+                "changed": 10,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 2,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 2,
+                "changed": 5,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 2,
+                "changed": 5,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "inf",
+            "dev_best": {
+              "correct": 53,
+              "questions": 80,
+              "fixes": 0,
+              "breaks": 0,
+              "changed": 0,
+              "verified": 17
+            },
+            "plateau": [
+              "1.25",
+              "1.5",
+              "3.0",
+              "5.0",
+              "10.0",
+              "100.0",
+              "inf"
+            ],
+            "cv": {
+              "held_out_correct": 52,
+              "questions": 80,
+              "accuracy": 0.65,
+              "selected_tau": {
+                "1.5": 1,
+                "inf": 79
+              }
+            },
+            "vs_g_only": {
+              "better": 4,
+              "worse": 2,
+              "discordant": 6,
+              "one_sided_p": 0.34375
+            }
+          }
+        },
+        "70": {
+          "g_only": {
+            "correct": 51,
+            "questions": 80,
+            "fixes": 2,
+            "breaks": 4,
+            "changed": 10,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 51,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 4,
+                "changed": 10,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 2,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 2,
+                "changed": 5,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 2,
+                "changed": 5,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "inf",
+            "dev_best": {
+              "correct": 53,
+              "questions": 80,
+              "fixes": 0,
+              "breaks": 0,
+              "changed": 0,
+              "verified": 17
+            },
+            "plateau": [
+              "1.25",
+              "1.5",
+              "3.0",
+              "5.0",
+              "10.0",
+              "100.0",
+              "inf"
+            ],
+            "cv": {
+              "held_out_correct": 52,
+              "questions": 80,
+              "accuracy": 0.65,
+              "selected_tau": {
+                "1.5": 1,
+                "inf": 79
+              }
+            },
+            "vs_g_only": {
+              "better": 4,
+              "worse": 2,
+              "discordant": 6,
+              "one_sided_p": 0.34375
+            }
+          }
+        }
+      },
+      "sum": {
+        "30": {
+          "g_only": {
+            "correct": 55,
+            "questions": 80,
+            "fixes": 3,
+            "breaks": 1,
+            "changed": 4,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 55,
+                "questions": 80,
+                "fixes": 3,
+                "breaks": 1,
+                "changed": 4,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 55,
+                "questions": 80,
+                "fixes": 3,
+                "breaks": 1,
+                "changed": 4,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 55,
+                "questions": 80,
+                "fixes": 3,
+                "breaks": 1,
+                "changed": 4,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "0.5",
+            "dev_best": {
+              "correct": 55,
+              "questions": 80,
+              "fixes": 3,
+              "breaks": 1,
+              "changed": 4,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "0.25",
+              "0.5"
+            ],
+            "cv": {
+              "held_out_correct": 53,
+              "questions": 80,
+              "accuracy": 0.6625,
+              "selected_tau": {
+                "0.5": 78,
+                "5.0": 2
+              }
+            },
+            "vs_g_only": {
+              "better": 0,
+              "worse": 0,
+              "discordant": 0,
+              "one_sided_p": 1.0
+            }
+          }
+        },
+        "50": {
+          "g_only": {
+            "correct": 55,
+            "questions": 80,
+            "fixes": 3,
+            "breaks": 1,
+            "changed": 4,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 55,
+                "questions": 80,
+                "fixes": 3,
+                "breaks": 1,
+                "changed": 4,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 55,
+                "questions": 80,
+                "fixes": 3,
+                "breaks": 1,
+                "changed": 4,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 55,
+                "questions": 80,
+                "fixes": 3,
+                "breaks": 1,
+                "changed": 4,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "0.5",
+            "dev_best": {
+              "correct": 55,
+              "questions": 80,
+              "fixes": 3,
+              "breaks": 1,
+              "changed": 4,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "0.25",
+              "0.5"
+            ],
+            "cv": {
+              "held_out_correct": 53,
+              "questions": 80,
+              "accuracy": 0.6625,
+              "selected_tau": {
+                "0.5": 78,
+                "5.0": 2
+              }
+            },
+            "vs_g_only": {
+              "better": 0,
+              "worse": 0,
+              "discordant": 0,
+              "one_sided_p": 1.0
+            }
+          }
+        },
+        "70": {
+          "g_only": {
+            "correct": 55,
+            "questions": 80,
+            "fixes": 3,
+            "breaks": 1,
+            "changed": 4,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 55,
+                "questions": 80,
+                "fixes": 3,
+                "breaks": 1,
+                "changed": 4,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 55,
+                "questions": 80,
+                "fixes": 3,
+                "breaks": 1,
+                "changed": 4,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 55,
+                "questions": 80,
+                "fixes": 3,
+                "breaks": 1,
+                "changed": 4,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "0.5",
+            "dev_best": {
+              "correct": 55,
+              "questions": 80,
+              "fixes": 3,
+              "breaks": 1,
+              "changed": 4,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "0.25",
+              "0.5"
+            ],
+            "cv": {
+              "held_out_correct": 53,
+              "questions": 80,
+              "accuracy": 0.6625,
+              "selected_tau": {
+                "0.5": 78,
+                "5.0": 2
+              }
+            },
+            "vs_g_only": {
+              "better": 0,
+              "worse": 0,
+              "discordant": 0,
+              "one_sided_p": 1.0
+            }
+          }
+        }
+      }
+    },
+    "orm_1.7b": {
+      "best": {
+        "30": {
+          "g_only": {
+            "correct": 53,
+            "questions": 80,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 9,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 9,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 7,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 7,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 2,
+                "changed": 3,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "inf",
+            "dev_best": {
+              "correct": 53,
+              "questions": 80,
+              "fixes": 0,
+              "breaks": 0,
+              "changed": 0,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "0.25",
+              "0.5",
+              "1.25",
+              "1.5",
+              "2.0",
+              "3.0",
+              "5.0",
+              "10.0",
+              "100.0",
+              "inf"
+            ],
+            "cv": {
+              "held_out_correct": 51,
+              "questions": 80,
+              "accuracy": 0.6375,
+              "selected_tau": {
+                "0.5": 1,
+                "1.25": 1,
+                "inf": 78
+              }
+            },
+            "vs_g_only": {
+              "better": 2,
+              "worse": 2,
+              "discordant": 4,
+              "one_sided_p": 0.6875
+            }
+          }
+        },
+        "50": {
+          "g_only": {
+            "correct": 53,
+            "questions": 80,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 9,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 9,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 7,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 7,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 2,
+                "changed": 3,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "inf",
+            "dev_best": {
+              "correct": 53,
+              "questions": 80,
+              "fixes": 0,
+              "breaks": 0,
+              "changed": 0,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "0.25",
+              "0.5",
+              "1.25",
+              "1.5",
+              "2.0",
+              "3.0",
+              "5.0",
+              "10.0",
+              "100.0",
+              "inf"
+            ],
+            "cv": {
+              "held_out_correct": 51,
+              "questions": 80,
+              "accuracy": 0.6375,
+              "selected_tau": {
+                "0.5": 1,
+                "1.25": 1,
+                "inf": 78
+              }
+            },
+            "vs_g_only": {
+              "better": 2,
+              "worse": 2,
+              "discordant": 4,
+              "one_sided_p": 0.6875
+            }
+          }
+        },
+        "70": {
+          "g_only": {
+            "correct": 53,
+            "questions": 80,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 9,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 9,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 7,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 7,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 2,
+                "changed": 3,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "inf",
+            "dev_best": {
+              "correct": 53,
+              "questions": 80,
+              "fixes": 0,
+              "breaks": 0,
+              "changed": 0,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "0.25",
+              "0.5",
+              "1.25",
+              "1.5",
+              "2.0",
+              "3.0",
+              "5.0",
+              "10.0",
+              "100.0",
+              "inf"
+            ],
+            "cv": {
+              "held_out_correct": 51,
+              "questions": 80,
+              "accuracy": 0.6375,
+              "selected_tau": {
+                "0.5": 1,
+                "1.25": 1,
+                "inf": 78
+              }
+            },
+            "vs_g_only": {
+              "better": 2,
+              "worse": 2,
+              "discordant": 4,
+              "one_sided_p": 0.6875
+            }
+          }
+        }
+      },
+      "sum": {
+        "30": {
+          "g_only": {
+            "correct": 54,
+            "questions": 80,
+            "fixes": 2,
+            "breaks": 1,
+            "changed": 3,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "5.0",
+            "dev_best": {
+              "correct": 54,
+              "questions": 80,
+              "fixes": 1,
+              "breaks": 0,
+              "changed": 1,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "0.25",
+              "2.0",
+              "3.0",
+              "5.0"
+            ],
+            "cv": {
+              "held_out_correct": 52,
+              "questions": 80,
+              "accuracy": 0.65,
+              "selected_tau": {
+                "0.25": 1,
+                "5.0": 78,
+                "inf": 1
+              }
+            },
+            "vs_g_only": {
+              "better": 1,
+              "worse": 1,
+              "discordant": 2,
+              "one_sided_p": 0.75
+            }
+          }
+        },
+        "50": {
+          "g_only": {
+            "correct": 54,
+            "questions": 80,
+            "fixes": 2,
+            "breaks": 1,
+            "changed": 3,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "5.0",
+            "dev_best": {
+              "correct": 54,
+              "questions": 80,
+              "fixes": 1,
+              "breaks": 0,
+              "changed": 1,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "0.25",
+              "2.0",
+              "3.0",
+              "5.0"
+            ],
+            "cv": {
+              "held_out_correct": 52,
+              "questions": 80,
+              "accuracy": 0.65,
+              "selected_tau": {
+                "0.25": 1,
+                "5.0": 78,
+                "inf": 1
+              }
+            },
+            "vs_g_only": {
+              "better": 1,
+              "worse": 1,
+              "discordant": 2,
+              "one_sided_p": 0.75
+            }
+          }
+        },
+        "70": {
+          "g_only": {
+            "correct": 54,
+            "questions": 80,
+            "fixes": 2,
+            "breaks": 1,
+            "changed": 3,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "5.0",
+            "dev_best": {
+              "correct": 54,
+              "questions": 80,
+              "fixes": 1,
+              "breaks": 0,
+              "changed": 1,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "0.25",
+              "2.0",
+              "3.0",
+              "5.0"
+            ],
+            "cv": {
+              "held_out_correct": 52,
+              "questions": 80,
+              "accuracy": 0.65,
+              "selected_tau": {
+                "0.25": 1,
+                "5.0": 78,
+                "inf": 1
+              }
+            },
+            "vs_g_only": {
+              "better": 1,
+              "worse": 1,
+              "discordant": 2,
+              "one_sided_p": 0.75
+            }
+          }
+        }
+      }
+    },
+    "prm": {
+      "best": {
+        "30": {
+          "g_only": {
+            "correct": 48,
+            "questions": 80,
+            "fixes": 0,
+            "breaks": 5,
+            "changed": 10,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 48,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 5,
+                "changed": 10,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 2,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "inf",
+            "dev_best": {
+              "correct": 53,
+              "questions": 80,
+              "fixes": 0,
+              "breaks": 0,
+              "changed": 0,
+              "verified": 17
+            },
+            "plateau": [
+              "0.5",
+              "0.75",
+              "1.0",
+              "1.25",
+              "1.5",
+              "2.0",
+              "3.0",
+              "5.0",
+              "10.0",
+              "100.0",
+              "inf"
+            ],
+            "cv": {
+              "held_out_correct": 53,
+              "questions": 80,
+              "accuracy": 0.6625,
+              "selected_tau": {
+                "inf": 80
+              }
+            },
+            "vs_g_only": {
+              "better": 5,
+              "worse": 0,
+              "discordant": 5,
+              "one_sided_p": 0.03125
+            }
+          }
+        },
+        "50": {
+          "g_only": {
+            "correct": 48,
+            "questions": 80,
+            "fixes": 0,
+            "breaks": 5,
+            "changed": 10,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 48,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 5,
+                "changed": 10,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 2,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "inf",
+            "dev_best": {
+              "correct": 53,
+              "questions": 80,
+              "fixes": 0,
+              "breaks": 0,
+              "changed": 0,
+              "verified": 17
+            },
+            "plateau": [
+              "0.5",
+              "0.75",
+              "1.0",
+              "1.25",
+              "1.5",
+              "2.0",
+              "3.0",
+              "5.0",
+              "10.0",
+              "100.0",
+              "inf"
+            ],
+            "cv": {
+              "held_out_correct": 53,
+              "questions": 80,
+              "accuracy": 0.6625,
+              "selected_tau": {
+                "inf": 80
+              }
+            },
+            "vs_g_only": {
+              "better": 5,
+              "worse": 0,
+              "discordant": 5,
+              "one_sided_p": 0.03125
+            }
+          }
+        },
+        "70": {
+          "g_only": {
+            "correct": 48,
+            "questions": 80,
+            "fixes": 0,
+            "breaks": 5,
+            "changed": 10,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 48,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 5,
+                "changed": 10,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 52,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 2,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 2,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "inf",
+            "dev_best": {
+              "correct": 53,
+              "questions": 80,
+              "fixes": 0,
+              "breaks": 0,
+              "changed": 0,
+              "verified": 17
+            },
+            "plateau": [
+              "0.5",
+              "0.75",
+              "1.0",
+              "1.25",
+              "1.5",
+              "2.0",
+              "3.0",
+              "5.0",
+              "10.0",
+              "100.0",
+              "inf"
+            ],
+            "cv": {
+              "held_out_correct": 53,
+              "questions": 80,
+              "accuracy": 0.6625,
+              "selected_tau": {
+                "inf": 80
+              }
+            },
+            "vs_g_only": {
+              "better": 5,
+              "worse": 0,
+              "discordant": 5,
+              "one_sided_p": 0.03125
+            }
+          }
+        }
+      },
+      "sum": {
+        "30": {
+          "g_only": {
+            "correct": 54,
+            "questions": 80,
+            "fixes": 3,
+            "breaks": 2,
+            "changed": 5,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 3,
+                "breaks": 2,
+                "changed": 5,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "5.0",
+            "dev_best": {
+              "correct": 54,
+              "questions": 80,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 3,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "5.0"
+            ],
+            "cv": {
+              "held_out_correct": 51,
+              "questions": 80,
+              "accuracy": 0.6375,
+              "selected_tau": {
+                "0.0": 1,
+                "5.0": 77,
+                "inf": 2
+              }
+            },
+            "vs_g_only": {
+              "better": 1,
+              "worse": 1,
+              "discordant": 2,
+              "one_sided_p": 0.75
+            }
+          }
+        },
+        "50": {
+          "g_only": {
+            "correct": 54,
+            "questions": 80,
+            "fixes": 3,
+            "breaks": 2,
+            "changed": 5,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 3,
+                "breaks": 2,
+                "changed": 5,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "5.0",
+            "dev_best": {
+              "correct": 54,
+              "questions": 80,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 3,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "5.0"
+            ],
+            "cv": {
+              "held_out_correct": 51,
+              "questions": 80,
+              "accuracy": 0.6375,
+              "selected_tau": {
+                "0.0": 1,
+                "5.0": 77,
+                "inf": 2
+              }
+            },
+            "vs_g_only": {
+              "better": 1,
+              "worse": 1,
+              "discordant": 2,
+              "one_sided_p": 0.75
+            }
+          }
+        },
+        "70": {
+          "g_only": {
+            "correct": 54,
+            "questions": 80,
+            "fixes": 3,
+            "breaks": 2,
+            "changed": 5,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 3,
+                "breaks": 2,
+                "changed": 5,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 2,
+                "changed": 4,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 3,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "5.0",
+            "dev_best": {
+              "correct": 54,
+              "questions": 80,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 3,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "5.0"
+            ],
+            "cv": {
+              "held_out_correct": 51,
+              "questions": 80,
+              "accuracy": 0.6375,
+              "selected_tau": {
+                "0.0": 1,
+                "5.0": 77,
+                "inf": 2
+              }
+            },
+            "vs_g_only": {
+              "better": 1,
+              "worse": 1,
+              "discordant": 2,
+              "one_sided_p": 0.75
+            }
+          }
+        }
+      }
+    },
+    "v1": {
+      "best": {
+        "30": {
+          "g_only": {
+            "correct": 56,
+            "questions": 80,
+            "fixes": 7,
+            "breaks": 4,
+            "changed": 14,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 7,
+                "breaks": 3,
+                "changed": 13,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 2,
+                "changed": 11,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 10,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 10,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 9,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 9,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 5,
+                "breaks": 1,
+                "changed": 8,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 56,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 1,
+                "changed": 6,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "1.25",
+            "dev_best": {
+              "correct": 58,
+              "questions": 80,
+              "fixes": 6,
+              "breaks": 1,
+              "changed": 9,
+              "verified": 17
+            },
+            "plateau": [
+              "0.5",
+              "0.75",
+              "1.0",
+              "1.25"
+            ],
+            "cv": {
+              "held_out_correct": 57,
+              "questions": 80,
+              "accuracy": 0.7125,
+              "selected_tau": {
+                "1.25": 79,
+                "1.5": 1
+              }
+            },
+            "vs_g_only": {
+              "better": 3,
+              "worse": 1,
+              "discordant": 4,
+              "one_sided_p": 0.3125
+            }
+          }
+        },
+        "50": {
+          "g_only": {
+            "correct": 56,
+            "questions": 80,
+            "fixes": 7,
+            "breaks": 4,
+            "changed": 14,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 7,
+                "breaks": 3,
+                "changed": 13,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 2,
+                "changed": 11,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 10,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 10,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 9,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 9,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 5,
+                "breaks": 1,
+                "changed": 8,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 56,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 1,
+                "changed": 6,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "1.25",
+            "dev_best": {
+              "correct": 58,
+              "questions": 80,
+              "fixes": 6,
+              "breaks": 1,
+              "changed": 9,
+              "verified": 17
+            },
+            "plateau": [
+              "0.5",
+              "0.75",
+              "1.0",
+              "1.25"
+            ],
+            "cv": {
+              "held_out_correct": 57,
+              "questions": 80,
+              "accuracy": 0.7125,
+              "selected_tau": {
+                "1.25": 79,
+                "1.5": 1
+              }
+            },
+            "vs_g_only": {
+              "better": 3,
+              "worse": 1,
+              "discordant": 4,
+              "one_sided_p": 0.3125
+            }
+          }
+        },
+        "70": {
+          "g_only": {
+            "correct": 56,
+            "questions": 80,
+            "fixes": 7,
+            "breaks": 4,
+            "changed": 14,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 7,
+                "breaks": 3,
+                "changed": 13,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 2,
+                "changed": 11,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 10,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 10,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 9,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 9,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 5,
+                "breaks": 1,
+                "changed": 8,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 56,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 1,
+                "changed": 6,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "1.25",
+            "dev_best": {
+              "correct": 58,
+              "questions": 80,
+              "fixes": 6,
+              "breaks": 1,
+              "changed": 9,
+              "verified": 17
+            },
+            "plateau": [
+              "0.5",
+              "0.75",
+              "1.0",
+              "1.25"
+            ],
+            "cv": {
+              "held_out_correct": 57,
+              "questions": 80,
+              "accuracy": 0.7125,
+              "selected_tau": {
+                "1.25": 79,
+                "1.5": 1
+              }
+            },
+            "vs_g_only": {
+              "better": 3,
+              "worse": 1,
+              "discordant": 4,
+              "one_sided_p": 0.3125
+            }
+          }
+        }
+      },
+      "sum": {
+        "30": {
+          "g_only": {
+            "correct": 58,
+            "questions": 80,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 11,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 7,
+                "breaks": 2,
+                "changed": 11,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 7,
+                "breaks": 2,
+                "changed": 11,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 7,
+                "breaks": 2,
+                "changed": 10,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 8,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 8,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 8,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 8,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 5,
+                "breaks": 1,
+                "changed": 7,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "1.5",
+            "dev_best": {
+              "correct": 58,
+              "questions": 80,
+              "fixes": 6,
+              "breaks": 1,
+              "changed": 8,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "0.25",
+              "0.5",
+              "0.75",
+              "1.0",
+              "1.25",
+              "1.5"
+            ],
+            "cv": {
+              "held_out_correct": 56,
+              "questions": 80,
+              "accuracy": 0.7,
+              "selected_tau": {
+                "0.5": 1,
+                "1.5": 78,
+                "2.0": 1
+              }
+            },
+            "vs_g_only": {
+              "better": 1,
+              "worse": 1,
+              "discordant": 2,
+              "one_sided_p": 0.75
+            }
+          }
+        },
+        "50": {
+          "g_only": {
+            "correct": 58,
+            "questions": 80,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 11,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 7,
+                "breaks": 2,
+                "changed": 11,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 7,
+                "breaks": 2,
+                "changed": 11,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 7,
+                "breaks": 2,
+                "changed": 10,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 8,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 8,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 8,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 8,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 5,
+                "breaks": 1,
+                "changed": 7,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "1.5",
+            "dev_best": {
+              "correct": 58,
+              "questions": 80,
+              "fixes": 6,
+              "breaks": 1,
+              "changed": 8,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "0.25",
+              "0.5",
+              "0.75",
+              "1.0",
+              "1.25",
+              "1.5"
+            ],
+            "cv": {
+              "held_out_correct": 56,
+              "questions": 80,
+              "accuracy": 0.7,
+              "selected_tau": {
+                "0.5": 1,
+                "1.5": 78,
+                "2.0": 1
+              }
+            },
+            "vs_g_only": {
+              "better": 1,
+              "worse": 1,
+              "discordant": 2,
+              "one_sided_p": 0.75
+            }
+          }
+        },
+        "70": {
+          "g_only": {
+            "correct": 58,
+            "questions": 80,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 11,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 7,
+                "breaks": 2,
+                "changed": 11,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 7,
+                "breaks": 2,
+                "changed": 11,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 7,
+                "breaks": 2,
+                "changed": 10,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 8,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 8,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 8,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 58,
+                "questions": 80,
+                "fixes": 6,
+                "breaks": 1,
+                "changed": 8,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 5,
+                "breaks": 1,
+                "changed": 7,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "1.5",
+            "dev_best": {
+              "correct": 58,
+              "questions": 80,
+              "fixes": 6,
+              "breaks": 1,
+              "changed": 8,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "0.25",
+              "0.5",
+              "0.75",
+              "1.0",
+              "1.25",
+              "1.5"
+            ],
+            "cv": {
+              "held_out_correct": 56,
+              "questions": 80,
+              "accuracy": 0.7,
+              "selected_tau": {
+                "0.5": 1,
+                "1.5": 78,
+                "2.0": 1
+              }
+            },
+            "vs_g_only": {
+              "better": 1,
+              "worse": 1,
+              "discordant": 2,
+              "one_sided_p": 0.75
+            }
+          }
+        }
+      }
+    },
+    "v2": {
+      "best": {
+        "30": {
+          "g_only": {
+            "correct": 56,
+            "questions": 80,
+            "fixes": 4,
+            "breaks": 1,
+            "changed": 7,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 55,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 0,
+                "changed": 4,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "1.5",
+            "dev_best": {
+              "correct": 57,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 0,
+              "changed": 6,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "0.25",
+              "0.5",
+              "0.75",
+              "1.0",
+              "1.25",
+              "1.5"
+            ],
+            "cv": {
+              "held_out_correct": 57,
+              "questions": 80,
+              "accuracy": 0.7125,
+              "selected_tau": {
+                "1.5": 80
+              }
+            },
+            "vs_g_only": {
+              "better": 1,
+              "worse": 0,
+              "discordant": 1,
+              "one_sided_p": 0.5
+            }
+          }
+        },
+        "50": {
+          "g_only": {
+            "correct": 56,
+            "questions": 80,
+            "fixes": 4,
+            "breaks": 1,
+            "changed": 7,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 55,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 0,
+                "changed": 4,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "1.5",
+            "dev_best": {
+              "correct": 57,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 0,
+              "changed": 6,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "0.25",
+              "0.5",
+              "0.75",
+              "1.0",
+              "1.25",
+              "1.5"
+            ],
+            "cv": {
+              "held_out_correct": 57,
+              "questions": 80,
+              "accuracy": 0.7125,
+              "selected_tau": {
+                "1.5": 80
+              }
+            },
+            "vs_g_only": {
+              "better": 1,
+              "worse": 0,
+              "discordant": 1,
+              "one_sided_p": 0.5
+            }
+          }
+        },
+        "70": {
+          "g_only": {
+            "correct": 56,
+            "questions": 80,
+            "fixes": 4,
+            "breaks": 1,
+            "changed": 7,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 55,
+                "questions": 80,
+                "fixes": 2,
+                "breaks": 0,
+                "changed": 4,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 1,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "1.5",
+            "dev_best": {
+              "correct": 57,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 0,
+              "changed": 6,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "0.25",
+              "0.5",
+              "0.75",
+              "1.0",
+              "1.25",
+              "1.5"
+            ],
+            "cv": {
+              "held_out_correct": 57,
+              "questions": 80,
+              "accuracy": 0.7125,
+              "selected_tau": {
+                "1.5": 80
+              }
+            },
+            "vs_g_only": {
+              "better": 1,
+              "worse": 0,
+              "discordant": 1,
+              "one_sided_p": 0.5
+            }
+          }
+        }
+      },
+      "sum": {
+        "30": {
+          "g_only": {
+            "correct": 58,
+            "questions": 80,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 7,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 56,
+                "questions": 80,
+                "fixes": 3,
+                "breaks": 0,
+                "changed": 5,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 2,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "1.5",
+            "dev_best": {
+              "correct": 57,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 0,
+              "changed": 6,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "0.25",
+              "0.5",
+              "0.75",
+              "1.0",
+              "1.25",
+              "1.5"
+            ],
+            "cv": {
+              "held_out_correct": 56,
+              "questions": 80,
+              "accuracy": 0.7,
+              "selected_tau": {
+                "1.5": 79,
+                "2.0": 1
+              }
+            },
+            "vs_g_only": {
+              "better": 0,
+              "worse": 1,
+              "discordant": 1,
+              "one_sided_p": 1.0
+            }
+          }
+        },
+        "50": {
+          "g_only": {
+            "correct": 58,
+            "questions": 80,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 7,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 56,
+                "questions": 80,
+                "fixes": 3,
+                "breaks": 0,
+                "changed": 5,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 2,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "1.5",
+            "dev_best": {
+              "correct": 57,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 0,
+              "changed": 6,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "0.25",
+              "0.5",
+              "0.75",
+              "1.0",
+              "1.25",
+              "1.5"
+            ],
+            "cv": {
+              "held_out_correct": 56,
+              "questions": 80,
+              "accuracy": 0.7,
+              "selected_tau": {
+                "1.5": 79,
+                "2.0": 1
+              }
+            },
+            "vs_g_only": {
+              "better": 0,
+              "worse": 1,
+              "discordant": 1,
+              "one_sided_p": 1.0
+            }
+          }
+        },
+        "70": {
+          "g_only": {
+            "correct": 58,
+            "questions": 80,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 7,
+            "verified": 17
+          },
+          "g_tau": {
+            "grid": {
+              "0.0": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.25": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.5": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "0.75": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "1.0": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "1.25": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "1.5": {
+                "correct": 57,
+                "questions": 80,
+                "fixes": 4,
+                "breaks": 0,
+                "changed": 6,
+                "verified": 17
+              },
+              "2.0": {
+                "correct": 56,
+                "questions": 80,
+                "fixes": 3,
+                "breaks": 0,
+                "changed": 5,
+                "verified": 17
+              },
+              "3.0": {
+                "correct": 54,
+                "questions": 80,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 2,
+                "verified": 17
+              },
+              "5.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "10.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "100.0": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              },
+              "inf": {
+                "correct": 53,
+                "questions": 80,
+                "fixes": 0,
+                "breaks": 0,
+                "changed": 0,
+                "verified": 17
+              }
+            },
+            "dev_best_tau": "1.5",
+            "dev_best": {
+              "correct": 57,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 0,
+              "changed": 6,
+              "verified": 17
+            },
+            "plateau": [
+              "0.0",
+              "0.25",
+              "0.5",
+              "0.75",
+              "1.0",
+              "1.25",
+              "1.5"
+            ],
+            "cv": {
+              "held_out_correct": 56,
+              "questions": 80,
+              "accuracy": 0.7,
+              "selected_tau": {
+                "1.5": 79,
+                "2.0": 1
+              }
+            },
+            "vs_g_only": {
+              "better": 0,
+              "worse": 1,
+              "discordant": 1,
+              "one_sided_p": 1.0
+            }
+          }
+        }
+      }
+    }
+  }
+}

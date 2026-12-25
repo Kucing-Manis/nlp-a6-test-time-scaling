@@ -1,0 +1,5004 @@
+{
+  "task": "BCAV vs full-verification accuracy decomposition",
+  "task_doc": "docs/extension-bcav-full-consistency-task.md",
+  "frozen_commit": "484ddba96156b10f133e3f67c96aece5ccdf4bf6",
+  "definitions": {
+    "grouping": "frozen parsed-value groups (v3_combos_symbolic.parsed_groups / run_heldout_blind parse cache); not alternative symbolic groups, not core vote grouping",
+    "vote_baseline": "majority vote on frozen groups, earliest candidate_index tie-break",
+    "gate": "frozen per-benchmark G-only, buckets tie+near, m_b = ceil(f*Q_b/100), order (p1, question_id), f=5/10/30/50%",
+    "verifier_selection": "V1/V2 candidate-level: largest usable raw_score among parsed candidates, earliest candidate_index on ties; missing score is not zero; no usable pick -> vote",
+    "full": "same verifier selection on all questions, no gate, no cost cap (paper Table 2 'Full verification at matched N=10'; dev all-gate)",
+    "fixes_breaks": "fix = vote wrong and verifier correct; break = vote correct and verifier wrong; net = fixes - breaks",
+    "identity": "C_BCAV - C_Full = N_breaks^non-triggered - N_fixes^non-triggered"
+  },
+  "baseline_reproduction": {
+    "dev": {
+      "gate_trigger_sets": {
+        "cells": 12,
+        "matches": 12,
+        "all_match": true,
+        "details": [
+          {
+            "scope": "aime",
+            "fraction": 5,
+            "match": true,
+            "got": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11"
+            ],
+            "expected": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11"
+            ]
+          },
+          {
+            "scope": "olymmath",
+            "fraction": 5,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 5,
+            "match": true,
+            "got": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11",
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN"
+            ],
+            "expected": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11",
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN"
+            ]
+          },
+          {
+            "scope": "aime",
+            "fraction": 10,
+            "match": true,
+            "got": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14"
+            ],
+            "expected": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14"
+            ]
+          },
+          {
+            "scope": "olymmath",
+            "fraction": 10,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 10,
+            "match": true,
+            "got": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2016:aime-ii:11",
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN"
+            ],
+            "expected": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2016:aime-ii:11",
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN"
+            ]
+          },
+          {
+            "scope": "aime",
+            "fraction": 30,
+            "match": true,
+            "got": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2004:aime-i:14",
+              "aime:2004:aime-ii:15",
+              "aime:2012:aime-i:11"
+            ],
+            "expected": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2004:aime-i:14",
+              "aime:2004:aime-ii:15",
+              "aime:2012:aime-i:11"
+            ]
+          },
+          {
+            "scope": "olymmath",
+            "fraction": 30,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN",
+              "olymmath-hard:OlymMATH-HARD-99-EN",
+              "olymmath-hard:OlymMATH-HARD-44-EN",
+              "olymmath-hard:OlymMATH-HARD-55-EN",
+              "olymmath-hard:OlymMATH-HARD-60-EN",
+              "olymmath-hard:OlymMATH-HARD-78-EN",
+              "olymmath-hard:OlymMATH-HARD-95-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN",
+              "olymmath-hard:OlymMATH-HARD-99-EN",
+              "olymmath-hard:OlymMATH-HARD-44-EN",
+              "olymmath-hard:OlymMATH-HARD-55-EN",
+              "olymmath-hard:OlymMATH-HARD-60-EN",
+              "olymmath-hard:OlymMATH-HARD-78-EN",
+              "olymmath-hard:OlymMATH-HARD-95-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 30,
+            "match": true,
+            "got": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2004:aime-i:14",
+              "aime:2004:aime-ii:15",
+              "aime:2012:aime-i:11",
+              "aime:2016:aime-ii:11",
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-44-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-55-EN",
+              "olymmath-hard:OlymMATH-HARD-60-EN",
+              "olymmath-hard:OlymMATH-HARD-78-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN",
+              "olymmath-hard:OlymMATH-HARD-95-EN",
+              "olymmath-hard:OlymMATH-HARD-99-EN"
+            ],
+            "expected": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2004:aime-i:14",
+              "aime:2004:aime-ii:15",
+              "aime:2012:aime-i:11",
+              "aime:2016:aime-ii:11",
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-44-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-55-EN",
+              "olymmath-hard:OlymMATH-HARD-60-EN",
+              "olymmath-hard:OlymMATH-HARD-78-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN",
+              "olymmath-hard:OlymMATH-HARD-95-EN",
+              "olymmath-hard:OlymMATH-HARD-99-EN"
+            ]
+          },
+          {
+            "scope": "aime",
+            "fraction": 50,
+            "match": true,
+            "got": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2004:aime-i:14",
+              "aime:2004:aime-ii:15",
+              "aime:2012:aime-i:11"
+            ],
+            "expected": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2004:aime-i:14",
+              "aime:2004:aime-ii:15",
+              "aime:2012:aime-i:11"
+            ]
+          },
+          {
+            "scope": "olymmath",
+            "fraction": 50,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN",
+              "olymmath-hard:OlymMATH-HARD-99-EN",
+              "olymmath-hard:OlymMATH-HARD-44-EN",
+              "olymmath-hard:OlymMATH-HARD-55-EN",
+              "olymmath-hard:OlymMATH-HARD-60-EN",
+              "olymmath-hard:OlymMATH-HARD-78-EN",
+              "olymmath-hard:OlymMATH-HARD-95-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN",
+              "olymmath-hard:OlymMATH-HARD-99-EN",
+              "olymmath-hard:OlymMATH-HARD-44-EN",
+              "olymmath-hard:OlymMATH-HARD-55-EN",
+              "olymmath-hard:OlymMATH-HARD-60-EN",
+              "olymmath-hard:OlymMATH-HARD-78-EN",
+              "olymmath-hard:OlymMATH-HARD-95-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 50,
+            "match": true,
+            "got": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2004:aime-i:14",
+              "aime:2004:aime-ii:15",
+              "aime:2012:aime-i:11",
+              "aime:2016:aime-ii:11",
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-44-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-55-EN",
+              "olymmath-hard:OlymMATH-HARD-60-EN",
+              "olymmath-hard:OlymMATH-HARD-78-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN",
+              "olymmath-hard:OlymMATH-HARD-95-EN",
+              "olymmath-hard:OlymMATH-HARD-99-EN"
+            ],
+            "expected": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2004:aime-i:14",
+              "aime:2004:aime-ii:15",
+              "aime:2012:aime-i:11",
+              "aime:2016:aime-ii:11",
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-44-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-55-EN",
+              "olymmath-hard:OlymMATH-HARD-60-EN",
+              "olymmath-hard:OlymMATH-HARD-78-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN",
+              "olymmath-hard:OlymMATH-HARD-95-EN",
+              "olymmath-hard:OlymMATH-HARD-99-EN"
+            ]
+          }
+        ]
+      },
+      "bcav_cells": {
+        "cells": 24,
+        "matches": 24,
+        "all_match": true,
+        "details": [
+          {
+            "verifier": "v1",
+            "scope": "aime",
+            "fraction": 5,
+            "match": true,
+            "got": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 3
+            },
+            "expected": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 3
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "olymmath",
+            "fraction": 5,
+            "match": true,
+            "got": {
+              "correct": 8,
+              "questions": 30,
+              "fixes": 1,
+              "breaks": 1,
+              "changed": 2
+            },
+            "expected": {
+              "correct": 8,
+              "questions": 30,
+              "fixes": 1,
+              "breaks": 1,
+              "changed": 2
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "pooled",
+            "fraction": 5,
+            "match": true,
+            "got": {
+              "correct": 54,
+              "questions": 80,
+              "fixes": 3,
+              "breaks": 2,
+              "changed": 5
+            },
+            "expected": {
+              "correct": 54,
+              "questions": 80,
+              "fixes": 3,
+              "breaks": 2,
+              "changed": 5
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "aime",
+            "fraction": 10,
+            "match": true,
+            "got": {
+              "correct": 47,
+              "questions": 50,
+              "fixes": 3,
+              "breaks": 1,
+              "changed": 5
+            },
+            "expected": {
+              "correct": 47,
+              "questions": 50,
+              "fixes": 3,
+              "breaks": 1,
+              "changed": 5
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "olymmath",
+            "fraction": 10,
+            "match": true,
+            "got": {
+              "correct": 9,
+              "questions": 30,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 3
+            },
+            "expected": {
+              "correct": 9,
+              "questions": 30,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 3
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "pooled",
+            "fraction": 10,
+            "match": true,
+            "got": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 5,
+              "breaks": 2,
+              "changed": 8
+            },
+            "expected": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 5,
+              "breaks": 2,
+              "changed": 8
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "aime",
+            "fraction": 30,
+            "match": true,
+            "got": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 3,
+              "breaks": 2,
+              "changed": 6
+            },
+            "expected": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 3,
+              "breaks": 2,
+              "changed": 6
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "olymmath",
+            "fraction": 30,
+            "match": true,
+            "got": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 4,
+              "breaks": 2,
+              "changed": 8
+            },
+            "expected": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 4,
+              "breaks": 2,
+              "changed": 8
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "pooled",
+            "fraction": 30,
+            "match": true,
+            "got": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 7,
+              "breaks": 4,
+              "changed": 14
+            },
+            "expected": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 7,
+              "breaks": 4,
+              "changed": 14
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "aime",
+            "fraction": 50,
+            "match": true,
+            "got": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 3,
+              "breaks": 2,
+              "changed": 6
+            },
+            "expected": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 3,
+              "breaks": 2,
+              "changed": 6
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "olymmath",
+            "fraction": 50,
+            "match": true,
+            "got": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 4,
+              "breaks": 2,
+              "changed": 8
+            },
+            "expected": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 4,
+              "breaks": 2,
+              "changed": 8
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "pooled",
+            "fraction": 50,
+            "match": true,
+            "got": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 7,
+              "breaks": 4,
+              "changed": 14
+            },
+            "expected": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 7,
+              "breaks": 4,
+              "changed": 14
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "aime",
+            "fraction": 5,
+            "match": true,
+            "got": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 1,
+              "breaks": 0,
+              "changed": 1
+            },
+            "expected": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 1,
+              "breaks": 0,
+              "changed": 1
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "olymmath",
+            "fraction": 5,
+            "match": true,
+            "got": {
+              "correct": 9,
+              "questions": 30,
+              "fixes": 1,
+              "breaks": 0,
+              "changed": 1
+            },
+            "expected": {
+              "correct": 9,
+              "questions": 30,
+              "fixes": 1,
+              "breaks": 0,
+              "changed": 1
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "pooled",
+            "fraction": 5,
+            "match": true,
+            "got": {
+              "correct": 55,
+              "questions": 80,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 2
+            },
+            "expected": {
+              "correct": 55,
+              "questions": 80,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 2
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "aime",
+            "fraction": 10,
+            "match": true,
+            "got": {
+              "correct": 47,
+              "questions": 50,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 3
+            },
+            "expected": {
+              "correct": 47,
+              "questions": 50,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 3
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "olymmath",
+            "fraction": 10,
+            "match": true,
+            "got": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 2
+            },
+            "expected": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 2
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "pooled",
+            "fraction": 10,
+            "match": true,
+            "got": {
+              "correct": 57,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 0,
+              "changed": 5
+            },
+            "expected": {
+              "correct": 57,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 0,
+              "changed": 5
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "aime",
+            "fraction": 30,
+            "match": true,
+            "got": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 4
+            },
+            "expected": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 4
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "olymmath",
+            "fraction": 30,
+            "match": true,
+            "got": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 3
+            },
+            "expected": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 3
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "pooled",
+            "fraction": 30,
+            "match": true,
+            "got": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 1,
+              "changed": 7
+            },
+            "expected": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 1,
+              "changed": 7
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "aime",
+            "fraction": 50,
+            "match": true,
+            "got": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 4
+            },
+            "expected": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 4
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "olymmath",
+            "fraction": 50,
+            "match": true,
+            "got": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 3
+            },
+            "expected": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 3
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "pooled",
+            "fraction": 50,
+            "match": true,
+            "got": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 1,
+              "changed": 7
+            },
+            "expected": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 1,
+              "changed": 7
+            }
+          }
+        ]
+      },
+      "full_cells": {
+        "cells": 6,
+        "matches": 6,
+        "all_match": true,
+        "details": [
+          {
+            "verifier": "v1",
+            "scope": "aime",
+            "match": true,
+            "got": {
+              "correct": 45,
+              "fixes": 3,
+              "breaks": 3
+            },
+            "expected": {
+              "correct": 45,
+              "fixes": 3,
+              "breaks": 3
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "olymmath",
+            "match": true,
+            "got": {
+              "correct": 13,
+              "fixes": 7,
+              "breaks": 2
+            },
+            "expected": {
+              "correct": 13,
+              "fixes": 7,
+              "breaks": 2
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "pooled",
+            "match": true,
+            "got": {
+              "correct": 58,
+              "fixes": 10,
+              "breaks": 5
+            },
+            "expected": {
+              "correct": 58,
+              "fixes": 10,
+              "breaks": 5
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "aime",
+            "match": true,
+            "got": {
+              "correct": 45,
+              "fixes": 2,
+              "breaks": 2
+            },
+            "expected": {
+              "correct": 45,
+              "fixes": 2,
+              "breaks": 2
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "olymmath",
+            "match": true,
+            "got": {
+              "correct": 13,
+              "fixes": 5,
+              "breaks": 0
+            },
+            "expected": {
+              "correct": 13,
+              "fixes": 5,
+              "breaks": 0
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "pooled",
+            "match": true,
+            "got": {
+              "correct": 58,
+              "fixes": 7,
+              "breaks": 2
+            },
+            "expected": {
+              "correct": 58,
+              "fixes": 7,
+              "breaks": 2
+            }
+          }
+        ]
+      }
+    },
+    "main": {
+      "gate_trigger_sets": {
+        "cells": 12,
+        "matches": 12,
+        "all_match": true,
+        "details": [
+          {
+            "scope": "aime",
+            "fraction": 5,
+            "match": true,
+            "got": [
+              "aime:2000:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2004:aime-i:15",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12"
+            ],
+            "expected": [
+              "aime:2000:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2004:aime-i:15",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12"
+            ]
+          },
+          {
+            "scope": "aime",
+            "fraction": 10,
+            "match": true,
+            "got": [
+              "aime:2000:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2004:aime-i:15",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2019:aime-ii:12",
+              "aime:2023:aime-ii:11",
+              "aime:2018:aime-ii:15",
+              "aime:2025:aime-ii:13",
+              "aime:2004:aime-ii:13"
+            ],
+            "expected": [
+              "aime:2000:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2004:aime-i:15",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2019:aime-ii:12",
+              "aime:2023:aime-ii:11",
+              "aime:2018:aime-ii:15",
+              "aime:2025:aime-ii:13",
+              "aime:2004:aime-ii:13"
+            ]
+          },
+          {
+            "scope": "aime",
+            "fraction": 30,
+            "match": true,
+            "got": [
+              "aime:2000:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2004:aime-i:15",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2019:aime-ii:12",
+              "aime:2023:aime-ii:11",
+              "aime:2018:aime-ii:15",
+              "aime:2025:aime-ii:13",
+              "aime:2004:aime-ii:13",
+              "aime:2019:aime-ii:13"
+            ],
+            "expected": [
+              "aime:2000:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2004:aime-i:15",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2019:aime-ii:12",
+              "aime:2023:aime-ii:11",
+              "aime:2018:aime-ii:15",
+              "aime:2025:aime-ii:13",
+              "aime:2004:aime-ii:13",
+              "aime:2019:aime-ii:13"
+            ]
+          },
+          {
+            "scope": "aime",
+            "fraction": 50,
+            "match": true,
+            "got": [
+              "aime:2000:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2004:aime-i:15",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2019:aime-ii:12",
+              "aime:2023:aime-ii:11",
+              "aime:2018:aime-ii:15",
+              "aime:2025:aime-ii:13",
+              "aime:2004:aime-ii:13",
+              "aime:2019:aime-ii:13"
+            ],
+            "expected": [
+              "aime:2000:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2004:aime-i:15",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2019:aime-ii:12",
+              "aime:2023:aime-ii:11",
+              "aime:2018:aime-ii:15",
+              "aime:2025:aime-ii:13",
+              "aime:2004:aime-ii:13",
+              "aime:2019:aime-ii:13"
+            ]
+          },
+          {
+            "scope": "olymmath-hard",
+            "fraction": 5,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN"
+            ]
+          },
+          {
+            "scope": "olymmath-hard",
+            "fraction": 10,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-1-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-1-EN"
+            ]
+          },
+          {
+            "scope": "olymmath-hard",
+            "fraction": 30,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-26-EN",
+              "olymmath-hard:OlymMATH-HARD-5-EN",
+              "olymmath-hard:OlymMATH-HARD-62-EN",
+              "olymmath-hard:OlymMATH-HARD-72-EN",
+              "olymmath-hard:OlymMATH-HARD-32-EN",
+              "olymmath-hard:OlymMATH-HARD-37-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-46-EN",
+              "olymmath-hard:OlymMATH-HARD-49-EN",
+              "olymmath-hard:OlymMATH-HARD-66-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-26-EN",
+              "olymmath-hard:OlymMATH-HARD-5-EN",
+              "olymmath-hard:OlymMATH-HARD-62-EN",
+              "olymmath-hard:OlymMATH-HARD-72-EN",
+              "olymmath-hard:OlymMATH-HARD-32-EN",
+              "olymmath-hard:OlymMATH-HARD-37-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-46-EN",
+              "olymmath-hard:OlymMATH-HARD-49-EN",
+              "olymmath-hard:OlymMATH-HARD-66-EN"
+            ]
+          },
+          {
+            "scope": "olymmath-hard",
+            "fraction": 50,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-26-EN",
+              "olymmath-hard:OlymMATH-HARD-5-EN",
+              "olymmath-hard:OlymMATH-HARD-62-EN",
+              "olymmath-hard:OlymMATH-HARD-72-EN",
+              "olymmath-hard:OlymMATH-HARD-32-EN",
+              "olymmath-hard:OlymMATH-HARD-37-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-46-EN",
+              "olymmath-hard:OlymMATH-HARD-49-EN",
+              "olymmath-hard:OlymMATH-HARD-66-EN",
+              "olymmath-hard:OlymMATH-HARD-96-EN",
+              "olymmath-hard:OlymMATH-HARD-27-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-26-EN",
+              "olymmath-hard:OlymMATH-HARD-5-EN",
+              "olymmath-hard:OlymMATH-HARD-62-EN",
+              "olymmath-hard:OlymMATH-HARD-72-EN",
+              "olymmath-hard:OlymMATH-HARD-32-EN",
+              "olymmath-hard:OlymMATH-HARD-37-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-46-EN",
+              "olymmath-hard:OlymMATH-HARD-49-EN",
+              "olymmath-hard:OlymMATH-HARD-66-EN",
+              "olymmath-hard:OlymMATH-HARD-96-EN",
+              "olymmath-hard:OlymMATH-HARD-27-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 5,
+            "match": true,
+            "got": [
+              "aime:2000:aime-i:15",
+              "aime:2004:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN"
+            ],
+            "expected": [
+              "aime:2000:aime-i:15",
+              "aime:2004:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 10,
+            "match": true,
+            "got": [
+              "aime:2000:aime-i:15",
+              "aime:2004:aime-i:15",
+              "aime:2004:aime-ii:13",
+              "aime:2006:aime-i:11",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2018:aime-ii:15",
+              "aime:2019:aime-ii:12",
+              "aime:2023:aime-ii:11",
+              "aime:2025:aime-ii:13",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN"
+            ],
+            "expected": [
+              "aime:2000:aime-i:15",
+              "aime:2004:aime-i:15",
+              "aime:2004:aime-ii:13",
+              "aime:2006:aime-i:11",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2018:aime-ii:15",
+              "aime:2019:aime-ii:12",
+              "aime:2023:aime-ii:11",
+              "aime:2025:aime-ii:13",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 30,
+            "match": true,
+            "got": [
+              "aime:2000:aime-i:15",
+              "aime:2004:aime-i:15",
+              "aime:2004:aime-ii:13",
+              "aime:2006:aime-i:11",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2018:aime-ii:15",
+              "aime:2019:aime-ii:12",
+              "aime:2019:aime-ii:13",
+              "aime:2023:aime-ii:11",
+              "aime:2025:aime-ii:13",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-26-EN",
+              "olymmath-hard:OlymMATH-HARD-32-EN",
+              "olymmath-hard:OlymMATH-HARD-37-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-46-EN",
+              "olymmath-hard:OlymMATH-HARD-49-EN",
+              "olymmath-hard:OlymMATH-HARD-5-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-62-EN",
+              "olymmath-hard:OlymMATH-HARD-66-EN",
+              "olymmath-hard:OlymMATH-HARD-72-EN"
+            ],
+            "expected": [
+              "aime:2000:aime-i:15",
+              "aime:2004:aime-i:15",
+              "aime:2004:aime-ii:13",
+              "aime:2006:aime-i:11",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2018:aime-ii:15",
+              "aime:2019:aime-ii:12",
+              "aime:2019:aime-ii:13",
+              "aime:2023:aime-ii:11",
+              "aime:2025:aime-ii:13",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-26-EN",
+              "olymmath-hard:OlymMATH-HARD-32-EN",
+              "olymmath-hard:OlymMATH-HARD-37-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-46-EN",
+              "olymmath-hard:OlymMATH-HARD-49-EN",
+              "olymmath-hard:OlymMATH-HARD-5-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-62-EN",
+              "olymmath-hard:OlymMATH-HARD-66-EN",
+              "olymmath-hard:OlymMATH-HARD-72-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 50,
+            "match": true,
+            "got": [
+              "aime:2000:aime-i:15",
+              "aime:2004:aime-i:15",
+              "aime:2004:aime-ii:13",
+              "aime:2006:aime-i:11",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2018:aime-ii:15",
+              "aime:2019:aime-ii:12",
+              "aime:2019:aime-ii:13",
+              "aime:2023:aime-ii:11",
+              "aime:2025:aime-ii:13",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-26-EN",
+              "olymmath-hard:OlymMATH-HARD-27-EN",
+              "olymmath-hard:OlymMATH-HARD-32-EN",
+              "olymmath-hard:OlymMATH-HARD-37-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-46-EN",
+              "olymmath-hard:OlymMATH-HARD-49-EN",
+              "olymmath-hard:OlymMATH-HARD-5-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN",
+              "olymmath-hard:OlymMATH-HARD-62-EN",
+              "olymmath-hard:OlymMATH-HARD-66-EN",
+              "olymmath-hard:OlymMATH-HARD-72-EN",
+              "olymmath-hard:OlymMATH-HARD-96-EN"
+            ],
+            "expected": [
+              "aime:2000:aime-i:15",
+              "aime:2004:aime-i:15",
+              "aime:2004:aime-ii:13",
+              "aime:2006:aime-i:11",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2018:aime-ii:15",
+              "aime:2019:aime-ii:12",
+              "aime:2019:aime-ii:13",
+              "aime:2023:aime-ii:11",
+              "aime:2025:aime-ii:13",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-26-EN",
+              "olymmath-hard:OlymMATH-HARD-27-EN",
+              "olymmath-hard:OlymMATH-HARD-32-EN",
+              "olymmath-hard:OlymMATH-HARD-37-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-46-EN",
+              "olymmath-hard:OlymMATH-HARD-49-EN",
+              "olymmath-hard:OlymMATH-HARD-5-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN",
+              "olymmath-hard:OlymMATH-HARD-62-EN",
+              "olymmath-hard:OlymMATH-HARD-66-EN",
+              "olymmath-hard:OlymMATH-HARD-72-EN",
+              "olymmath-hard:OlymMATH-HARD-96-EN"
+            ]
+          }
+        ]
+      },
+      "selection_vs_predictions": {
+        "compared_rows": 1200,
+        "mismatches": 0,
+        "all_match": true,
+        "details": []
+      },
+      "prediction_file_sha256": "b8972fe65a5defb27b5cf99c2ffedf5bc626e84b1c31def3c0293929153bb9d1",
+      "prediction_sha256_expected": "b8972fe65a5defb27b5cf99c2ffedf5bc626e84b1c31def3c0293929153bb9d1",
+      "prediction_byte_identical_to_run1": true,
+      "summary_file_sha256": "9ea333e112fbea244a0aa74a6f47934400b7f6a1cfefc8e972ff989d27656856",
+      "summary_sha256_expected": "9ea333e112fbea244a0aa74a6f47934400b7f6a1cfefc8e972ff989d27656856",
+      "summary_byte_identical_to_run1": true
+    },
+    "repeat": {
+      "gate_trigger_sets": {
+        "cells": 12,
+        "matches": 12,
+        "all_match": true,
+        "details": [
+          {
+            "scope": "aime",
+            "fraction": 5,
+            "match": true,
+            "got": [
+              "aime:2011:aime-i:14"
+            ],
+            "expected": [
+              "aime:2011:aime-i:14"
+            ]
+          },
+          {
+            "scope": "aime",
+            "fraction": 10,
+            "match": true,
+            "got": [
+              "aime:2011:aime-i:14"
+            ],
+            "expected": [
+              "aime:2011:aime-i:14"
+            ]
+          },
+          {
+            "scope": "aime",
+            "fraction": 30,
+            "match": true,
+            "got": [
+              "aime:2011:aime-i:14"
+            ],
+            "expected": [
+              "aime:2011:aime-i:14"
+            ]
+          },
+          {
+            "scope": "aime",
+            "fraction": 50,
+            "match": true,
+            "got": [
+              "aime:2011:aime-i:14"
+            ],
+            "expected": [
+              "aime:2011:aime-i:14"
+            ]
+          },
+          {
+            "scope": "olymmath-hard",
+            "fraction": 5,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN"
+            ]
+          },
+          {
+            "scope": "olymmath-hard",
+            "fraction": 10,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN"
+            ]
+          },
+          {
+            "scope": "olymmath-hard",
+            "fraction": 30,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN",
+              "olymmath-hard:OlymMATH-HARD-87-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN",
+              "olymmath-hard:OlymMATH-HARD-87-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN"
+            ]
+          },
+          {
+            "scope": "olymmath-hard",
+            "fraction": 50,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN",
+              "olymmath-hard:OlymMATH-HARD-87-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN",
+              "olymmath-hard:OlymMATH-HARD-87-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 5,
+            "match": true,
+            "got": [
+              "aime:2011:aime-i:14",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN"
+            ],
+            "expected": [
+              "aime:2011:aime-i:14",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 10,
+            "match": true,
+            "got": [
+              "aime:2011:aime-i:14",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN"
+            ],
+            "expected": [
+              "aime:2011:aime-i:14",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 30,
+            "match": true,
+            "got": [
+              "aime:2011:aime-i:14",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN",
+              "olymmath-hard:OlymMATH-HARD-87-EN"
+            ],
+            "expected": [
+              "aime:2011:aime-i:14",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN",
+              "olymmath-hard:OlymMATH-HARD-87-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 50,
+            "match": true,
+            "got": [
+              "aime:2011:aime-i:14",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN",
+              "olymmath-hard:OlymMATH-HARD-87-EN"
+            ],
+            "expected": [
+              "aime:2011:aime-i:14",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN",
+              "olymmath-hard:OlymMATH-HARD-87-EN"
+            ]
+          }
+        ]
+      },
+      "selection_vs_predictions": {
+        "compared_rows": 400,
+        "mismatches": 0,
+        "all_match": true,
+        "details": []
+      },
+      "prediction_file_sha256": "3309b519cb302842f74427b6ad86762c02fbf61fc535c2fb955e24343735a957",
+      "prediction_sha256_expected": "3309b519cb302842f74427b6ad86762c02fbf61fc535c2fb955e24343735a957",
+      "prediction_byte_identical_to_run1": true,
+      "summary_file_sha256": "332be64d4eea094d6da104ae783ad7d51c5a6ade17dc7b888a2a790b59bb68d5",
+      "summary_sha256_expected": "332be64d4eea094d6da104ae783ad7d51c5a6ade17dc7b888a2a790b59bb68d5",
+      "summary_byte_identical_to_run1": true
+    }
+  },
+  "dev": {
+    "status": "complete",
+    "questions": 80,
+    "details_rows": 640,
+    "cells": {
+      "v1|aime|5": {
+        "status": "complete",
+        "questions": 50,
+        "verified_questions": 3,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 46,
+        "C_Full": 45,
+        "LHS": 1,
+        "N_fixes": 1,
+        "N_breaks": 2,
+        "N_net": -1,
+        "RHS": 1,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 45,
+        "verifier_correct": 45,
+        "non_triggered": {
+          "questions": 47,
+          "fixes": 1,
+          "breaks": 2,
+          "net": -1,
+          "vote_correct": 44,
+          "verifier_correct": 43,
+          "C_BCAV": 44,
+          "C_Full": 43
+        },
+        "triggered": {
+          "questions": 3,
+          "fixes": 2,
+          "breaks": 1,
+          "net": 1,
+          "vote_correct": 1,
+          "verifier_correct": 2,
+          "C_BCAV": 2,
+          "C_Full": 2
+        }
+      },
+      "v1|olymmath|5": {
+        "status": "complete",
+        "questions": 30,
+        "verified_questions": 2,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 8,
+        "C_Full": 13,
+        "LHS": -5,
+        "N_fixes": 6,
+        "N_breaks": 1,
+        "N_net": 5,
+        "RHS": -5,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 8,
+        "verifier_correct": 13,
+        "non_triggered": {
+          "questions": 28,
+          "fixes": 6,
+          "breaks": 1,
+          "net": 5,
+          "vote_correct": 7,
+          "verifier_correct": 12,
+          "C_BCAV": 7,
+          "C_Full": 12
+        },
+        "triggered": {
+          "questions": 2,
+          "fixes": 1,
+          "breaks": 1,
+          "net": 0,
+          "vote_correct": 1,
+          "verifier_correct": 1,
+          "C_BCAV": 1,
+          "C_Full": 1
+        }
+      },
+      "v1|pooled|5": {
+        "status": "complete",
+        "questions": 80,
+        "verified_questions": 5,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 54,
+        "C_Full": 58,
+        "LHS": -4,
+        "N_fixes": 7,
+        "N_breaks": 3,
+        "N_net": 4,
+        "RHS": -4,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 53,
+        "verifier_correct": 58,
+        "non_triggered": {
+          "questions": 75,
+          "fixes": 7,
+          "breaks": 3,
+          "net": 4,
+          "vote_correct": 51,
+          "verifier_correct": 55,
+          "C_BCAV": 51,
+          "C_Full": 55
+        },
+        "triggered": {
+          "questions": 5,
+          "fixes": 3,
+          "breaks": 2,
+          "net": 1,
+          "vote_correct": 2,
+          "verifier_correct": 3,
+          "C_BCAV": 3,
+          "C_Full": 3
+        }
+      },
+      "v1|aime|10": {
+        "status": "complete",
+        "questions": 50,
+        "verified_questions": 5,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 47,
+        "C_Full": 45,
+        "LHS": 2,
+        "N_fixes": 0,
+        "N_breaks": 2,
+        "N_net": -2,
+        "RHS": 2,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 45,
+        "verifier_correct": 45,
+        "non_triggered": {
+          "questions": 45,
+          "fixes": 0,
+          "breaks": 2,
+          "net": -2,
+          "vote_correct": 44,
+          "verifier_correct": 42,
+          "C_BCAV": 44,
+          "C_Full": 42
+        },
+        "triggered": {
+          "questions": 5,
+          "fixes": 3,
+          "breaks": 1,
+          "net": 2,
+          "vote_correct": 1,
+          "verifier_correct": 3,
+          "C_BCAV": 3,
+          "C_Full": 3
+        }
+      },
+      "v1|olymmath|10": {
+        "status": "complete",
+        "questions": 30,
+        "verified_questions": 3,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 9,
+        "C_Full": 13,
+        "LHS": -4,
+        "N_fixes": 5,
+        "N_breaks": 1,
+        "N_net": 4,
+        "RHS": -4,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 8,
+        "verifier_correct": 13,
+        "non_triggered": {
+          "questions": 27,
+          "fixes": 5,
+          "breaks": 1,
+          "net": 4,
+          "vote_correct": 7,
+          "verifier_correct": 11,
+          "C_BCAV": 7,
+          "C_Full": 11
+        },
+        "triggered": {
+          "questions": 3,
+          "fixes": 2,
+          "breaks": 1,
+          "net": 1,
+          "vote_correct": 1,
+          "verifier_correct": 2,
+          "C_BCAV": 2,
+          "C_Full": 2
+        }
+      },
+      "v1|pooled|10": {
+        "status": "complete",
+        "questions": 80,
+        "verified_questions": 8,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 56,
+        "C_Full": 58,
+        "LHS": -2,
+        "N_fixes": 5,
+        "N_breaks": 3,
+        "N_net": 2,
+        "RHS": -2,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 53,
+        "verifier_correct": 58,
+        "non_triggered": {
+          "questions": 72,
+          "fixes": 5,
+          "breaks": 3,
+          "net": 2,
+          "vote_correct": 51,
+          "verifier_correct": 53,
+          "C_BCAV": 51,
+          "C_Full": 53
+        },
+        "triggered": {
+          "questions": 8,
+          "fixes": 5,
+          "breaks": 2,
+          "net": 3,
+          "vote_correct": 2,
+          "verifier_correct": 5,
+          "C_BCAV": 5,
+          "C_Full": 5
+        }
+      },
+      "v1|aime|30": {
+        "status": "complete",
+        "questions": 50,
+        "verified_questions": 8,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 46,
+        "C_Full": 45,
+        "LHS": 1,
+        "N_fixes": 0,
+        "N_breaks": 1,
+        "N_net": -1,
+        "RHS": 1,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 45,
+        "verifier_correct": 45,
+        "non_triggered": {
+          "questions": 42,
+          "fixes": 0,
+          "breaks": 1,
+          "net": -1,
+          "vote_correct": 41,
+          "verifier_correct": 40,
+          "C_BCAV": 41,
+          "C_Full": 40
+        },
+        "triggered": {
+          "questions": 8,
+          "fixes": 3,
+          "breaks": 2,
+          "net": 1,
+          "vote_correct": 4,
+          "verifier_correct": 5,
+          "C_BCAV": 5,
+          "C_Full": 5
+        }
+      },
+      "v1|olymmath|30": {
+        "status": "complete",
+        "questions": 30,
+        "verified_questions": 9,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 10,
+        "C_Full": 13,
+        "LHS": -3,
+        "N_fixes": 3,
+        "N_breaks": 0,
+        "N_net": 3,
+        "RHS": -3,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 8,
+        "verifier_correct": 13,
+        "non_triggered": {
+          "questions": 21,
+          "fixes": 3,
+          "breaks": 0,
+          "net": 3,
+          "vote_correct": 5,
+          "verifier_correct": 8,
+          "C_BCAV": 5,
+          "C_Full": 8
+        },
+        "triggered": {
+          "questions": 9,
+          "fixes": 4,
+          "breaks": 2,
+          "net": 2,
+          "vote_correct": 3,
+          "verifier_correct": 5,
+          "C_BCAV": 5,
+          "C_Full": 5
+        }
+      },
+      "v1|pooled|30": {
+        "status": "complete",
+        "questions": 80,
+        "verified_questions": 17,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 56,
+        "C_Full": 58,
+        "LHS": -2,
+        "N_fixes": 3,
+        "N_breaks": 1,
+        "N_net": 2,
+        "RHS": -2,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 53,
+        "verifier_correct": 58,
+        "non_triggered": {
+          "questions": 63,
+          "fixes": 3,
+          "breaks": 1,
+          "net": 2,
+          "vote_correct": 46,
+          "verifier_correct": 48,
+          "C_BCAV": 46,
+          "C_Full": 48
+        },
+        "triggered": {
+          "questions": 17,
+          "fixes": 7,
+          "breaks": 4,
+          "net": 3,
+          "vote_correct": 7,
+          "verifier_correct": 10,
+          "C_BCAV": 10,
+          "C_Full": 10
+        }
+      },
+      "v1|aime|50": {
+        "status": "complete",
+        "questions": 50,
+        "verified_questions": 8,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 46,
+        "C_Full": 45,
+        "LHS": 1,
+        "N_fixes": 0,
+        "N_breaks": 1,
+        "N_net": -1,
+        "RHS": 1,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 45,
+        "verifier_correct": 45,
+        "non_triggered": {
+          "questions": 42,
+          "fixes": 0,
+          "breaks": 1,
+          "net": -1,
+          "vote_correct": 41,
+          "verifier_correct": 40,
+          "C_BCAV": 41,
+          "C_Full": 40
+        },
+        "triggered": {
+          "questions": 8,
+          "fixes": 3,
+          "breaks": 2,
+          "net": 1,
+          "vote_correct": 4,
+          "verifier_correct": 5,
+          "C_BCAV": 5,
+          "C_Full": 5
+        }
+      },
+      "v1|olymmath|50": {
+        "status": "complete",
+        "questions": 30,
+        "verified_questions": 9,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 10,
+        "C_Full": 13,
+        "LHS": -3,
+        "N_fixes": 3,
+        "N_breaks": 0,
+        "N_net": 3,
+        "RHS": -3,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 8,
+        "verifier_correct": 13,
+        "non_triggered": {
+          "questions": 21,
+          "fixes": 3,
+          "breaks": 0,
+          "net": 3,
+          "vote_correct": 5,
+          "verifier_correct": 8,
+          "C_BCAV": 5,
+          "C_Full": 8
+        },
+        "triggered": {
+          "questions": 9,
+          "fixes": 4,
+          "breaks": 2,
+          "net": 2,
+          "vote_correct": 3,
+          "verifier_correct": 5,
+          "C_BCAV": 5,
+          "C_Full": 5
+        }
+      },
+      "v1|pooled|50": {
+        "status": "complete",
+        "questions": 80,
+        "verified_questions": 17,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 56,
+        "C_Full": 58,
+        "LHS": -2,
+        "N_fixes": 3,
+        "N_breaks": 1,
+        "N_net": 2,
+        "RHS": -2,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 53,
+        "verifier_correct": 58,
+        "non_triggered": {
+          "questions": 63,
+          "fixes": 3,
+          "breaks": 1,
+          "net": 2,
+          "vote_correct": 46,
+          "verifier_correct": 48,
+          "C_BCAV": 46,
+          "C_Full": 48
+        },
+        "triggered": {
+          "questions": 17,
+          "fixes": 7,
+          "breaks": 4,
+          "net": 3,
+          "vote_correct": 7,
+          "verifier_correct": 10,
+          "C_BCAV": 10,
+          "C_Full": 10
+        }
+      },
+      "v2|aime|5": {
+        "status": "complete",
+        "questions": 50,
+        "verified_questions": 3,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 46,
+        "C_Full": 45,
+        "LHS": 1,
+        "N_fixes": 1,
+        "N_breaks": 2,
+        "N_net": -1,
+        "RHS": 1,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 45,
+        "verifier_correct": 45,
+        "non_triggered": {
+          "questions": 47,
+          "fixes": 1,
+          "breaks": 2,
+          "net": -1,
+          "vote_correct": 44,
+          "verifier_correct": 43,
+          "C_BCAV": 44,
+          "C_Full": 43
+        },
+        "triggered": {
+          "questions": 3,
+          "fixes": 1,
+          "breaks": 0,
+          "net": 1,
+          "vote_correct": 1,
+          "verifier_correct": 2,
+          "C_BCAV": 2,
+          "C_Full": 2
+        }
+      },
+      "v2|olymmath|5": {
+        "status": "complete",
+        "questions": 30,
+        "verified_questions": 2,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 9,
+        "C_Full": 13,
+        "LHS": -4,
+        "N_fixes": 4,
+        "N_breaks": 0,
+        "N_net": 4,
+        "RHS": -4,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 8,
+        "verifier_correct": 13,
+        "non_triggered": {
+          "questions": 28,
+          "fixes": 4,
+          "breaks": 0,
+          "net": 4,
+          "vote_correct": 7,
+          "verifier_correct": 11,
+          "C_BCAV": 7,
+          "C_Full": 11
+        },
+        "triggered": {
+          "questions": 2,
+          "fixes": 1,
+          "breaks": 0,
+          "net": 1,
+          "vote_correct": 1,
+          "verifier_correct": 2,
+          "C_BCAV": 2,
+          "C_Full": 2
+        }
+      },
+      "v2|pooled|5": {
+        "status": "complete",
+        "questions": 80,
+        "verified_questions": 5,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 55,
+        "C_Full": 58,
+        "LHS": -3,
+        "N_fixes": 5,
+        "N_breaks": 2,
+        "N_net": 3,
+        "RHS": -3,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 53,
+        "verifier_correct": 58,
+        "non_triggered": {
+          "questions": 75,
+          "fixes": 5,
+          "breaks": 2,
+          "net": 3,
+          "vote_correct": 51,
+          "verifier_correct": 54,
+          "C_BCAV": 51,
+          "C_Full": 54
+        },
+        "triggered": {
+          "questions": 5,
+          "fixes": 2,
+          "breaks": 0,
+          "net": 2,
+          "vote_correct": 2,
+          "verifier_correct": 4,
+          "C_BCAV": 4,
+          "C_Full": 4
+        }
+      },
+      "v2|aime|10": {
+        "status": "complete",
+        "questions": 50,
+        "verified_questions": 5,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 47,
+        "C_Full": 45,
+        "LHS": 2,
+        "N_fixes": 0,
+        "N_breaks": 2,
+        "N_net": -2,
+        "RHS": 2,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 45,
+        "verifier_correct": 45,
+        "non_triggered": {
+          "questions": 45,
+          "fixes": 0,
+          "breaks": 2,
+          "net": -2,
+          "vote_correct": 44,
+          "verifier_correct": 42,
+          "C_BCAV": 44,
+          "C_Full": 42
+        },
+        "triggered": {
+          "questions": 5,
+          "fixes": 2,
+          "breaks": 0,
+          "net": 2,
+          "vote_correct": 1,
+          "verifier_correct": 3,
+          "C_BCAV": 3,
+          "C_Full": 3
+        }
+      },
+      "v2|olymmath|10": {
+        "status": "complete",
+        "questions": 30,
+        "verified_questions": 3,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 10,
+        "C_Full": 13,
+        "LHS": -3,
+        "N_fixes": 3,
+        "N_breaks": 0,
+        "N_net": 3,
+        "RHS": -3,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 8,
+        "verifier_correct": 13,
+        "non_triggered": {
+          "questions": 27,
+          "fixes": 3,
+          "breaks": 0,
+          "net": 3,
+          "vote_correct": 7,
+          "verifier_correct": 10,
+          "C_BCAV": 7,
+          "C_Full": 10
+        },
+        "triggered": {
+          "questions": 3,
+          "fixes": 2,
+          "breaks": 0,
+          "net": 2,
+          "vote_correct": 1,
+          "verifier_correct": 3,
+          "C_BCAV": 3,
+          "C_Full": 3
+        }
+      },
+      "v2|pooled|10": {
+        "status": "complete",
+        "questions": 80,
+        "verified_questions": 8,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 57,
+        "C_Full": 58,
+        "LHS": -1,
+        "N_fixes": 3,
+        "N_breaks": 2,
+        "N_net": 1,
+        "RHS": -1,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 53,
+        "verifier_correct": 58,
+        "non_triggered": {
+          "questions": 72,
+          "fixes": 3,
+          "breaks": 2,
+          "net": 1,
+          "vote_correct": 51,
+          "verifier_correct": 52,
+          "C_BCAV": 51,
+          "C_Full": 52
+        },
+        "triggered": {
+          "questions": 8,
+          "fixes": 4,
+          "breaks": 0,
+          "net": 4,
+          "vote_correct": 2,
+          "verifier_correct": 6,
+          "C_BCAV": 6,
+          "C_Full": 6
+        }
+      },
+      "v2|aime|30": {
+        "status": "complete",
+        "questions": 50,
+        "verified_questions": 8,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 46,
+        "C_Full": 45,
+        "LHS": 1,
+        "N_fixes": 0,
+        "N_breaks": 1,
+        "N_net": -1,
+        "RHS": 1,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 45,
+        "verifier_correct": 45,
+        "non_triggered": {
+          "questions": 42,
+          "fixes": 0,
+          "breaks": 1,
+          "net": -1,
+          "vote_correct": 41,
+          "verifier_correct": 40,
+          "C_BCAV": 41,
+          "C_Full": 40
+        },
+        "triggered": {
+          "questions": 8,
+          "fixes": 2,
+          "breaks": 1,
+          "net": 1,
+          "vote_correct": 4,
+          "verifier_correct": 5,
+          "C_BCAV": 5,
+          "C_Full": 5
+        }
+      },
+      "v2|olymmath|30": {
+        "status": "complete",
+        "questions": 30,
+        "verified_questions": 9,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 10,
+        "C_Full": 13,
+        "LHS": -3,
+        "N_fixes": 3,
+        "N_breaks": 0,
+        "N_net": 3,
+        "RHS": -3,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 8,
+        "verifier_correct": 13,
+        "non_triggered": {
+          "questions": 21,
+          "fixes": 3,
+          "breaks": 0,
+          "net": 3,
+          "vote_correct": 5,
+          "verifier_correct": 8,
+          "C_BCAV": 5,
+          "C_Full": 8
+        },
+        "triggered": {
+          "questions": 9,
+          "fixes": 2,
+          "breaks": 0,
+          "net": 2,
+          "vote_correct": 3,
+          "verifier_correct": 5,
+          "C_BCAV": 5,
+          "C_Full": 5
+        }
+      },
+      "v2|pooled|30": {
+        "status": "complete",
+        "questions": 80,
+        "verified_questions": 17,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 56,
+        "C_Full": 58,
+        "LHS": -2,
+        "N_fixes": 3,
+        "N_breaks": 1,
+        "N_net": 2,
+        "RHS": -2,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 53,
+        "verifier_correct": 58,
+        "non_triggered": {
+          "questions": 63,
+          "fixes": 3,
+          "breaks": 1,
+          "net": 2,
+          "vote_correct": 46,
+          "verifier_correct": 48,
+          "C_BCAV": 46,
+          "C_Full": 48
+        },
+        "triggered": {
+          "questions": 17,
+          "fixes": 4,
+          "breaks": 1,
+          "net": 3,
+          "vote_correct": 7,
+          "verifier_correct": 10,
+          "C_BCAV": 10,
+          "C_Full": 10
+        }
+      },
+      "v2|aime|50": {
+        "status": "complete",
+        "questions": 50,
+        "verified_questions": 8,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 46,
+        "C_Full": 45,
+        "LHS": 1,
+        "N_fixes": 0,
+        "N_breaks": 1,
+        "N_net": -1,
+        "RHS": 1,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 45,
+        "verifier_correct": 45,
+        "non_triggered": {
+          "questions": 42,
+          "fixes": 0,
+          "breaks": 1,
+          "net": -1,
+          "vote_correct": 41,
+          "verifier_correct": 40,
+          "C_BCAV": 41,
+          "C_Full": 40
+        },
+        "triggered": {
+          "questions": 8,
+          "fixes": 2,
+          "breaks": 1,
+          "net": 1,
+          "vote_correct": 4,
+          "verifier_correct": 5,
+          "C_BCAV": 5,
+          "C_Full": 5
+        }
+      },
+      "v2|olymmath|50": {
+        "status": "complete",
+        "questions": 30,
+        "verified_questions": 9,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 10,
+        "C_Full": 13,
+        "LHS": -3,
+        "N_fixes": 3,
+        "N_breaks": 0,
+        "N_net": 3,
+        "RHS": -3,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 8,
+        "verifier_correct": 13,
+        "non_triggered": {
+          "questions": 21,
+          "fixes": 3,
+          "breaks": 0,
+          "net": 3,
+          "vote_correct": 5,
+          "verifier_correct": 8,
+          "C_BCAV": 5,
+          "C_Full": 8
+        },
+        "triggered": {
+          "questions": 9,
+          "fixes": 2,
+          "breaks": 0,
+          "net": 2,
+          "vote_correct": 3,
+          "verifier_correct": 5,
+          "C_BCAV": 5,
+          "C_Full": 5
+        }
+      },
+      "v2|pooled|50": {
+        "status": "complete",
+        "questions": 80,
+        "verified_questions": 17,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": 56,
+        "C_Full": 58,
+        "LHS": -2,
+        "N_fixes": 3,
+        "N_breaks": 1,
+        "N_net": 2,
+        "RHS": -2,
+        "difference": 0,
+        "PASS": true,
+        "vote_correct": 53,
+        "verifier_correct": 58,
+        "non_triggered": {
+          "questions": 63,
+          "fixes": 3,
+          "breaks": 1,
+          "net": 2,
+          "vote_correct": 46,
+          "verifier_correct": 48,
+          "C_BCAV": 46,
+          "C_Full": 48
+        },
+        "triggered": {
+          "questions": 17,
+          "fixes": 4,
+          "breaks": 1,
+          "net": 3,
+          "vote_correct": 7,
+          "verifier_correct": 10,
+          "C_BCAV": 10,
+          "C_Full": 10
+        }
+      }
+    },
+    "cells_pass": 24,
+    "cells_total": 24,
+    "all_cells_pass": true,
+    "identity": {
+      "checked_rows": 640,
+      "violations": [],
+      "pass": true
+    },
+    "baseline": {
+      "gate_trigger_sets": {
+        "cells": 12,
+        "matches": 12,
+        "all_match": true,
+        "details": [
+          {
+            "scope": "aime",
+            "fraction": 5,
+            "match": true,
+            "got": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11"
+            ],
+            "expected": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11"
+            ]
+          },
+          {
+            "scope": "olymmath",
+            "fraction": 5,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 5,
+            "match": true,
+            "got": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11",
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN"
+            ],
+            "expected": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11",
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN"
+            ]
+          },
+          {
+            "scope": "aime",
+            "fraction": 10,
+            "match": true,
+            "got": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14"
+            ],
+            "expected": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14"
+            ]
+          },
+          {
+            "scope": "olymmath",
+            "fraction": 10,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 10,
+            "match": true,
+            "got": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2016:aime-ii:11",
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN"
+            ],
+            "expected": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2016:aime-ii:11",
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN"
+            ]
+          },
+          {
+            "scope": "aime",
+            "fraction": 30,
+            "match": true,
+            "got": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2004:aime-i:14",
+              "aime:2004:aime-ii:15",
+              "aime:2012:aime-i:11"
+            ],
+            "expected": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2004:aime-i:14",
+              "aime:2004:aime-ii:15",
+              "aime:2012:aime-i:11"
+            ]
+          },
+          {
+            "scope": "olymmath",
+            "fraction": 30,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN",
+              "olymmath-hard:OlymMATH-HARD-99-EN",
+              "olymmath-hard:OlymMATH-HARD-44-EN",
+              "olymmath-hard:OlymMATH-HARD-55-EN",
+              "olymmath-hard:OlymMATH-HARD-60-EN",
+              "olymmath-hard:OlymMATH-HARD-78-EN",
+              "olymmath-hard:OlymMATH-HARD-95-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN",
+              "olymmath-hard:OlymMATH-HARD-99-EN",
+              "olymmath-hard:OlymMATH-HARD-44-EN",
+              "olymmath-hard:OlymMATH-HARD-55-EN",
+              "olymmath-hard:OlymMATH-HARD-60-EN",
+              "olymmath-hard:OlymMATH-HARD-78-EN",
+              "olymmath-hard:OlymMATH-HARD-95-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 30,
+            "match": true,
+            "got": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2004:aime-i:14",
+              "aime:2004:aime-ii:15",
+              "aime:2012:aime-i:11",
+              "aime:2016:aime-ii:11",
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-44-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-55-EN",
+              "olymmath-hard:OlymMATH-HARD-60-EN",
+              "olymmath-hard:OlymMATH-HARD-78-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN",
+              "olymmath-hard:OlymMATH-HARD-95-EN",
+              "olymmath-hard:OlymMATH-HARD-99-EN"
+            ],
+            "expected": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2004:aime-i:14",
+              "aime:2004:aime-ii:15",
+              "aime:2012:aime-i:11",
+              "aime:2016:aime-ii:11",
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-44-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-55-EN",
+              "olymmath-hard:OlymMATH-HARD-60-EN",
+              "olymmath-hard:OlymMATH-HARD-78-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN",
+              "olymmath-hard:OlymMATH-HARD-95-EN",
+              "olymmath-hard:OlymMATH-HARD-99-EN"
+            ]
+          },
+          {
+            "scope": "aime",
+            "fraction": 50,
+            "match": true,
+            "got": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2004:aime-i:14",
+              "aime:2004:aime-ii:15",
+              "aime:2012:aime-i:11"
+            ],
+            "expected": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2016:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2004:aime-i:14",
+              "aime:2004:aime-ii:15",
+              "aime:2012:aime-i:11"
+            ]
+          },
+          {
+            "scope": "olymmath",
+            "fraction": 50,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN",
+              "olymmath-hard:OlymMATH-HARD-99-EN",
+              "olymmath-hard:OlymMATH-HARD-44-EN",
+              "olymmath-hard:OlymMATH-HARD-55-EN",
+              "olymmath-hard:OlymMATH-HARD-60-EN",
+              "olymmath-hard:OlymMATH-HARD-78-EN",
+              "olymmath-hard:OlymMATH-HARD-95-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN",
+              "olymmath-hard:OlymMATH-HARD-99-EN",
+              "olymmath-hard:OlymMATH-HARD-44-EN",
+              "olymmath-hard:OlymMATH-HARD-55-EN",
+              "olymmath-hard:OlymMATH-HARD-60-EN",
+              "olymmath-hard:OlymMATH-HARD-78-EN",
+              "olymmath-hard:OlymMATH-HARD-95-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 50,
+            "match": true,
+            "got": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2004:aime-i:14",
+              "aime:2004:aime-ii:15",
+              "aime:2012:aime-i:11",
+              "aime:2016:aime-ii:11",
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-44-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-55-EN",
+              "olymmath-hard:OlymMATH-HARD-60-EN",
+              "olymmath-hard:OlymMATH-HARD-78-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN",
+              "olymmath-hard:OlymMATH-HARD-95-EN",
+              "olymmath-hard:OlymMATH-HARD-99-EN"
+            ],
+            "expected": [
+              "aime:1994:aime:15",
+              "aime:2000:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2004:aime-i:14",
+              "aime:2004:aime-ii:15",
+              "aime:2012:aime-i:11",
+              "aime:2016:aime-ii:11",
+              "olymmath-hard:OlymMATH-HARD-20-EN",
+              "olymmath-hard:OlymMATH-HARD-44-EN",
+              "olymmath-hard:OlymMATH-HARD-48-EN",
+              "olymmath-hard:OlymMATH-HARD-55-EN",
+              "olymmath-hard:OlymMATH-HARD-60-EN",
+              "olymmath-hard:OlymMATH-HARD-78-EN",
+              "olymmath-hard:OlymMATH-HARD-80-EN",
+              "olymmath-hard:OlymMATH-HARD-95-EN",
+              "olymmath-hard:OlymMATH-HARD-99-EN"
+            ]
+          }
+        ]
+      },
+      "bcav_cells": {
+        "cells": 24,
+        "matches": 24,
+        "all_match": true,
+        "details": [
+          {
+            "verifier": "v1",
+            "scope": "aime",
+            "fraction": 5,
+            "match": true,
+            "got": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 3
+            },
+            "expected": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 3
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "olymmath",
+            "fraction": 5,
+            "match": true,
+            "got": {
+              "correct": 8,
+              "questions": 30,
+              "fixes": 1,
+              "breaks": 1,
+              "changed": 2
+            },
+            "expected": {
+              "correct": 8,
+              "questions": 30,
+              "fixes": 1,
+              "breaks": 1,
+              "changed": 2
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "pooled",
+            "fraction": 5,
+            "match": true,
+            "got": {
+              "correct": 54,
+              "questions": 80,
+              "fixes": 3,
+              "breaks": 2,
+              "changed": 5
+            },
+            "expected": {
+              "correct": 54,
+              "questions": 80,
+              "fixes": 3,
+              "breaks": 2,
+              "changed": 5
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "aime",
+            "fraction": 10,
+            "match": true,
+            "got": {
+              "correct": 47,
+              "questions": 50,
+              "fixes": 3,
+              "breaks": 1,
+              "changed": 5
+            },
+            "expected": {
+              "correct": 47,
+              "questions": 50,
+              "fixes": 3,
+              "breaks": 1,
+              "changed": 5
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "olymmath",
+            "fraction": 10,
+            "match": true,
+            "got": {
+              "correct": 9,
+              "questions": 30,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 3
+            },
+            "expected": {
+              "correct": 9,
+              "questions": 30,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 3
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "pooled",
+            "fraction": 10,
+            "match": true,
+            "got": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 5,
+              "breaks": 2,
+              "changed": 8
+            },
+            "expected": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 5,
+              "breaks": 2,
+              "changed": 8
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "aime",
+            "fraction": 30,
+            "match": true,
+            "got": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 3,
+              "breaks": 2,
+              "changed": 6
+            },
+            "expected": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 3,
+              "breaks": 2,
+              "changed": 6
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "olymmath",
+            "fraction": 30,
+            "match": true,
+            "got": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 4,
+              "breaks": 2,
+              "changed": 8
+            },
+            "expected": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 4,
+              "breaks": 2,
+              "changed": 8
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "pooled",
+            "fraction": 30,
+            "match": true,
+            "got": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 7,
+              "breaks": 4,
+              "changed": 14
+            },
+            "expected": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 7,
+              "breaks": 4,
+              "changed": 14
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "aime",
+            "fraction": 50,
+            "match": true,
+            "got": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 3,
+              "breaks": 2,
+              "changed": 6
+            },
+            "expected": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 3,
+              "breaks": 2,
+              "changed": 6
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "olymmath",
+            "fraction": 50,
+            "match": true,
+            "got": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 4,
+              "breaks": 2,
+              "changed": 8
+            },
+            "expected": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 4,
+              "breaks": 2,
+              "changed": 8
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "pooled",
+            "fraction": 50,
+            "match": true,
+            "got": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 7,
+              "breaks": 4,
+              "changed": 14
+            },
+            "expected": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 7,
+              "breaks": 4,
+              "changed": 14
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "aime",
+            "fraction": 5,
+            "match": true,
+            "got": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 1,
+              "breaks": 0,
+              "changed": 1
+            },
+            "expected": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 1,
+              "breaks": 0,
+              "changed": 1
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "olymmath",
+            "fraction": 5,
+            "match": true,
+            "got": {
+              "correct": 9,
+              "questions": 30,
+              "fixes": 1,
+              "breaks": 0,
+              "changed": 1
+            },
+            "expected": {
+              "correct": 9,
+              "questions": 30,
+              "fixes": 1,
+              "breaks": 0,
+              "changed": 1
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "pooled",
+            "fraction": 5,
+            "match": true,
+            "got": {
+              "correct": 55,
+              "questions": 80,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 2
+            },
+            "expected": {
+              "correct": 55,
+              "questions": 80,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 2
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "aime",
+            "fraction": 10,
+            "match": true,
+            "got": {
+              "correct": 47,
+              "questions": 50,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 3
+            },
+            "expected": {
+              "correct": 47,
+              "questions": 50,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 3
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "olymmath",
+            "fraction": 10,
+            "match": true,
+            "got": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 2
+            },
+            "expected": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 2
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "pooled",
+            "fraction": 10,
+            "match": true,
+            "got": {
+              "correct": 57,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 0,
+              "changed": 5
+            },
+            "expected": {
+              "correct": 57,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 0,
+              "changed": 5
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "aime",
+            "fraction": 30,
+            "match": true,
+            "got": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 4
+            },
+            "expected": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 4
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "olymmath",
+            "fraction": 30,
+            "match": true,
+            "got": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 3
+            },
+            "expected": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 3
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "pooled",
+            "fraction": 30,
+            "match": true,
+            "got": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 1,
+              "changed": 7
+            },
+            "expected": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 1,
+              "changed": 7
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "aime",
+            "fraction": 50,
+            "match": true,
+            "got": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 4
+            },
+            "expected": {
+              "correct": 46,
+              "questions": 50,
+              "fixes": 2,
+              "breaks": 1,
+              "changed": 4
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "olymmath",
+            "fraction": 50,
+            "match": true,
+            "got": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 3
+            },
+            "expected": {
+              "correct": 10,
+              "questions": 30,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 3
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "pooled",
+            "fraction": 50,
+            "match": true,
+            "got": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 1,
+              "changed": 7
+            },
+            "expected": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 1,
+              "changed": 7
+            }
+          }
+        ]
+      },
+      "full_cells": {
+        "cells": 6,
+        "matches": 6,
+        "all_match": true,
+        "details": [
+          {
+            "verifier": "v1",
+            "scope": "aime",
+            "match": true,
+            "got": {
+              "correct": 45,
+              "fixes": 3,
+              "breaks": 3
+            },
+            "expected": {
+              "correct": 45,
+              "fixes": 3,
+              "breaks": 3
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "olymmath",
+            "match": true,
+            "got": {
+              "correct": 13,
+              "fixes": 7,
+              "breaks": 2
+            },
+            "expected": {
+              "correct": 13,
+              "fixes": 7,
+              "breaks": 2
+            }
+          },
+          {
+            "verifier": "v1",
+            "scope": "pooled",
+            "match": true,
+            "got": {
+              "correct": 58,
+              "fixes": 10,
+              "breaks": 5
+            },
+            "expected": {
+              "correct": 58,
+              "fixes": 10,
+              "breaks": 5
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "aime",
+            "match": true,
+            "got": {
+              "correct": 45,
+              "fixes": 2,
+              "breaks": 2
+            },
+            "expected": {
+              "correct": 45,
+              "fixes": 2,
+              "breaks": 2
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "olymmath",
+            "match": true,
+            "got": {
+              "correct": 13,
+              "fixes": 5,
+              "breaks": 0
+            },
+            "expected": {
+              "correct": 13,
+              "fixes": 5,
+              "breaks": 0
+            }
+          },
+          {
+            "verifier": "v2",
+            "scope": "pooled",
+            "match": true,
+            "got": {
+              "correct": 58,
+              "fixes": 7,
+              "breaks": 2
+            },
+            "expected": {
+              "correct": 58,
+              "fixes": 7,
+              "breaks": 2
+            }
+          }
+        ]
+      }
+    }
+  },
+  "main": {
+    "status": "blocked_missing_labels",
+    "questions": 150,
+    "questions_by_benchmark": {
+      "aime": 100,
+      "olymmath-hard": 50
+    },
+    "details_rows": 1200,
+    "cells": {
+      "v1|aime|5": {
+        "status": "blocked_missing_labels",
+        "questions": 100,
+        "verified_questions": 5,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|olymmath-hard|5": {
+        "status": "blocked_missing_labels",
+        "questions": 50,
+        "verified_questions": 3,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|pooled|5": {
+        "status": "blocked_missing_labels",
+        "questions": 150,
+        "verified_questions": 8,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|aime|10": {
+        "status": "blocked_missing_labels",
+        "questions": 100,
+        "verified_questions": 10,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|olymmath-hard|10": {
+        "status": "blocked_missing_labels",
+        "questions": 50,
+        "verified_questions": 5,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|pooled|10": {
+        "status": "blocked_missing_labels",
+        "questions": 150,
+        "verified_questions": 15,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|aime|30": {
+        "status": "blocked_missing_labels",
+        "questions": 100,
+        "verified_questions": 11,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|olymmath-hard|30": {
+        "status": "blocked_missing_labels",
+        "questions": 50,
+        "verified_questions": 15,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|pooled|30": {
+        "status": "blocked_missing_labels",
+        "questions": 150,
+        "verified_questions": 26,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|aime|50": {
+        "status": "blocked_missing_labels",
+        "questions": 100,
+        "verified_questions": 11,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|olymmath-hard|50": {
+        "status": "blocked_missing_labels",
+        "questions": 50,
+        "verified_questions": 18,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|pooled|50": {
+        "status": "blocked_missing_labels",
+        "questions": 150,
+        "verified_questions": 29,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|aime|5": {
+        "status": "blocked_missing_labels",
+        "questions": 100,
+        "verified_questions": 5,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|olymmath-hard|5": {
+        "status": "blocked_missing_labels",
+        "questions": 50,
+        "verified_questions": 3,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|pooled|5": {
+        "status": "blocked_missing_labels",
+        "questions": 150,
+        "verified_questions": 8,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|aime|10": {
+        "status": "blocked_missing_labels",
+        "questions": 100,
+        "verified_questions": 10,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|olymmath-hard|10": {
+        "status": "blocked_missing_labels",
+        "questions": 50,
+        "verified_questions": 5,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|pooled|10": {
+        "status": "blocked_missing_labels",
+        "questions": 150,
+        "verified_questions": 15,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|aime|30": {
+        "status": "blocked_missing_labels",
+        "questions": 100,
+        "verified_questions": 11,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|olymmath-hard|30": {
+        "status": "blocked_missing_labels",
+        "questions": 50,
+        "verified_questions": 15,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|pooled|30": {
+        "status": "blocked_missing_labels",
+        "questions": 150,
+        "verified_questions": 26,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|aime|50": {
+        "status": "blocked_missing_labels",
+        "questions": 100,
+        "verified_questions": 11,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|olymmath-hard|50": {
+        "status": "blocked_missing_labels",
+        "questions": 50,
+        "verified_questions": 18,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|pooled|50": {
+        "status": "blocked_missing_labels",
+        "questions": 150,
+        "verified_questions": 29,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      }
+    },
+    "selection_identity": {
+      "checked_rows": 1200,
+      "violations": [],
+      "pass": true
+    },
+    "availability": {
+      "v1": "150/150",
+      "v2": "150/150"
+    },
+    "fallback_verified_questions": 0,
+    "fallback_row_instances": 0,
+    "baseline": {
+      "gate_trigger_sets": {
+        "cells": 12,
+        "matches": 12,
+        "all_match": true,
+        "details": [
+          {
+            "scope": "aime",
+            "fraction": 5,
+            "match": true,
+            "got": [
+              "aime:2000:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2004:aime-i:15",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12"
+            ],
+            "expected": [
+              "aime:2000:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2004:aime-i:15",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12"
+            ]
+          },
+          {
+            "scope": "aime",
+            "fraction": 10,
+            "match": true,
+            "got": [
+              "aime:2000:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2004:aime-i:15",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2019:aime-ii:12",
+              "aime:2023:aime-ii:11",
+              "aime:2018:aime-ii:15",
+              "aime:2025:aime-ii:13",
+              "aime:2004:aime-ii:13"
+            ],
+            "expected": [
+              "aime:2000:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2004:aime-i:15",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2019:aime-ii:12",
+              "aime:2023:aime-ii:11",
+              "aime:2018:aime-ii:15",
+              "aime:2025:aime-ii:13",
+              "aime:2004:aime-ii:13"
+            ]
+          },
+          {
+            "scope": "aime",
+            "fraction": 30,
+            "match": true,
+            "got": [
+              "aime:2000:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2004:aime-i:15",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2019:aime-ii:12",
+              "aime:2023:aime-ii:11",
+              "aime:2018:aime-ii:15",
+              "aime:2025:aime-ii:13",
+              "aime:2004:aime-ii:13",
+              "aime:2019:aime-ii:13"
+            ],
+            "expected": [
+              "aime:2000:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2004:aime-i:15",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2019:aime-ii:12",
+              "aime:2023:aime-ii:11",
+              "aime:2018:aime-ii:15",
+              "aime:2025:aime-ii:13",
+              "aime:2004:aime-ii:13",
+              "aime:2019:aime-ii:13"
+            ]
+          },
+          {
+            "scope": "aime",
+            "fraction": 50,
+            "match": true,
+            "got": [
+              "aime:2000:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2004:aime-i:15",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2019:aime-ii:12",
+              "aime:2023:aime-ii:11",
+              "aime:2018:aime-ii:15",
+              "aime:2025:aime-ii:13",
+              "aime:2004:aime-ii:13",
+              "aime:2019:aime-ii:13"
+            ],
+            "expected": [
+              "aime:2000:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2004:aime-i:15",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2019:aime-ii:12",
+              "aime:2023:aime-ii:11",
+              "aime:2018:aime-ii:15",
+              "aime:2025:aime-ii:13",
+              "aime:2004:aime-ii:13",
+              "aime:2019:aime-ii:13"
+            ]
+          },
+          {
+            "scope": "olymmath-hard",
+            "fraction": 5,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN"
+            ]
+          },
+          {
+            "scope": "olymmath-hard",
+            "fraction": 10,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-1-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-1-EN"
+            ]
+          },
+          {
+            "scope": "olymmath-hard",
+            "fraction": 30,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-26-EN",
+              "olymmath-hard:OlymMATH-HARD-5-EN",
+              "olymmath-hard:OlymMATH-HARD-62-EN",
+              "olymmath-hard:OlymMATH-HARD-72-EN",
+              "olymmath-hard:OlymMATH-HARD-32-EN",
+              "olymmath-hard:OlymMATH-HARD-37-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-46-EN",
+              "olymmath-hard:OlymMATH-HARD-49-EN",
+              "olymmath-hard:OlymMATH-HARD-66-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-26-EN",
+              "olymmath-hard:OlymMATH-HARD-5-EN",
+              "olymmath-hard:OlymMATH-HARD-62-EN",
+              "olymmath-hard:OlymMATH-HARD-72-EN",
+              "olymmath-hard:OlymMATH-HARD-32-EN",
+              "olymmath-hard:OlymMATH-HARD-37-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-46-EN",
+              "olymmath-hard:OlymMATH-HARD-49-EN",
+              "olymmath-hard:OlymMATH-HARD-66-EN"
+            ]
+          },
+          {
+            "scope": "olymmath-hard",
+            "fraction": 50,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-26-EN",
+              "olymmath-hard:OlymMATH-HARD-5-EN",
+              "olymmath-hard:OlymMATH-HARD-62-EN",
+              "olymmath-hard:OlymMATH-HARD-72-EN",
+              "olymmath-hard:OlymMATH-HARD-32-EN",
+              "olymmath-hard:OlymMATH-HARD-37-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-46-EN",
+              "olymmath-hard:OlymMATH-HARD-49-EN",
+              "olymmath-hard:OlymMATH-HARD-66-EN",
+              "olymmath-hard:OlymMATH-HARD-96-EN",
+              "olymmath-hard:OlymMATH-HARD-27-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-26-EN",
+              "olymmath-hard:OlymMATH-HARD-5-EN",
+              "olymmath-hard:OlymMATH-HARD-62-EN",
+              "olymmath-hard:OlymMATH-HARD-72-EN",
+              "olymmath-hard:OlymMATH-HARD-32-EN",
+              "olymmath-hard:OlymMATH-HARD-37-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-46-EN",
+              "olymmath-hard:OlymMATH-HARD-49-EN",
+              "olymmath-hard:OlymMATH-HARD-66-EN",
+              "olymmath-hard:OlymMATH-HARD-96-EN",
+              "olymmath-hard:OlymMATH-HARD-27-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 5,
+            "match": true,
+            "got": [
+              "aime:2000:aime-i:15",
+              "aime:2004:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN"
+            ],
+            "expected": [
+              "aime:2000:aime-i:15",
+              "aime:2004:aime-i:15",
+              "aime:2006:aime-i:11",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 10,
+            "match": true,
+            "got": [
+              "aime:2000:aime-i:15",
+              "aime:2004:aime-i:15",
+              "aime:2004:aime-ii:13",
+              "aime:2006:aime-i:11",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2018:aime-ii:15",
+              "aime:2019:aime-ii:12",
+              "aime:2023:aime-ii:11",
+              "aime:2025:aime-ii:13",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN"
+            ],
+            "expected": [
+              "aime:2000:aime-i:15",
+              "aime:2004:aime-i:15",
+              "aime:2004:aime-ii:13",
+              "aime:2006:aime-i:11",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2018:aime-ii:15",
+              "aime:2019:aime-ii:12",
+              "aime:2023:aime-ii:11",
+              "aime:2025:aime-ii:13",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 30,
+            "match": true,
+            "got": [
+              "aime:2000:aime-i:15",
+              "aime:2004:aime-i:15",
+              "aime:2004:aime-ii:13",
+              "aime:2006:aime-i:11",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2018:aime-ii:15",
+              "aime:2019:aime-ii:12",
+              "aime:2019:aime-ii:13",
+              "aime:2023:aime-ii:11",
+              "aime:2025:aime-ii:13",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-26-EN",
+              "olymmath-hard:OlymMATH-HARD-32-EN",
+              "olymmath-hard:OlymMATH-HARD-37-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-46-EN",
+              "olymmath-hard:OlymMATH-HARD-49-EN",
+              "olymmath-hard:OlymMATH-HARD-5-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-62-EN",
+              "olymmath-hard:OlymMATH-HARD-66-EN",
+              "olymmath-hard:OlymMATH-HARD-72-EN"
+            ],
+            "expected": [
+              "aime:2000:aime-i:15",
+              "aime:2004:aime-i:15",
+              "aime:2004:aime-ii:13",
+              "aime:2006:aime-i:11",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2018:aime-ii:15",
+              "aime:2019:aime-ii:12",
+              "aime:2019:aime-ii:13",
+              "aime:2023:aime-ii:11",
+              "aime:2025:aime-ii:13",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-26-EN",
+              "olymmath-hard:OlymMATH-HARD-32-EN",
+              "olymmath-hard:OlymMATH-HARD-37-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-46-EN",
+              "olymmath-hard:OlymMATH-HARD-49-EN",
+              "olymmath-hard:OlymMATH-HARD-5-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-62-EN",
+              "olymmath-hard:OlymMATH-HARD-66-EN",
+              "olymmath-hard:OlymMATH-HARD-72-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 50,
+            "match": true,
+            "got": [
+              "aime:2000:aime-i:15",
+              "aime:2004:aime-i:15",
+              "aime:2004:aime-ii:13",
+              "aime:2006:aime-i:11",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2018:aime-ii:15",
+              "aime:2019:aime-ii:12",
+              "aime:2019:aime-ii:13",
+              "aime:2023:aime-ii:11",
+              "aime:2025:aime-ii:13",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-26-EN",
+              "olymmath-hard:OlymMATH-HARD-27-EN",
+              "olymmath-hard:OlymMATH-HARD-32-EN",
+              "olymmath-hard:OlymMATH-HARD-37-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-46-EN",
+              "olymmath-hard:OlymMATH-HARD-49-EN",
+              "olymmath-hard:OlymMATH-HARD-5-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN",
+              "olymmath-hard:OlymMATH-HARD-62-EN",
+              "olymmath-hard:OlymMATH-HARD-66-EN",
+              "olymmath-hard:OlymMATH-HARD-72-EN",
+              "olymmath-hard:OlymMATH-HARD-96-EN"
+            ],
+            "expected": [
+              "aime:2000:aime-i:15",
+              "aime:2004:aime-i:15",
+              "aime:2004:aime-ii:13",
+              "aime:2006:aime-i:11",
+              "aime:2011:aime-i:14",
+              "aime:2013:aime-i:12",
+              "aime:2018:aime-ii:15",
+              "aime:2019:aime-ii:12",
+              "aime:2019:aime-ii:13",
+              "aime:2023:aime-ii:11",
+              "aime:2025:aime-ii:13",
+              "olymmath-hard:OlymMATH-HARD-1-EN",
+              "olymmath-hard:OlymMATH-HARD-15-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-26-EN",
+              "olymmath-hard:OlymMATH-HARD-27-EN",
+              "olymmath-hard:OlymMATH-HARD-32-EN",
+              "olymmath-hard:OlymMATH-HARD-37-EN",
+              "olymmath-hard:OlymMATH-HARD-4-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-46-EN",
+              "olymmath-hard:OlymMATH-HARD-49-EN",
+              "olymmath-hard:OlymMATH-HARD-5-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN",
+              "olymmath-hard:OlymMATH-HARD-62-EN",
+              "olymmath-hard:OlymMATH-HARD-66-EN",
+              "olymmath-hard:OlymMATH-HARD-72-EN",
+              "olymmath-hard:OlymMATH-HARD-96-EN"
+            ]
+          }
+        ]
+      },
+      "selection_vs_predictions": {
+        "compared_rows": 1200,
+        "mismatches": 0,
+        "all_match": true,
+        "details": []
+      },
+      "prediction_file_sha256": "b8972fe65a5defb27b5cf99c2ffedf5bc626e84b1c31def3c0293929153bb9d1",
+      "prediction_sha256_expected": "b8972fe65a5defb27b5cf99c2ffedf5bc626e84b1c31def3c0293929153bb9d1",
+      "prediction_byte_identical_to_run1": true,
+      "summary_file_sha256": "9ea333e112fbea244a0aa74a6f47934400b7f6a1cfefc8e972ff989d27656856",
+      "summary_sha256_expected": "9ea333e112fbea244a0aa74a6f47934400b7f6a1cfefc8e972ff989d27656856",
+      "summary_byte_identical_to_run1": true
+    },
+    "missing_labels": {
+      "searched_paths": [
+        "artifacts\\held-out\\grading\\main\\candidate-evaluations.jsonl",
+        "artifacts\\held-out\\grading\\main\\question-grades.jsonl",
+        "artifacts\\held-out\\labels\\main\\candidate-evaluations.jsonl",
+        "artifacts\\held-out\\main-candidate-evaluations.jsonl",
+        "artifacts\\held-out\\main-question-grades.jsonl"
+      ],
+      "found": null,
+      "schema_used": null,
+      "required": {
+        "cohorts": [
+          "main"
+        ],
+        "questions": 150,
+        "prefix_candidates": 1500,
+        "accepted_schemas": [
+          "per_candidate: candidate_id, question_id, candidate_index, correct",
+          "per_question: question_id, vote_correct, v1_correct, v2_correct"
+        ],
+        "same_labels_for_bcav_and_full": true,
+        "grouping": "frozen parsed-value groups"
+      }
+    }
+  },
+  "repeat": {
+    "status": "blocked_missing_labels",
+    "questions": 50,
+    "questions_by_benchmark": {
+      "aime": 25,
+      "olymmath-hard": 25
+    },
+    "details_rows": 400,
+    "cells": {
+      "v1|aime|5": {
+        "status": "blocked_missing_labels",
+        "questions": 25,
+        "verified_questions": 1,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|olymmath-hard|5": {
+        "status": "blocked_missing_labels",
+        "questions": 25,
+        "verified_questions": 2,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|pooled|5": {
+        "status": "blocked_missing_labels",
+        "questions": 50,
+        "verified_questions": 3,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|aime|10": {
+        "status": "blocked_missing_labels",
+        "questions": 25,
+        "verified_questions": 1,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|olymmath-hard|10": {
+        "status": "blocked_missing_labels",
+        "questions": 25,
+        "verified_questions": 3,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|pooled|10": {
+        "status": "blocked_missing_labels",
+        "questions": 50,
+        "verified_questions": 4,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|aime|30": {
+        "status": "blocked_missing_labels",
+        "questions": 25,
+        "verified_questions": 1,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|olymmath-hard|30": {
+        "status": "blocked_missing_labels",
+        "questions": 25,
+        "verified_questions": 6,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|pooled|30": {
+        "status": "blocked_missing_labels",
+        "questions": 50,
+        "verified_questions": 7,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|aime|50": {
+        "status": "blocked_missing_labels",
+        "questions": 25,
+        "verified_questions": 1,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|olymmath-hard|50": {
+        "status": "blocked_missing_labels",
+        "questions": 25,
+        "verified_questions": 6,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v1|pooled|50": {
+        "status": "blocked_missing_labels",
+        "questions": 50,
+        "verified_questions": 7,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|aime|5": {
+        "status": "blocked_missing_labels",
+        "questions": 25,
+        "verified_questions": 1,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|olymmath-hard|5": {
+        "status": "blocked_missing_labels",
+        "questions": 25,
+        "verified_questions": 2,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|pooled|5": {
+        "status": "blocked_missing_labels",
+        "questions": 50,
+        "verified_questions": 3,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|aime|10": {
+        "status": "blocked_missing_labels",
+        "questions": 25,
+        "verified_questions": 1,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|olymmath-hard|10": {
+        "status": "blocked_missing_labels",
+        "questions": 25,
+        "verified_questions": 3,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|pooled|10": {
+        "status": "blocked_missing_labels",
+        "questions": 50,
+        "verified_questions": 4,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|aime|30": {
+        "status": "blocked_missing_labels",
+        "questions": 25,
+        "verified_questions": 1,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|olymmath-hard|30": {
+        "status": "blocked_missing_labels",
+        "questions": 25,
+        "verified_questions": 6,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|pooled|30": {
+        "status": "blocked_missing_labels",
+        "questions": 50,
+        "verified_questions": 7,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|aime|50": {
+        "status": "blocked_missing_labels",
+        "questions": 25,
+        "verified_questions": 1,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|olymmath-hard|50": {
+        "status": "blocked_missing_labels",
+        "questions": 25,
+        "verified_questions": 6,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      },
+      "v2|pooled|50": {
+        "status": "blocked_missing_labels",
+        "questions": 50,
+        "verified_questions": 7,
+        "selection_identity_violations": [],
+        "selection_identity_ok": true,
+        "C_BCAV": null,
+        "C_Full": null,
+        "LHS": null,
+        "N_fixes": null,
+        "N_breaks": null,
+        "N_net": null,
+        "RHS": null,
+        "difference": null,
+        "PASS": null,
+        "triggered": null,
+        "non_triggered": null
+      }
+    },
+    "selection_identity": {
+      "checked_rows": 400,
+      "violations": [],
+      "pass": true
+    },
+    "availability": {
+      "v1": "50/50",
+      "v2": "50/50"
+    },
+    "fallback_verified_questions": 0,
+    "fallback_row_instances": 0,
+    "baseline": {
+      "gate_trigger_sets": {
+        "cells": 12,
+        "matches": 12,
+        "all_match": true,
+        "details": [
+          {
+            "scope": "aime",
+            "fraction": 5,
+            "match": true,
+            "got": [
+              "aime:2011:aime-i:14"
+            ],
+            "expected": [
+              "aime:2011:aime-i:14"
+            ]
+          },
+          {
+            "scope": "aime",
+            "fraction": 10,
+            "match": true,
+            "got": [
+              "aime:2011:aime-i:14"
+            ],
+            "expected": [
+              "aime:2011:aime-i:14"
+            ]
+          },
+          {
+            "scope": "aime",
+            "fraction": 30,
+            "match": true,
+            "got": [
+              "aime:2011:aime-i:14"
+            ],
+            "expected": [
+              "aime:2011:aime-i:14"
+            ]
+          },
+          {
+            "scope": "aime",
+            "fraction": 50,
+            "match": true,
+            "got": [
+              "aime:2011:aime-i:14"
+            ],
+            "expected": [
+              "aime:2011:aime-i:14"
+            ]
+          },
+          {
+            "scope": "olymmath-hard",
+            "fraction": 5,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN"
+            ]
+          },
+          {
+            "scope": "olymmath-hard",
+            "fraction": 10,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN"
+            ]
+          },
+          {
+            "scope": "olymmath-hard",
+            "fraction": 30,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN",
+              "olymmath-hard:OlymMATH-HARD-87-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN",
+              "olymmath-hard:OlymMATH-HARD-87-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN"
+            ]
+          },
+          {
+            "scope": "olymmath-hard",
+            "fraction": 50,
+            "match": true,
+            "got": [
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN",
+              "olymmath-hard:OlymMATH-HARD-87-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN"
+            ],
+            "expected": [
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN",
+              "olymmath-hard:OlymMATH-HARD-87-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 5,
+            "match": true,
+            "got": [
+              "aime:2011:aime-i:14",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN"
+            ],
+            "expected": [
+              "aime:2011:aime-i:14",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 10,
+            "match": true,
+            "got": [
+              "aime:2011:aime-i:14",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN"
+            ],
+            "expected": [
+              "aime:2011:aime-i:14",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 30,
+            "match": true,
+            "got": [
+              "aime:2011:aime-i:14",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN",
+              "olymmath-hard:OlymMATH-HARD-87-EN"
+            ],
+            "expected": [
+              "aime:2011:aime-i:14",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN",
+              "olymmath-hard:OlymMATH-HARD-87-EN"
+            ]
+          },
+          {
+            "scope": "pooled",
+            "fraction": 50,
+            "match": true,
+            "got": [
+              "aime:2011:aime-i:14",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN",
+              "olymmath-hard:OlymMATH-HARD-87-EN"
+            ],
+            "expected": [
+              "aime:2011:aime-i:14",
+              "olymmath-hard:OlymMATH-HARD-19-EN",
+              "olymmath-hard:OlymMATH-HARD-40-EN",
+              "olymmath-hard:OlymMATH-HARD-50-EN",
+              "olymmath-hard:OlymMATH-HARD-56-EN",
+              "olymmath-hard:OlymMATH-HARD-7-EN",
+              "olymmath-hard:OlymMATH-HARD-87-EN"
+            ]
+          }
+        ]
+      },
+      "selection_vs_predictions": {
+        "compared_rows": 400,
+        "mismatches": 0,
+        "all_match": true,
+        "details": []
+      },
+      "prediction_file_sha256": "3309b519cb302842f74427b6ad86762c02fbf61fc535c2fb955e24343735a957",
+      "prediction_sha256_expected": "3309b519cb302842f74427b6ad86762c02fbf61fc535c2fb955e24343735a957",
+      "prediction_byte_identical_to_run1": true,
+      "summary_file_sha256": "332be64d4eea094d6da104ae783ad7d51c5a6ade17dc7b888a2a790b59bb68d5",
+      "summary_sha256_expected": "332be64d4eea094d6da104ae783ad7d51c5a6ade17dc7b888a2a790b59bb68d5",
+      "summary_byte_identical_to_run1": true
+    },
+    "missing_labels": {
+      "searched_paths": [
+        "artifacts\\held-out\\grading\\repeat\\candidate-evaluations.jsonl",
+        "artifacts\\held-out\\grading\\repeat\\question-grades.jsonl",
+        "artifacts\\held-out\\labels\\repeat\\candidate-evaluations.jsonl",
+        "artifacts\\held-out\\repeat-candidate-evaluations.jsonl",
+        "artifacts\\held-out\\repeat-question-grades.jsonl"
+      ],
+      "found": null,
+      "schema_used": null,
+      "required": {
+        "cohorts": [
+          "repeat"
+        ],
+        "questions": 50,
+        "prefix_candidates": 500,
+        "accepted_schemas": [
+          "per_candidate: candidate_id, question_id, candidate_index, correct",
+          "per_question: question_id, vote_correct, v1_correct, v2_correct"
+        ],
+        "same_labels_for_bcav_and_full": true,
+        "grouping": "frozen parsed-value groups"
+      }
+    }
+  },
+  "overall": {
+    "dev_all_cells_pass": true,
+    "dev_cells_pass": "24/24",
+    "dev_identity_pass": true,
+    "main_status": "blocked_missing_labels",
+    "repeat_status": "blocked_missing_labels",
+    "main_selection_identity_pass": true,
+    "repeat_selection_identity_pass": true,
+    "main_accuracy_identity": "NOT EVALUATED (missing labels)",
+    "repeat_accuracy_identity": "NOT EVALUATED (missing labels)"
+  },
+  "integrity": {
+    "config_sha256": {
+      "configs/v3-orm-qwen3-0.6b.json": "e849f1f6abee05a74f54817505208e161f30b0ae05e23943c10c4b9162984b74",
+      "configs/v3-orm-qwen3-1.7b.json": "3124556dc75ddd70c42befc5f5124486e2cae1abc0ad20725ff1b7326b280f22",
+      "configs/v4-prm-sharp-step.json": "6ff9efe475fde7c93de240bcd1fc775a8d32a27055219869fcc02e7ca4adbd60"
+    },
+    "config_unchanged": true
+  }
+}

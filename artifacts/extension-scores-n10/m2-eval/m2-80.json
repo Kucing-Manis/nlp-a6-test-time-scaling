@@ -1,0 +1,2186 @@
+{
+  "questions": 80,
+  "sources": {
+    "old_20": "artifacts\\refinement-runs\\m2-ab2dffe7b8a049478d5bb918511a9c43\\evaluation-9ce4fa82bf1a4de5a80e241572a934de\\summary.json",
+    "new_60": "artifacts\\refinement-runs\\m2-865627ecd028416a8bb97d48b9a9c239\\evaluation-61a5745e8a954f248890398f3221080c"
+  },
+  "table": [
+    {
+      "benchmark": "aime",
+      "depth": 1,
+      "raw": 41,
+      "planned": 50,
+      "adjusted": 41,
+      "truncated": 0,
+      "fallbacks": 0
+    },
+    {
+      "benchmark": "aime",
+      "depth": 2,
+      "raw": 42,
+      "planned": 50,
+      "adjusted": 43,
+      "truncated": 4,
+      "fallbacks": 4
+    },
+    {
+      "benchmark": "aime",
+      "depth": 3,
+      "raw": 43,
+      "planned": 50,
+      "adjusted": 45,
+      "truncated": 4,
+      "fallbacks": 4
+    },
+    {
+      "benchmark": "aime",
+      "depth": 4,
+      "raw": 45,
+      "planned": 50,
+      "adjusted": 47,
+      "truncated": 4,
+      "fallbacks": 5
+    },
+    {
+      "benchmark": "olymmath-hard",
+      "depth": 1,
+      "raw": 5,
+      "planned": 30,
+      "adjusted": 5,
+      "truncated": 2,
+      "fallbacks": 0
+    },
+    {
+      "benchmark": "olymmath-hard",
+      "depth": 2,
+      "raw": 5,
+      "planned": 30,
+      "adjusted": 7,
+      "truncated": 13,
+      "fallbacks": 15
+    },
+    {
+      "benchmark": "olymmath-hard",
+      "depth": 3,
+      "raw": 12,
+      "planned": 30,
+      "adjusted": 13,
+      "truncated": 7,
+      "fallbacks": 7
+    },
+    {
+      "benchmark": "olymmath-hard",
+      "depth": 4,
+      "raw": 13,
+      "planned": 30,
+      "adjusted": 14,
+      "truncated": 10,
+      "fallbacks": 10
+    },
+    {
+      "benchmark": "all",
+      "depth": 1,
+      "raw": 46,
+      "planned": 80,
+      "adjusted": 46,
+      "truncated": 2,
+      "fallbacks": 0
+    },
+    {
+      "benchmark": "all",
+      "depth": 2,
+      "raw": 47,
+      "planned": 80,
+      "adjusted": 50,
+      "truncated": 17,
+      "fallbacks": 19
+    },
+    {
+      "benchmark": "all",
+      "depth": 3,
+      "raw": 55,
+      "planned": 80,
+      "adjusted": 58,
+      "truncated": 11,
+      "fallbacks": 11
+    },
+    {
+      "benchmark": "all",
+      "depth": 4,
+      "raw": 58,
+      "planned": 80,
+      "adjusted": 61,
+      "truncated": 14,
+      "fallbacks": 15
+    }
+  ],
+  "merged": {
+    "aime|D1": {
+      "benchmark": "aime",
+      "depth": 1,
+      "raw_latest": {
+        "correct": 41,
+        "planned": 50,
+        "resolved": 50
+      },
+      "fallback_adjusted": {
+        "correct": 41,
+        "planned": 50,
+        "resolved": 50
+      },
+      "fallback_count": 0,
+      "target_truncations": 0
+    },
+    "aime|D2": {
+      "benchmark": "aime",
+      "depth": 2,
+      "raw_latest": {
+        "correct": 42,
+        "planned": 50,
+        "resolved": 50
+      },
+      "fallback_adjusted": {
+        "correct": 43,
+        "planned": 50,
+        "resolved": 50
+      },
+      "fallback_count": 4,
+      "target_truncations": 4
+    },
+    "aime|D3": {
+      "benchmark": "aime",
+      "depth": 3,
+      "raw_latest": {
+        "correct": 43,
+        "planned": 50,
+        "resolved": 50
+      },
+      "fallback_adjusted": {
+        "correct": 45,
+        "planned": 50,
+        "resolved": 50
+      },
+      "fallback_count": 4,
+      "target_truncations": 4
+    },
+    "aime|D4": {
+      "benchmark": "aime",
+      "depth": 4,
+      "raw_latest": {
+        "correct": 45,
+        "planned": 50,
+        "resolved": 50
+      },
+      "fallback_adjusted": {
+        "correct": 47,
+        "planned": 50,
+        "resolved": 50
+      },
+      "fallback_count": 5,
+      "target_truncations": 4
+    },
+    "olymmath-hard|D1": {
+      "benchmark": "olymmath-hard",
+      "depth": 1,
+      "raw_latest": {
+        "correct": 5,
+        "planned": 30,
+        "resolved": 30
+      },
+      "fallback_adjusted": {
+        "correct": 5,
+        "planned": 30,
+        "resolved": 30
+      },
+      "fallback_count": 0,
+      "target_truncations": 2
+    },
+    "olymmath-hard|D2": {
+      "benchmark": "olymmath-hard",
+      "depth": 2,
+      "raw_latest": {
+        "correct": 5,
+        "planned": 30,
+        "resolved": 30
+      },
+      "fallback_adjusted": {
+        "correct": 7,
+        "planned": 30,
+        "resolved": 30
+      },
+      "fallback_count": 15,
+      "target_truncations": 13
+    },
+    "olymmath-hard|D3": {
+      "benchmark": "olymmath-hard",
+      "depth": 3,
+      "raw_latest": {
+        "correct": 12,
+        "planned": 30,
+        "resolved": 30
+      },
+      "fallback_adjusted": {
+        "correct": 13,
+        "planned": 30,
+        "resolved": 30
+      },
+      "fallback_count": 7,
+      "target_truncations": 7
+    },
+    "olymmath-hard|D4": {
+      "benchmark": "olymmath-hard",
+      "depth": 4,
+      "raw_latest": {
+        "correct": 13,
+        "planned": 30,
+        "resolved": 30
+      },
+      "fallback_adjusted": {
+        "correct": 14,
+        "planned": 30,
+        "resolved": 30
+      },
+      "fallback_count": 10,
+      "target_truncations": 10
+    },
+    "all|D1": {
+      "benchmark": "all",
+      "depth": 1,
+      "raw_latest": {
+        "correct": 46,
+        "planned": 80,
+        "resolved": 80
+      },
+      "fallback_adjusted": {
+        "correct": 46,
+        "planned": 80,
+        "resolved": 80
+      },
+      "fallback_count": 0,
+      "target_truncations": 2
+    },
+    "all|D2": {
+      "benchmark": "all",
+      "depth": 2,
+      "raw_latest": {
+        "correct": 47,
+        "planned": 80,
+        "resolved": 80
+      },
+      "fallback_adjusted": {
+        "correct": 50,
+        "planned": 80,
+        "resolved": 80
+      },
+      "fallback_count": 19,
+      "target_truncations": 17
+    },
+    "all|D3": {
+      "benchmark": "all",
+      "depth": 3,
+      "raw_latest": {
+        "correct": 55,
+        "planned": 80,
+        "resolved": 80
+      },
+      "fallback_adjusted": {
+        "correct": 58,
+        "planned": 80,
+        "resolved": 80
+      },
+      "fallback_count": 11,
+      "target_truncations": 11
+    },
+    "all|D4": {
+      "benchmark": "all",
+      "depth": 4,
+      "raw_latest": {
+        "correct": 58,
+        "planned": 80,
+        "resolved": 80
+      },
+      "fallback_adjusted": {
+        "correct": 61,
+        "planned": 80,
+        "resolved": 80
+      },
+      "fallback_count": 15,
+      "target_truncations": 14
+    }
+  },
+  "new_summary": {
+    "by_benchmark": [
+      {
+        "benchmark": "aime",
+        "actual_additional_research_usage": {
+          "planned_candidates": 120,
+          "recorded_attempts": 120,
+          "recorded_retry_attempts": 0,
+          "attempts_without_usage": 0,
+          "ambiguous_attempt_history_candidates": 0,
+          "cached_input_tokens_known_total": 640,
+          "cached_input_tokens_known_attempts": 120,
+          "cached_input_tokens_unknown_attempts": 0,
+          "cached_input_tokens_mean_per_known_attempt": 5.333333333333333,
+          "uncached_input_tokens_known_total": 348946,
+          "uncached_input_tokens_known_attempts": 120,
+          "uncached_input_tokens_unknown_attempts": 0,
+          "uncached_input_tokens_mean_per_known_attempt": 2907.883333333333,
+          "output_tokens_known_total": 301198,
+          "output_tokens_known_attempts": 120,
+          "output_tokens_unknown_attempts": 0,
+          "output_tokens_mean_per_known_attempt": 2509.983333333333,
+          "http_attempt_duration_count": 120,
+          "http_attempt_duration_mean_seconds": 8.0507333333313,
+          "http_attempt_duration_median_seconds": 4.820500000030734,
+          "http_attempt_duration_p95_seconds": 25.23499999998603,
+          "terminal_logical_latency_count": 120,
+          "terminal_logical_latency_mean_seconds": 8.0507333333313,
+          "terminal_logical_latency_median_seconds": 4.820500000030734,
+          "terminal_logical_latency_p95_seconds": 25.23499999998603,
+          "recorded_logical_requests": 120,
+          "observed_trajectory_latency_sum_count": 40,
+          "observed_trajectory_latency_sum_mean_seconds": 24.1521999999939,
+          "observed_trajectory_latency_sum_median_seconds": 17.381999999983236,
+          "observed_trajectory_latency_sum_p95_seconds": 62.48399999999674,
+          "recorded_logical_requests_without_terminal_latency": 0,
+          "returned_models": {
+            "deepseek-flash": 120
+          },
+          "system_fingerprints": {
+            "bc19ba97cbe016479903222bb1578db6": 120
+          }
+        },
+        "depths": [
+          {
+            "depth": 1,
+            "attempted_trajectories": 40,
+            "completed_trajectories": 40,
+            "execution_resolved_trajectories": 40,
+            "raw_latest": {
+              "correct": 31,
+              "resolved": 40,
+              "planned": 40,
+              "accuracy": 0.775,
+              "coverage": 1.0
+            },
+            "fallback_adjusted": {
+              "correct": 31,
+              "resolved": 40,
+              "planned": 40,
+              "accuracy": 0.775,
+              "coverage": 1.0
+            },
+            "fallback_count": 0,
+            "target_truncations": 0,
+            "target_truncation_rate": 0.0,
+            "target_other_extraction_failures": 0,
+            "target_output_tokens": {
+              "known": 40,
+              "completed_without_usage": 0,
+              "min": 1112,
+              "median": 2589.5,
+              "p95": 5102,
+              "max": 6463,
+              "over_8192": 0
+            },
+            "fallback_depth_counts": {},
+            "target_execution_statuses": {
+              "completed": 40
+            },
+            "prefix_terminal_api_failures": 0,
+            "prefix_extraction_failures": 0,
+            "prefix_truncations": 0,
+            "prefix_unsupported_answers": 0,
+            "prefix_parse_failures": {},
+            "prefix_grading_failures": {},
+            "cumulative_standalone_usage": {
+              "planned_candidates": 40,
+              "recorded_attempts": 40,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 0,
+              "cached_input_tokens_known_attempts": 40,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 0,
+              "uncached_input_tokens_known_total": 6336,
+              "uncached_input_tokens_known_attempts": 40,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 158.4,
+              "output_tokens_known_total": 111844,
+              "output_tokens_known_attempts": 40,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 2796.1,
+              "http_attempt_duration_count": 40,
+              "http_attempt_duration_mean_seconds": 15.404450000000361,
+              "http_attempt_duration_median_seconds": 14.5,
+              "http_attempt_duration_p95_seconds": 30.063000000009197,
+              "terminal_logical_latency_count": 40,
+              "terminal_logical_latency_mean_seconds": 15.404450000000361,
+              "terminal_logical_latency_median_seconds": 14.5,
+              "terminal_logical_latency_p95_seconds": 30.063000000009197,
+              "recorded_logical_requests": 40,
+              "observed_trajectory_latency_sum_count": 40,
+              "observed_trajectory_latency_sum_mean_seconds": 15.404450000000361,
+              "observed_trajectory_latency_sum_median_seconds": 14.5,
+              "observed_trajectory_latency_sum_p95_seconds": 30.063000000009197,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 40
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 40
+              }
+            },
+            "cumulative_additional_research_usage": {
+              "planned_candidates": 0,
+              "recorded_attempts": 0,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": null,
+              "cached_input_tokens_known_attempts": 0,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": null,
+              "uncached_input_tokens_known_total": null,
+              "uncached_input_tokens_known_attempts": 0,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": null,
+              "output_tokens_known_total": null,
+              "output_tokens_known_attempts": 0,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": null,
+              "http_attempt_duration_count": 0,
+              "http_attempt_duration_mean_seconds": null,
+              "http_attempt_duration_median_seconds": null,
+              "http_attempt_duration_p95_seconds": null,
+              "terminal_logical_latency_count": 0,
+              "terminal_logical_latency_mean_seconds": null,
+              "terminal_logical_latency_median_seconds": null,
+              "terminal_logical_latency_p95_seconds": null,
+              "recorded_logical_requests": 0,
+              "observed_trajectory_latency_sum_count": 0,
+              "observed_trajectory_latency_sum_mean_seconds": null,
+              "observed_trajectory_latency_sum_median_seconds": null,
+              "observed_trajectory_latency_sum_p95_seconds": null,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {},
+              "system_fingerprints": {}
+            }
+          },
+          {
+            "depth": 2,
+            "attempted_trajectories": 40,
+            "completed_trajectories": 40,
+            "execution_resolved_trajectories": 40,
+            "raw_latest": {
+              "correct": 32,
+              "resolved": 40,
+              "planned": 40,
+              "accuracy": 0.8,
+              "coverage": 1.0
+            },
+            "fallback_adjusted": {
+              "correct": 33,
+              "resolved": 40,
+              "planned": 40,
+              "accuracy": 0.825,
+              "coverage": 1.0
+            },
+            "fallback_count": 4,
+            "target_truncations": 4,
+            "target_truncation_rate": 0.1,
+            "target_other_extraction_failures": 0,
+            "target_output_tokens": {
+              "known": 40,
+              "completed_without_usage": 0,
+              "min": 439,
+              "median": 1947.0,
+              "p95": 8192,
+              "max": 8192,
+              "over_8192": 0
+            },
+            "fallback_depth_counts": {
+              "1": 4
+            },
+            "target_execution_statuses": {
+              "completed": 40
+            },
+            "prefix_terminal_api_failures": 0,
+            "prefix_extraction_failures": 0,
+            "prefix_truncations": 4,
+            "prefix_unsupported_answers": 0,
+            "prefix_parse_failures": {},
+            "prefix_grading_failures": {},
+            "cumulative_standalone_usage": {
+              "planned_candidates": 80,
+              "recorded_attempts": 80,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 0,
+              "cached_input_tokens_known_attempts": 80,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 0,
+              "uncached_input_tokens_known_total": 126967,
+              "uncached_input_tokens_known_attempts": 80,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 1587.0875,
+              "output_tokens_known_total": 228152,
+              "output_tokens_known_attempts": 80,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 2851.9,
+              "http_attempt_duration_count": 80,
+              "http_attempt_duration_mean_seconds": 12.354787499998201,
+              "http_attempt_duration_median_seconds": 9.5625,
+              "http_attempt_duration_p95_seconds": 27.218999999997322,
+              "terminal_logical_latency_count": 80,
+              "terminal_logical_latency_mean_seconds": 12.354787499998201,
+              "terminal_logical_latency_median_seconds": 9.5625,
+              "terminal_logical_latency_p95_seconds": 27.218999999997322,
+              "recorded_logical_requests": 80,
+              "observed_trajectory_latency_sum_count": 40,
+              "observed_trajectory_latency_sum_mean_seconds": 24.709574999996402,
+              "observed_trajectory_latency_sum_median_seconds": 20.01649999999063,
+              "observed_trajectory_latency_sum_p95_seconds": 49.39100000001781,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 80
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 80
+              }
+            },
+            "cumulative_additional_research_usage": {
+              "planned_candidates": 40,
+              "recorded_attempts": 40,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 0,
+              "cached_input_tokens_known_attempts": 40,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 0,
+              "uncached_input_tokens_known_total": 120631,
+              "uncached_input_tokens_known_attempts": 40,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 3015.775,
+              "output_tokens_known_total": 116308,
+              "output_tokens_known_attempts": 40,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 2907.7,
+              "http_attempt_duration_count": 40,
+              "http_attempt_duration_mean_seconds": 9.305124999996043,
+              "http_attempt_duration_median_seconds": 7.0,
+              "http_attempt_duration_p95_seconds": 25.23399999999674,
+              "terminal_logical_latency_count": 40,
+              "terminal_logical_latency_mean_seconds": 9.305124999996043,
+              "terminal_logical_latency_median_seconds": 7.0,
+              "terminal_logical_latency_p95_seconds": 25.23399999999674,
+              "recorded_logical_requests": 40,
+              "observed_trajectory_latency_sum_count": 40,
+              "observed_trajectory_latency_sum_mean_seconds": 9.305124999996043,
+              "observed_trajectory_latency_sum_median_seconds": 7.0,
+              "observed_trajectory_latency_sum_p95_seconds": 25.23399999999674,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 40
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 40
+              }
+            }
+          },
+          {
+            "depth": 3,
+            "attempted_trajectories": 40,
+            "completed_trajectories": 40,
+            "execution_resolved_trajectories": 40,
+            "raw_latest": {
+              "correct": 33,
+              "resolved": 40,
+              "planned": 40,
+              "accuracy": 0.825,
+              "coverage": 1.0
+            },
+            "fallback_adjusted": {
+              "correct": 35,
+              "resolved": 40,
+              "planned": 40,
+              "accuracy": 0.875,
+              "coverage": 1.0
+            },
+            "fallback_count": 4,
+            "target_truncations": 4,
+            "target_truncation_rate": 0.1,
+            "target_other_extraction_failures": 0,
+            "target_output_tokens": {
+              "known": 40,
+              "completed_without_usage": 0,
+              "min": 64,
+              "median": 1519.5,
+              "p95": 8192,
+              "max": 8192,
+              "over_8192": 0
+            },
+            "fallback_depth_counts": {
+              "2": 3,
+              "1": 1
+            },
+            "target_execution_statuses": {
+              "completed": 40
+            },
+            "prefix_terminal_api_failures": 0,
+            "prefix_extraction_failures": 0,
+            "prefix_truncations": 8,
+            "prefix_unsupported_answers": 0,
+            "prefix_parse_failures": {},
+            "prefix_grading_failures": {},
+            "cumulative_standalone_usage": {
+              "planned_candidates": 120,
+              "recorded_attempts": 120,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 256,
+              "cached_input_tokens_known_attempts": 120,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 2.1333333333333333,
+              "uncached_input_tokens_known_total": 251802,
+              "uncached_input_tokens_known_attempts": 120,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 2098.35,
+              "output_tokens_known_total": 323232,
+              "output_tokens_known_attempts": 120,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 2693.6,
+              "http_attempt_duration_count": 120,
+              "http_attempt_duration_mean_seconds": 10.747508333333826,
+              "http_attempt_duration_median_seconds": 7.98399999999674,
+              "http_attempt_duration_p95_seconds": 27.218999999997322,
+              "terminal_logical_latency_count": 120,
+              "terminal_logical_latency_mean_seconds": 10.747508333333826,
+              "terminal_logical_latency_median_seconds": 7.98399999999674,
+              "terminal_logical_latency_p95_seconds": 27.218999999997322,
+              "recorded_logical_requests": 120,
+              "observed_trajectory_latency_sum_count": 40,
+              "observed_trajectory_latency_sum_mean_seconds": 32.24252500000148,
+              "observed_trajectory_latency_sum_median_seconds": 27.656500000011874,
+              "observed_trajectory_latency_sum_p95_seconds": 65.06399999996938,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 120
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 120
+              }
+            },
+            "cumulative_additional_research_usage": {
+              "planned_candidates": 80,
+              "recorded_attempts": 80,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 256,
+              "cached_input_tokens_known_attempts": 80,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 3.2,
+              "uncached_input_tokens_known_total": 245466,
+              "uncached_input_tokens_known_attempts": 80,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 3068.325,
+              "output_tokens_known_total": 211388,
+              "output_tokens_known_attempts": 80,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 2642.35,
+              "http_attempt_duration_count": 80,
+              "http_attempt_duration_mean_seconds": 8.41903750000056,
+              "http_attempt_duration_median_seconds": 5.171999999991385,
+              "http_attempt_duration_p95_seconds": 25.23399999999674,
+              "terminal_logical_latency_count": 80,
+              "terminal_logical_latency_mean_seconds": 8.41903750000056,
+              "terminal_logical_latency_median_seconds": 5.171999999991385,
+              "terminal_logical_latency_p95_seconds": 25.23399999999674,
+              "recorded_logical_requests": 80,
+              "observed_trajectory_latency_sum_count": 40,
+              "observed_trajectory_latency_sum_mean_seconds": 16.83807500000112,
+              "observed_trajectory_latency_sum_median_seconds": 12.953000000008615,
+              "observed_trajectory_latency_sum_p95_seconds": 39.03200000006473,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 80
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 80
+              }
+            }
+          },
+          {
+            "depth": 4,
+            "attempted_trajectories": 40,
+            "completed_trajectories": 40,
+            "execution_resolved_trajectories": 40,
+            "raw_latest": {
+              "correct": 36,
+              "resolved": 40,
+              "planned": 40,
+              "accuracy": 0.9,
+              "coverage": 1.0
+            },
+            "fallback_adjusted": {
+              "correct": 37,
+              "resolved": 40,
+              "planned": 40,
+              "accuracy": 0.925,
+              "coverage": 1.0
+            },
+            "fallback_count": 4,
+            "target_truncations": 4,
+            "target_truncation_rate": 0.1,
+            "target_other_extraction_failures": 0,
+            "target_output_tokens": {
+              "known": 40,
+              "completed_without_usage": 0,
+              "min": 644,
+              "median": 1292.5,
+              "p95": 8192,
+              "max": 8192,
+              "over_8192": 0
+            },
+            "fallback_depth_counts": {
+              "3": 1,
+              "2": 2,
+              "1": 1
+            },
+            "target_execution_statuses": {
+              "completed": 40
+            },
+            "prefix_terminal_api_failures": 0,
+            "prefix_extraction_failures": 0,
+            "prefix_truncations": 12,
+            "prefix_unsupported_answers": 0,
+            "prefix_parse_failures": {},
+            "prefix_grading_failures": {},
+            "cumulative_standalone_usage": {
+              "planned_candidates": 160,
+              "recorded_attempts": 160,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 640,
+              "cached_input_tokens_known_attempts": 160,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 4,
+              "uncached_input_tokens_known_total": 355282,
+              "uncached_input_tokens_known_attempts": 160,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 2220.5125,
+              "output_tokens_known_total": 413042,
+              "output_tokens_known_attempts": 160,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 2581.5125,
+              "http_attempt_duration_count": 160,
+              "http_attempt_duration_mean_seconds": 9.889162499998566,
+              "http_attempt_duration_median_seconds": 6.835999999995693,
+              "http_attempt_duration_p95_seconds": 27.218999999997322,
+              "terminal_logical_latency_count": 160,
+              "terminal_logical_latency_mean_seconds": 9.889162499998566,
+              "terminal_logical_latency_median_seconds": 6.835999999995693,
+              "terminal_logical_latency_p95_seconds": 27.218999999997322,
+              "recorded_logical_requests": 160,
+              "observed_trajectory_latency_sum_count": 40,
+              "observed_trajectory_latency_sum_mean_seconds": 39.556649999994264,
+              "observed_trajectory_latency_sum_median_seconds": 33.11000000002241,
+              "observed_trajectory_latency_sum_p95_seconds": 81.43899999996938,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 160
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 160
+              }
+            },
+            "cumulative_additional_research_usage": {
+              "planned_candidates": 120,
+              "recorded_attempts": 120,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 640,
+              "cached_input_tokens_known_attempts": 120,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 5.333333333333333,
+              "uncached_input_tokens_known_total": 348946,
+              "uncached_input_tokens_known_attempts": 120,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 2907.883333333333,
+              "output_tokens_known_total": 301198,
+              "output_tokens_known_attempts": 120,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 2509.983333333333,
+              "http_attempt_duration_count": 120,
+              "http_attempt_duration_mean_seconds": 8.0507333333313,
+              "http_attempt_duration_median_seconds": 4.820500000030734,
+              "http_attempt_duration_p95_seconds": 25.23499999998603,
+              "terminal_logical_latency_count": 120,
+              "terminal_logical_latency_mean_seconds": 8.0507333333313,
+              "terminal_logical_latency_median_seconds": 4.820500000030734,
+              "terminal_logical_latency_p95_seconds": 25.23499999998603,
+              "recorded_logical_requests": 120,
+              "observed_trajectory_latency_sum_count": 40,
+              "observed_trajectory_latency_sum_mean_seconds": 24.1521999999939,
+              "observed_trajectory_latency_sum_median_seconds": 17.381999999983236,
+              "observed_trajectory_latency_sum_p95_seconds": 62.48399999999674,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 120
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 120
+              }
+            }
+          }
+        ],
+        "adjacent_transitions": [
+          {
+            "from_depth": 1,
+            "to_depth": 2,
+            "latest_correct": {
+              "correct_to_correct": 30,
+              "incorrect_to_incorrect": 7,
+              "incorrect_to_correct": 2,
+              "correct_to_incorrect": 1
+            },
+            "method_correct": {
+              "correct_to_correct": 31,
+              "incorrect_to_incorrect": 7,
+              "incorrect_to_correct": 2
+            }
+          },
+          {
+            "from_depth": 2,
+            "to_depth": 3,
+            "latest_correct": {
+              "correct_to_incorrect": 2,
+              "correct_to_correct": 30,
+              "incorrect_to_incorrect": 5,
+              "incorrect_to_correct": 3
+            },
+            "method_correct": {
+              "correct_to_correct": 33,
+              "incorrect_to_incorrect": 5,
+              "incorrect_to_correct": 2
+            }
+          },
+          {
+            "from_depth": 3,
+            "to_depth": 4,
+            "latest_correct": {
+              "incorrect_to_correct": 3,
+              "correct_to_correct": 33,
+              "incorrect_to_incorrect": 4
+            },
+            "method_correct": {
+              "correct_to_correct": 35,
+              "incorrect_to_correct": 2,
+              "incorrect_to_incorrect": 3
+            }
+          }
+        ],
+        "initial_to_evaluated_depth_transitions": [
+          {
+            "from_depth": 1,
+            "to_depth": 2,
+            "latest_correct": {
+              "correct_to_correct": 30,
+              "incorrect_to_incorrect": 7,
+              "incorrect_to_correct": 2,
+              "correct_to_incorrect": 1
+            },
+            "method_correct": {
+              "correct_to_correct": 31,
+              "incorrect_to_incorrect": 7,
+              "incorrect_to_correct": 2
+            }
+          },
+          {
+            "from_depth": 1,
+            "to_depth": 3,
+            "latest_correct": {
+              "correct_to_incorrect": 2,
+              "correct_to_correct": 29,
+              "incorrect_to_incorrect": 5,
+              "incorrect_to_correct": 4
+            },
+            "method_correct": {
+              "correct_to_correct": 31,
+              "incorrect_to_incorrect": 5,
+              "incorrect_to_correct": 4
+            }
+          },
+          {
+            "from_depth": 1,
+            "to_depth": 4,
+            "latest_correct": {
+              "correct_to_correct": 30,
+              "incorrect_to_correct": 6,
+              "incorrect_to_incorrect": 3,
+              "correct_to_incorrect": 1
+            },
+            "method_correct": {
+              "correct_to_correct": 31,
+              "incorrect_to_correct": 6,
+              "incorrect_to_incorrect": 3
+            }
+          }
+        ]
+      },
+      {
+        "benchmark": "olymmath-hard",
+        "actual_additional_research_usage": {
+          "planned_candidates": 60,
+          "recorded_attempts": 60,
+          "recorded_retry_attempts": 0,
+          "attempts_without_usage": 0,
+          "ambiguous_attempt_history_candidates": 0,
+          "cached_input_tokens_known_total": 0,
+          "cached_input_tokens_known_attempts": 60,
+          "cached_input_tokens_unknown_attempts": 0,
+          "cached_input_tokens_mean_per_known_attempt": 0,
+          "uncached_input_tokens_known_total": 296574,
+          "uncached_input_tokens_known_attempts": 60,
+          "uncached_input_tokens_unknown_attempts": 0,
+          "uncached_input_tokens_mean_per_known_attempt": 4942.9,
+          "output_tokens_known_total": 309611,
+          "output_tokens_known_attempts": 60,
+          "output_tokens_unknown_attempts": 0,
+          "output_tokens_mean_per_known_attempt": 5160.183333333333,
+          "http_attempt_duration_count": 60,
+          "http_attempt_duration_mean_seconds": 16.955733333336926,
+          "http_attempt_duration_median_seconds": 16.97650000001886,
+          "http_attempt_duration_p95_seconds": 30.23499999998603,
+          "terminal_logical_latency_count": 60,
+          "terminal_logical_latency_mean_seconds": 16.956000000003648,
+          "terminal_logical_latency_median_seconds": 16.97650000001886,
+          "terminal_logical_latency_p95_seconds": 30.23499999998603,
+          "recorded_logical_requests": 60,
+          "observed_trajectory_latency_sum_count": 20,
+          "observed_trajectory_latency_sum_mean_seconds": 50.868000000010944,
+          "observed_trajectory_latency_sum_median_seconds": 49.98450000002049,
+          "observed_trajectory_latency_sum_p95_seconds": 73.65799999999581,
+          "recorded_logical_requests_without_terminal_latency": 0,
+          "returned_models": {
+            "deepseek-flash": 60
+          },
+          "system_fingerprints": {
+            "bc19ba97cbe016479903222bb1578db6": 60
+          }
+        },
+        "depths": [
+          {
+            "depth": 1,
+            "attempted_trajectories": 20,
+            "completed_trajectories": 20,
+            "execution_resolved_trajectories": 20,
+            "raw_latest": {
+              "correct": 2,
+              "resolved": 20,
+              "planned": 20,
+              "accuracy": 0.1,
+              "coverage": 1.0
+            },
+            "fallback_adjusted": {
+              "correct": 2,
+              "resolved": 20,
+              "planned": 20,
+              "accuracy": 0.1,
+              "coverage": 1.0
+            },
+            "fallback_count": 0,
+            "target_truncations": 1,
+            "target_truncation_rate": 0.05,
+            "target_other_extraction_failures": 0,
+            "target_output_tokens": {
+              "known": 20,
+              "completed_without_usage": 0,
+              "min": 1018,
+              "median": 3697.5,
+              "p95": 5178,
+              "max": 8192,
+              "over_8192": 0
+            },
+            "fallback_depth_counts": {},
+            "target_execution_statuses": {
+              "completed": 20
+            },
+            "prefix_terminal_api_failures": 0,
+            "prefix_extraction_failures": 0,
+            "prefix_truncations": 1,
+            "prefix_unsupported_answers": 0,
+            "prefix_parse_failures": {},
+            "prefix_grading_failures": {},
+            "cumulative_standalone_usage": {
+              "planned_candidates": 20,
+              "recorded_attempts": 20,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 0,
+              "cached_input_tokens_known_attempts": 20,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 0,
+              "uncached_input_tokens_known_total": 3006,
+              "uncached_input_tokens_known_attempts": 20,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 150.3,
+              "output_tokens_known_total": 74307,
+              "output_tokens_known_attempts": 20,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 3715.35,
+              "http_attempt_duration_count": 20,
+              "http_attempt_duration_mean_seconds": 15.471049999992829,
+              "http_attempt_duration_median_seconds": 16.02349999998114,
+              "http_attempt_duration_p95_seconds": 23.07799999997951,
+              "terminal_logical_latency_count": 20,
+              "terminal_logical_latency_mean_seconds": 15.471049999992829,
+              "terminal_logical_latency_median_seconds": 16.02349999998114,
+              "terminal_logical_latency_p95_seconds": 23.07799999997951,
+              "recorded_logical_requests": 20,
+              "observed_trajectory_latency_sum_count": 20,
+              "observed_trajectory_latency_sum_mean_seconds": 15.471049999992829,
+              "observed_trajectory_latency_sum_median_seconds": 16.02349999998114,
+              "observed_trajectory_latency_sum_p95_seconds": 23.07799999997951,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 20
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 20
+              }
+            },
+            "cumulative_additional_research_usage": {
+              "planned_candidates": 0,
+              "recorded_attempts": 0,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": null,
+              "cached_input_tokens_known_attempts": 0,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": null,
+              "uncached_input_tokens_known_total": null,
+              "uncached_input_tokens_known_attempts": 0,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": null,
+              "output_tokens_known_total": null,
+              "output_tokens_known_attempts": 0,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": null,
+              "http_attempt_duration_count": 0,
+              "http_attempt_duration_mean_seconds": null,
+              "http_attempt_duration_median_seconds": null,
+              "http_attempt_duration_p95_seconds": null,
+              "terminal_logical_latency_count": 0,
+              "terminal_logical_latency_mean_seconds": null,
+              "terminal_logical_latency_median_seconds": null,
+              "terminal_logical_latency_p95_seconds": null,
+              "recorded_logical_requests": 0,
+              "observed_trajectory_latency_sum_count": 0,
+              "observed_trajectory_latency_sum_mean_seconds": null,
+              "observed_trajectory_latency_sum_median_seconds": null,
+              "observed_trajectory_latency_sum_p95_seconds": null,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {},
+              "system_fingerprints": {}
+            }
+          },
+          {
+            "depth": 2,
+            "attempted_trajectories": 20,
+            "completed_trajectories": 20,
+            "execution_resolved_trajectories": 20,
+            "raw_latest": {
+              "correct": 1,
+              "resolved": 20,
+              "planned": 20,
+              "accuracy": 0.05,
+              "coverage": 1.0
+            },
+            "fallback_adjusted": {
+              "correct": 2,
+              "resolved": 20,
+              "planned": 20,
+              "accuracy": 0.1,
+              "coverage": 1.0
+            },
+            "fallback_count": 11,
+            "target_truncations": 11,
+            "target_truncation_rate": 0.55,
+            "target_other_extraction_failures": 1,
+            "target_output_tokens": {
+              "known": 20,
+              "completed_without_usage": 0,
+              "min": 1118,
+              "median": 8192.0,
+              "p95": 8192,
+              "max": 8192,
+              "over_8192": 0
+            },
+            "fallback_depth_counts": {
+              "1": 11
+            },
+            "target_execution_statuses": {
+              "completed": 20
+            },
+            "prefix_terminal_api_failures": 0,
+            "prefix_extraction_failures": 1,
+            "prefix_truncations": 12,
+            "prefix_unsupported_answers": 0,
+            "prefix_parse_failures": {},
+            "prefix_grading_failures": {},
+            "cumulative_standalone_usage": {
+              "planned_candidates": 40,
+              "recorded_attempts": 40,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 0,
+              "cached_input_tokens_known_attempts": 40,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 0,
+              "uncached_input_tokens_known_total": 81511,
+              "uncached_input_tokens_known_attempts": 40,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 2037.775,
+              "output_tokens_known_total": 198314,
+              "output_tokens_known_attempts": 40,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 4957.85,
+              "http_attempt_duration_count": 40,
+              "http_attempt_duration_mean_seconds": 18.09020000000164,
+              "http_attempt_duration_median_seconds": 16.86699999999837,
+              "http_attempt_duration_p95_seconds": 30.09299999999348,
+              "terminal_logical_latency_count": 40,
+              "terminal_logical_latency_mean_seconds": 18.09020000000164,
+              "terminal_logical_latency_median_seconds": 16.86699999999837,
+              "terminal_logical_latency_p95_seconds": 30.09299999999348,
+              "recorded_logical_requests": 40,
+              "observed_trajectory_latency_sum_count": 20,
+              "observed_trajectory_latency_sum_mean_seconds": 36.18040000000328,
+              "observed_trajectory_latency_sum_median_seconds": 36.797500000015134,
+              "observed_trajectory_latency_sum_p95_seconds": 49.76499999995576,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 40
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 40
+              }
+            },
+            "cumulative_additional_research_usage": {
+              "planned_candidates": 20,
+              "recorded_attempts": 20,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 0,
+              "cached_input_tokens_known_attempts": 20,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 0,
+              "uncached_input_tokens_known_total": 78505,
+              "uncached_input_tokens_known_attempts": 20,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 3925.25,
+              "output_tokens_known_total": 124007,
+              "output_tokens_known_attempts": 20,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 6200.35,
+              "http_attempt_duration_count": 20,
+              "http_attempt_duration_mean_seconds": 20.709350000010453,
+              "http_attempt_duration_median_seconds": 20.648500000010245,
+              "http_attempt_duration_p95_seconds": 30.40600000001723,
+              "terminal_logical_latency_count": 20,
+              "terminal_logical_latency_mean_seconds": 20.709350000010453,
+              "terminal_logical_latency_median_seconds": 20.648500000010245,
+              "terminal_logical_latency_p95_seconds": 30.40600000001723,
+              "recorded_logical_requests": 20,
+              "observed_trajectory_latency_sum_count": 20,
+              "observed_trajectory_latency_sum_mean_seconds": 20.709350000010453,
+              "observed_trajectory_latency_sum_median_seconds": 20.648500000010245,
+              "observed_trajectory_latency_sum_p95_seconds": 30.40600000001723,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 20
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 20
+              }
+            }
+          },
+          {
+            "depth": 3,
+            "attempted_trajectories": 20,
+            "completed_trajectories": 20,
+            "execution_resolved_trajectories": 20,
+            "raw_latest": {
+              "correct": 7,
+              "resolved": 20,
+              "planned": 20,
+              "accuracy": 0.35,
+              "coverage": 1.0
+            },
+            "fallback_adjusted": {
+              "correct": 7,
+              "resolved": 20,
+              "planned": 20,
+              "accuracy": 0.35,
+              "coverage": 1.0
+            },
+            "fallback_count": 4,
+            "target_truncations": 4,
+            "target_truncation_rate": 0.2,
+            "target_other_extraction_failures": 1,
+            "target_output_tokens": {
+              "known": 20,
+              "completed_without_usage": 0,
+              "min": 846,
+              "median": 3298.0,
+              "p95": 8192,
+              "max": 8192,
+              "over_8192": 0
+            },
+            "fallback_depth_counts": {
+              "1": 3,
+              "2": 1
+            },
+            "target_execution_statuses": {
+              "completed": 20
+            },
+            "prefix_terminal_api_failures": 0,
+            "prefix_extraction_failures": 2,
+            "prefix_truncations": 16,
+            "prefix_unsupported_answers": 0,
+            "prefix_parse_failures": {},
+            "prefix_grading_failures": {},
+            "cumulative_standalone_usage": {
+              "planned_candidates": 60,
+              "recorded_attempts": 60,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 0,
+              "cached_input_tokens_known_attempts": 60,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 0,
+              "uncached_input_tokens_known_total": 209719,
+              "uncached_input_tokens_known_attempts": 60,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 3495.3166666666666,
+              "output_tokens_known_total": 283976,
+              "output_tokens_known_attempts": 60,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 4732.933333333333,
+              "http_attempt_duration_count": 60,
+              "http_attempt_duration_mean_seconds": 16.746583333334033,
+              "http_attempt_duration_median_seconds": 16.344000000011874,
+              "http_attempt_duration_p95_seconds": 30.09299999999348,
+              "terminal_logical_latency_count": 60,
+              "terminal_logical_latency_mean_seconds": 16.74685000000075,
+              "terminal_logical_latency_median_seconds": 16.344000000011874,
+              "terminal_logical_latency_p95_seconds": 30.09299999999348,
+              "recorded_logical_requests": 60,
+              "observed_trajectory_latency_sum_count": 20,
+              "observed_trajectory_latency_sum_mean_seconds": 50.24055000000226,
+              "observed_trajectory_latency_sum_median_seconds": 52.43699999997625,
+              "observed_trajectory_latency_sum_p95_seconds": 68.59400000004098,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 60
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 60
+              }
+            },
+            "cumulative_additional_research_usage": {
+              "planned_candidates": 40,
+              "recorded_attempts": 40,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 0,
+              "cached_input_tokens_known_attempts": 40,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 0,
+              "uncached_input_tokens_known_total": 206713,
+              "uncached_input_tokens_known_attempts": 40,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 5167.825,
+              "output_tokens_known_total": 209669,
+              "output_tokens_known_attempts": 40,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 5241.725,
+              "http_attempt_duration_count": 40,
+              "http_attempt_duration_mean_seconds": 17.384350000004634,
+              "http_attempt_duration_median_seconds": 17.773500000010245,
+              "http_attempt_duration_p95_seconds": 30.23499999998603,
+              "terminal_logical_latency_count": 40,
+              "terminal_logical_latency_mean_seconds": 17.384750000004715,
+              "terminal_logical_latency_median_seconds": 17.773500000010245,
+              "terminal_logical_latency_p95_seconds": 30.23499999998603,
+              "recorded_logical_requests": 40,
+              "observed_trajectory_latency_sum_count": 20,
+              "observed_trajectory_latency_sum_mean_seconds": 34.76950000000943,
+              "observed_trajectory_latency_sum_median_seconds": 36.187500000029104,
+              "observed_trajectory_latency_sum_p95_seconds": 49.56200000003446,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 40
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 40
+              }
+            }
+          },
+          {
+            "depth": 4,
+            "attempted_trajectories": 20,
+            "completed_trajectories": 20,
+            "execution_resolved_trajectories": 20,
+            "raw_latest": {
+              "correct": 8,
+              "resolved": 20,
+              "planned": 20,
+              "accuracy": 0.4,
+              "coverage": 1.0
+            },
+            "fallback_adjusted": {
+              "correct": 8,
+              "resolved": 20,
+              "planned": 20,
+              "accuracy": 0.4,
+              "coverage": 1.0
+            },
+            "fallback_count": 6,
+            "target_truncations": 6,
+            "target_truncation_rate": 0.3,
+            "target_other_extraction_failures": 0,
+            "target_output_tokens": {
+              "known": 20,
+              "completed_without_usage": 0,
+              "min": 1552,
+              "median": 4793.0,
+              "p95": 8192,
+              "max": 8192,
+              "over_8192": 0
+            },
+            "fallback_depth_counts": {
+              "1": 3,
+              "3": 2,
+              "2": 1
+            },
+            "target_execution_statuses": {
+              "completed": 20
+            },
+            "prefix_terminal_api_failures": 0,
+            "prefix_extraction_failures": 2,
+            "prefix_truncations": 22,
+            "prefix_unsupported_answers": 0,
+            "prefix_parse_failures": {},
+            "prefix_grading_failures": {},
+            "cumulative_standalone_usage": {
+              "planned_candidates": 80,
+              "recorded_attempts": 80,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 0,
+              "cached_input_tokens_known_attempts": 80,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 0,
+              "uncached_input_tokens_known_total": 299580,
+              "uncached_input_tokens_known_attempts": 80,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 3744.75,
+              "output_tokens_known_total": 383918,
+              "output_tokens_known_attempts": 80,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 4798.975,
+              "http_attempt_duration_count": 80,
+              "http_attempt_duration_mean_seconds": 16.584562500000903,
+              "http_attempt_duration_median_seconds": 16.344000000011874,
+              "http_attempt_duration_p95_seconds": 30.09299999999348,
+              "terminal_logical_latency_count": 80,
+              "terminal_logical_latency_mean_seconds": 16.58476250000094,
+              "terminal_logical_latency_median_seconds": 16.344000000011874,
+              "terminal_logical_latency_p95_seconds": 30.09299999999348,
+              "recorded_logical_requests": 80,
+              "observed_trajectory_latency_sum_count": 20,
+              "observed_trajectory_latency_sum_mean_seconds": 66.33905000000377,
+              "observed_trajectory_latency_sum_median_seconds": 66.51500000001397,
+              "observed_trajectory_latency_sum_p95_seconds": 88.82800000003772,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 80
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 80
+              }
+            },
+            "cumulative_additional_research_usage": {
+              "planned_candidates": 60,
+              "recorded_attempts": 60,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 0,
+              "cached_input_tokens_known_attempts": 60,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 0,
+              "uncached_input_tokens_known_total": 296574,
+              "uncached_input_tokens_known_attempts": 60,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 4942.9,
+              "output_tokens_known_total": 309611,
+              "output_tokens_known_attempts": 60,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 5160.183333333333,
+              "http_attempt_duration_count": 60,
+              "http_attempt_duration_mean_seconds": 16.955733333336926,
+              "http_attempt_duration_median_seconds": 16.97650000001886,
+              "http_attempt_duration_p95_seconds": 30.23499999998603,
+              "terminal_logical_latency_count": 60,
+              "terminal_logical_latency_mean_seconds": 16.956000000003648,
+              "terminal_logical_latency_median_seconds": 16.97650000001886,
+              "terminal_logical_latency_p95_seconds": 30.23499999998603,
+              "recorded_logical_requests": 60,
+              "observed_trajectory_latency_sum_count": 20,
+              "observed_trajectory_latency_sum_mean_seconds": 50.868000000010944,
+              "observed_trajectory_latency_sum_median_seconds": 49.98450000002049,
+              "observed_trajectory_latency_sum_p95_seconds": 73.65799999999581,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 60
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 60
+              }
+            }
+          }
+        ],
+        "adjacent_transitions": [
+          {
+            "from_depth": 1,
+            "to_depth": 2,
+            "latest_correct": {
+              "incorrect_to_incorrect": 18,
+              "correct_to_correct": 1,
+              "correct_to_incorrect": 1
+            },
+            "method_correct": {
+              "incorrect_to_incorrect": 18,
+              "correct_to_correct": 2
+            }
+          },
+          {
+            "from_depth": 2,
+            "to_depth": 3,
+            "latest_correct": {
+              "incorrect_to_correct": 6,
+              "incorrect_to_incorrect": 13,
+              "correct_to_correct": 1
+            },
+            "method_correct": {
+              "incorrect_to_correct": 5,
+              "incorrect_to_incorrect": 13,
+              "correct_to_correct": 2
+            }
+          },
+          {
+            "from_depth": 3,
+            "to_depth": 4,
+            "latest_correct": {
+              "correct_to_correct": 7,
+              "incorrect_to_incorrect": 12,
+              "incorrect_to_correct": 1
+            },
+            "method_correct": {
+              "correct_to_correct": 7,
+              "incorrect_to_incorrect": 12,
+              "incorrect_to_correct": 1
+            }
+          }
+        ],
+        "initial_to_evaluated_depth_transitions": [
+          {
+            "from_depth": 1,
+            "to_depth": 2,
+            "latest_correct": {
+              "incorrect_to_incorrect": 18,
+              "correct_to_correct": 1,
+              "correct_to_incorrect": 1
+            },
+            "method_correct": {
+              "incorrect_to_incorrect": 18,
+              "correct_to_correct": 2
+            }
+          },
+          {
+            "from_depth": 1,
+            "to_depth": 3,
+            "latest_correct": {
+              "incorrect_to_correct": 5,
+              "incorrect_to_incorrect": 13,
+              "correct_to_correct": 2
+            },
+            "method_correct": {
+              "incorrect_to_correct": 5,
+              "incorrect_to_incorrect": 13,
+              "correct_to_correct": 2
+            }
+          },
+          {
+            "from_depth": 1,
+            "to_depth": 4,
+            "latest_correct": {
+              "incorrect_to_correct": 6,
+              "incorrect_to_incorrect": 12,
+              "correct_to_correct": 2
+            },
+            "method_correct": {
+              "incorrect_to_correct": 6,
+              "incorrect_to_incorrect": 12,
+              "correct_to_correct": 2
+            }
+          }
+        ]
+      },
+      {
+        "benchmark": "all",
+        "actual_additional_research_usage": {
+          "planned_candidates": 180,
+          "recorded_attempts": 180,
+          "recorded_retry_attempts": 0,
+          "attempts_without_usage": 0,
+          "ambiguous_attempt_history_candidates": 0,
+          "cached_input_tokens_known_total": 640,
+          "cached_input_tokens_known_attempts": 180,
+          "cached_input_tokens_unknown_attempts": 0,
+          "cached_input_tokens_mean_per_known_attempt": 3.5555555555555554,
+          "uncached_input_tokens_known_total": 645520,
+          "uncached_input_tokens_known_attempts": 180,
+          "uncached_input_tokens_unknown_attempts": 0,
+          "uncached_input_tokens_mean_per_known_attempt": 3586.222222222222,
+          "output_tokens_known_total": 610809,
+          "output_tokens_known_attempts": 180,
+          "output_tokens_unknown_attempts": 0,
+          "output_tokens_mean_per_known_attempt": 3393.383333333333,
+          "http_attempt_duration_count": 180,
+          "http_attempt_duration_mean_seconds": 11.01906666666651,
+          "http_attempt_duration_median_seconds": 7.219000000011874,
+          "http_attempt_duration_p95_seconds": 27.96899999998277,
+          "terminal_logical_latency_count": 180,
+          "terminal_logical_latency_mean_seconds": 11.019155555555416,
+          "terminal_logical_latency_median_seconds": 7.219000000011874,
+          "terminal_logical_latency_p95_seconds": 27.96899999998277,
+          "recorded_logical_requests": 180,
+          "observed_trajectory_latency_sum_count": 60,
+          "observed_trajectory_latency_sum_mean_seconds": 33.05746666666625,
+          "observed_trajectory_latency_sum_median_seconds": 32.88200000001234,
+          "observed_trajectory_latency_sum_p95_seconds": 72.54699999996228,
+          "recorded_logical_requests_without_terminal_latency": 0,
+          "returned_models": {
+            "deepseek-flash": 180
+          },
+          "system_fingerprints": {
+            "bc19ba97cbe016479903222bb1578db6": 180
+          }
+        },
+        "depths": [
+          {
+            "depth": 1,
+            "attempted_trajectories": 60,
+            "completed_trajectories": 60,
+            "execution_resolved_trajectories": 60,
+            "raw_latest": {
+              "correct": 33,
+              "resolved": 60,
+              "planned": 60,
+              "accuracy": 0.55,
+              "coverage": 1.0
+            },
+            "fallback_adjusted": {
+              "correct": 33,
+              "resolved": 60,
+              "planned": 60,
+              "accuracy": 0.55,
+              "coverage": 1.0
+            },
+            "fallback_count": 0,
+            "target_truncations": 1,
+            "target_truncation_rate": 0.016666666666666666,
+            "target_other_extraction_failures": 0,
+            "target_output_tokens": {
+              "known": 60,
+              "completed_without_usage": 0,
+              "min": 1018,
+              "median": 2857.0,
+              "p95": 5178,
+              "max": 8192,
+              "over_8192": 0
+            },
+            "fallback_depth_counts": {},
+            "target_execution_statuses": {
+              "completed": 60
+            },
+            "prefix_terminal_api_failures": 0,
+            "prefix_extraction_failures": 0,
+            "prefix_truncations": 1,
+            "prefix_unsupported_answers": 0,
+            "prefix_parse_failures": {},
+            "prefix_grading_failures": {},
+            "cumulative_standalone_usage": {
+              "planned_candidates": 60,
+              "recorded_attempts": 60,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 0,
+              "cached_input_tokens_known_attempts": 60,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 0,
+              "uncached_input_tokens_known_total": 9342,
+              "uncached_input_tokens_known_attempts": 60,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 155.7,
+              "output_tokens_known_total": 186151,
+              "output_tokens_known_attempts": 60,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 3102.516666666667,
+              "http_attempt_duration_count": 60,
+              "http_attempt_duration_mean_seconds": 15.426649999997851,
+              "http_attempt_duration_median_seconds": 15.235000000000582,
+              "http_attempt_duration_p95_seconds": 28.562000000005355,
+              "terminal_logical_latency_count": 60,
+              "terminal_logical_latency_mean_seconds": 15.426649999997851,
+              "terminal_logical_latency_median_seconds": 15.235000000000582,
+              "terminal_logical_latency_p95_seconds": 28.562000000005355,
+              "recorded_logical_requests": 60,
+              "observed_trajectory_latency_sum_count": 60,
+              "observed_trajectory_latency_sum_mean_seconds": 15.426649999997851,
+              "observed_trajectory_latency_sum_median_seconds": 15.235000000000582,
+              "observed_trajectory_latency_sum_p95_seconds": 28.562000000005355,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 60
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 60
+              }
+            },
+            "cumulative_additional_research_usage": {
+              "planned_candidates": 0,
+              "recorded_attempts": 0,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": null,
+              "cached_input_tokens_known_attempts": 0,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": null,
+              "uncached_input_tokens_known_total": null,
+              "uncached_input_tokens_known_attempts": 0,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": null,
+              "output_tokens_known_total": null,
+              "output_tokens_known_attempts": 0,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": null,
+              "http_attempt_duration_count": 0,
+              "http_attempt_duration_mean_seconds": null,
+              "http_attempt_duration_median_seconds": null,
+              "http_attempt_duration_p95_seconds": null,
+              "terminal_logical_latency_count": 0,
+              "terminal_logical_latency_mean_seconds": null,
+              "terminal_logical_latency_median_seconds": null,
+              "terminal_logical_latency_p95_seconds": null,
+              "recorded_logical_requests": 0,
+              "observed_trajectory_latency_sum_count": 0,
+              "observed_trajectory_latency_sum_mean_seconds": null,
+              "observed_trajectory_latency_sum_median_seconds": null,
+              "observed_trajectory_latency_sum_p95_seconds": null,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {},
+              "system_fingerprints": {}
+            }
+          },
+          {
+            "depth": 2,
+            "attempted_trajectories": 60,
+            "completed_trajectories": 60,
+            "execution_resolved_trajectories": 60,
+            "raw_latest": {
+              "correct": 33,
+              "resolved": 60,
+              "planned": 60,
+              "accuracy": 0.55,
+              "coverage": 1.0
+            },
+            "fallback_adjusted": {
+              "correct": 35,
+              "resolved": 60,
+              "planned": 60,
+              "accuracy": 0.5833333333333334,
+              "coverage": 1.0
+            },
+            "fallback_count": 15,
+            "target_truncations": 15,
+            "target_truncation_rate": 0.25,
+            "target_other_extraction_failures": 1,
+            "target_output_tokens": {
+              "known": 60,
+              "completed_without_usage": 0,
+              "min": 439,
+              "median": 2924.0,
+              "p95": 8192,
+              "max": 8192,
+              "over_8192": 0
+            },
+            "fallback_depth_counts": {
+              "1": 15
+            },
+            "target_execution_statuses": {
+              "completed": 60
+            },
+            "prefix_terminal_api_failures": 0,
+            "prefix_extraction_failures": 1,
+            "prefix_truncations": 16,
+            "prefix_unsupported_answers": 0,
+            "prefix_parse_failures": {},
+            "prefix_grading_failures": {},
+            "cumulative_standalone_usage": {
+              "planned_candidates": 120,
+              "recorded_attempts": 120,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 0,
+              "cached_input_tokens_known_attempts": 120,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 0,
+              "uncached_input_tokens_known_total": 208478,
+              "uncached_input_tokens_known_attempts": 120,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 1737.3166666666666,
+              "output_tokens_known_total": 426466,
+              "output_tokens_known_attempts": 120,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 3553.883333333333,
+              "http_attempt_duration_count": 120,
+              "http_attempt_duration_mean_seconds": 14.266591666666015,
+              "http_attempt_duration_median_seconds": 13.586000000010245,
+              "http_attempt_duration_p95_seconds": 28.562000000005355,
+              "terminal_logical_latency_count": 120,
+              "terminal_logical_latency_mean_seconds": 14.266591666666015,
+              "terminal_logical_latency_median_seconds": 13.586000000010245,
+              "terminal_logical_latency_p95_seconds": 28.562000000005355,
+              "recorded_logical_requests": 120,
+              "observed_trajectory_latency_sum_count": 60,
+              "observed_trajectory_latency_sum_mean_seconds": 28.53318333333203,
+              "observed_trajectory_latency_sum_median_seconds": 26.81299999996554,
+              "observed_trajectory_latency_sum_p95_seconds": 49.53199999996286,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 120
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 120
+              }
+            },
+            "cumulative_additional_research_usage": {
+              "planned_candidates": 60,
+              "recorded_attempts": 60,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 0,
+              "cached_input_tokens_known_attempts": 60,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 0,
+              "uncached_input_tokens_known_total": 199136,
+              "uncached_input_tokens_known_attempts": 60,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 3318.9333333333334,
+              "output_tokens_known_total": 240315,
+              "output_tokens_known_attempts": 60,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 4005.25,
+              "http_attempt_duration_count": 60,
+              "http_attempt_duration_mean_seconds": 13.106533333334179,
+              "http_attempt_duration_median_seconds": 9.679999999993015,
+              "http_attempt_duration_p95_seconds": 28.20300000003772,
+              "terminal_logical_latency_count": 60,
+              "terminal_logical_latency_mean_seconds": 13.106533333334179,
+              "terminal_logical_latency_median_seconds": 9.679999999993015,
+              "terminal_logical_latency_p95_seconds": 28.20300000003772,
+              "recorded_logical_requests": 60,
+              "observed_trajectory_latency_sum_count": 60,
+              "observed_trajectory_latency_sum_mean_seconds": 13.106533333334179,
+              "observed_trajectory_latency_sum_median_seconds": 9.679999999993015,
+              "observed_trajectory_latency_sum_p95_seconds": 28.20300000003772,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 60
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 60
+              }
+            }
+          },
+          {
+            "depth": 3,
+            "attempted_trajectories": 60,
+            "completed_trajectories": 60,
+            "execution_resolved_trajectories": 60,
+            "raw_latest": {
+              "correct": 40,
+              "resolved": 60,
+              "planned": 60,
+              "accuracy": 0.6666666666666666,
+              "coverage": 1.0
+            },
+            "fallback_adjusted": {
+              "correct": 42,
+              "resolved": 60,
+              "planned": 60,
+              "accuracy": 0.7,
+              "coverage": 1.0
+            },
+            "fallback_count": 8,
+            "target_truncations": 8,
+            "target_truncation_rate": 0.13333333333333333,
+            "target_other_extraction_failures": 1,
+            "target_output_tokens": {
+              "known": 60,
+              "completed_without_usage": 0,
+              "min": 64,
+              "median": 1918.0,
+              "p95": 8192,
+              "max": 8192,
+              "over_8192": 0
+            },
+            "fallback_depth_counts": {
+              "2": 4,
+              "1": 4
+            },
+            "target_execution_statuses": {
+              "completed": 60
+            },
+            "prefix_terminal_api_failures": 0,
+            "prefix_extraction_failures": 2,
+            "prefix_truncations": 24,
+            "prefix_unsupported_answers": 0,
+            "prefix_parse_failures": {},
+            "prefix_grading_failures": {},
+            "cumulative_standalone_usage": {
+              "planned_candidates": 180,
+              "recorded_attempts": 180,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 256,
+              "cached_input_tokens_known_attempts": 180,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 1.4222222222222223,
+              "uncached_input_tokens_known_total": 461521,
+              "uncached_input_tokens_known_attempts": 180,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 2564.0055555555555,
+              "output_tokens_known_total": 607208,
+              "output_tokens_known_attempts": 180,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 3373.3777777777777,
+              "http_attempt_duration_count": 180,
+              "http_attempt_duration_mean_seconds": 12.74720000000056,
+              "http_attempt_duration_median_seconds": 10.202999999979511,
+              "http_attempt_duration_p95_seconds": 28.20300000003772,
+              "terminal_logical_latency_count": 180,
+              "terminal_logical_latency_mean_seconds": 12.747288888889468,
+              "terminal_logical_latency_median_seconds": 10.202999999979511,
+              "terminal_logical_latency_p95_seconds": 28.20300000003772,
+              "recorded_logical_requests": 180,
+              "observed_trajectory_latency_sum_count": 60,
+              "observed_trajectory_latency_sum_mean_seconds": 38.24186666666841,
+              "observed_trajectory_latency_sum_median_seconds": 37.32750000001397,
+              "observed_trajectory_latency_sum_p95_seconds": 66.81399999996938,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 180
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 180
+              }
+            },
+            "cumulative_additional_research_usage": {
+              "planned_candidates": 120,
+              "recorded_attempts": 120,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 256,
+              "cached_input_tokens_known_attempts": 120,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 2.1333333333333333,
+              "uncached_input_tokens_known_total": 452179,
+              "uncached_input_tokens_known_attempts": 120,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 3768.1583333333333,
+              "output_tokens_known_total": 421057,
+              "output_tokens_known_attempts": 120,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 3508.8083333333334,
+              "http_attempt_duration_count": 120,
+              "http_attempt_duration_mean_seconds": 11.407475000001916,
+              "http_attempt_duration_median_seconds": 7.92949999999837,
+              "http_attempt_duration_p95_seconds": 27.96899999998277,
+              "terminal_logical_latency_count": 120,
+              "terminal_logical_latency_mean_seconds": 11.407608333335277,
+              "terminal_logical_latency_median_seconds": 7.92949999999837,
+              "terminal_logical_latency_p95_seconds": 27.96899999998277,
+              "recorded_logical_requests": 120,
+              "observed_trajectory_latency_sum_count": 60,
+              "observed_trajectory_latency_sum_mean_seconds": 22.815216666670555,
+              "observed_trajectory_latency_sum_median_seconds": 16.95350000000326,
+              "observed_trajectory_latency_sum_p95_seconds": 48.20299999997951,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 120
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 120
+              }
+            }
+          },
+          {
+            "depth": 4,
+            "attempted_trajectories": 60,
+            "completed_trajectories": 60,
+            "execution_resolved_trajectories": 60,
+            "raw_latest": {
+              "correct": 44,
+              "resolved": 60,
+              "planned": 60,
+              "accuracy": 0.7333333333333333,
+              "coverage": 1.0
+            },
+            "fallback_adjusted": {
+              "correct": 45,
+              "resolved": 60,
+              "planned": 60,
+              "accuracy": 0.75,
+              "coverage": 1.0
+            },
+            "fallback_count": 10,
+            "target_truncations": 10,
+            "target_truncation_rate": 0.16666666666666666,
+            "target_other_extraction_failures": 0,
+            "target_output_tokens": {
+              "known": 60,
+              "completed_without_usage": 0,
+              "min": 644,
+              "median": 1768.5,
+              "p95": 8192,
+              "max": 8192,
+              "over_8192": 0
+            },
+            "fallback_depth_counts": {
+              "3": 3,
+              "2": 3,
+              "1": 4
+            },
+            "target_execution_statuses": {
+              "completed": 60
+            },
+            "prefix_terminal_api_failures": 0,
+            "prefix_extraction_failures": 2,
+            "prefix_truncations": 34,
+            "prefix_unsupported_answers": 0,
+            "prefix_parse_failures": {},
+            "prefix_grading_failures": {},
+            "cumulative_standalone_usage": {
+              "planned_candidates": 240,
+              "recorded_attempts": 240,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 640,
+              "cached_input_tokens_known_attempts": 240,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 2.6666666666666665,
+              "uncached_input_tokens_known_total": 654862,
+              "uncached_input_tokens_known_attempts": 240,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 2728.5916666666667,
+              "output_tokens_known_total": 796960,
+              "output_tokens_known_attempts": 240,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 3320.6666666666665,
+              "http_attempt_duration_count": 240,
+              "http_attempt_duration_mean_seconds": 12.120962499999344,
+              "http_attempt_duration_median_seconds": 9.49199999999837,
+              "http_attempt_duration_p95_seconds": 28.20300000003772,
+              "terminal_logical_latency_count": 240,
+              "terminal_logical_latency_mean_seconds": 12.121029166666025,
+              "terminal_logical_latency_median_seconds": 9.49199999999837,
+              "terminal_logical_latency_p95_seconds": 28.20300000003772,
+              "recorded_logical_requests": 240,
+              "observed_trajectory_latency_sum_count": 60,
+              "observed_trajectory_latency_sum_mean_seconds": 48.4841166666641,
+              "observed_trajectory_latency_sum_median_seconds": 50.563000000031025,
+              "observed_trajectory_latency_sum_p95_seconds": 88.82800000003772,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 240
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 240
+              }
+            },
+            "cumulative_additional_research_usage": {
+              "planned_candidates": 180,
+              "recorded_attempts": 180,
+              "recorded_retry_attempts": 0,
+              "attempts_without_usage": 0,
+              "ambiguous_attempt_history_candidates": 0,
+              "cached_input_tokens_known_total": 640,
+              "cached_input_tokens_known_attempts": 180,
+              "cached_input_tokens_unknown_attempts": 0,
+              "cached_input_tokens_mean_per_known_attempt": 3.5555555555555554,
+              "uncached_input_tokens_known_total": 645520,
+              "uncached_input_tokens_known_attempts": 180,
+              "uncached_input_tokens_unknown_attempts": 0,
+              "uncached_input_tokens_mean_per_known_attempt": 3586.222222222222,
+              "output_tokens_known_total": 610809,
+              "output_tokens_known_attempts": 180,
+              "output_tokens_unknown_attempts": 0,
+              "output_tokens_mean_per_known_attempt": 3393.383333333333,
+              "http_attempt_duration_count": 180,
+              "http_attempt_duration_mean_seconds": 11.01906666666651,
+              "http_attempt_duration_median_seconds": 7.219000000011874,
+              "http_attempt_duration_p95_seconds": 27.96899999998277,
+              "terminal_logical_latency_count": 180,
+              "terminal_logical_latency_mean_seconds": 11.019155555555416,
+              "terminal_logical_latency_median_seconds": 7.219000000011874,
+              "terminal_logical_latency_p95_seconds": 27.96899999998277,
+              "recorded_logical_requests": 180,
+              "observed_trajectory_latency_sum_count": 60,
+              "observed_trajectory_latency_sum_mean_seconds": 33.05746666666625,
+              "observed_trajectory_latency_sum_median_seconds": 32.88200000001234,
+              "observed_trajectory_latency_sum_p95_seconds": 72.54699999996228,
+              "recorded_logical_requests_without_terminal_latency": 0,
+              "returned_models": {
+                "deepseek-flash": 180
+              },
+              "system_fingerprints": {
+                "bc19ba97cbe016479903222bb1578db6": 180
+              }
+            }
+          }
+        ],
+        "adjacent_transitions": [
+          {
+            "from_depth": 1,
+            "to_depth": 2,
+            "latest_correct": {
+              "correct_to_correct": 31,
+              "incorrect_to_incorrect": 25,
+              "incorrect_to_correct": 2,
+              "correct_to_incorrect": 2
+            },
+            "method_correct": {
+              "correct_to_correct": 33,
+              "incorrect_to_incorrect": 25,
+              "incorrect_to_correct": 2
+            }
+          },
+          {
+            "from_depth": 2,
+            "to_depth": 3,
+            "latest_correct": {
+              "correct_to_incorrect": 2,
+              "correct_to_correct": 31,
+              "incorrect_to_incorrect": 18,
+              "incorrect_to_correct": 9
+            },
+            "method_correct": {
+              "correct_to_correct": 35,
+              "incorrect_to_incorrect": 18,
+              "incorrect_to_correct": 7
+            }
+          },
+          {
+            "from_depth": 3,
+            "to_depth": 4,
+            "latest_correct": {
+              "incorrect_to_correct": 4,
+              "correct_to_correct": 40,
+              "incorrect_to_incorrect": 16
+            },
+            "method_correct": {
+              "correct_to_correct": 42,
+              "incorrect_to_correct": 3,
+              "incorrect_to_incorrect": 15
+            }
+          }
+        ],
+        "initial_to_evaluated_depth_transitions": [
+          {
+            "from_depth": 1,
+            "to_depth": 2,
+            "latest_correct": {
+              "correct_to_correct": 31,
+              "incorrect_to_incorrect": 25,
+              "incorrect_to_correct": 2,
+              "correct_to_incorrect": 2
+            },
+            "method_correct": {
+              "correct_to_correct": 33,
+              "incorrect_to_incorrect": 25,
+              "incorrect_to_correct": 2
+            }
+          },
+          {
+            "from_depth": 1,
+            "to_depth": 3,
+            "latest_correct": {
+              "correct_to_incorrect": 2,
+              "correct_to_correct": 31,
+              "incorrect_to_incorrect": 18,
+              "incorrect_to_correct": 9
+            },
+            "method_correct": {
+              "correct_to_correct": 33,
+              "incorrect_to_incorrect": 18,
+              "incorrect_to_correct": 9
+            }
+          },
+          {
+            "from_depth": 1,
+            "to_depth": 4,
+            "latest_correct": {
+              "correct_to_correct": 32,
+              "incorrect_to_correct": 12,
+              "incorrect_to_incorrect": 15,
+              "correct_to_incorrect": 1
+            },
+            "method_correct": {
+              "correct_to_correct": 33,
+              "incorrect_to_correct": 12,
+              "incorrect_to_incorrect": 15
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

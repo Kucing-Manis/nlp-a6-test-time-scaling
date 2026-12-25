@@ -1,0 +1,31 @@
+{
+  "elapsed_seconds": 60.33601670000644,
+  "failure": null,
+  "source_run": "D:/my_world/学习/NLP/a6/artifacts/refinement-runs/m2-865627ecd028416a8bb97d48b9a9c239",
+  "symbolic_evaluation": {
+    "attempt_count": 71,
+    "cache": "evaluation-local definitive outcomes keyed by ordered normalized worker input and direction",
+    "final_worker_calls_by_status": {
+      "different": 23,
+      "equivalent": 8,
+      "parsed": 40
+    },
+    "policy": "bounded-symbolic-v1",
+    "requests": {
+      "cache_hits": 61,
+      "grade": 56,
+      "parse": 76
+    },
+    "retry_count": 0,
+    "retryable": [
+      "timeout",
+      "worker_temporarily_unavailable"
+    ],
+    "timeouts_seconds": [
+      15.0,
+      30.0,
+      60.0
+    ],
+    "unresolved_count": 0
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "config": {
+    "candidates_per_question": 8,
+    "format_examples": {
+      "gsm": "FINAL_ANSWER: 42",
+      "math": "FINAL_ANSWER: $\\boxed{\\frac{1}{2}}$"
+    },
+    "mode": "olymmath-hard",
+    "prefixes": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "prompt_rule": "Solve the problem using natural reasoning. End with exactly one FINAL_ANSWER line containing a single boxed LaTeX answer. Use the following line only as a formatting example and substitute your own answer:\n{example}\n\n{question_text}",
+    "questions_per_benchmark": 10,
+    "request_parameters": {
+      "base_url": "https://api.deepseek.com",
+      "completions": 1,
+      "initial_backoff_seconds": 0.5,
+      "max_backoff_seconds": 8.0,
+      "max_concurrency": 5,
+      "max_retries": 2,
+      "max_tokens": 8192,
+      "model": "deepseek-flash",
+      "stream": false,
+      "temperature": 0.7,
+      "thinking_enabled": false,
+      "timeout_seconds": 60.0
+    },
+    "subsampling": {
+      "rounds": 100,
+      "seed": 42
+    }
+  },
+  "config_id": "pilot-4b1bd9d1dfb2980b57234ab6e25c73e2afde7fbb56f5cc86c9eb1fca1eb4aae0",
+  "plan_sha256": "ab8cc7d6d7a52d3e1dcaf0bf75f5c6c5ddbc7d56c0f6eb6e8d0c56adbf31ec05",
+  "planned_requests": 80,
+  "run_id": "pilot-8498fa5f49ee4ff4b10a20151254a292",
+  "schema_version": 1,
+  "subset": {
+    "manifest_sha256": "10ff28bce0a272e1ceff0cea674f7b48e6ba67b4aaf4f28c96ef506b1e2ae4a6",
+    "metadata": {
+      "audit_sha256": {
+        "answer-compatibility.json": "0861a744a4c633a3800ecbaf1d89cce9bf53e5f6fc88bb09aa7528dd1910bc82",
+        "audit-summary.json": "4062f1f9a3e83bc74a30ba10254d87a71d0bfb8916d685b02f6f1c5b3fda96bb",
+        "proposed-development.json": "2fd01661f5b5cae5fab07aedfaf42e9b4e619701603348eb025e3503b7399982",
+        "source-metadata.json": "15af29089ac7581442486a234facfc9e17883ceafd4989a49228aa17412026a1"
+      },
+      "eligible_question_count": 90,
+      "held_out_policy": {
+        "allocated": false,
+        "allow_known_template_groups_across_splits": false,
+        "preferred_max_test_representatives_per_known_group": 1
+      },
+      "known_template_groups": [
+        {
+          "source_example_ids": [
+            "OlymMATH-HARD-38-EN",
+            "OlymMATH-HARD-54-EN"
+          ],
+          "source_rows": [
+            38,
+            54
+          ]
+        }
+      ],
+      "python_version": "3.12.9",
+      "questions_per_benchmark": 10,
+      "questions_sha256": "7212d126811729e38fdd97686b322f269b94bd244e7a67930e1f43c1e0371b7f",
+      "sampling": "Allocate 10 slots proportionally by largest remainder; break remainder ties alphabetically. Use one fresh Python Random(42) and sample without replacement within each subject, processing subjects alphabetically and candidates in ascending zero-based JSONL row order. Emit in source order.",
+      "schema_version": 1,
+      "seed": 42,
+      "source_file": "data/OlymMATH-EN-HARD.jsonl",
+      "source_sha256": "f43b48f5569a5e6d3068e110f8ce6c5ec641ba4d6ba06d9a91a1c944526b7be4",
+      "sources": [
+        {
+          "benchmark": "olymmath-hard",
+          "config": "en-hard",
+          "dataset": "RUC-AIBOX/OlymMATH",
+          "revision": "b30d1a2812371c1675d3f1ea28b9026a3b0b4eea",
+          "selected": [
+            {
+              "instance_id": null,
+              "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+              "source_example_id": "OlymMATH-HARD-0-EN",
+              "source_row_index": 0,
+              "template_id": null
+            },
+            {
+              "instance_id": null,
+              "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+              "source_example_id": "OlymMATH-HARD-12-EN",
+              "source_row_index": 12,
+              "template_id": null
+            },
+            {
+              "instance_id": null,
+              "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+              "source_example_id": "OlymMATH-HARD-17-EN",
+              "source_row_index": 17,
+              "template_id": null
+            },
+            {
+              "instance_id": null,
+              "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+              "source_example_id": "OlymMATH-HARD-18-EN",
+              "source_row_index": 18,
+              "template_id": null
+            },
+            {
+              "instance_id": null,
+              "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+              "source_example_id": "OlymMATH-HARD-33-EN",
+              "source_row_index": 33,
+              "template_id": null
+            },
+            {
+              "instance_id": null,
+              "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+              "source_example_id": "OlymMATH-HARD-34-EN",
+              "source_row_index": 34,
+              "template_id": null
+            },
+            {
+              "instance_id": null,
+              "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+              "source_example_id": "OlymMATH-HARD-44-EN",
+              "source_row_index": 44,
+              "template_id": null
+            },
+            {
+              "instance_id": null,
+              "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+              "source_example_id": "OlymMATH-HARD-80-EN",
+              "source_row_index": 80,
+              "template_id": null
+            },
+            {
+              "instance_id": null,
+              "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+              "source_example_id": "OlymMATH-HARD-95-EN",
+              "source_row_index": 95,
+              "template_id": null
+            },
+            {
+              "instance_id": null,
+              "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+              "source_example_id": "OlymMATH-HARD-97-EN",
+              "source_row_index": 97,
+              "template_id": null
+            }
+          ],
+          "selected_template_ids": [],
+          "source_row_count": 100,
+          "split": "test"
+        }
+      ],
+      "subject_allocation": {
+        "Algebra": 3,
+        "Combinatorics": 2,
+        "Geometry": 2,
+        "Number Theory": 3
+      }
+    },
+    "questions_sha256": "7212d126811729e38fdd97686b322f269b94bd244e7a67930e1f43c1e0371b7f"
+  },
+  "subset_path": "artifacts/pilot-data/olymmath-hard-seed-42"
+}

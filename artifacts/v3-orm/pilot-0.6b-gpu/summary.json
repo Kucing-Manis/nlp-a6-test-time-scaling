@@ -1,0 +1,9 @@
+{
+  "model": "Skywork/Skywork-Reward-V2-Qwen3-0.6B",
+  "candidates": 80,
+  "questions": 10,
+  "auroc": 0.7190755208333334,
+  "selection_correct": 4,
+  "seconds": 33.8,
+  "truncated": 1
+}

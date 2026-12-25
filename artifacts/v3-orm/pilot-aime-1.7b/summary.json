@@ -1,0 +1,9 @@
+{
+  "model": "E:\\models\\skywork-1.7b",
+  "candidates": 800,
+  "questions": 50,
+  "auroc": 0.7931347874720358,
+  "selection_correct": 44,
+  "seconds": 585.9,
+  "truncated": 18
+}

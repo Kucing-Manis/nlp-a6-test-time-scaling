@@ -1,0 +1,84 @@
+==============================================================================
+RUN START 2026-12-09T23:17:13+08:00
+[step0] idle evidence
+  nvidia-smi (util,mem_used,temp): 4 %, 0 MiB, 54.03
+  python processes (Get-Process python*): <none>
+  git branch: extension/local-verifiers
+[step1] canary dev-olymmath-orm-0.6b
+  seconds_per_candidate: 0.67  (score_seconds=53.6, load=6.7)
+  counts: {"scored": 80, "failed": 0, "skipped": 0, "attempted": 80, "total_considered": 80, "coverage": 1.0, "pool_coverage": 1.0}
+  verdict: IDLE (<= 1.2) -> proceed
+[step2] dev-olymmath-orm-1.7b  gpu_before: 0 %, 0 MiB, 58.53
+  cmd: E:/a6-gpu/Scripts/python.exe scripts/export_scores.py --packet artifacts/packets/dev-olymmath --verifier orm --config configs/v3-orm-qwen3-1.7b.json --out artifacts/extension-scores-staging/dev-olymmath-orm-1.7b
+  seconds_per_candidate: 1.295  (score_seconds=103.6, load=8.5, wall=113.2s)
+  counts: {"scored": 80, "failed": 0, "skipped": 0, "attempted": 80, "total_considered": 80, "coverage": 1.0, "pool_coverage": 1.0}
+  model_id=E:/models/skywork-1.7b rev=None cfg12=3124556dc75d
+[step2] dev-olymmath-prm  gpu_before: 0 %, 49 MiB, 65.50
+  cmd: E:/a6-gpu/Scripts/python.exe scripts/export_scores.py --packet artifacts/packets/dev-olymmath --verifier prm --config configs/v4-prm-sharp-step.json --out artifacts/extension-scores-staging/dev-olymmath-prm
+  seconds_per_candidate: 0.807  (score_seconds=64.6, load=9.0, wall=74.6s)
+  counts: {"scored": 80, "failed": 0, "skipped": 0, "attempted": 80, "total_considered": 80, "coverage": 1.0, "pool_coverage": 1.0}
+  model_id=ZaandaTeika/Qwen2.5-Math-1.5B-SHARP-Step rev=0a13e2756ae08bfe09288704e85aed583ff4746d cfg12=84f56d89dfac
+[step2] dev-aime-orm-0.6b  gpu_before: 0 %, 48 MiB, 66.72
+  cmd: E:/a6-gpu/Scripts/python.exe scripts/export_scores.py --packet artifacts/packets/dev-aime --verifier orm --config configs/v3-orm-qwen3-0.6b.json --out artifacts/extension-scores-staging/dev-aime-orm-0.6b
+  seconds_per_candidate: 0.539  (score_seconds=431.0, load=6.5, wall=438.5s)
+  counts: {"scored": 800, "failed": 0, "skipped": 800, "attempted": 800, "total_considered": 1600, "coverage": 1.0, "pool_coverage": 0.5}
+  model_id=Skywork/Skywork-Reward-V2-Qwen3-0.6B rev=8c14a4e9e6321deaf572544339b16b8d6bbe8886 cfg12=e849f1f6abee
+[step2] dev-aime-orm-1.7b  gpu_before: 1 %, 64 MiB, 73.19
+  cmd: E:/a6-gpu/Scripts/python.exe scripts/export_scores.py --packet artifacts/packets/dev-aime --verifier orm --config configs/v3-orm-qwen3-1.7b.json --out artifacts/extension-scores-staging/dev-aime-orm-1.7b
+  seconds_per_candidate: 0.914  (score_seconds=731.1, load=23.4, wall=755.6s)
+  counts: {"scored": 800, "failed": 0, "skipped": 800, "attempted": 800, "total_considered": 1600, "coverage": 1.0, "pool_coverage": 0.5}
+  model_id=E:/models/skywork-1.7b rev=None cfg12=3124556dc75d
+[step2] dev-aime-prm  gpu_before: 1 %, 0 MiB, 79.00
+  cmd: E:/a6-gpu/Scripts/python.exe scripts/export_scores.py --packet artifacts/packets/dev-aime --verifier prm --config configs/v4-prm-sharp-step.json --out artifacts/extension-scores-staging/dev-aime-prm
+  seconds_per_candidate: 0.671  (score_seconds=537.1, load=8.4, wall=546.7s)
+  counts: {"scored": 800, "failed": 0, "skipped": 800, "attempted": 800, "total_considered": 1600, "coverage": 1.0, "pool_coverage": 0.5}
+  model_id=ZaandaTeika/Qwen2.5-Math-1.5B-SHARP-Step rev=0a13e2756ae08bfe09288704e85aed583ff4746d cfg12=84f56d89dfac
+[step2] batch done, failures: none
+[step3] consistency gate (staging vs existing, exact ==)
+  dev-olymmath-orm-0.6b: n=80/80 ids_equal=True max_abs_diff=0.0 mismatches=0 ok=True
+  dev-olymmath-orm-1.7b: n=80/80 ids_equal=True max_abs_diff=0.0 mismatches=0 ok=True
+  dev-olymmath-prm: n=80/80 ids_equal=True max_abs_diff=0.0 mismatches=0 ok=True
+  dev-aime-orm-0.6b: n=800/800 ids_equal=True max_abs_diff=0.0 mismatches=0 ok=True
+  dev-aime-orm-1.7b: n=800/800 ids_equal=True max_abs_diff=0.0 mismatches=0 ok=True
+  dev-aime-prm: n=800/800 ids_equal=True max_abs_diff=0.0 mismatches=0 ok=True
+  GATE: PASS
+[step4] copied 6/6 (gate PASS, exact match)
+[step5] check_dev_scores.py table:
+  aime: score files present (orm_0.6b, orm_1.7b, prm)
+  olymmath: score files present (orm_0.6b, orm_1.7b, prm)
+  AIME - 50 questions, correct out of 50 (oracle 49 at N=8, 49 at N=16)
+  rule                                    N=8           N=16   row
+  majority vote                    45/45 PASS     45/45 PASS   PASS
+  ORM 0.6B argmax                  43/43 PASS     42/42 PASS   PASS
+  ORM 1.7B argmax                  45/45 PASS     44/44 PASS   PASS
+  vote -> 0.6B tie-break           46/46 PASS     46/46 PASS   PASS
+  vote -> 1.7B tie-break           47/47 PASS     45/45 PASS   PASS
+  score sum, 0.6B                  45/45 PASS     47/47 PASS   PASS
+  score sum, 1.7B                  47/47 PASS     47/47 PASS   PASS
+  OlymMATH - 10 questions, N=8, correct out of 10
+  rule                                    N=8   row
+  majority vote                      4/4 PASS   PASS
+  ORM 0.6B argmax                    4/4 PASS   PASS
+  ORM 1.7B argmax                    4/4 PASS   PASS
+  vote -> 0.6B tie-break             5/5 PASS   PASS
+  vote -> 1.7B tie-break             5/5 PASS   PASS
+  score sum, 0.6B                    5/5 PASS   PASS
+  score sum, 1.7B                    5/5 PASS   PASS
+  PRM mean                           5/5 PASS   PASS
+  PRM last                           4/4 PASS   PASS
+  PRM min                            2/2 PASS   PASS
+  RESULT: PASS - every row reproduces the reference table exactly.
+[manifests] final state
+  dev-olymmath-orm-0.6b: model_id=Skywork/Skywork-Reward-V2-Qwen3-0.6B rev=8c14a4e9e6321deaf572544339b16b8d6bbe8886 cfg12=e849f1f6abee
+    counts_keys=['scored', 'failed', 'skipped', 'attempted', 'total_considered', 'coverage', 'pool_coverage'] scored=80 failed=0 skipped=0 coverage=1.0 spc=0.67 old=1.311 speedup=1.96x
+  dev-olymmath-orm-1.7b: model_id=E:/models/skywork-1.7b rev=None cfg12=3124556dc75d
+    counts_keys=['scored', 'failed', 'skipped', 'attempted', 'total_considered', 'coverage', 'pool_coverage'] scored=80 failed=0 skipped=0 coverage=1.0 spc=1.295 old=2.48 speedup=1.92x
+  dev-olymmath-prm: model_id=ZaandaTeika/Qwen2.5-Math-1.5B-SHARP-Step rev=0a13e2756ae08bfe09288704e85aed583ff4746d cfg12=84f56d89dfac
+    counts_keys=['scored', 'failed', 'skipped', 'attempted', 'total_considered', 'coverage', 'pool_coverage'] scored=80 failed=0 skipped=0 coverage=1.0 spc=0.807 old=1.081 speedup=1.34x
+  dev-aime-orm-0.6b: model_id=Skywork/Skywork-Reward-V2-Qwen3-0.6B rev=8c14a4e9e6321deaf572544339b16b8d6bbe8886 cfg12=e849f1f6abee
+    counts_keys=['scored', 'failed', 'skipped', 'attempted', 'total_considered', 'coverage', 'pool_coverage'] scored=800 failed=0 skipped=800 coverage=1.0 spc=0.539 old=0.946 speedup=1.76x
+  dev-aime-orm-1.7b: model_id=E:/models/skywork-1.7b rev=None cfg12=3124556dc75d
+    counts_keys=['scored', 'failed', 'skipped', 'attempted', 'total_considered', 'coverage', 'pool_coverage'] scored=800 failed=0 skipped=800 coverage=1.0 spc=0.914 old=2.099 speedup=2.3x
+  dev-aime-prm: model_id=ZaandaTeika/Qwen2.5-Math-1.5B-SHARP-Step rev=0a13e2756ae08bfe09288704e85aed583ff4746d cfg12=84f56d89dfac
+    counts_keys=['scored', 'failed', 'skipped', 'attempted', 'total_considered', 'coverage', 'pool_coverage'] scored=800 failed=0 skipped=800 coverage=1.0 spc=0.671 old=0.684 speedup=1.02x
+[end] no commit, no push, held-out untouched

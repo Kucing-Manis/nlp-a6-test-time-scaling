@@ -1,0 +1,2507 @@
+{
+ "cohort": "repeat",
+ "content_sha256": {
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/1": "60d950acdc2680500252ad65817a8901dd92dd6f36cb293c41417f1e1818481d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/10": "1a8a516e3ad0cda2c86d7cac7ad0496581963acdc87f2eef6caec7510080466e",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/2": "64b9a293bac2b6957228f8b3d3710e61a49d8980fade96423667627fbbe7c549",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/3": "bcc342818b7f8ea30b56d027404d78b44b3cb6b58609b92805c46043bb32a3c0",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/4": "7e2027b83af0385fde154c35c4fe285c8f5d6cb6b640652ac2da1cb77d84718c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/5": "71340eff8ebe2ed7b99ec94c7e446b098b23d8c42060371b355ea52a4e849578",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/6": "bb3fd6f0fe372902bc19f23106450ba5ab182e87c5719ff13b5771dfe18a8c23",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/7": "b8a08332f40ebde5baf373d772b6a769c3ac059ab6d8f6f736e7d3e2dd0d68ba",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/8": "98546c6806cae1bcefed53740111c643acd857c010a3acacccec3aa7ceb681db",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/9": "cc6b3ef2e49b974743611f875a5fac2137a1793bb54a3759a324733fc86e3a32",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/1": "7d6d6555f89459ee6d8ff92555cdc38224463474365cebb4d7b04294b6881c7d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/10": "b03466475596385efc6c032c87996341f3e0b6c2a59698f68a338c0e70483887",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/2": "a196e9d285687cbbee479cdf51769a51c0c953cca2865f4e83527ba3e0ee3b89",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/3": "8ba4ea161a8e3b79bcf587c6399c8e4b1d2d11fc2d07e9ed71a19331632c5e95",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/4": "bea91b51b969b3033380501750d738fbc6e69f2f829bd26cf673b0d82c66d134",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/5": "3c432d3c3f11c231338d2c639900fa5da22cb2c3ac412c5d7c17fcdf7a3fe75c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/6": "d018d2c03feb41f9863009b892d1ef61398502bd90f71428e6a561e75e70b24a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/7": "dce97ab77bbf630b71a1d18bf3c4c4ae4ffd9f26a38c1ecb88fa01662e4454e9",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/8": "77400b25343ef6358831a285a3b6ad1fb0a83289c2088cf52def56ef2ee71d88",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/9": "e9b66cb1e1ef30ee1616cc9a5194fa06fb33788a6044c19ecfe29148f84bcbc6",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/1": "6aeaad8c5ead9fc32c1e33277e621d8eafdab2b705cdaf0109c1629aee64d20c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/10": "85d5cc6f4436cdb84baa63b7366f43c7590f4dc96278fc12e61c80522232116c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/2": "e61ddfd6783484c05eff1e349fcdb068de05dafa2768a5a6e7b4bc22b2dac0e2",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/3": "f5ff22cd2996d36187795d817856601e43d19c4984d97d8ff02d642ce73f477f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/4": "0ee2aa57543bd09d23b37b62f46c7606103c0aa2b53ece13e3155ba45f296ca5",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/5": "52abd54e21b0c9d2f50fc79d4503af7e2c5fbfc6d76e53630aced92d1d6a4eb4",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/6": "559fa513780ea00d92054ff60a73e6b4e9ef00ca5547a23f45f63666fd4a6101",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/7": "672e878bd45ca018565dfdd4f81424d42d223fdca1603804d9d98778610666eb",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/8": "5bbd3b621b5936e5d2e8b238bfbf461e6002d7bf156f18f32f2f93a26da47a4c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/9": "28202251b0a7bf158a868956b26af52ed1fea480a49b1898b1b0fe5813311ef6",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/1": "b176fea98f9926643a3411b9bff3ac1e808f8499b8506e165c10ecaf5bf4ce73",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/10": "f3558aacb17b1196c0d2d92e4ff383fa456d2f4c5755fd85338c8f26cac622e1",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/2": "d0d9e9e356412da12097b815582713be8c90a40d969885200d2aa0b37406f621",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/3": "16f75c8ba2cf4837d67ee13e4bd72d788d1170a7e571afbe2324d90fcd145af0",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/4": "55772696881f7f5cc176c811b6cf938b25709ab59df57cb738f0f6e2721f6317",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/5": "1572fefe94dbd6bbb2ed7011f67a6a827b47cbfed6e5d67063ac99b74057a931",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/6": "571bc084297a84fa71ff3b664edcf56516b1bc9ffc6d6fc347425b34399bccf2",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/7": "a53b162d443a176ccb6f54b9e043efbd6b32d506aa003c14878ea5c48eda75be",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/8": "6b61c09903bc02c5b562a3acf90aba1a797831cec125883a93dee708679c2662",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/9": "d91f3ed6fbaa10f916edfeb3aef16192f708f21857e37e8920f67db7b484e94b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/1": "6b6c8976f6c92cda5725803e82576489b1b47929383c547056c9007b202fbd08",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/10": "1f1fb338e2f8fa5f105d0699f8b3140248cec3d3ede29e2ed71aaafd8e2977b5",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/2": "e27b18b2102ec1638762fac645d6c94fc98ffff84fa8b743cd0018306e8b4929",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/3": "0c01c214ca5fe1fbccd1af4586eaa7f8bd3c8f19f493003dd9126567ac13899e",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/4": "d1619a76fbdf6d23752a5519f6ff4259ff482aa0945e7e2c32829f1f47079cab",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/5": "2a14464546b81ff3ef6bfbeacc6df89af435d6af175f2cb45a3fd99af7fabdf3",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/6": "607d25683dad8ee70b68ea398e864f8b223424c27b9233cb8174ec439de5ae5b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/7": "99105d5a796ec8dea9bc8f6fcc619aa6e105424a3aef4b461394d1e595b520fe",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/8": "1d447d3e39597e914ffcc6c1dcc178e2fd7e64f9061e076383b7c7737397e782",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/9": "1e4020fa1849092fb9fe000e5173dc23bd0a0f2770bf1c71cf4e757cb7efbe39",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/1": "21d21a65bac9bf92de6beca2278003242aaf009b654e6839483eae281dbf3cd4",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/10": "f95d5fbc8e1d73f3a3e765a0d806e38d1f253c5cb8d0531fee3048a17af4b23f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/2": "208a3a4883cd9388fe6eacee3ea49d84cfa66bcb12b488e369c0dba2b7e8baf9",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/3": "208d83b3054ecf084ccf15f483ea15e358098d2977c3234376e352dae4c7d11b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/4": "d1d4dd57fb8329070ffc4f548aa2fbe035801c3900b2873d1258d5f01f085d35",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/5": "020ca8b2c04ce32f1b66555cc6c18c3e1fa3e39eaf256f881294563982dc0654",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/6": "25a29e04c4e1d81d10167ac382b43aff6885313fb9fdc263156cf7e0c4de97d8",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/7": "2065acd56d79531b4ce4ec6f221e262b161f6420e1fe87a237cab68c6e818381",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/8": "7f6db90009cdec995176677a7a25be7c794bbb191229c41af55714c411b77996",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/9": "287ec953340dd9b42fe891c6eadce4739df7c57b15f206b0bfbe6b246d2073d3",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/1": "6d9e74ada2afa76167834c33c06135b504bb17d2296deafa22154dd539f307c7",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/10": "9176d66097c995eb26a69124f32fccda4f3b58005d6fc791bf65939853e9bf8a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/2": "1752feb5f9b3d9bfb25effb0b93696458fe4b9a2b330d8246442140ba29e50d9",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/3": "4c9895efc543d5fcdc99986c9189183cc6ebed27f37f8079644caf10d0baa458",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/4": "2c64b51cb78864400f782d29eaf4917c6f94a48ac470baa2a834b125006ba8da",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/5": "2f332ed01b79371c97979869d7de4cf1530ebdf21862c0315f7aa771f4d71a9c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/6": "1670b28e065d8aecc68bf0f733c0209cd86c5faa593f0eda1e85eb46938c9e9a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/7": "cad339481888aa2d203f252f1395ee0fec40da45f6f10fbfc0be741a1c5ace25",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/8": "75b0d3e9070a47f5000472a8f9224a05befb156c4105005ab89ce8b2c1f87daf",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/9": "81a645f68e85280527dfe49eda6e8a36165ca198d6e3cfb5463b238be324e3ba",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/1": "b5c097cd624342d6e6a5d7396c90168c18f69df01f72405e89f550a73ef2241d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/10": "6b305a2439523ad9d19e1eff4d518d70f45ba30b5ac6b0a0d1669c981fcc0bd2",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/2": "9d8727e210ef4089b4f848d15d96727065dd4c10cab51e4ac2df61b72721cced",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/3": "15f81437834a52593d0f3d1faf28097d8eeaaef90784b2b3bd9f57540507f07c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/4": "ab3a1ccdd68b296e699dde8805e7fbcbbaf7c5dbd124f0736c5fa7d68d9de194",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/5": "43933f3b486ff551e530d620b7d55a6e992cf70362bff0a2885b95cdb60b47b7",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/6": "f0f26de67d9e3ef3a475ddd02f67e14544d7bfd6811a69ae65a2c5f10a7a4537",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/7": "8de70abd12a0d357c034a46ba1cb2d65f9e412bc00e7389bfd42fda6e8126e86",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/8": "bca3c73f46bad4c80ee9d21235653bd47dd60e7cc8bccb011eb87f8dac9a16b2",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/9": "d0b4b4ffb7e2842cb4506f43d1cf82479fbff710f653008da7cb6267e3bd1e49",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/1": "73a7bc39a344da87b0ace62c5c7310d6cc873fc357318d1075b6895052fb8e91",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/10": "25f890b2348505bea4cc36c8df1337b2bcf0e73eefed802b9a4360b270fb6d57",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/2": "c8cfef8fdda19bd95f29be3eadb41a77350f4be80721a3a0d0ef5baf38bdefb6",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/3": "2d6d57128e182dbbf5383d0f4aed6c93a991084fc6bd104ba3ed6cc208df9d26",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/4": "58faf01d0fc857d361e6ff23fa8a7b7492114f59c2e611db2bde3376d1f84b4a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/5": "3a3a866a45d4e79ff4d82062bc848dc31e962510e165aa92c772041c308b1cf4",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/6": "690316b761ff1b8d56dc68c7f063ff32610ae7e09589184014a5a7a9c4687d91",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/7": "2c41f60442412892c405169cb8489b8597c099e9ef1e9dfcc635fd20cc578803",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/8": "cc81409ac3f2cdd19c39a8b348f238b399087c1f413abab66a7b8f69b27b754a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/9": "0e9dd8316f1eccb38534c65a8e74a354512ffc884e64e9b89c819abd7c7aafa8",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/1": "4315f2db56cd41410bb573a42fdc8479b2842e80559428d03c2aa2e4d7201f4a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/10": "52506d35a9a82fa1bbe491752effbe8a359050e86524504b5c3b31dbb501fb5f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/2": "3e91cb4961678a3b188e3919a1e011387425872bd41080e6d839b06c196d457d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/3": "3fcea31d9c933a9c829fde2112a030961567e2dc45042f96cdd8ad6100d32645",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/4": "603ecf1eac7cd04cda1c78a61da08b7ae5c7478272fc6b3ec3957cd43ba847a6",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/5": "abfa342d58de7e4f494b439ddbd762d9e2a314f55cbc3087b6fa017ae5eee771",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/6": "a13496599311d1f29c2ee07c95d2df140ac64473e0dec3a049aa1951f75ffcb4",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/7": "1e3071371bf0f47a0b1fe8b0b63c57e3b52935764f0e1e107be7332c85c8cbca",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/8": "4ebeef47fea282dbdf1cf03aaf086150aa8eea6947772e96404dfd4ff4703a98",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/9": "4aac152e7bf2f694df4bcace25d02e7fcfa349ca75670022310eff61dcf5a869",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/1": "223a35f341bf58f4c58b41b315c568b9c8dc46fe619ff2e31ce3922bf5709b93",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/10": "ed6dbd77b7e201d38b7663980248dacaf08184c163ad7a08038d55a1fd7e03cd",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/2": "f55b64d8a28a5da30b262c3ad76af99d9d6b0d270fb23548e5a05b8433a0d18c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/3": "a55bf718f50046ee609c49ddb4e1606ee2d3c8afaac0888533a93af90db9928d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/4": "b0ac830c2a3c7bc72c224f02562bea07aaa7f505ad02b641d4a525413a622236",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/5": "d348b72c03ab4c0c1295c36e2cb0c7e2527e720f343a2408f8df8b0dfa95fd01",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/6": "a3f06c5cb74cd18841acdbebef0127c4c1356f3e16e9af937bc16e5d93e2a36f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/7": "b4d3aeabb070249572d2f2b9b7fff442f00971d975d10601df45aa9b9c9234dc",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/8": "517af26c2fe74c9abb4da40a24c904e7258294c3600b7b8907696ec4e79b5026",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/9": "dd74d301df19e54e2f1239c0c33cf095a25f4d4c268b052752aed09c363c4ba5",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/1": "f0ae3d6ec4c3f344d9b5e079dcfd13aeb52f49dfd4ffc3aecc36be87c88d4d5d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/10": "d682568bad949d0c8e26e952b738b2fab5119b7ab5bae4cf425af1698d4f1329",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/2": "2231bf527d77483bb224735ae16660be57e38cee4359873eb1b03b1bbed0997c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/3": "4b7e44413dc699a509ce1692e6734a812fc11ff0006381a3f0ae7cdbad78e532",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/4": "ad72cbf51d558b7fddc66e437ea0b00003979258622232334e73828434cdfb97",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/5": "41b371d95dd5f87687583f0d2c4d0c02efc5fbeb00132fdd7fb00668944d5e7b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/6": "e35febff7475f4df8a30bf3e0cbcf7186ece295cea16151c9414325e4853f060",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/7": "a79b70ce22b08c03265f6b2ce9e96e36982ca78063b53945cc1f9b8a1e050373",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/8": "e015704411bdb28af6047a04a9440153563fae292f8257d8daa3584c4099fa07",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/9": "2216302b1538be5ed8d42da5e9d060853e4de126be50ea1ac473da37c75f21c0",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/1": "531a8a87a1c3b4fc068356cbe6623c8ef773cb98d6a57e1bcc6534db96733995",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/10": "45479de0592f1281b719590df0b70d204727c332a1474ed591b9abc4610a722e",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/2": "c90012dee1c6a03b944ba829c84c24dfa99a55e6b63d12b7dc2445eaf81f2c97",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/3": "38d9c81ef3d47d7e1089ae84523354bae04d809d73e8688ccf3377252b31f240",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/4": "94fdfb506b3f3617b3774776ce0aad6b35caaadbefdf5aefa27126654ff589ca",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/5": "75f002775afd34c24c40e0573719fd45e6d46584202c2f09959650437702bd54",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/6": "71c24d409aaa4cec82098c0374e8869aaac62bffeccc21efd251a9bee568736a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/7": "c782dc693345be19dea17bc4c9bb68d0e38cdc2d8c1e7795f4994a0b6b0da26d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/8": "61f3621a0dae2ddeffb3774d9dda2fddf548616590744b0cb8fe282c16dda9c4",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/9": "af2cac30a6a0ac7eb1f50b30c488be973c86db3364dcc4c1b056b8f6629c46df",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/1": "fe31d681e5a7b860af5259e105fffd4a8ad6af313d4e656a2a49c62495a78545",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/10": "4db8fcc21709fe692c73a3ec68411819030d9342bbd6c3edf25952e12d2d2c12",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/2": "27de7d7018db4ba045820a794db5e5d19e3bc66702c7832fe4f451ee58953d0b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/3": "945ade15929a1e98cabe967e5360c26bb553b89b29b38e3d855b247e29584098",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/4": "19afcb24afdbc52f5b9e4cc8505383676ca57c3c68ba1d5dcff52a7d071998ab",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/5": "801480d41a774517f6eab111dea4616632c426ad849c0871a45cba33e4183786",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/6": "b870efd953d5ac0f90ee3a682c7e123015a1889f9e9552f01de3418153e51c2b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/7": "50f0dab9773ed97a82e7f634fc99be3896724b7d099e485eec8f132a56616151",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/8": "1b5a084248dbbc8fca20195ebd6ffa6e5a376dab8057e1bfcc85924204d41276",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/9": "cd9c072007dee7e760624c09b77fcc728445824d67520263d14ff742bf5c6914",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/1": "39340f8a17c9c12e441da92cc90642ab6999d5f72d2e9f6a48671e89bb7f9bae",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/10": "53fcd145be25f6a24c1c26776cbd990c2c7dca149f4f970b7f8288588f704206",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/2": "0adff1332a17015ba1c7c4128c9f7fd70b699a07f1b3cc508a948c2e2d34640d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/3": "fdd9256331d5f14ef29eabff68c552fbc5ac7cafd4bf58a4a3d735d64837c56b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/4": "b6ad37b17bc62f962112fc9cb3d04bf3c8dbe78cf075b9e9f33c9f89c119712c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/5": "8d907aba428faa71b66737b7c88e0bb35f0f1c2d30ac21fb208448f8cf3a4bef",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/6": "eb1d6d165c43f8c9ebf28180e3ea76de48363750040a32c29f7583c06b1584ec",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/7": "ae0594ba950a14034814953df066e3517ed0381e0c5346d409d23fe4da0157b6",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/8": "b9aef211e2c8eb4a3bc1e37a00e6fa4116d5a7dd30be97c9fd40389053b86d98",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/9": "2dd0778b1ac6811d173d880317aa2d547bd312d3dafd8fa65a9eff2499e9ed9a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/1": "abda03c02268183589fecd615b630ea48f9e9761de92e315331fda9d8d946571",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/10": "44c46a2d639cc4a80cb891c5d73a18e2cc2cbfc574e26c861d31babc8186116b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/2": "7331b05fb00ced401b670daabcb17d3f8980cb30c0377ca3b61703ea8a75e689",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/3": "2f9d192e0b5c3a33131b9e98ed1d5f5fb4eb430b38a7d467716dfcc4a26d660d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/4": "acc9cf60c567f90bc1e6563ec9cb2d4c09baef9efc6a9406c8ee75afe233df4c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/5": "a1292ed80eaa290463d5e32de3fb74f734a36c89163e914696bafc5792b2b5c5",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/6": "e08117efab87e7e97f34ee1235bf747334461ab2d67ed708f0d93fe8c8495579",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/7": "470414bebec7a71308d280d30a96bf7d81f3943c2d27d6a751a90b630934dd1f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/8": "2d8773efc8cb446f47e2f7c638cad843d1f303d7a04092ede682c428486c790f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/9": "c80ccf0c2fa6c7399246b6cb4faeebd51fb6de65ba810afebcecfd68083b6223",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/1": "66eb2750d697d59fea1ae7078b824fc5c5deae90c19f0a18b546876155f2ce27",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/10": "55d9dd371ff0cd53fe687e55ac3667321695b901924fb7fe26679a28afe8e177",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/2": "e6c5412eea10e6e2c40733ddb72b931478a837747b2541611a6ead14342d1322",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/3": "85a1f4058fff6378127695e70c32bc31346a93fc56909f05862be147349a2a4d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/4": "426819e003c38d4ff44f1e12bf0bd14fe29c206fcfef0cc244d9c72b5abb9811",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/5": "1c23aadddffa673c0383b5cb6c3f44d544c37638e2289939f85d15ed00942615",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/6": "859319e4e2cc2d96e303a5317a6247b03df97d72c1c15dd2f4b16b9ebfedfcb4",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/7": "e77b0eee2cbf2c41a257b38fdb712bcdac5061f04bec9b109d7b7d8790c07c08",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/8": "b124e1b56688f7474e29d5ff0990c9dd25bb84ab3b4b68bcbdc17429985c33f0",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/9": "c945b60a2168d5517b6b730c8390a25c4a5423af6a72ddac41161796a2496b2b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/1": "3e45958e2880546679a4b32b662be5f3e7ff9ab67f11bc8cb61c0709d02de649",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/10": "f340d6f820d0d8b3708f2c6d1498e197656b95154249c1b55acb1e1ca46c73a4",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/2": "2eeb070b030c6eea2dd0e57a7776c549790f67169e1a1476a7d48b699cf00187",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/3": "9a6c2376f90d64a499e678ae2813c57ba0be917fd564bfac6c1c92e49c79d43c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/4": "74cdfd91d4a667c839f20890388129f7760d9a18b7f2d66a2c55d724266d1c5d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/5": "554577162753d26ddca9797bbc44225b15fe82a4c0d1f856cffdc71d08fc4809",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/6": "fa24e5ddb34bbf8136f6608d9a46b89bd750b86d78fb90c2b51d1943eae012e3",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/7": "6e1ad8b6302b69bc4ea57466e5dcff18ec5e57a853659152b8b40e7745d3e5e1",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/8": "72bf9693c529c595945dd8f13dc2653de34456d0758fd6e2d831780a86fcdec7",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/9": "bf17453f0976220079587cd353e7161d4a3971ba017ca0ef809385409d32df67",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/1": "4cc3f4b109ad728f489c6483915c9e201a94936869a9ce57ba0bf53237a5372a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/10": "25ad5012c50bf5e87823d39d51359f81acf77d04a821a26c5de24829633953c4",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/2": "8acfa9763cc6c1999227aa334b6c80bdae51a241ca5ae1833f5b1e259076ec95",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/3": "22ab2680e9c89aafd781f3b66356a0bf736decfe67dc1b17a6bee012511352f7",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/4": "dd47b5c2d7ab111374b14e632e058b582bd236fa1983f7561cd9eec06e54dfc9",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/5": "4b15dd67963257098ded02c2693321d76aa6e65db0945648f4d23c2887ba3a81",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/6": "ee31cc03756925668863b40daa07880c43621a65b6727d1c93ff0b79b94e073d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/7": "161ab1dbdfce5782abfbffb1386032b2a3a1d52e0271da3b754d52997efbe5f1",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/8": "589b14ec9648005b63942f122a32d33a96aba6d1b489bd8738097396058a4aae",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/9": "ef12a1d2c7892e0249a7486cc27348caae81ec54ede8c1523cddeba2ce9e4e8e",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/1": "62ab1a325a73b47bc06c7075531881b67f93d1e7d588590c4b0f7943824747a8",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/10": "30f4199747015848455c08becb5e5cd449b86f321de7f777061bffdab35728bb",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/2": "3ddc35dc3e371e4b3fc0eb38e7dc3d5969a1e21fb53c9a207f491fb75f4cdfd8",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/3": "4ac2748a7341c6d50424a1850588a38be264bbd300867c7c2a10c837923b688b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/4": "6d47a627dbaf7807a5aa19908ad930f437a877ab91f1f96292dffc8f6cf5083b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/5": "b0a04259b18456834f3a9bbd9cba1fc3c5fc4a5c0124400b6e9d5e3c3553d020",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/6": "1ff2370bfbd07c3b3aed93c8121f1f202cccb758c737c815db513e18d25e58ef",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/7": "c6f7ffd1456a1dafed27d01581f658bb63a49e7c012ade79ce4b39a04a9f4a13",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/8": "29b3259fa3867c57c64cb81b65845f02c31233a21d5235edcabada1ef72a8e88",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/9": "b9e2a4f0dfc9fc793ff7b6a60e2d65e651cf15006401f541519de2f30d825c03",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/1": "c6cb6ca10695bc6cdfce96e65aad169d20d2f9c579f1ea1c1438239da1cef700",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/10": "ef9fd161ad4b495d2b4e19ab517d0f2688bc5ac35a370d6fc4d6be0938f59ab9",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/2": "4afda1cb640cc331db041fb3d84874d8c0dcfbcd7d6b5bd7b6b0a4a5a0a15d9e",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/3": "28f7d9c6a470c951d4f2a485e0f057fe4994b9359e0298217cb5407eba63532f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/4": "75a4c62de097c16dbc077cc01646a3b05d04bff9878975660f5a78a2840cf1de",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/5": "107bafcd6513e3c0dac8b8508bbbbd67ec4e63fe31e2174b17c583b8e5380762",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/6": "33a6ead8430b8a50ef6ac2933c3795db1e23dd44bd34516ed5674880d80de3c6",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/7": "ba09959e3470e335469e8e5da9a31bbd74aa39a795ad2fd852f131009a93a6fe",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/8": "7705e1a24175f8a9e7e36b4d270cc6caf959c3529dea16f780eda279074da5cc",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/9": "a37fa1268f8cb4851adefe6095e8ce2188904f4b72bb18019f576f368356b5c6",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/1": "bc2faa4758eadd9659b47c7d4d66a21b575f397be51e1e7ad020f3b6772c24ac",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/10": "71c25d3bb9d08a639189b335f5da77ade737d10ae268faafe1ec12bc08c6454c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/2": "e8db19c7b1854a2d248ecc87ec3bdd438b414a256185254bd18f856c9e3cf2b0",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/3": "db1a3a2acfd4aaaba17a06387066a22696a83597f8e65f0ed6377c351c29ccae",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/4": "06262e870e16ca8748e85766580227b8ddf6db1189bbc128d354c27915fceedd",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/5": "0ce2cd78475c69050da57e7f59b7a5d83b25e3f578ed4ec825814cbdafa429b2",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/6": "fdc1bfc7b32e17d5ce0fa85d8f0f915a7bcc45fea4c1cbab0af38f8b0aafea68",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/7": "09ec24b59fa7e9a1d367341f2df3e1722d8227729d73115c817296595a838d16",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/8": "534c6404215f32755efd65c4299376734f1ebe87f5ff3ba8828af8d8b9879944",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/9": "5fa5e2f9278a8f78f1b8aef6f377ff3dba79e9db2af4ac016b218c0e32cee956",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/1": "0c2df6cbb0c0301bc8478475c37b00b21bf185fc860ce2ce9e0c701b5ab469d1",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/10": "25df3e0e206b2191797f855c0b380c6abc4cad920a9a31aa94703242ce834750",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/2": "95efffa7f790d47fc57e0dd6e5f5cc425ff85997e84a874ca93b72a52e9d56ed",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/3": "89e07fe6b37f6b5ddefa447eb36087748acfa45f248f6d90030aacae36cf6cbd",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/4": "b6b6054252bd46327401be55187c3e9c1f4fa42582761d4328075b79d23aa5a7",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/5": "c667016d8d7b552913265a064296299270222ea55d253576b8b75140e000bfb2",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/6": "579d4d0c02f7b434e5909de64206b5c9815af4ddcbc7e74da089f779034d7edf",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/7": "c60df51f0df4570f940a9cb1b97355fa2cfca802ff9958b01cd6041c36e7a12e",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/8": "2fd68731c318bd8e81c095c587bc67416e12bbfba2673c9b94039d827bae6e1d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/9": "02c3fa24bc1e4096afc0bd3994f5c8a6ec6abd1b9aba4532b255141ba23ced76",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/1": "99ca0c15c02615bd61b60bb28e4ef78b48d46adb13f63064a7db2cd3638b707d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/10": "4d9cd0990d6a07580ad03246c5bc8a713a25bba123e26c16320b92d49e149099",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/2": "d8308ca11396c1aeae0ffd94df9f1e5370c8e9ad01f36abb3041eda3df50f50e",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/3": "e6559d89218f408deede8759b0dc52f6f229e6c315664a69f9194d51aded98c6",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/4": "53671ea44350888e9cf378927c44e8f27f8f1ffd76ea13ffc5357a2789d0b597",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/5": "f69e6332223b29534210b86e2de6a76a917920204540e9e3d2930c9b5ce6d09b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/6": "8ff5b1105bab018ee1b89816bfcb15a592eb513423bf82c71b54949dbcfb22f5",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/7": "cd5ff3a4c3733c682940d840523621b41bb52e35ba025d979d829b284b734d67",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/8": "f7f2e9351027b7f151adc58281efa4b3f0cb6f281ea3eea3e4a3068fe75fbb13",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/9": "cc05fb35cbd2b6c0986c2d63ebcb8704e24d7d33b7a137ea86119aab0d4b3506",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/1": "357eaca16e0918e59f65b1507a02bf634f621b4bdd5e9dd3cf63feaa6635ce88",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/10": "346feec7eb7ffaabcf4be064f792566e4bc2b763f80b5739ca00a5d873fb62e1",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/2": "d95c65ce578606803087ec9eb230d0d0e819e334fd1509f4bdf763752b30dc7c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/3": "f8320604ea308980c69cd576e2e63d5b559006fdb5e3a8170c8d3cdb4dc87a71",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/4": "ed7edabd8e683a03bfea568809e721ad5a03a0aeb132a593058ad99bc71950e0",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/5": "2008c04d67637bc0c13b9d161965441d587e120405316791c63ed9c33d82c671",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/6": "1d9da84a5f354f76124549a971dadf121e41336d325546d47265c0f152c811aa",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/7": "52a1d4bd047b4d4bfe71af69a3c1cdf0fc876bf362df5dd86b9bfd9a16b46c90",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/8": "9e554ed63e68408a78f0898709515d86e6758ff5f4d8267e8959a89d70ce8275",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/9": "89cb4d842675dbedab2a2983eb9d2d68633dabe45a93d07579d74c695c03f3c2",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/1": "e517fd1f02640355fed4d2dfb142c196f221590bc2f15ee83fe8dda981a74efe",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/10": "658b302e1068c6217c51a2571ca4c9b07a4d72fea612e7e064aa923ec1bc1954",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/2": "57603701c68be5cb30879ba9a6109a8e07c054417a0d0a5f9e93bbc9fc670769",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/3": "5ee491f34e7c4bc044a093bcf9d6bba42c3e9ee4a2dbc251e4e7b12c825d9385",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/4": "332df059b76d69b9c9a92c1268cc73a24dd980e8b168f78d1839e4f9a0c79893",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/5": "db9b1d19adf45e5143f1c1ef5b28a6ff379853aeb2d796ef2b0225360520aa1c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/6": "3e654ce2bb8857f83eb0c70f6d736e2c245e17017c112662bb980e039c6c312c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/7": "dace4c14f80a9a8c6d0a055a9f1d7fa8f9e037040a8124bceef90067938416ac",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/8": "baa07251216b88d752ebfdcc0599b95389232225650499548c22d1007162d7fa",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/9": "34ed584d5b6d4a8dba32c53fc180aef2c7905be3c6091c12f180d0f114cb3c3a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/1": "755470bd45a3d231ee9a9ce57bcd5e310164b09b045304fb0921ebceb8cc0397",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/10": "2cc35ccf32aa4f8f892858c40602a2bd041339901b44fb399f6c9352f8570069",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/2": "da1c2bd993e0f465d58dcbc9aae10fa7b94f8fc974f766b657978612195fee41",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/3": "842d2a840e06014bdc6007b1ed1ef2d2f34832da1b1b8f16781f891710812e11",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/4": "a99e2f1069c9e9dd555e447026fe5e0ba49928ff67bf3b6ff302180b58840b05",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/5": "1fa47bf9292745f61939a916374adb0c66cb1385a0fc86af37c0aa818374c5ab",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/6": "283f553b3be0db74ee5c800b71bd3c3758130d2a08033cd1f0e21e4d29f98a94",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/7": "c6fbdc87eee6fcf44bf4baf4c5d17e4b0eee5fd20c71bf3700b5e86e95d08025",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/8": "8b30f62f8d7a81f432af646eb4107675609cf79db5110ffeb5b926122ffb5cf1",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/9": "b2b33a0acfe17c7642290821cfa6bbf5512ec28f7ab291ff6d3b495154336079",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/1": "1373ec754cc55d06803701272b9cce2d2d7895af4194d0584003e8350bd4581e",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/10": "19d73425a8603cfe3eb44b30178396b2039a90b0c477279214d1bc89f0160f93",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/2": "0bfbbd6f83bd27b82dad551f5084945d0e988beb1f1a413ffee683760505d933",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/3": "cf3806dd3d712cf30e80fe6b1004fb9b05ea4b29430f560507ebf68b8f8f19e2",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/4": "813f49f1b8f67764721ea51f5168692db2f2d24c7ecd81c32fe41bc76818bde6",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/5": "9578fdc5a0189b9d36343c988faffe49c3829b8e6ab83799f1b5bfa3d7514f4d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/6": "b3f64bdbf96b7dafa39add48351a5fea1f18a56ef0d6b7c533af4c7568580df0",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/7": "24293de8ce93c82843647b6ea23a3e8dd31ab03780ef0df586307b1179414a75",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/8": "d91807feeee8676203af2c2345a9442a4456984710c97d3d460035b77bb4aafd",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/9": "1544229250b266bed76276621d0399859eeb0538bb30482123021eaaf7efff7c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/1": "ae21c6eadcf0cfa97472b2bcd35044cb5dd90fa74ddf4048d07ab51f27f953b9",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/10": "3ad6fd2c73da3ffc21d423ef47dcd2aed75f56e87171b38c92a13bb7351c6491",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/2": "1a167d651d73e9f2526ffe2197fb08e02633836434328f5f7a18bf5e8dae93d8",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/3": "d742c17de7b16558e22278aa57530c1a02ebd098f2fa0f4782413bfaac1151cd",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/4": "716c6a26c0f0894cb38a4376098c3e21a632e248823f8e2716c18283977ce58f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/5": "996bfa2ffdabd4abb4deda9756f906f3be6014bb22b7075571816ae23d777ba4",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/6": "272068c3cd4a1489cb3c11f991bb58761aa0d33dbc63a0e374d41d060632af0b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/7": "2c386d9c80cdcc382b5a7a55db05553601c8f090c15373a3bc81fed480030ce7",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/8": "6b0faad54c98e60c97792ae85ad7e94e455456d4c661e0fde68d5fb4edcef22d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/9": "00a6ea9e476bcc581d4f31977e1803af5bd89010d54471146d963d5a2a40b8fc",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/1": "24041ea779e21a316fd71a9c25ba67de00a5d30ff0199634646b7da5fc15d21b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/10": "d50a195c3349319337afe50689bb196b7f466442c695f8bffbc954b06d5d974b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/2": "90997d367d3ba8d8e4d6e4672b233553489e73241de5464099ebc76a65104f59",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/3": "913732fdc58ed53fd708912a2d5797d55f135e6b9d0c6821946045a70a95d5f5",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/4": "9d986a396d12b3add538bf00d21c3c8a31cacfedeb7f9018ec144c2ab1ab23b0",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/5": "0acf24dea4cbe069cbc015de74ef742ffc0c5190cea48edb03a8302ad8d8f75a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/6": "f059cba51f3ad1180f602f3b2fec673db4b3cbf60c208772625033b5f281cc48",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/7": "7e272801777d0ccb02efe7a173fbe5f3cd29b1c77012c711f51428bdb8fa0435",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/8": "e0a11db08f020daa876c8795be0488dea64d3707f1256c689695fb4fbea3ab37",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/9": "c0fa49b9245ead33f9f7466d48b80168337b23cb7ac49f505b81cbf5bf2c099c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/1": "9f0431ea89f3d53f14e4f8dd874eb74fe35cb035ef708aa1f99ce636cfcd3de1",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/10": "ae6f865a20473b2d575c87d866802681b3d1f43a157d20ca915f425a3095d40a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/2": "e890e5a2b6de17f693243a57898f32e16541bc9d5a9343d008e06911266ca540",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/3": "e1ed3dd9550e87177b2253022698fe4b96c9ef740f05f017dc63372a18678994",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/4": "8dfe1b56f19d864ed99ccca642de6614da7cf4f8235f6a4e0a6198e13c95950f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/5": "0bf63c27ce336ad5927137b38e2381c48203875f3acd221a20f3d63cd00186b1",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/6": "5e6bb557c6c13bcaecbd81cc10181106de7c584594fa73e3d33a09076974c350",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/7": "564335df6bc120c18f89af369d2a90a3ddfd75afe0de03f8e53f97d5520847a3",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/8": "24a54f36a8d009005f0941ea011c18193bccb25ff4c4925f8f2d21f1e7be9a49",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/9": "acf9e00afbb7ffcb23373ce0c90ea426a98ee6a41afda9c072786cedd3420ba9",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/1": "2fc9df5788d1b6ec8197ff68e223f6f1ff43f340e3ee40a7d72790c084a6b3d0",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/10": "08da2d5a269ce7c90814c82cdc7bd59ba01ed596c29db4e61d16680816050d5f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/2": "3758ed6c8a25510274574efe8730d0a629c704a1b1b69d6b71fb9f4f4b50160c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/3": "52ba5d067a55b3bc5ac5e707fe25b9d1ca5f7a1988cfad12ba52b8081dce9ce8",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/4": "242bb64cbf6d342ce1a4e3e0ef1caf8cd1fff5d1709f6ac9b007a4b25925e646",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/5": "e473035198b4b440c5a5b4eaf2858e72dabe92302a4db4b1f854fa87c7db1c1e",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/6": "de0a8c62df91454dac61e502d7e8eef5b5fcc175c3c89ca301fba62dda5cbd91",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/7": "236ae2e74ab5dc0b70da479ec5c196bd7f57c26c128456c7f1793dc68f1f0438",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/8": "c0a572266c6982a210b9b74a77a07e4155f55c93ca2e0bb5af27455cd7f4c54c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/9": "00091f797481503b1b141f40e3353ff08f29540d3286ae0ddd6273b53205fc68",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/1": "6e2f5b10a7aa4982e1408381a875f0169def694bda980954cffd9473b17aeb53",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/10": "966d37dc514713d9f580e8df8bfe47dd5e4160016b3d2af2ddcd274667aa22c6",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/2": "4d0f646bc8672e0c0abff834018ec4e4c17365a88e0d2e0b828128705fb796fe",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/3": "f5b68a5c6149e94849efbeba6e40dd6c5c35a4bf571741922d6a12fd9748b9bc",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/4": "b5b6d0facf1286e29f3d1f40c710e306d3b8feff2aea0bbd54267bd56ef0b5ad",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/5": "24f9ebf24fc306e4656dd0118b64d87ed83df3aba8671dfcf2211f2552259644",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/6": "30653f49050a20fd9a69ded4466fae8350cc850e1f9934f162b777cf516947f4",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/7": "c7e3d3c05a66606686077eb65383f8d96f15903ca494c3834794aec927e088b6",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/8": "455c6a1b0de94208609d0fa2fb52403510fbf2ea1b49859191639057a1ba20f2",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/9": "bb399134dc213febf09045748e1818ad32a00f37f2690a20f5f3983af0b9b6dd",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/1": "ed4228d89fce22e3d2fd3d6f507f9d2d53ba0278e766a2c80afb3222c798364f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/10": "655bfd04b1ee25995902861517ddae6e9ee6e82a941ba4b8f610b0180670fcfc",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/2": "b94acad3066e09983cf5ae1171be5f10aa45396192ffed4e1faaf257f4662f7d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/3": "7ff5b434e20d2c8f60e4b3e924c44e58f54508f91708a80f5c9a7feb8284ee55",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/4": "97a86d5c67ea1d5aaad90f40682f408c245a16fb58703886fa422da094a0156c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/5": "ea837587d59be4188de77c68e1695eb4cdff09dbc090fa2394a7c1b632c00842",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/6": "d28489547f2e5f948e9be669fb7b0a908999a9c4d70b5297232f990fade814b5",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/7": "3bbd52a4a2be8946ed7504bb224e0de89115b30ea44ffbc24ae6167c7058839f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/8": "535f384ee07732a01d3f7e8e8d1828b06c71709e6bb958c89b9e7227f47b3a03",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/9": "93c1ff99dca29c48da2a6c236ed264a8db495912d3ad035cf93828ca10818ec3",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/1": "31c955638c7c019880b96b0617b3e29ca7c7784e831f95e602d3cff70b720099",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/10": "8152db9521424e634f0815cd63af7e7261ce95e61d34beedb78308afe90c5afd",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/2": "654c35e2e89ea438784dc1ea5abe8bd3bedf0c1f2d73bfece27511be46bc4f3f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/3": "25efb38445435d3fa10628e6bebbfbb298b9d9946d5e15a907c35ccba47f8d28",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/4": "9a38b6995d8a2a981a34fbf684a5fe310dedf6b159caa3e8550eb3b7b03dc878",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/5": "bb53761e914294b2c420a0f86f44c0fcdffe8561f68d76c0c9d472c82d1da1ed",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/6": "ee0597001bd3173d2e6a55a1aae1640958cd235eeaf226a76a24dfa19b52a987",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/7": "623479506e13366d81bff98924dc9c62c8d95c08895213544af383934231e358",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/8": "0bf07d49dc530fda2a821071a045eef74b1e72a6e901cd8edc58b9b01b9f2a1f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/9": "5a8ab254c74b753033aedad81b4caea2898f8659fb9186b992742edf8c08c811",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/1": "4c7701d65c61d1223edddde05aed6e952e90882f2f2388082915d2c55408d871",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/10": "fb888a7292089182a305b3017713fac0136a6debd11d10f0e07709cffb31158f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/2": "1c2fccf178f0cf8030fd473c060974997167e54345e20330754c6b15bfd40ee0",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/3": "70da747261428f668d5efcfca0b0ae669652488fd28ceb69b4b651b5ed6c8cff",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/4": "d260e1699d52f1e438af3be98dd3072c7e65e57b00be1b1ec27c65e3af482319",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/5": "9b74290c8c98d99c6edfa78e90aceb5049ce02c02d79a935445f2b46217efe4f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/6": "244f5c53854ac30fcac494950a2bcea0be6d4cc8e614adee8a2a5f339126a03c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/7": "575883757e0769944abab1c19a495e448720fa0c71d58218024809d66d4fb546",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/8": "045b60fa219ac3b3e10f07572a8c38a92a6aab78966dee892367fc4e5f17b7e4",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/9": "04cb57c0837545ea4a7db739a7cffd592dd641710b5e1b851aa9cccde3411ae3",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/1": "b8695c54883cd1e1bc4031a6b3c609598a9f9dcd422d42e6eda4b4eb832f6e65",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/10": "5077af009cd7bc88439c0da9e9c1692676ef05ab21c2aeb061a114c2e78e6064",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/2": "8eb545d2cc42d6e0500053ed5b4a3adec3251b1d62d23da8a853de0e2489bb2a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/3": "7b0b6a689b6a75abf941e0e62286b29555cd5345276d772a5cb26cac8f02dd21",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/4": "aa6a1e16780943f012140c67ddceff3ddf1d382df1322582cfb18f441d27a247",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/5": "0e7a50f52ea78b46e656c6bda3fc08ccf6c4d0c48964bdfa19d4ae04e224648a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/6": "b1676b7a0997d5d2e1ee5272a66b9c9d45571af663a82abf339b780355b5b3ce",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/7": "57192533284d27eb1b5cdbecdcc76fc686d11725bba4bf5a4d646f3e414f9105",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/8": "5911bb39e342892e4f7d563b73c134fc92624c90c788ae28c73f495a2782c6e8",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/9": "f054cb126738ffe9cb624bf9b6ed3f9db718117c63705937fe9cae8f264437ac",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/1": "6ef149748ef0b99f56b02cc29cd27065f1fbc1e19a66f9bb92cc524d05e1a895",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/10": "a3bebe1de4f1ed8fb33875c803823a0a6726aefcc92c5c79bcfd378227dd2a35",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/2": "6e56723df6d69bb4a7d7d732e99d8f7d15e0c9e166b6b282c4d165ff236bfc3a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/3": "518de4f2a3b7d28ef46328ca4b9309a5937bd30bdc9638a836d8bfae2bc0a1e9",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/4": "8e82ea0b054ada2b50152f88522daa7e61dc399304d5147fc3a39cb316660f0f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/5": "d479d611d3ae4ed3c29e4f5b880ed81d8cea154b9476e5c1607b23e5d0015150",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/6": "8c911cbba40e7c9009f38466ed8fc3c4df86afb00f7d1524de166827d3bf38d0",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/7": "8a80f4262e0fa072cfc32e8187921ee9b3cc53d34d79426c84ea020719c11135",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/8": "8d58ab72890c04ab1748ccda23593c6947f31ab5ec325f5cfea32ffc85d0b21d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/9": "55a1b18ee1f6d5328451ff70bb09ef8a2d1b20f8fdbf79d9723b031853e67996",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/1": "636720b4b4b74037feaa0edbbcbcf5f20f8ecfd159bd55a8cd6dc37f270bf20b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/10": "079ff41603eb0ef8fec72ffdfe9c534e1583b125ce634f2a5a0233af8d0201a0",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/2": "f9fc804bf60d54ca4da23a7be0521599e3d956fb7bfb5f51b55a786d4be6584e",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/3": "e050b4dc9cc0db06652f927e63f24620a9916e7da383b8ed2a53849d1395c7b1",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/4": "68fd73c2cc953e5227a50a48871cbc34755bb49320410d6eb2771fafb07d4836",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/5": "7e858e3a76765584a66e317bafba997341e7b926949f1d3e3b27d52e53dda013",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/6": "90937b39f9049408effd4c0f9deed6a72d7a32099f0715948a1750c4ee0ee214",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/7": "006abaaadd3a52ac1a1d2351e6a81b7dd88870632a1127aa6ced1adad8953cff",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/8": "e076ac880af3dcf4a58e71c0fb414f6eb3b5d6e120cb0be87ef31bcccc07ede9",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/9": "94600aa99cf7aa5e6e422b072a24e8b08067c187a91910808765776064fc73cf",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/1": "ae6bdcc5352fe3b3abcda1d6f7beab1e90708996e17a82af24861611e960efa1",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/10": "6df693368ea27fb06e525b3cbb2c97d13af05a689503425f2c77be03f8bc2296",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/2": "c6ce2e71cb9575b7bfb5d5d7261c363876cf0a3daadab9f695236bab67c7bf2a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/3": "de9a997de9bd22ba9e25a30d0da8c3a9db056cf1f5a69a1b5c48971ccc0cc30d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/4": "8b38e87bc95677afac9901ab491bfb2521fb5bd3bd6f22945027892453f5efd6",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/5": "53af3a280f235c0b5cc8fbcfdefbc5a4785da283bff81151de9587ffdb126e83",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/6": "8700dd0f8fb0980bbae9233af2dc331385633dbc7c258b3211c00b8d3e2e5199",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/7": "c62245311bc6e876366d7158d37a5ed6f25b40e44c0fbce6a4c3ca42e74e6c9f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/8": "5f2babf7bf7ed955fdb400af49074009314ba3b6791468a630be676af9b0e779",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/9": "f180571129e69f2b26af31fe166f5cd2621e3dd3545d181885a2769789599961",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/1": "903a691f79eafff3bbb4f79228179d9b9bfbc9e6a56742cc437867f47cd8924f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/10": "00615dc5ebcbaf1b55e6d083f8742dbe0e71f9ac62aee2727f6e21e64e4abec8",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/2": "aa497f8153ebc5c55ae37ea3dbd44b22c3a96ab83f2204b3ed72626ff4a7b465",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/3": "e593f8a892cd8f1cd8308c8f9a034f0e2b687d5bcef1c732f7dc5df3ae7365dc",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/4": "9966f094c4a87379598cb54114f7d780249f9a11daac500f77b17e9a885b56a4",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/5": "d5c66cbdf41ebcaa7a9ffec612cc9462eef7c10ea1ba2f2886486299b0292923",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/6": "3ebf5aa9a25a5e04ed822fe31963590cc0ebf8b0685949325838ff4ec539270d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/7": "cc01fc33d8d9bd6dac0063f8d6008ff666c073beabaa6a334930a545ee8827d6",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/8": "00b3d53d2f8625e770134c476dfba54293a415203efbfcc89c16931b022869b6",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/9": "044f98697d31322f94b21a70499bac1d3a783548e3b0fd846055f40d62a9537e",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/1": "66a7359ea6d140ae53b8e7b26a42d7339ff541195cda6e81a59ce20e77c1b019",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/10": "c5807d03c5caba38e2e78a950e096145cc34b5ea0de5ba7f5c636399ad4d1dc9",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/2": "9bf4a24ea9608ab07f294965f7cbf34d214575561549c5d4566c92fdd064242c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/3": "0ebc23da5f228bce0d5d088a7f89fd43d87a402fb95111ab498a5ea58c87ba64",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/4": "a14d723e80330a5db5f006bc46209c036e3f456848b63c00dfb74265a7c87ba6",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/5": "a58f9b999f0a6517e9b60995b79d60dd5652f3f00568ec84cfb5ccbdf1ca254c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/6": "ba44fec1807250320aba25ea3b964c02040be44a2d61650d75aa7fcb5c42fa0b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/7": "050cf9a9cae2e13f4472764a76aec517f27b3b4dee200db5cd5296b3d068b361",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/8": "570858fb5ba9fbd56a518d5faef98bb16a504acdae2ba59ea3c0c7f57cb0c0c7",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/9": "4fdd4302a0326c0077ba41700656463c201fbff9bc34a63399741fc76bc28fb5",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/1": "e43e69c1ed3938ffe209fc8dc78c5686cefbb39a783fba9f7ebaac922014c62d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/10": "b5edd61a149fec1c865c7f74b6824cee130a2fc52eb69d83d797efdf33801eef",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/2": "6f7c6da36c9b62795c6351a64d021c2caa660c5aa1331bff650477a660e6fab6",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/3": "46f17aeb6b5120149eb0e7effd18c54f09ef782b31272cc81771b745a8e3e890",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/4": "586439ebe6ea97d55635c8e77c62ad1d21153b945ba01c25fbbc2162fff6983d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/5": "9b6fb89ec3f3f575a829f8e05c16a6c5e629b3cd0e019c1e2c3e8845ef4c77d8",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/6": "9f321e6cc4abdb233181dbf37d8f7e477e0fe0314829724d706830ae98be0a0b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/7": "a99c87e0822d31700847b9256fe961c1ac1c13b322f004a82e94b25c881c9a9c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/8": "790ea3ded6ea8463e1b05f1cf80e254fb91ba77cf044bfd5ba479f96d4341326",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/9": "d5d799d312d5fe45765d29eb985bc0c78e4820b4333febbeccff13b363187e5d",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/1": "757724311311a79965ddfad0cb1db2ffe8c3b665c28ac6354233952e8d6edcf4",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/10": "4b0d6007bffa25941b9fbe581665f32b8c84c91ade27edd308f97cd845b37a0f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/2": "970e6afc1b852f3b7aa446edc3d2a8ef30795ac817031e92df51574063548f8b",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/3": "aaf537d04a5fe1f59d44177c37fe38dafe8e95d93c561ca3b461d79d851491ef",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/4": "1d3f0c7dede1792b23a911842a5ab41e62efde6b7af5d7bfef1f585937511834",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/5": "0bb0d7263ca71cc1556b28fc39a2701587e09b46bc46594557450747e013b414",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/6": "3f690246ad166144c0b8a4d987c595beeadf560ae88eb919bdf06fdfd8e74fff",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/7": "bdf8a0b03772500ee24b1b0c564f065e5ab1d0def1c92f63dd4d80a1353a89ff",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/8": "d5857ad150db445d9c40e1c030389b9245e308c3481c0398177458f257411fd2",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/9": "1a4a772e414602a883fde72635ceb90720ae8ba186484e6cae92a8575ded4cfb",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/1": "82621c8688e9df6a0de8d78579e9982c19b0a07628a550e00d4b77bf8013bcdf",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/10": "e9f8b7622a00926de8bfebd8ba84a1d287828655a89a25ebc00ef723b850dcd5",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/2": "3219132a3a845a38ee59506cddde0fee07bde92cd3e30dc81777d87bdc620f79",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/3": "3370f863020ec2a506c15b1b4fa7ac8b51a64838595701074120548b8ce49608",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/4": "4096c4987783d5348361848692d0e0d0793eba03ed2efbf570b62c04ca3bb6ab",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/5": "3ecb8ff243f3462874d97f9ccb72502998e28b687ea410dc304477369b08cb68",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/6": "ea8529ecbd2a2b090679557bebb38fb9a3102c1650775eed38bfebda882d0392",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/7": "8213418d653e5067d4fc1058dab68069c513d48c3da48ff4152364eacf7bdc8c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/8": "0df2ead59b03c4cbfc87f9b49addfacb9d88dacaa312f854345cf0788d007ce0",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/9": "0fc037efee035920c29f6727b6d95d40808da0d01d45318cd0191aa03da8282a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/1": "85888976ae0ed544d9944d31007e0cf456aade2f3e6224e60ef42d81f9a4712a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/10": "5463d1dc38353acd2342f1d92db9d2f8ef372ed1ee29eea48fbfb05e7450db87",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/2": "367e382b196fbebbc60a6027168713912d65c9ccb547dbc34cd77f85da466186",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/3": "843ec99e97fce80a8396a980aa1c248d62f9c69d88a22a17e6d86df092948d2a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/4": "d655146f029811f66ed60365d4edfac8d5176068fe1a077a1dd963aa5a348518",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/5": "2cef47078080bca538ddcb6abd5a58813e9afca33d7086591f13feba7119605e",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/6": "c15ab337447400cd8a4b7f170ae7833a9eb99fd367884b5e5ee870ec4312225f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/7": "fde3bb41ecf7df07253bfdfe3fe41c90517f3ac7f900e14da4e6b4a924841339",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/8": "609a28ea9969322204e2240d7dac5f2015c0616dd8118a020f4c320594d35023",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/9": "a338aa1ac6a0dd2518b5139e15a857595d92a8c45a87ce596c065f7ae10255bc",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/1": "5ae78f3ae0c9f4660653efaaf0515dd925dc66c715311a20ea20233b727856b8",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/10": "49f71e253df22008b57794fd281244f0c1d6412e5208213240df84ff92793df5",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/2": "91958a0b0f182cf31da91503786a00003885626c4f644b9ec5ee24fdae9954ff",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/3": "e1f4a4021f36529e8636ce108a8392d330dda4ca187dd6eb4f4898fd0dc7ebec",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/4": "a2d3c8d03cd200b76507570dc8314c9fe9bee87fa1dbeb2e2003b02eabea4434",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/5": "ade3e00eebc34434d73a1f0ea1bfdd192c6e201e548b8361362e58ced5a0a96c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/6": "d1be8f16107578509c1a69234d88d3e71b97115f72d257b7430f4b33359fa295",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/7": "c291cd8e81bbe16f572f47fd3e22f5c3996c62e3c76c03f906dba4af97f101fd",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/8": "be0e8657a2a8eaf0bad4bcb37ff09a0ec66aba51a8a1647a03290843463084e2",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/9": "bc034de8c0adbf21d48c273e297ea87d772f83223c88d2cf575990e667de4a04",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/1": "9697dc4d2cfcfc1ceec44468302bc53e6f1b55475c609b813e39feeaa68a9404",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/10": "8dca1233468d0c796ba796d8ab91434fc2a302d1a86dd218c27fbb47b5a40619",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/2": "0353cb931e3c94964331bd9126f5d17eb8579081114c29e99d924df2d1ea5271",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/3": "eb9005111649e02a7a419b4bbd99b67fa932780760742f206d27fef0c4c3c770",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/4": "a270f05146c2206356c01a716bcc14bd1ce681c673d22e8effa62fd4328b4f94",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/5": "ed25fcbd0be7967ed92ed5296d674f0b410e374e64a15e58dbd435b21f061064",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/6": "93c8cb5cb7d491d860f1462787de228fdc3cb2731a34cac309e693a921ada634",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/7": "b79f73514ee2bdeedcac66525322a0431b433924bb3d9b26a5a5b4b38cde4c9a",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/8": "6a61832ac89181cd0bf451cfbfa13b06cf74d9cf07de723970826e4db9257430",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/9": "f40955eeb5c4cfe280878b1cef55e6dc97a150e5f9df46475f44dbf1c95e2a64",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/1": "75bebfb9124136d715773cf90749dea9b28cd40a10a70e6f455faeee69131734",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/10": "70e1179a72fe01d31b2a5d71a3b168489141c6a57254baeac2db90055f82d461",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/2": "b10d59270f043d6f0ba96418c726a7058c121b919a090a49cf40fecb9b0fe079",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/3": "c80724af8df6eafbe9cf82bc9e596d0528d04d4c251928454ba462c3b51085eb",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/4": "6b9d83267bddc8dcec3c1e1683a801247a357a1cb7c28e5dcadc884269f40d32",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/5": "b00054edbc562bed23977910764997ce95079bd689f0bf2d96e212320668edcb",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/6": "837f6d91fd816ca7253dc2989ee2cd94ca4459808d03ac7e37fa2e5b3a37e039",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/7": "fb08e2a3525308593f86cc744534b14543950821e82f4c95a36b2faa22e1b4dc",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/8": "5b832208e7dd4141e218f5e00c2954059b975f4eba00699263859258f7bec727",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/9": "0391902519b0e52b2a76452204367ffa3db967c4c01d7533f87f731dd3997adc",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/1": "32e24efacd784e2771f814e589107da5039811d5bfc8995dd418570e96b82c63",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/10": "1140dabea23522863dcd3709a0fc5bc3914ffe23a09e95d492ff7b4200a29bc7",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/2": "b01503bca79fb891b4849106acfc88487f3c249677a0bcf445cbd9d7ef734ded",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/3": "698e188e8cf924b05b5ce7824394791ec54d94399fcfc10cead80b6e20870aad",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/4": "0382ff86fc3b4d6ec4da6ecb926692e68a078363feaf09c10741c4f99780dae1",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/5": "95a023d53a7a8846b663c2e83c9e20f82c90750a188443559b8045a05d8a1cba",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/6": "b658c18032596d7d7efa944fb425bb9f49df071ee01f0d34bd2eacac4998f82f",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/7": "88071c7b9c3e37da2a8afae287e73b08649a1e03a712ed930d6130007de780b5",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/8": "4258f0e03269a947fc4502b4cc5025e9ca660a3aceb00a99e2ff92112c148d7c",
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/9": "2f9fc7ce4ae39356c16e3359e5f3a7bb3aedfc627f88a855fa5360ba33de59ef"
+ },
+ "parsed": {
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/1": {
+   "key": "Fraction(401, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/10": {
+   "key": "Fraction(401, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/2": {
+   "key": "Fraction(401, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/3": {
+   "key": "Fraction(401, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/4": {
+   "key": "Fraction(401, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/5": {
+   "key": "Fraction(401, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/6": {
+   "key": "Fraction(401, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/7": {
+   "key": "Fraction(401, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/8": {
+   "key": "Fraction(401, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1985:aime:13/9": {
+   "key": "Fraction(401, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/1": {
+   "key": "Fraction(373, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/10": {
+   "key": "Fraction(373, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/2": {
+   "key": "Fraction(373, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/3": {
+   "key": "Fraction(373, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/4": {
+   "key": "Fraction(373, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/5": {
+   "key": "Fraction(373, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/6": {
+   "key": "Fraction(373, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/7": {
+   "key": "Fraction(373, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/8": {
+   "key": "Fraction(373, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1987:aime:14/9": {
+   "key": "Fraction(373, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/1": {
+   "key": "Fraction(990, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/10": {
+   "key": "Fraction(990, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/2": {
+   "key": "Fraction(990, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/3": {
+   "key": "Fraction(990, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/4": {
+   "key": "Fraction(990, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/5": {
+   "key": "Fraction(990, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/6": {
+   "key": "Fraction(990, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/7": {
+   "key": "Fraction(990, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/8": {
+   "key": "Fraction(990, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1991:aime:13/9": {
+   "key": "Fraction(990, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/1": {
+   "key": "Fraction(396, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/10": {
+   "key": "Fraction(396, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/2": {
+   "key": "Fraction(396, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/3": {
+   "key": "Fraction(396, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/4": {
+   "key": "Fraction(396, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/5": {
+   "key": "Fraction(10, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/6": {
+   "key": "Fraction(396, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/7": {
+   "key": "Fraction(408, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/8": {
+   "key": "Fraction(396, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1992:aime:15/9": {
+   "key": "Fraction(396, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/1": {
+   "key": "Fraction(997, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/10": {
+   "key": "Fraction(997, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/2": {
+   "key": "Fraction(997, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/3": {
+   "key": "Fraction(997, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/4": {
+   "key": "Fraction(997, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/5": {
+   "key": "Fraction(997, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/6": {
+   "key": "Fraction(997, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/7": {
+   "key": "Fraction(997, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/8": {
+   "key": "Fraction(997, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1993:aime:15/9": {
+   "key": "Fraction(997, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/1": {
+   "key": "Fraction(554, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/10": {
+   "key": "Fraction(95, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/2": {
+   "key": "Fraction(554, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/3": {
+   "key": "Fraction(178, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/4": {
+   "key": "Fraction(554, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/5": {
+   "key": "Fraction(113, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/6": {
+   "key": "Fraction(554, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/7": {
+   "key": "Fraction(88, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/8": {
+   "key": "Fraction(554, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:1997:aime:15/9": {
+   "key": "Fraction(554, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/1": {
+   "key": "Fraction(571, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/10": {
+   "key": "Fraction(666, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/2": {
+   "key": "Fraction(571, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/3": {
+   "key": "Fraction(500, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/4": {
+   "key": "Fraction(571, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/5": {
+   "key": "Fraction(571, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/6": {
+   "key": "Fraction(571, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/7": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/8": {
+   "key": "Fraction(571, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2000:aime-i:14/9": {
+   "key": "Fraction(571, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/1": {
+   "key": "Fraction(482, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/10": {
+   "key": "Fraction(482, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/2": {
+   "key": "Fraction(482, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/3": {
+   "key": "Fraction(482, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/4": {
+   "key": "Fraction(482, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/5": {
+   "key": "Fraction(482, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/6": {
+   "key": "Fraction(482, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/7": {
+   "key": "Fraction(482, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/8": {
+   "key": "Fraction(482, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2004:aime-i:13/9": {
+   "key": "Fraction(482, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/1": {
+   "key": "Fraction(432, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/10": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/2": {
+   "key": "Fraction(432, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/3": {
+   "key": "Fraction(432, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/4": {
+   "key": "Fraction(432, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/5": {
+   "key": "Fraction(432, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/6": {
+   "key": "Fraction(432, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/7": {
+   "key": "Fraction(432, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/8": {
+   "key": "Fraction(432, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2008:aime-i:14/9": {
+   "key": "Fraction(432, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/1": {
+   "key": "Fraction(600, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/10": {
+   "key": "Fraction(600, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/2": {
+   "key": "Fraction(600, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/3": {
+   "key": "Fraction(600, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/4": {
+   "key": "Fraction(600, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/5": {
+   "key": "Fraction(600, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/6": {
+   "key": "Fraction(600, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/7": {
+   "key": "Fraction(600, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/8": {
+   "key": "Fraction(600, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2009:aime-i:11/9": {
+   "key": "Fraction(600, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/1": {
+   "key": "Fraction(4, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/10": {
+   "key": "Fraction(5, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/2": {
+   "key": "Fraction(37, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/3": {
+   "key": "Fraction(37, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/4": {
+   "key": "Fraction(11, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/5": {
+   "key": "Fraction(8, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/6": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/7": {
+   "key": "Fraction(5, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/8": {
+   "key": "Fraction(37, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2011:aime-i:14/9": {
+   "key": "Fraction(11, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/1": {
+   "key": "Fraction(958, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/10": {
+   "key": "Fraction(958, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/2": {
+   "key": "Fraction(958, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/3": {
+   "key": "Fraction(958, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/4": {
+   "key": "Fraction(958, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/5": {
+   "key": "Fraction(958, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/6": {
+   "key": "Fraction(958, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/7": {
+   "key": "Fraction(958, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/8": {
+   "key": "Fraction(958, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:12/9": {
+   "key": "Fraction(958, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/1": {
+   "key": "Fraction(677, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/10": {
+   "key": "Fraction(677, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/2": {
+   "key": "Fraction(677, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/3": {
+   "key": "Fraction(677, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/4": {
+   "key": "Fraction(677, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/5": {
+   "key": "Fraction(677, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/6": {
+   "key": "Fraction(466, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/7": {
+   "key": "Fraction(677, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/8": {
+   "key": "Fraction(677, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2012:aime-ii:13/9": {
+   "key": "Fraction(677, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/1": {
+   "key": "Fraction(10, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/10": {
+   "key": "Fraction(10, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/2": {
+   "key": "Fraction(10, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/3": {
+   "key": "Fraction(10, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/4": {
+   "key": "Fraction(10, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/5": {
+   "key": "Fraction(10, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/6": {
+   "key": "Fraction(10, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/7": {
+   "key": "Fraction(10, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/8": {
+   "key": "Fraction(10, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2013:aime-ii:13/9": {
+   "key": "Fraction(10, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/1": {
+   "key": "Fraction(8, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/10": {
+   "key": "Fraction(10, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/2": {
+   "key": "Fraction(56, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/3": {
+   "key": "Fraction(56, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/4": {
+   "key": "Fraction(12, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/5": {
+   "key": "Fraction(56, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/6": {
+   "key": "Fraction(56, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/7": {
+   "key": "Fraction(12, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/8": {
+   "key": "Fraction(8, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2014:aime-ii:11/9": {
+   "key": "Fraction(56, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/1": {
+   "key": "Fraction(89, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/10": {
+   "key": "Fraction(89, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/2": {
+   "key": "Fraction(89, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/3": {
+   "key": "Fraction(89, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/4": {
+   "key": "Fraction(89, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/5": {
+   "key": "Fraction(89, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/6": {
+   "key": "Fraction(89, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/7": {
+   "key": "Fraction(89, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/8": {
+   "key": "Fraction(89, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2015:aime-ii:14/9": {
+   "key": "Fraction(89, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/1": {
+   "key": "Fraction(270, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/10": {
+   "key": "Fraction(270, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/2": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/3": {
+   "key": "Fraction(270, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/4": {
+   "key": "Fraction(270, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/5": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/6": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/7": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/8": {
+   "key": "Fraction(270, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2016:aime-i:15/9": {
+   "key": "Fraction(270, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/1": {
+   "key": "Fraction(544, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/10": {
+   "key": "Fraction(544, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/2": {
+   "key": "Fraction(544, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/3": {
+   "key": "Fraction(544, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/4": {
+   "key": "Fraction(544, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/5": {
+   "key": "Fraction(544, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/6": {
+   "key": "Fraction(544, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/7": {
+   "key": "Fraction(544, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/8": {
+   "key": "Fraction(544, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:11/9": {
+   "key": "Fraction(544, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/1": {
+   "key": "Fraction(245, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/10": {
+   "key": "Fraction(245, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/2": {
+   "key": "Fraction(245, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/3": {
+   "key": "Fraction(245, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/4": {
+   "key": "Fraction(245, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/5": {
+   "key": "Fraction(245, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/6": {
+   "key": "Fraction(245, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/7": {
+   "key": "Fraction(245, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/8": {
+   "key": "Fraction(36, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2017:aime-ii:13/9": {
+   "key": "Fraction(88, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/1": {
+   "key": "Fraction(143, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/10": {
+   "key": "Fraction(351, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/2": {
+   "key": "Fraction(143, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/3": {
+   "key": "Fraction(351, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/4": {
+   "key": "Fraction(351, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/5": {
+   "key": "Fraction(351, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/6": {
+   "key": "Fraction(351, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/7": {
+   "key": "Fraction(351, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/8": {
+   "key": "Fraction(351, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2018:aime-i:14/9": {
+   "key": "Fraction(351, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/1": {
+   "key": "Fraction(32, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/10": {
+   "key": "Fraction(504, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/2": {
+   "key": "Fraction(63, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/3": {
+   "key": "Fraction(504, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/4": {
+   "key": "Fraction(504, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/5": {
+   "key": "Fraction(32, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/6": {
+   "key": "Fraction(504, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/7": {
+   "key": "Fraction(498, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/8": {
+   "key": "Fraction(16, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2019:aime-ii:13/9": {
+   "key": "Fraction(48, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/1": {
+   "key": "Fraction(49, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/10": {
+   "key": "Fraction(85, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/2": {
+   "key": "Fraction(85, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/3": {
+   "key": "Fraction(85, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/4": {
+   "key": "Fraction(85, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/5": {
+   "key": "Fraction(85, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/6": {
+   "key": "Fraction(49, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/7": {
+   "key": "Fraction(85, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/8": {
+   "key": "Fraction(85, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2020:aime-i:14/9": {
+   "key": "Fraction(85, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/1": {
+   "key": "Fraction(235, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/10": {
+   "key": "Fraction(235, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/2": {
+   "key": "Fraction(226, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/3": {
+   "key": "Fraction(235, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/4": {
+   "key": "Fraction(235, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/5": {
+   "key": "Fraction(235, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/6": {
+   "key": "Fraction(235, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/7": {
+   "key": "Fraction(235, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/8": {
+   "key": "Fraction(235, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2023:aime-i:11/9": {
+   "key": "Fraction(235, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/1": {
+   "key": "Fraction(211, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/10": {
+   "key": "Fraction(211, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/2": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/3": {
+   "key": "Fraction(211, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/4": {
+   "key": "Fraction(211, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/5": {
+   "key": "Fraction(211, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/6": {
+   "key": "Fraction(211, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/7": {
+   "key": "Fraction(211, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/8": {
+   "key": "Fraction(17, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2024:aime-ii:14/9": {
+   "key": "Fraction(211, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/1": {
+   "key": "Fraction(36, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/10": {
+   "key": "Fraction(1, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/2": {
+   "key": "Fraction(208, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/3": {
+   "key": "Fraction(3, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/4": {
+   "key": "Fraction(208, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/5": {
+   "key": "Fraction(3, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/6": {
+   "key": "Fraction(208, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/7": {
+   "key": "Fraction(232, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/8": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/aime:2025:aime-ii:13/9": {
+   "key": "Fraction(208, 1)",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/1": {
+   "key": "'285120'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/10": {
+   "key": "'285120'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/2": {
+   "key": "'285120'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/3": {
+   "key": "'285120'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/4": {
+   "key": "'290880'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/5": {
+   "key": "'285120'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/6": {
+   "key": "'285120'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/7": {
+   "key": "'285120'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/8": {
+   "key": "'285120'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-10-EN/9": {
+   "key": "'486720'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/1": {
+   "key": "'4'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/10": {
+   "key": "'2024'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/2": {
+   "key": "'2024'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/3": {
+   "key": "'2024'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/4": {
+   "key": "'2024'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/5": {
+   "key": "'2024'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/6": {
+   "key": "'8'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/7": {
+   "key": "'8'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/8": {
+   "key": "'2024'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-16-EN/9": {
+   "key": "'2024'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/1": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/10": {
+   "key": "'1'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/2": {
+   "key": "'0'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/3": {
+   "key": "'-1'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/4": {
+   "key": "'-11'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/5": {
+   "key": "'1'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/6": {
+   "key": "'-1'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/7": {
+   "key": "'0'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/8": {
+   "key": "'-\\\\frac{15+10\\\\sqrt{3}}{3}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-19-EN/9": {
+   "key": "'-25'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/1": {
+   "key": "'11'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/10": {
+   "key": "'11'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/2": {
+   "key": "'11'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/3": {
+   "key": "'11'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/4": {
+   "key": "'11'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/5": {
+   "key": "'11'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/6": {
+   "key": "'11'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/7": {
+   "key": "'11'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/8": {
+   "key": "'11'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-2-EN/9": {
+   "key": "'11'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/1": {
+   "key": "'3'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/10": {
+   "key": "'3'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/2": {
+   "key": "'3'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/3": {
+   "key": "'3'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/4": {
+   "key": "'3'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/5": {
+   "key": "'5'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/6": {
+   "key": "'3'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/7": {
+   "key": "'3'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/8": {
+   "key": "'3'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-28-EN/9": {
+   "key": "'3'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/1": {
+   "key": "'1010'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/10": {
+   "key": "'505'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/2": {
+   "key": "'505'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/3": {
+   "key": "'505'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/4": {
+   "key": "'505'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/5": {
+   "key": "'505'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/6": {
+   "key": "'505'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/7": {
+   "key": "'1010'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/8": {
+   "key": "'505'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-38-EN/9": {
+   "key": "'505'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/1": {
+   "key": "'2019'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/10": {
+   "key": "'5'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/2": {
+   "key": "'2018'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/3": {
+   "key": "'2018'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/4": {
+   "key": "'2018'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/5": {
+   "key": "'2018'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/6": {
+   "key": "'2018'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/7": {
+   "key": "'2019'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/8": {
+   "key": "'2019'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-40-EN/9": {
+   "key": "'2019'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/1": {
+   "key": "'102'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/10": {
+   "key": "'5101'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/2": {
+   "key": "'201'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/3": {
+   "key": "'101'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/4": {
+   "key": "'201'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/5": {
+   "key": "'102'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/6": {
+   "key": "'201'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/7": {
+   "key": "'102'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/8": {
+   "key": "'201'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-46-EN/9": {
+   "key": "'201'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/1": {
+   "key": "'8775'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/10": {
+   "key": "'8417'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/2": {
+   "key": "'8775'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/3": {
+   "key": "'8350'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/4": {
+   "key": "'8350'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/5": {
+   "key": "'8350'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/6": {
+   "key": "'8350'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/7": {
+   "key": "'8775'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/8": {
+   "key": "'8350'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-49-EN/9": {
+   "key": "'3826'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/1": {
+   "key": "'6456'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/10": {
+   "key": "'7618'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/2": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/3": {
+   "key": "'8340'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/4": {
+   "key": "'6056'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/5": {
+   "key": "'4038'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/6": {
+   "key": "'10091'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/7": {
+   "key": "'6848'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/8": {
+   "key": "'6420'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-50-EN/9": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/1": {
+   "key": "'2'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/10": {
+   "key": "'2\\\\sqrt{2}-1'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/2": {
+   "key": "'2'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/3": {
+   "key": "'2'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/4": {
+   "key": "'2'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/5": {
+   "key": "'2'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/6": {
+   "key": "'2\\\\sqrt{2}-1'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/7": {
+   "key": "'2\\\\sqrt{2}-1'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/8": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-51-EN/9": {
+   "key": "'2'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/1": {
+   "key": "'\\\\frac{1}{3}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/10": {
+   "key": "'\\\\frac{1}{2}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/2": {
+   "key": "'\\\\frac{1}{3}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/3": {
+   "key": "'\\\\frac{1}{2}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/4": {
+   "key": "'0'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/5": {
+   "key": "'\\\\frac{1}{2}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/6": {
+   "key": "'\\\\frac{1}{2}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/7": {
+   "key": "'\\\\frac{1}{3}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/8": {
+   "key": "'\\\\frac{1}{2}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-56-EN/9": {
+   "key": "'\\\\frac{1}{3}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/1": {
+   "key": "'\\\\frac{27}{32}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/10": {
+   "key": "'\\\\frac{27}{32}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/2": {
+   "key": "'\\\\frac{27}{32}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/3": {
+   "key": "'\\\\frac{27}{32}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/4": {
+   "key": "'\\\\frac{1}{16}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/5": {
+   "key": "'\\\\frac{1}{2}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/6": {
+   "key": "'\\\\frac{16}{81}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/7": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/8": {
+   "key": "'\\\\frac{27}{32}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-57-EN/9": {
+   "key": "'\\\\frac{27}{32}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/1": {
+   "key": "'\\\\frac{1}{315}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/10": {
+   "key": "'\\\\frac{1}{20160}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/2": {
+   "key": "'\\\\frac{1}{315}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/3": {
+   "key": "'\\\\frac{1}{315}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/4": {
+   "key": "'\\\\frac{1}{20160}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/5": {
+   "key": "'\\\\frac{1}{315}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/6": {
+   "key": "'\\\\frac{1}{315}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/7": {
+   "key": "'\\\\frac{1}{315}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/8": {
+   "key": "'\\\\frac{1}{20160}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-6-EN/9": {
+   "key": "'\\\\frac{1}{315}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/1": {
+   "key": "'\\\\frac{47}{120}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/10": {
+   "key": "'\\\\frac{1}{82}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/2": {
+   "key": "'\\\\frac{1}{10}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/3": {
+   "key": "'\\\\frac{61}{210}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/4": {
+   "key": "'\\\\frac{893}{2520}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/5": {
+   "key": "'\\\\frac{461}{2310}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/6": {
+   "key": "'\\\\frac{61}{210}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/7": {
+   "key": "'\\\\frac{1}{110}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/8": {
+   "key": "'\\\\frac{61}{210}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-63-EN/9": {
+   "key": "'\\\\frac{61}{210}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/1": {
+   "key": "'\\\\sqrt{5}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/10": {
+   "key": "'\\\\sqrt{5}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/2": {
+   "key": "'\\\\sqrt{5}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/3": {
+   "key": "'\\\\sqrt{5}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/4": {
+   "key": "'\\\\sqrt{5}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/5": {
+   "key": "'\\\\sqrt{5}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/6": {
+   "key": "'\\\\sqrt{5}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/7": {
+   "key": "'\\\\sqrt{5}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/8": {
+   "key": "'\\\\sqrt{5}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-65-EN/9": {
+   "key": "'\\\\sqrt{5}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/1": {
+   "key": "'2\\\\sqrt{15}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/10": {
+   "key": "'2\\\\sqrt{6} + 2\\\\sqrt{2}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/2": {
+   "key": "'2\\\\sqrt{15}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/3": {
+   "key": "'2\\\\sqrt{15}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/4": {
+   "key": "'2\\\\sqrt{15}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/5": {
+   "key": "'2\\\\sqrt{15}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/6": {
+   "key": "'5+2\\\\sqrt{2}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/7": {
+   "key": "'\\\\sqrt{6} + \\\\sqrt{22 + 4\\\\sqrt{2}}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/8": {
+   "key": "'2\\\\sqrt{15}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-66-EN/9": {
+   "key": "'\\\\sqrt{6} + \\\\sqrt{22 + 4\\\\sqrt{2}}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/1": {
+   "key": "'\\\\frac{11\\\\sqrt{570}}{19}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/10": {
+   "key": "'16'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/2": {
+   "key": "'\\\\frac{2\\\\sqrt{165}}{3}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/3": {
+   "key": "'\\\\sqrt{55}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/4": {
+   "key": "'\\\\frac{4\\\\sqrt{435}}{9}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/5": {
+   "key": "'14'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/6": {
+   "key": "'2\\\\sqrt{\\\\frac{55}{3}}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/7": {
+   "key": "'2\\\\sqrt{55}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/8": {
+   "key": "'\\\\frac{11\\\\sqrt{570}}{19}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-7-EN/9": {
+   "key": "'\\\\frac{35\\\\sqrt{6}}{6}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/1": {
+   "key": "'15'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/10": {
+   "key": "'15'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/2": {
+   "key": "'15'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/3": {
+   "key": "'15'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/4": {
+   "key": "'15'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/5": {
+   "key": "'15'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/6": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/7": {
+   "key": "'3'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/8": {
+   "key": "'3'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-70-EN/9": {
+   "key": "'15'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/1": {
+   "key": "'\\\\frac{\\\\sqrt{2}}{2}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/10": {
+   "key": "'\\\\frac{\\\\sqrt{2}}{2}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/2": {
+   "key": "'\\\\frac{\\\\sqrt{2}}{2}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/3": {
+   "key": "'\\\\frac{\\\\sqrt{2}}{2}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/4": {
+   "key": "'\\\\frac{\\\\sqrt{2}}{2}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/5": {
+   "key": "'\\\\frac{1}{2}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/6": {
+   "key": "'\\\\frac{\\\\sqrt{2}}{2}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/7": {
+   "key": "'\\\\frac{\\\\sqrt{2}}{2}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/8": {
+   "key": "'\\\\frac{\\\\sqrt{2}}{2}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-77-EN/9": {
+   "key": "'\\\\frac{\\\\sqrt{3}}{2}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/1": {
+   "key": "'4'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/10": {
+   "key": "'\\\\frac{23}{5}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/2": {
+   "key": "'\\\\frac{23}{5}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/3": {
+   "key": "'\\\\frac{23}{5}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/4": {
+   "key": "'\\\\frac{23}{5}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/5": {
+   "key": "'\\\\frac{23}{5}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/6": {
+   "key": "'\\\\frac{23}{5}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/7": {
+   "key": "'2'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/8": {
+   "key": "'4'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-79-EN/9": {
+   "key": "'\\\\frac{23}{5}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/1": {
+   "key": "'8098'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/10": {
+   "key": "'8098'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/2": {
+   "key": "'8098'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/3": {
+   "key": "'8098'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/4": {
+   "key": "'8098'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/5": {
+   "key": "'4052'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/6": {
+   "key": "'6074'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/7": {
+   "key": "'4052'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/8": {
+   "key": "'8098'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-8-EN/9": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/1": {
+   "key": "'21'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/10": {
+   "key": "'21'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/2": {
+   "key": "'21'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/3": {
+   "key": "'15'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/4": {
+   "key": "'21'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/5": {
+   "key": "'21'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/6": {
+   "key": "'21'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/7": {
+   "key": "'21'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/8": {
+   "key": "'21'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-86-EN/9": {
+   "key": "'21'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/1": {
+   "key": "'210'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/10": {
+   "key": "'19'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/2": {
+   "key": "'8'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/3": {
+   "key": "'9'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/4": {
+   "key": "'7'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/5": {
+   "key": "'9'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/6": {
+   "key": "'9'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/7": {
+   "key": "'8'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/8": {
+   "key": "'11'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-87-EN/9": {
+   "key": "'8'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/1": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/10": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/2": {
+   "key": null,
+   "status": "invalid"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/3": {
+   "key": "'45'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/4": {
+   "key": "'\\\\frac{401}{9}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/5": {
+   "key": "'45'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/6": {
+   "key": "'45'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/7": {
+   "key": "'45'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/8": {
+   "key": "'\\\\frac{401}{9}'",
+   "status": "parsed"
+  },
+  "generation-core-9089a1de62cd49ba90c8262cf6cfd194-repeat/olymmath-hard:OlymMATH-HARD-92-EN/9": {
+   "key": "'45'",
+   "status": "parsed"
+  }
+ }
+}

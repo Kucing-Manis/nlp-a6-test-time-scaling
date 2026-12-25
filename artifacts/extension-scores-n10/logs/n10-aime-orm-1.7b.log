@@ -1,0 +1,50 @@
+packet: 50 questions, 500 candidates  verifier=orm  model=E:/models/skywork-1.7b
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   5%|▌         | 17/311 [00:00<00:01, 154.59it/s]Loading weights:  11%|█         | 33/311 [00:00<00:02, 124.67it/s]Loading weights:  15%|█▍        | 46/311 [00:00<00:03, 87.59it/s] Loading weights:  18%|█▊        | 56/311 [00:00<00:03, 84.93it/s]Loading weights:  25%|██▍       | 77/311 [00:00<00:02, 113.23it/s]Loading weights:  29%|██▉       | 90/311 [00:01<00:03, 62.29it/s] Loading weights:  32%|███▏      | 100/311 [00:01<00:03, 65.68it/s]Loading weights:  35%|███▌      | 109/311 [00:01<00:03, 60.65it/s]Loading weights:  38%|███▊      | 117/311 [00:01<00:03, 51.85it/s]Loading weights:  40%|███▉      | 124/311 [00:01<00:03, 51.78it/s]Loading weights:  42%|████▏     | 130/311 [00:02<00:08, 20.18it/s]Loading weights: 100%|██████████| 311/311 [00:02<00:00, 110.82it/s]
+{
+  "method": "v3-orm",
+  "verifier": "orm",
+  "cohort": "dev",
+  "benchmark": "aime",
+  "packet": "artifacts\\packets\\ext-n10-aime",
+  "model_id": "E:/models/skywork-1.7b",
+  "model_revision": null,
+  "model_path": "E:/models/skywork-1.7b",
+  "weights_sha256": "117da8e3a6c3e9c9b9b66e74d69373b8f186e7fe27be2d64e0bb18510c9a07d9",
+  "config": {
+    "model_id": "E:/models/skywork-1.7b",
+    "revision": null,
+    "max_tokens": 8192,
+    "dtype": "bfloat16"
+  },
+  "config_sha256": "3124556dc75ddd70c42befc5f5124486e2cae1abc0ad20725ff1b7326b280f22",
+  "dtype": "bfloat16",
+  "device": "cuda",
+  "batch_size": 1,
+  "max_tokens": 8192,
+  "max_positions": null,
+  "segmentation_policy": "chat template, user turn = question_text, assistant turn = candidate content, no system prompt; one input per candidate, truncated at the token limit",
+  "primary_aggregation": "score",
+  "questions": 50,
+  "candidates": 500,
+  "counts": {
+    "scored": 500,
+    "failed": 0,
+    "skipped": 0,
+    "attempted": 500,
+    "total_considered": 500,
+    "coverage": 1.0,
+    "pool_coverage": 1.0
+  },
+  "truncated": 11,
+  "steps_dropped": 0,
+  "chars_capped": 0,
+  "load_seconds": 12.4,
+  "score_seconds": 345.9,
+  "seconds_per_candidate": 0.692,
+  "python": "3.13.13",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "memory_gb": 6.0
+  }
+}

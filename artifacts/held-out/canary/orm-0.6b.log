@@ -1,0 +1,50 @@
+packet: 1 questions, 2 candidates  verifier=orm  model=Skywork/Skywork-Reward-V2-Qwen3-0.6B
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   6%|▌         | 19/311 [00:00<00:01, 185.28it/s]Loading weights:  14%|█▎        | 42/311 [00:00<00:01, 195.99it/s]Loading weights:  20%|█▉        | 62/311 [00:00<00:02, 114.09it/s]Loading weights:  25%|██▍       | 77/311 [00:00<00:02, 91.11it/s] Loading weights:  29%|██▊       | 89/311 [00:01<00:03, 64.70it/s]Loading weights:  32%|███▏      | 98/311 [00:01<00:03, 63.79it/s]Loading weights:  34%|███▍      | 106/311 [00:01<00:03, 61.86it/s]Loading weights:  44%|████▎     | 136/311 [00:01<00:01, 107.00it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 203.85it/s]
+{
+  "method": "v3-orm",
+  "verifier": "orm",
+  "cohort": "heldout-canary",
+  "benchmark": "aime",
+  "packet": "artifacts\\held-out\\canary\\aime",
+  "model_id": "Skywork/Skywork-Reward-V2-Qwen3-0.6B",
+  "model_revision": "8c14a4e9e6321deaf572544339b16b8d6bbe8886",
+  "model_path": null,
+  "weights_sha256": null,
+  "config": {
+    "model_id": "Skywork/Skywork-Reward-V2-Qwen3-0.6B",
+    "revision": "8c14a4e9e6321deaf572544339b16b8d6bbe8886",
+    "max_tokens": 8192,
+    "dtype": "bfloat16"
+  },
+  "config_sha256": "e849f1f6abee05a74f54817505208e161f30b0ae05e23943c10c4b9162984b74",
+  "dtype": "bfloat16",
+  "device": "cuda",
+  "batch_size": 1,
+  "max_tokens": 8192,
+  "max_positions": null,
+  "segmentation_policy": "chat template, user turn = question_text, assistant turn = candidate content, no system prompt; one input per candidate, truncated at the token limit",
+  "primary_aggregation": "score",
+  "questions": 1,
+  "candidates": 2,
+  "counts": {
+    "scored": 2,
+    "failed": 0,
+    "skipped": null,
+    "attempted": 2,
+    "total_considered": 2,
+    "coverage": 1.0,
+    "pool_coverage": 1.0
+  },
+  "truncated": 0,
+  "steps_dropped": 0,
+  "chars_capped": 0,
+  "load_seconds": 16.0,
+  "score_seconds": 0.9,
+  "seconds_per_candidate": 0.45,
+  "python": "3.13.13",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "memory_gb": 6.0
+  }
+}

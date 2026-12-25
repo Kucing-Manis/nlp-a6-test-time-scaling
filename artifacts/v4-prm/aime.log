@@ -1,0 +1,111 @@
+model=ZaandaTeika/Qwen2.5-Math-1.5B-SHARP-Step candidates=800 device=cuda
+E:\a6-gpu\Lib\site-packages\transformers\configuration_utils.py:732: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/342 [00:00<?, ?it/s]
+Loading weights:   4%|��         | 12/342 [00:00<00:03, 90.57it/s]
+Loading weights:  11%|��         | 37/342 [00:00<00:02, 141.88it/s]
+Loading weights:  15%|����        | 52/342 [00:00<00:02, 123.94it/s]
+Loading weights:  19%|����        | 65/342 [00:00<00:03, 80.38it/s] 
+Loading weights:  27%|������       | 92/342 [00:00<00:02, 112.29it/s]
+Loading weights:  31%|������       | 105/342 [00:01<00:02, 92.43it/s]
+Loading weights:  34%|��������      | 116/342 [00:01<00:02, 78.95it/s]
+Loading weights:  37%|��������      | 127/342 [00:01<00:02, 74.87it/s]
+Loading weights:  41%|��������      | 139/342 [00:01<00:02, 83.25it/s]
+Loading weights:  44%|����������     | 149/342 [00:01<00:02, 65.80it/s]
+Loading weights: 100%|��������������������| 342/342 [00:01<00:00, 185.89it/s]
+loaded; step token id=151665
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+E:\a6-gpu\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+  10/800    4.1s    406 ms/cand
+  20/800    7.1s    355 ms/cand
+  30/800   10.2s    341 ms/cand
+  40/800   14.3s    358 ms/cand
+  50/800   20.3s    407 ms/cand
+  60/800   28.7s    479 ms/cand
+  70/800   34.2s    488 ms/cand
+  80/800   37.0s    462 ms/cand
+  90/800   39.7s    441 ms/cand
+  100/800   41.7s    417 ms/cand
+  110/800   43.5s    395 ms/cand
+  120/800   45.6s    380 ms/cand
+  130/800   47.9s    369 ms/cand
+  140/800   50.5s    361 ms/cand
+  150/800   55.5s    370 ms/cand
+  160/800   59.9s    374 ms/cand
+  170/800   65.8s    387 ms/cand
+  180/800   70.6s    392 ms/cand
+  190/800   73.5s    387 ms/cand
+  200/800   81.0s    405 ms/cand
+  210/800   88.7s    422 ms/cand
+  220/800   94.2s    428 ms/cand
+  230/800   99.3s    432 ms/cand
+  240/800  103.3s    431 ms/cand
+  250/800  105.1s    420 ms/cand
+  260/800  110.0s    423 ms/cand
+  270/800  118.6s    439 ms/cand
+  280/800  122.0s    436 ms/cand
+  290/800  124.1s    428 ms/cand
+  300/800  126.3s    421 ms/cand
+  310/800  132.8s    428 ms/cand
+  320/800  142.1s    444 ms/cand
+  330/800  148.0s    449 ms/cand
+  340/800  154.6s    455 ms/cand
+  350/800  159.9s    457 ms/cand
+  360/800  167.3s    465 ms/cand
+  370/800  172.9s    467 ms/cand
+  380/800  178.5s    470 ms/cand
+  390/800  183.6s    471 ms/cand
+  400/800  188.2s    470 ms/cand
+  410/800  193.4s    472 ms/cand
+  420/800  197.4s    470 ms/cand
+  430/800  200.2s    466 ms/cand
+  440/800  207.2s    471 ms/cand
+  450/800  211.5s    470 ms/cand
+  460/800  215.8s    469 ms/cand
+  470/800  220.5s    469 ms/cand
+  480/800  225.3s    469 ms/cand
+  490/800  230.7s    471 ms/cand
+  500/800  235.8s    472 ms/cand
+  510/800  242.6s    476 ms/cand
+  520/800  247.0s    475 ms/cand
+  530/800  251.4s    474 ms/cand
+  540/800  255.1s    472 ms/cand
+  550/800  260.0s    473 ms/cand
+  560/800  264.2s    472 ms/cand
+  570/800  273.6s    480 ms/cand
+  580/800  278.0s    479 ms/cand
+  590/800  280.4s    475 ms/cand
+  600/800  284.6s    474 ms/cand
+  610/800  289.8s    475 ms/cand
+  620/800  295.8s    477 ms/cand
+  630/800  299.3s    475 ms/cand
+  640/800  301.7s    471 ms/cand
+  650/800  307.0s    472 ms/cand
+  660/800  311.9s    473 ms/cand
+  670/800  318.2s    475 ms/cand
+  680/800  323.0s    475 ms/cand
+  690/800  327.0s    474 ms/cand
+  700/800  332.3s    475 ms/cand
+  710/800  337.3s    475 ms/cand
+  720/800  341.9s    475 ms/cand
+  730/800  348.4s    477 ms/cand
+  740/800  355.7s    481 ms/cand
+  750/800  360.8s    481 ms/cand
+  760/800  367.3s    483 ms/cand
+  770/800  378.4s    491 ms/cand
+  780/800  383.7s    492 ms/cand
+  790/800  388.4s    492 ms/cand
+  800/800  391.3s    489 ms/cand
+{
+  "model": "ZaandaTeika/Qwen2.5-Math-1.5B-SHARP-Step",
+  "candidates": 800,
+  "scored": 800,
+  "truncated": 43,
+  "steps_dropped": 43,
+  "chars_capped": 222,
+  "median_steps": 10,
+  "seconds": 391.3
+}

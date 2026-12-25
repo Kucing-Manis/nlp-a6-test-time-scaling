@@ -1,0 +1,10 @@
+{
+  "model": "ZaandaTeika/Qwen2.5-Math-1.5B-SHARP-Step",
+  "candidates": 80,
+  "scored": 80,
+  "truncated": 3,
+  "steps_dropped": 3,
+  "chars_capped": 35,
+  "median_steps": 12,
+  "seconds": 43.9
+}

@@ -1,0 +1,64 @@
+packet: 50 questions, 500 candidates  verifier=prm  model=ZaandaTeika/Qwen2.5-Math-1.5B-SHARP-Step
+E:\a6-gpu\Lib\site-packages\transformers\configuration_utils.py:732: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+  warnings.warn(
+Loading weights:   0%|          | 0/342 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/342 [00:00<00:06, 49.68it/s]Loading weights:   6%|▌         | 19/342 [00:00<00:03, 91.01it/s]Loading weights:   8%|▊         | 29/342 [00:00<00:04, 67.79it/s]Loading weights:  11%|█         | 38/342 [00:00<00:04, 63.96it/s]Loading weights:  13%|█▎        | 45/342 [00:00<00:04, 59.61it/s]Loading weights:  17%|█▋        | 58/342 [00:00<00:03, 74.05it/s]Loading weights:  19%|█▉        | 66/342 [00:01<00:05, 48.85it/s]Loading weights:  21%|██▏       | 73/342 [00:01<00:05, 49.54it/s]Loading weights:  23%|██▎       | 79/342 [00:01<00:05, 48.18it/s]Loading weights:  30%|██▉       | 102/342 [00:01<00:02, 82.33it/s]Loading weights: 100%|██████████| 342/342 [00:01<00:00, 210.05it/s]
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+E:\a6-gpu\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+{
+  "method": "v4-prm",
+  "verifier": "prm",
+  "cohort": "dev",
+  "benchmark": "aime",
+  "packet": "artifacts\\packets\\ext-n10-aime",
+  "model_id": "ZaandaTeika/Qwen2.5-Math-1.5B-SHARP-Step",
+  "model_revision": "0a13e2756ae08bfe09288704e85aed583ff4746d",
+  "model_path": null,
+  "weights_sha256": null,
+  "config": {
+    "model_id": "ZaandaTeika/Qwen2.5-Math-1.5B-SHARP-Step",
+    "revision": "0a13e2756ae08bfe09288704e85aed583ff4746d",
+    "max_positions": 4096,
+    "dtype": "bfloat16",
+    "step_token": "<extra_0>",
+    "char_caps": [
+      600,
+      400,
+      250,
+      150
+    ],
+    "primary": "mean"
+  },
+  "config_sha256": "84f56d89dfacb4a2352400d65b4c7d5c2983a0029293bf3916bf50f24feae48b",
+  "dtype": "bfloat16",
+  "device": "cuda",
+  "batch_size": 1,
+  "max_tokens": null,
+  "max_positions": 4096,
+  "segmentation_policy": "markdown headers matching ^#{1,6}\\s*Step\\b (>= 2 headers) -> blank-line paragraphs -> numbered markers -> single block; each step capped at 600/400/250/150 characters, the first cap whose prompt fits the position limit wins; trailing steps are dropped only when no cap fits",
+  "primary_aggregation": "mean",
+  "questions": 50,
+  "candidates": 500,
+  "counts": {
+    "scored": 500,
+    "failed": 0,
+    "skipped": 0,
+    "attempted": 500,
+    "total_considered": 500,
+    "coverage": 1.0,
+    "pool_coverage": 1.0
+  },
+  "truncated": 25,
+  "steps_dropped": 25,
+  "chars_capped": 132,
+  "load_seconds": 9.9,
+  "score_seconds": 230.6,
+  "seconds_per_candidate": 0.461,
+  "python": "3.13.13",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "memory_gb": 6.0
+  }
+}

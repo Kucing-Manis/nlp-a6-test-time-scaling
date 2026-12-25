@@ -1,0 +1,50 @@
+extension-olymmath-hard | 80 questions | 220 planned logical requests | slots 9-10 (existing) / 1-10 (new)
+deepseek-flash | thinking disabled | temperature 0.7 | 8192 max output tokens | concurrency 5 | 2 retries | 60 s HTTP timeout
+Slot ledger (question -> candidate indices to request)
+  existing (slots 1-8 reused, untouched):
+    olymmath-hard:OlymMATH-HARD-0-EN -> [9, 10]
+    olymmath-hard:OlymMATH-HARD-12-EN -> [9, 10]
+    olymmath-hard:OlymMATH-HARD-17-EN -> [9, 10]
+    olymmath-hard:OlymMATH-HARD-18-EN -> [9, 10]
+    olymmath-hard:OlymMATH-HARD-33-EN -> [9, 10]
+    olymmath-hard:OlymMATH-HARD-34-EN -> [9, 10]
+    olymmath-hard:OlymMATH-HARD-44-EN -> [9, 10]
+    olymmath-hard:OlymMATH-HARD-80-EN -> [9, 10]
+    olymmath-hard:OlymMATH-HARD-95-EN -> [9, 10]
+    olymmath-hard:OlymMATH-HARD-97-EN -> [9, 10]
+  new:
+    olymmath-hard:OlymMATH-HARD-9-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-20-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-23-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-30-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-41-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-42-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-45-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-48-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-52-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-55-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-58-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-60-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-78-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-81-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-90-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-91-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-93-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-94-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-98-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    olymmath-hard:OlymMATH-HARD-99-EN -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  totals: generation 220 | refinement 180 | V1 slots 640 | V2 slots 640
+Run directory artifacts\extension-runs\pilot-748aae3e4534487c92c42f94d968d2c9
+Authorized run pilot-748aae3e4534487c92c42f94d968d2c9 | 220 logical requests in the frozen plan
+Generation 1/10 this session (success)
+Generation 2/10 this session (success)
+Generation 3/10 this session (success)
+Generation 4/10 this session (success)
+Generation 5/10 this session (success)
+Generation 6/10 this session (success)
+Generation 7/10 this session (success)
+Generation 8/10 this session (success)
+Generation 9/10 this session (success)
+Generation 10/10 this session (success)
+Saved candidate states {'completed': 10, 'unfinished': 210}
+EXIT:0

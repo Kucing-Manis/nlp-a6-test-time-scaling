@@ -1,0 +1,10 @@
+{
+  "cohort": "main",
+  "source": "computed",
+  "candidates": 1500,
+  "parse_mismatches": 0,
+  "parse_mismatch_details": [],
+  "seconds": 252.0,
+  "parsed": 1431,
+  "invalid": 69
+}

@@ -1,0 +1,2562 @@
+[
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1986:aime:13/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "2dfbc008dc2445eda0bd3a8fa7c91f5d"
+    ],
+    "generation_attempts_sha256": "f7606d1b654d3f17b87dcecb4bbf603137002f127dd55ec66bc6ae43c2581869",
+    "generation_request_id": "65bb780b7937731deca59dc13c15d9c90591fbd0d5d3231a1f34ecf88f4f3a52",
+    "generation_response_id": "0be26c07-8b92-41b9-846d-c623038d54b6",
+    "question_id": "aime:1986:aime:13",
+    "request_id": "7558705b773beff64049f5db9a3a8a10c643e16622ac17abd1304c697f592679",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1986:aime:13/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "6bc1c83168bc4d0b819ba5c79b33e363"
+    ],
+    "generation_attempts_sha256": "c4bce8bfcb495ddd6c473b1c3f7ed9c8652c43ea5a5719706feb4505f7fbab86",
+    "generation_request_id": "dc7933b5f6fcd17f16a30a432c60b4330e18b79651175788ad7b5a67d3406b30",
+    "generation_response_id": "5d731c49-70ac-44ec-adac-484d9dc81722",
+    "question_id": "aime:1986:aime:13",
+    "request_id": "5441882b12ab56c16521395a95931ae1fe4982f9543aace9b52bf4a3de606883",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1986:aime:13/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "b60f96ec9f784d51a319ec87fa32b064"
+    ],
+    "generation_attempts_sha256": "a65c77eb0483e847a36a26ec064e69d2330c979db6e6cec21b569ef87dea357d",
+    "generation_request_id": "81f14a47de7c0a56dfc41ec4a3de5f7ac22047fd85416adc2dfbe63507aa45da",
+    "generation_response_id": "cf5a82f6-bcba-434f-821b-a74bf21100e3",
+    "question_id": "aime:1986:aime:13",
+    "request_id": "71461dbd6304fd06d1afa38ae44770ea1d1933884c592485a37b36cfb3582e61",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1986:aime:13/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "d9ebf2280a7c4e9385ffebc29f046039"
+    ],
+    "generation_attempts_sha256": "8b0b12ffd83d5e79ee2f39b51989154c5e3b6712840fa4e9b8208891d562a9db",
+    "generation_request_id": "9c0bc55b645c3916091acbd14469c3f838f0e67c688e1d78170a999fdb09f9f9",
+    "generation_response_id": "4308bc21-72ce-4ee1-af47-62f1e4b039bf",
+    "question_id": "aime:1986:aime:13",
+    "request_id": "a10386b7caf454c9c0b59e9d2051f22837baa835db37e4a55fd3a0078143b478",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1986:aime:13/5",
+    "candidate_index": 5,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "ead9f19065414f11a8227677b6db9ff1"
+    ],
+    "generation_attempts_sha256": "92eb4b537dce924a17482fef1ce5f4587f09fc85c427cc7ffbebb53d87ffa316",
+    "generation_request_id": "4935aa02ae78524f2a17522a14c8aae801c52ccf523d09252ff7ed41825b5ca5",
+    "generation_response_id": "34cf9b4f-7aa6-45be-88e8-23ab1b745c2a",
+    "question_id": "aime:1986:aime:13",
+    "request_id": "eda9cd07a53a25cf70eba038c7b124e7db425f38566a1e4ff961db88a6e2c161",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1986:aime:13/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "0a6b8eebb037400db8bf27e3ffea3599"
+    ],
+    "generation_attempts_sha256": "6f2c895b22af7208de68b404f18e3a8c78bccb945da8c363569346760e2a0bc6",
+    "generation_request_id": "a6fd46c18b4a312244b1f4055c2b38ba219c831f091011e656f0071455f92389",
+    "generation_response_id": "eca85018-6a7f-4519-bc64-398eccd0715b",
+    "question_id": "aime:1986:aime:13",
+    "request_id": "7b50a8975e5f715bf3034b8b7c904f518e41f3e20a9cb678d8f3d90f3d775791",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1986:aime:13/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "ad5c25187eaa44ffb86a7b8c358a8ce7"
+    ],
+    "generation_attempts_sha256": "2be45be490221f0bf54d75dd51db392958130c06bbf69f997c1c5dfbc3e05d42",
+    "generation_request_id": "0a3800fe18da9c58bee89f6b34ff523a3ab938bc628027a1aa66b4edd8c9231a",
+    "generation_response_id": "e7800472-e876-40bb-99c7-0a7947137b50",
+    "question_id": "aime:1986:aime:13",
+    "request_id": "ebe06c668b5e5a884ae38b302f1bb7bda78bb3424fcb0a4df7507c77ed2dc5b6",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1986:aime:13/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "21e7984b84d94015abf2ce910288424d"
+    ],
+    "generation_attempts_sha256": "a401af8e9ea7e222724bca87507e09cf2c1126dbffd7baaf4d28bad13c7d84aa",
+    "generation_request_id": "82c258440c54c95d58505e4cd09676b67a92165e33ea2cca7703fcbdd68dee4f",
+    "generation_response_id": "da3848e9-c921-48ed-b0d2-177991b5d2ce",
+    "question_id": "aime:1986:aime:13",
+    "request_id": "8fba9c7fa556860b40824190e1bd0595c39bf7d118db25f66127b94691fe31ca",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1987:aime:12/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "f03d719a6a5947aba14ed1bf79782509"
+    ],
+    "generation_attempts_sha256": "3d257c2761b0ea5a799c5dba39e1bcc15c7eccb33918420ff01afa6103746a26",
+    "generation_request_id": "8d3309117f7538f073dad838a0200e9544e0d78ecd8a6568d451c68794516faf",
+    "generation_response_id": "663fa2f7-f4ce-4ce2-8847-3ab8bb60fc39",
+    "question_id": "aime:1987:aime:12",
+    "request_id": "178a1644978d79ca99369c8513d9aa730a3c8a7491a9a87a47dc3bd348c85f2b",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1987:aime:12/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "e86fa9f30bdf478580f6b34b3089e281"
+    ],
+    "generation_attempts_sha256": "b5363017e5e4a2134dc9a0bfcbdd6241de0b012b6c49700a0b4fea234a0585f0",
+    "generation_request_id": "5f9f029589ad4132f5c12a03ccab7e4d309adfc1486078abdcb9d7e3702bb5cd",
+    "generation_response_id": "5d8d76df-f185-421b-8d5c-9ab5d817f12b",
+    "question_id": "aime:1987:aime:12",
+    "request_id": "9ce6548012ba9813824ffc0dd0e1ef11bfce368b15aff0a605599fd3eecd82d4",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1987:aime:12/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "3a561a8a84d94b21800268379eb46b01"
+    ],
+    "generation_attempts_sha256": "12605c8c37fcbb56cde348e64efd66b537601e28c681853b00a5817f2573a07c",
+    "generation_request_id": "88145d9145a8cc811933b94c932abb4cae8031dafb72101916d2939c7d864252",
+    "generation_response_id": "51482bc6-c9fa-44d6-b347-b0dab1fc6cd4",
+    "question_id": "aime:1987:aime:12",
+    "request_id": "e30f88f23a6d68ca98f54ef2bdc45be1d3eb1a0b952a7f795f09cae09a88b538",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1987:aime:12/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "406dc6790ef3474e9c8f5e134ddcf9db"
+    ],
+    "generation_attempts_sha256": "6861301c79c522b6d6f09339375ccbaa2c101ce1cd78c0b801bb7822017f22c2",
+    "generation_request_id": "335955f042bd5b81a2039d206a607c17079223de066480c65751371b1b363fac",
+    "generation_response_id": "3fc17dfb-2c9f-4715-8109-287fba06861f",
+    "question_id": "aime:1987:aime:12",
+    "request_id": "ca3d8db32e97b12c6744467bb753d4cafb46b6971d980ae3d29a5c89ec11a6cd",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1987:aime:12/5",
+    "candidate_index": 5,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "c9a869eb4c25460b9bf752b15fbada6f"
+    ],
+    "generation_attempts_sha256": "a842abeaeac4f4a9c1293260be9364e85b98b17e05bb3a4b1119d4e7d2827634",
+    "generation_request_id": "4ddc482b8e6cdc67ab79c5e6d36ac9800918b159eb81c012b9a1ae4ebf1325ff",
+    "generation_response_id": "5a60b903-9d53-4fb7-b6d5-1fafd9787aa7",
+    "question_id": "aime:1987:aime:12",
+    "request_id": "118b700f0f78cdf5ee8cd565f2dd2469c81035699b3142783d99f5476b894f5b",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1987:aime:12/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "af6894fac07748c881bcfa4c0a4ff5d4"
+    ],
+    "generation_attempts_sha256": "8a52de359ee349fa0e8a2175b822830eb2f77378615aea2c7d851c0a34a17cc0",
+    "generation_request_id": "d65f91963c3f64741989a543ae6033b498604ffc6bbd9345fd98ee27f3f8a63a",
+    "generation_response_id": "41446f11-cdbf-4e98-9e9f-6681e0686bd1",
+    "question_id": "aime:1987:aime:12",
+    "request_id": "8e373f6041c8851ae54173180525703dfe2eb689a4c7fad45fa73e494e8ef3a3",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1987:aime:12/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "bfc53e44d09a41ae91b041fcfa9b70a5"
+    ],
+    "generation_attempts_sha256": "4014230285deccd5b7c26342b524b19e89378dd07023ecdbca3f5c4c39355930",
+    "generation_request_id": "38cd93031928b7d0eb952d504fbdeeab380d8867caec8b64f21eb420ebf8ac3e",
+    "generation_response_id": "8e82ecb1-54e5-4ad0-ba0b-89ba7580502f",
+    "question_id": "aime:1987:aime:12",
+    "request_id": "9e9fdf5f9d35b9798767fd068228d440a3db8f49796c8f3fd05f91dc97b92dd4",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1987:aime:12/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "9fecf298a5484b498717b6a179eb61f9"
+    ],
+    "generation_attempts_sha256": "f1fb49719b82597d9717512eb1774523dc14a3d2bca85f9f9fad91fcbd187b4b",
+    "generation_request_id": "716716dab60b0a35ea17cbc0db6b3783d629fdc13d5151c5de4e8f4b6d3409a7",
+    "generation_response_id": "2224881a-2816-4054-a8a4-0d91344cebf3",
+    "question_id": "aime:1987:aime:12",
+    "request_id": "a3bd6a5e1bfa64419c86fb2865f8711ff98bf51afe331279babd21e80329fe78",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:11/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "cadec9bc4fd94c579bc2726bfa42dff4"
+    ],
+    "generation_attempts_sha256": "5ecb3a42204ca2c3517207a74b4482f34a5cbf54277fb5422fbd750ddeb462eb",
+    "generation_request_id": "f65471255a24e86b9cb0244b39d5f83d90dae20ee227c8b16d346c81365f71e9",
+    "generation_response_id": "f6cd2d97-b772-4f03-86a7-772e58da3cbe",
+    "question_id": "aime:1988:aime:11",
+    "request_id": "2dcc218c1a10170ef9632b6251aa852de4d2dfc4f46972f2339ab7c33813c130",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:11/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "b895f329ed184304b643b25c0894a47d"
+    ],
+    "generation_attempts_sha256": "544c2206cf6c8e08f622247b3a3e37ea63aefbffc93eda1c3958ceb6f0dd3d73",
+    "generation_request_id": "6bb54b231b943c537cc739f561ba3da258e972e10319d12d396a4c490f1b894a",
+    "generation_response_id": "f6927eec-aa29-4dea-9c4e-e95c8c23cc36",
+    "question_id": "aime:1988:aime:11",
+    "request_id": "259e57f34071374814724793a7a1acf3827122ff1b428b9fb0fad6f8bf9e038d",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:11/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "ecedce22ef8b4bf0b3fbc4bd6549647d"
+    ],
+    "generation_attempts_sha256": "a437284141f467049696e02746d8558d00b2212dd4cd1ebdd5c7091b39b3862e",
+    "generation_request_id": "ff0c8ed8311c45d666353f7e18fb264493d0c6ddfba6de0b5836a92069a1580e",
+    "generation_response_id": "a9e34a99-2497-4df3-b4c0-48be99a0752f",
+    "question_id": "aime:1988:aime:11",
+    "request_id": "57fddd2ebfb3040d1d161ec057f08594a14c23377c7cdee3403d5fac13489de6",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:11/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "748772eff607488b8ea270fde4246b09"
+    ],
+    "generation_attempts_sha256": "1775d8249def975d434fc7451993217bd185131cc88eb03e4014e3e60f420451",
+    "generation_request_id": "ba5da0ab96d1eafa2592edc7f2486b066994f6762c755401fc36ff371be792fc",
+    "generation_response_id": "b69da935-393d-4815-9817-fc9052284d8e",
+    "question_id": "aime:1988:aime:11",
+    "request_id": "2494c1bfda07de8117a4b36e1085bbc0927f81f41446c89b81096f7e6c9c7246",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:11/5",
+    "candidate_index": 5,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "fc6cedd468324d9590bac7164a284a9c"
+    ],
+    "generation_attempts_sha256": "dc35a144a98581c4ee545cde358b6f1d50e9a0eceb43ffdf203578ec7f38ea28",
+    "generation_request_id": "27caa775a92b0e865d0395f7d0ce9a9e39bd85fa79fc90da49af9ac2f7f1bfe0",
+    "generation_response_id": "1c32a263-546b-44b1-8cd7-34d886f4d5b7",
+    "question_id": "aime:1988:aime:11",
+    "request_id": "26ed8225922f4dc0c277025bc696aebc31a545454b13cc48d4b3a46b655cfa54",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:11/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "d215803d56ca4f4880dddd22ae3c0d26"
+    ],
+    "generation_attempts_sha256": "0fa6b7682f3e72c12360a165a69b55b7abdb49818d2f4c52ce1f61aa33bbbdc9",
+    "generation_request_id": "becc360a0faf4da640a0460f5bed494b270cbc7d739791175f92b747b086d5f0",
+    "generation_response_id": "ba1e5598-a825-4274-b209-835f85d11e92",
+    "question_id": "aime:1988:aime:11",
+    "request_id": "f6beedcdfd77efa955ec288954100ba1b7f9dac2111f1a713a7c0fb7249eb04b",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:11/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "5411abbd070046a7a05965368660daf7"
+    ],
+    "generation_attempts_sha256": "e86bca0418fc2ae77fe7c7cbc9e97f0a7e9a08c86857205de26de65ae29d1c7e",
+    "generation_request_id": "86e5b32d6f75daaa94993245e3a0bbca432bb4c5ad3d2fecd060913fb988d083",
+    "generation_response_id": "bcbd8d62-ceb2-4418-b05e-53d0ad38f2a3",
+    "question_id": "aime:1988:aime:11",
+    "request_id": "53b27cb15be3930199f679e95db5d68e1c66e2cfdbc03c11c528ab728c8385e0",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:11/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "da4d11efcd4e4e9e84cbf21097663ea5"
+    ],
+    "generation_attempts_sha256": "cf00533fe9145ab431a67ca6ddf5b244e46c015ada866dccc67fb6925d597864",
+    "generation_request_id": "4ef20c7cfbf632d67176135a12ab7e9fcb1f8241da76e59c75464caa1bbf8a61",
+    "generation_response_id": "55e53ed1-5fa6-48cf-ab19-d83c74a3d58b",
+    "question_id": "aime:1988:aime:11",
+    "request_id": "3824f1a67a3432eb97e59a939083affdc1e28b8bdd3e22b4333e4807eb0ebbf0",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:13/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "c73e9d70aa5a414095ce499d8a89bf82"
+    ],
+    "generation_attempts_sha256": "a722f9a8f45159caf0a1154eb8e4f67dccacb59ddb418dfeb211ef2348b2ae75",
+    "generation_request_id": "429964dfa6626c7cb20caa6f9f1dd39033e9e4c3af5d5065eef9a7526d00a0f9",
+    "generation_response_id": "b7b6acfc-a283-4ebf-9413-cd699b460b89",
+    "question_id": "aime:1988:aime:13",
+    "request_id": "49aed4d9cee2dcb7ca89975ef15ba84311e44079c6ea8d5bf0c32af9798bd80f",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:13/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "ad93244e5e2b4d34913d05dbd6a59420"
+    ],
+    "generation_attempts_sha256": "9fb52e33bce6e471257459f34fda74e1eb886c197e32bc2b84cf86039f47c768",
+    "generation_request_id": "687e601b9d556b55189db46bb37a929a6eba8a354f282f674371da32b29813d5",
+    "generation_response_id": "f93a2e80-9c0c-46f2-bab6-c9b5b5a375ea",
+    "question_id": "aime:1988:aime:13",
+    "request_id": "e7be6e7489d3cd2a8c322e0c82dfd712f4ada206079e12cd5301efeed7dece17",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:13/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "31bac3b30f6f4d6e9728628954ebff50"
+    ],
+    "generation_attempts_sha256": "9969a5061b41bc4524ec76db12dfa75f801fca26bb6bf966351fd689b2f421d8",
+    "generation_request_id": "70308c954c2a0b1696eb07fd190d0103cf10ece95369915089c7f41883550439",
+    "generation_response_id": "f7514e76-8e79-4fbf-9997-fbc69299903b",
+    "question_id": "aime:1988:aime:13",
+    "request_id": "7af1b8614aaec428edfedc7e3f326eba5cadd71a0a8a36ce920b10084fd22a55",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:13/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "a315cfc2dd0742178ddad5d7dcdedbc2"
+    ],
+    "generation_attempts_sha256": "bf3d91c0adb3256196594bf17fbaafe9bcc268004da8c41963bdbde681cfaece",
+    "generation_request_id": "763bbe5ed3c2eaba85de5ca4018dbdf239851884d01d8a7fe020435214011fa7",
+    "generation_response_id": "ab83fb66-c30d-48b3-844b-23bdb8ab42ab",
+    "question_id": "aime:1988:aime:13",
+    "request_id": "0f88cbb2fdc2132016b7a1148ed085e727cbb67c715243399127cdfc2bd47957",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:13/5",
+    "candidate_index": 5,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "2a9645f044824b599c96a7030c5e5d69"
+    ],
+    "generation_attempts_sha256": "b157e53aa02fb1f0ba341ef3677eaf5d94f75dc54ccb58eae4661f1f81526039",
+    "generation_request_id": "8e769c29e3df2628af9febf7635d421f87f998b1caeee99d43bb06fdf82a4736",
+    "generation_response_id": "009cf2ce-5962-434b-a565-501c541e8f4b",
+    "question_id": "aime:1988:aime:13",
+    "request_id": "429ae26f3066ff07fa5d3955894040dd83797141bf1b44d67a53f6092d3e4870",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:13/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "fce1ee4bc1c74eb0b348f91bcce90ade"
+    ],
+    "generation_attempts_sha256": "e2f06535f74e7f998a0c6442318e06f5f1d9bf00fe45882d46b701de07e002fc",
+    "generation_request_id": "d613cbcfa572b396ec87f42c2694133c9c8a5fcf2cf9ab84d43d65b78b808c73",
+    "generation_response_id": "77e9657e-6f09-4c85-a77d-daaf7ca52fab",
+    "question_id": "aime:1988:aime:13",
+    "request_id": "31d6f17485a961ad6a6f74d98ff9508f1b3615dc460bb18784b91e6fb898a119",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:13/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "511618f4696c466f995bbcdf1efed9a0"
+    ],
+    "generation_attempts_sha256": "e8787c2f31e73ec13dbf8f6eb739c9562c719bbba4de79d3919e2b352a31720d",
+    "generation_request_id": "d5926368b43cc00cf7e0e0fbb94bb609f811fe5983abb04e24b9f85e4e04f0ec",
+    "generation_response_id": "c11ab610-eb5b-40df-a461-55ae5192effd",
+    "question_id": "aime:1988:aime:13",
+    "request_id": "f74629914d85816535e15d6d8ad9b3098159af966bcaecbe6d942c50e3551095",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:13/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "f8fda271f0c04b5bb07e8c8c65fbd24e"
+    ],
+    "generation_attempts_sha256": "936c3cef41b0858c0ccd4e366890cf30501fbf009628213fc7d70d2882e516bf",
+    "generation_request_id": "a2244afe2eca6d84d3c204c43172417cc8c79a9a832635b7ca20d9bcf13e9a2f",
+    "generation_response_id": "bfa703d6-f97c-4d6b-86ee-bb417e04f8c0",
+    "question_id": "aime:1988:aime:13",
+    "request_id": "3e7c2300f992d5413ac6144b2b6888a326f4152c922a4d140db1483f5cbe898c",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1990:aime:12/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "0662da69ee324c75ac46ec695c5c3a2c"
+    ],
+    "generation_attempts_sha256": "4be4a0737207a1b91eb9a8414406a5f6e004d2c343f3555c23b8e5c103b9ebe2",
+    "generation_request_id": "b4d7e319e70ff9836a52215b930fd7cd233c707699904b55dd1f364c3c4eba66",
+    "generation_response_id": "c69057a1-b2f9-4329-8671-afa836a8c894",
+    "question_id": "aime:1990:aime:12",
+    "request_id": "f593190a8000c0ff8a96835732d4a8746980e30f9019a76b0809ff4014643fdc",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1990:aime:12/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "cb762f82970244a9940da3c235435a23"
+    ],
+    "generation_attempts_sha256": "25e1e6280351f7e25d8939dd0852107d91ff65a8b56ce4345553b9b0fe3ce115",
+    "generation_request_id": "03cd965c9ce9fee844aac736b62a08c743361f414d1c4747288ba8653bbffeae",
+    "generation_response_id": "347fcee0-7530-45f5-82f1-92a11fc2ad2c",
+    "question_id": "aime:1990:aime:12",
+    "request_id": "34b05afda30f8ff6e3fe5eaf4a065fd4d955d72a9d4dc0c042bc1b9ff88f46ab",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1990:aime:12/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "427ec020b1794844a5849ff26b8aa41a"
+    ],
+    "generation_attempts_sha256": "691da6b28a7bc5fe687a2ab7a52a379790008a0cc9db139f228a327ada713035",
+    "generation_request_id": "c8f8e130e6861d1570a06e50efb102675e3e6e94fffd8e9dc6ffadbeebf8a28d",
+    "generation_response_id": "3ef77f26-1496-46f9-8c34-a529a6adcbd3",
+    "question_id": "aime:1990:aime:12",
+    "request_id": "1b4cfe0d0f0b3bfeaa5ad9bd71f9f0c07102ecddb81eb3b81d7efcf5a38dcd4e",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1990:aime:12/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "526a8c27fe204499a535f19600e8226e"
+    ],
+    "generation_attempts_sha256": "b7b988f1bd2b87acb6a7be936eada6eb2d6bdcb431e65fadda818697a5ceaf20",
+    "generation_request_id": "50be1fd1b60d359e561c21690e7cf71365c3b73a605fb930a91ebac78ea0e953",
+    "generation_response_id": "20f427a7-7e19-4b1c-8218-ad635a76f45c",
+    "question_id": "aime:1990:aime:12",
+    "request_id": "9b1df8f2cb708a7440ee8311657a548018f02f2ae2343f7de864d50153ceccbc",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1990:aime:12/5",
+    "candidate_index": 5,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "0349cf1ac47d49e888eb5f20649eb7d7"
+    ],
+    "generation_attempts_sha256": "9310418f4f3c6ff878ca65d5ca67958829d8228e143d264c1a9fe39e40eb9c07",
+    "generation_request_id": "24bcbf1d127793f72aceb16de8f86880ea5ab25ad4e82625a99fc4d8c19be570",
+    "generation_response_id": "2ea0aa25-66d9-453b-8d26-6e2f769797c4",
+    "question_id": "aime:1990:aime:12",
+    "request_id": "6db11038d9850a8161042db8d4131ccbc258cc1c03679d27d813aee58ed2b471",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1990:aime:12/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "364d0da82b774f5f9c1f1934fba15420"
+    ],
+    "generation_attempts_sha256": "d28558f3ac22baf7963efb39eb9bc05962a8f983e7451eb11dc584e65d76b4a3",
+    "generation_request_id": "25d661d9bf3b3ccd83274dff9d48d9de0d8df809e7461cc03f3b3fbb387632a3",
+    "generation_response_id": "bbabbaf1-09ff-4458-823a-d68d55a118dc",
+    "question_id": "aime:1990:aime:12",
+    "request_id": "25191e6fbed6750cdba61ca7039818490fedcfe9e046c1a9bc5d22a7bb709b19",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1990:aime:12/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "c3086a9978044ed8b0171619145db3c6"
+    ],
+    "generation_attempts_sha256": "47a0e6545169051baab5b1c50abc2c4e628deb05efa19a4f6d6c00e2e4d0bdfc",
+    "generation_request_id": "bfd7d7461849ee5fa66041b4aec5679404e496aced3bb34ae76178d9334b2c33",
+    "generation_response_id": "171dc62f-22e8-47e1-9bac-d81da4a0db7f",
+    "question_id": "aime:1990:aime:12",
+    "request_id": "e3d9a176459d3635e7cb23b9e5dd8a359b323ce6d9e5f9b29ee14e286a1b52af",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1990:aime:12/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "4b7a744e3959423bb777a7a6cee2126e"
+    ],
+    "generation_attempts_sha256": "c72aea7f530b644a49eeb125fda940f9008f0de6045eb945bcc284c5b77136df",
+    "generation_request_id": "ae069e9d649b1ac51fce08408e3f6add2ad438b05a6228d97978d904a6a5eae7",
+    "generation_response_id": "792b900b-aa5a-47e1-8109-dac590343bd4",
+    "question_id": "aime:1990:aime:12",
+    "request_id": "2cc7fe324a0b28f7fcf0b0651abf7d006e1ac52e9e9087fd49a83e59c253e047",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1998:aime:13/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "1c40485fb4664ae6900b4904bdd90d4d"
+    ],
+    "generation_attempts_sha256": "be9383c48328ff85749b0bf313f7955c01a7b2c61cce6835cda6bf4f3697f7da",
+    "generation_request_id": "d0b0587576252bb8e77ce8e30627cbfd3faef91bb3d51679f41a86028cba1b16",
+    "generation_response_id": "a0a31291-e86c-479e-b5fe-c6aa7696ffd5",
+    "question_id": "aime:1998:aime:13",
+    "request_id": "bc3ba2349f8567132a3826a4e72c3cda5f49bc98ee2df6fe24a18a4d1174866f",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1998:aime:13/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "3cd03fd92456470498db67dd320bf503"
+    ],
+    "generation_attempts_sha256": "c10e35ac2da1400bbb44ff0607948b29fb65edd3c973a2e1178a323b5bf0709d",
+    "generation_request_id": "caf152895f377d3f26fd4cd0aa998e9a2c8d8bcc09eb6a23ff004ccc89dd0683",
+    "generation_response_id": "b9f7cde0-a029-4457-b3e9-61d628d1c777",
+    "question_id": "aime:1998:aime:13",
+    "request_id": "ef84b464d60edff506e79fd3269fc680ea0d20d17f14119ee9606c1f0fef51db",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1998:aime:13/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "18ae40c0e00a4bf19048460005147a1a"
+    ],
+    "generation_attempts_sha256": "4a28b1931f204e777e6b5064b34ff1bc3a858c4367694a68d6e9f508d89eaee1",
+    "generation_request_id": "a59bae58e0280454fe4f7085ba1c40f776dbd093d9af0fdb5311ed790e273664",
+    "generation_response_id": "8b6d0065-fd5a-4c1c-bdb4-bc772ed391ea",
+    "question_id": "aime:1998:aime:13",
+    "request_id": "87e6d6e189b413ed7a795cdb909477f1f54ffdce88bcf3e6a34f381b0327b437",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1998:aime:13/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "4fa4a259a9444ab5ad372fc066d31348"
+    ],
+    "generation_attempts_sha256": "735c61f2b8339a9850d1f28c14b9e12f02c72d98f8a4440971b00bdc4ec69edd",
+    "generation_request_id": "01d7a8ccfce96e0d0aa3423b62ddcbf348b2826c5c88b1ecd36cc2f58c3bf93a",
+    "generation_response_id": "4cb8ab3e-cb86-464e-97ad-c8d61603307c",
+    "question_id": "aime:1998:aime:13",
+    "request_id": "ad79b568a1c083ff163cab67a82a6f895207d6076a6b4f57dfbaaf517b9153bc",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1998:aime:13/5",
+    "candidate_index": 5,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "9241d632b89d4958aeb921bd94f42271"
+    ],
+    "generation_attempts_sha256": "aadfaafc29682c1907d1a35633d09bca3aff7e9a3c80d822647b2048b776dbb0",
+    "generation_request_id": "1cc125ae818ff961e35b3cead9b92e3233e7d6ab97238843d355d1ecf1a8371e",
+    "generation_response_id": "aa3282ac-9cc5-43bc-8a07-5308ff3031ed",
+    "question_id": "aime:1998:aime:13",
+    "request_id": "3e7c740587a43efd04bf92c3eb04b60ee07a081221626fb8dfbbd870fc6b7a4b",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1998:aime:13/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "72bfc2cb1b84433f916c40f51227197d"
+    ],
+    "generation_attempts_sha256": "b3875f13b344a948da9923330a5281aa76f427fe39d295646515bd334499345c",
+    "generation_request_id": "c168bf8498758639f31607f6d4e82c3aecda136cdf55f2797cd5281f2aa568fc",
+    "generation_response_id": "f95d159f-d8de-445d-a9bd-c576fdc21bcb",
+    "question_id": "aime:1998:aime:13",
+    "request_id": "a87ae4ab5872afea5d0a3f4abd1c23e9a4fbe56ec4325b16c392c1130d425540",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1998:aime:13/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "3650547dbe2a4a0791b54fccda601448"
+    ],
+    "generation_attempts_sha256": "9687387f852ee6975e3c6bff4887f8c07a23bb40a6b9c8fc72eea3007473e7d6",
+    "generation_request_id": "f3181c58cd8af3547bf112167fef86b0057ffbcce76912805869bc3d82040156",
+    "generation_response_id": "834f9c1c-df2d-41d8-8748-88ff20600e4b",
+    "question_id": "aime:1998:aime:13",
+    "request_id": "6d44f1f2db0006b01b83b0a41846c63dbe29c721b0b28989f2d81b4accd3cb0a",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1998:aime:13/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "c7c18595ffae470f880c4eb446f908e4"
+    ],
+    "generation_attempts_sha256": "6994611b67ddcebd9c07aff1e8c5329744ddfd66fa94590c6c58e87f1ae249da",
+    "generation_request_id": "034757ec7ab4df59c161fc86985825495e46fa41f5a873a4f07feba45cbffc7d",
+    "generation_response_id": "ca545e86-2296-42b7-b1eb-20d951864b64",
+    "question_id": "aime:1998:aime:13",
+    "request_id": "cc9a9e42b099f6e0fbbe37994400aff8964772857004da399ae12d1ad90b43f6",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1999:aime:14/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "80557d837c3c4461a93ec4f5c402622b"
+    ],
+    "generation_attempts_sha256": "ef59fb93642484005009e43ea681198de63ae822386e344599cb4104ca416feb",
+    "generation_request_id": "59b219f956d75e2ff22948e577bf0b28da8ddf2e66d5c740689cf864e9823acd",
+    "generation_response_id": "953b32b3-7cb9-4922-a802-67bcb2f45768",
+    "question_id": "aime:1999:aime:14",
+    "request_id": "25f4d9af51c32d2a1f9886e7cabe1ec285920cbd38da723d6921edaa157076ab",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1999:aime:14/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "0721585e32d84ed4b7dd779a34a335ed"
+    ],
+    "generation_attempts_sha256": "46f0cfbe07dbb87af3fc08cc2f24ba94ad07948866659fc6b429a73d6c9111de",
+    "generation_request_id": "6bb8a5964f3a8189f9db9f901726f7f2de9c899334148a2860093207c59700de",
+    "generation_response_id": "25d2a9e9-cfa8-48b6-82c7-8d0200db6979",
+    "question_id": "aime:1999:aime:14",
+    "request_id": "c70ca8be81c7f302707b743800ebcb223506488dae974c4239744094870aa4ee",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1999:aime:14/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "be36276680f14646aefd634c8c001567"
+    ],
+    "generation_attempts_sha256": "34d2cf15e6cc4e1d2c9d569ab2ac98a998d800bf3a1dffa2301e8175a40f38ef",
+    "generation_request_id": "2242073bc19ba809b33745a778b1384e7187fc45073ad67b50f14b58e169b824",
+    "generation_response_id": "2bb0d075-10a2-418c-a42c-eb614e4767ac",
+    "question_id": "aime:1999:aime:14",
+    "request_id": "c12055a54222278cdc2997d52341fc50809fe3bcfadb1cc14a1e3777aca1fccf",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1999:aime:14/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "5fd7ad7e9ead48c3a6472836742a8b60"
+    ],
+    "generation_attempts_sha256": "a479852cb68a8970b01da186107802f8e0bb13ed0c6974544b5ace33a7bc57ad",
+    "generation_request_id": "e95211341e308da759a9bee0521034e9604ea6b51fd6e0d0b56eae0085f42754",
+    "generation_response_id": "f8c3fb48-3efa-4064-b171-cafae565cf18",
+    "question_id": "aime:1999:aime:14",
+    "request_id": "d98a7d36138df1632cb2d140c897707f27460f9c4ba54c7c16d6213b0ddecb5d",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1999:aime:14/5",
+    "candidate_index": 5,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "96c5428056dc4eabae281e2d621bce6e"
+    ],
+    "generation_attempts_sha256": "e97712789f34724e4819480639b53687c000eef6c9910a19726059f3c1f46759",
+    "generation_request_id": "a2253f2a5c97d43136aff03a35530fb4e33f142ac181afaec3ab442d8249782b",
+    "generation_response_id": "9b9e2d85-3930-4a68-9c07-c89502a1529e",
+    "question_id": "aime:1999:aime:14",
+    "request_id": "ecf70a82c03bc82db3f752689acaf2d3dba004a189b2ce2b5606b96f12640869",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1999:aime:14/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "6c3bb2636da246cfa1dd876496cde6aa"
+    ],
+    "generation_attempts_sha256": "4b433f6ec95fa5002bf52400e46d8de9089e184101b0089bf12302bf8b46e96e",
+    "generation_request_id": "9b9a367e6e5095485ecfa543831c807fc4dcc5d0ea49360e33bcf3adfb141cae",
+    "generation_response_id": "4b812514-56b0-4e34-af9a-6ac8b8a9ae78",
+    "question_id": "aime:1999:aime:14",
+    "request_id": "eabb5e08dac95121244ad7ac25d1b620703fc4f04296f200e5fa45b13e7b8118",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1999:aime:14/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "546699eb09104e3cbc808ac6b830d2a1"
+    ],
+    "generation_attempts_sha256": "dee63ae1822de4bb66c5fdc5cc9c565cd9c223524088f6ff3543935df2556e81",
+    "generation_request_id": "5d00ae0ae59223003ff2dffa85c04430bb77885c7f33dd9087a3d9e8b105de77",
+    "generation_response_id": "a60bf772-cca8-41fd-985b-208f36028f11",
+    "question_id": "aime:1999:aime:14",
+    "request_id": "806e5de40ff15ee9e4ba38d473a92fe81c961f6103c07a17956e80c560faeb8f",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1999:aime:14/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "082acf064f4a402290a5d26903b80c86"
+    ],
+    "generation_attempts_sha256": "67f79a9fe68dd1d7a427f1c729527d882ac49f30fa7e004cc0ab598f7bcda7ed",
+    "generation_request_id": "8854df0b58885542ca49e2d4de6437c7243f7adfd2419fcb329c54ede413d7fb",
+    "generation_response_id": "58d5d90d-3f74-4844-8db6-d4d975859ce1",
+    "question_id": "aime:1999:aime:14",
+    "request_id": "e38a6ac0855179836b0e281880dca7a222d01c020b52e52001805bfd12cdd0d5",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2000:aime-ii:12/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "0dd135a368b54c7197ee891c822d99cd"
+    ],
+    "generation_attempts_sha256": "626b30082c625b0ac9bdfb88724452f09c3a42899fa376e1731c179381c9bfe4",
+    "generation_request_id": "b925369b3a98b363d87a28b4105529f4303a653383e998cf8a8a2c67353592c6",
+    "generation_response_id": "741a7c52-23eb-4f58-b3e6-01c84c1b9288",
+    "question_id": "aime:2000:aime-ii:12",
+    "request_id": "cb117a3e9788b78414e5b3ed2a14977f9d81ecb144a932b40cafa13b2516d521",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2000:aime-ii:12/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "dd39065278e84afeab6cb645334d79ac"
+    ],
+    "generation_attempts_sha256": "b11632db21699ab244dfe55b9f467c395de4850cf8309b707dcbac56e6f4084d",
+    "generation_request_id": "a90fea83b6ddffb0ea7d1a3aa359ead98bb43757e4a6c928bd69e216799743f4",
+    "generation_response_id": "00953d22-394c-4917-885c-f4b6a0e7be17",
+    "question_id": "aime:2000:aime-ii:12",
+    "request_id": "6d5d63633009040d6f5ced8e1c9c2114abbf917cbc21cd7c10a4fc5cabc38011",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2000:aime-ii:12/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "b7e8245460aa447cbbafaca499c1b86a"
+    ],
+    "generation_attempts_sha256": "23099f9d7db723acc43400f18de34485e22fe45575a13b66712ce15f2bc0bcab",
+    "generation_request_id": "6cc02393322bd9ae0a4d958ed12c3576ce91f782e9cf23d03ecd3553972fb96b",
+    "generation_response_id": "14a598be-51af-4d32-b11b-07eeef4dc96b",
+    "question_id": "aime:2000:aime-ii:12",
+    "request_id": "edaa1f825fd397dfc8c66593671c84f6c297525220476200cb97a93e0c1787db",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2000:aime-ii:12/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "56bcb4b44e334a0cb4c7357b1268ac41"
+    ],
+    "generation_attempts_sha256": "681bad7feb71f96b1a8262bd7c12ae11f2870f2940274dec517785307f4db473",
+    "generation_request_id": "b9859ebda3b03c887b1d9103faa5b49d77ba864478e721fe007fb6adb0ee3e20",
+    "generation_response_id": "7b1c8d33-9389-4974-ac86-a02c240035a7",
+    "question_id": "aime:2000:aime-ii:12",
+    "request_id": "abff550db86a014f859c9074139d6df3bef1b2097d4f3dac42821e6d4fc09132",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2000:aime-ii:12/5",
+    "candidate_index": 5,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "90e6ac701d7e43609619a3d343dbe062"
+    ],
+    "generation_attempts_sha256": "0c079fceed16845c92397895b6763b8138e4dd3e1623bd1bcda95e014d0d6970",
+    "generation_request_id": "5655cc4ef7e3fe9e62954040c9aedbb1f3cd6a0924a70efc661e82b95e596e1e",
+    "generation_response_id": "dfb0c3c2-8374-455c-b13b-f21076a03d04",
+    "question_id": "aime:2000:aime-ii:12",
+    "request_id": "24106ec7077be397ea55301badca9e3a44e39688023d22ff6f751e5a936ec536",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2000:aime-ii:12/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "be8ab2c6f9d74145bed6e81ae02ca6a5"
+    ],
+    "generation_attempts_sha256": "86fa8c280e71f33be82ac2ccd3ad2896dd6c9a621fb28d0557ae8c714a1364fc",
+    "generation_request_id": "76c97e129ffd7f5adff6057dbbc342e4680b3b9a8f145ccadc8618a13b15b705",
+    "generation_response_id": "7da9d877-c435-4398-9520-b26ae8169aa8",
+    "question_id": "aime:2000:aime-ii:12",
+    "request_id": "3477acaed629b60128c8acd1252459f76242b424c67f840fdc034ebf9cbc14d2",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2000:aime-ii:12/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "2c96266f4bb74a2fb94e184c58861529"
+    ],
+    "generation_attempts_sha256": "d7388fb3f80f0399dfb00918747b32768f591143823d0c67a5257b56a39a3b7e",
+    "generation_request_id": "3d0fdb2e715b20c4c67c78921ae6e08071aaccd4826a24e34b1c3bc68383f914",
+    "generation_response_id": "53e9595d-4b6c-4201-bfaf-2e3a4999e5f7",
+    "question_id": "aime:2000:aime-ii:12",
+    "request_id": "84df8afebb8296e238ae8efdb1fac4f13a9a6ed87a5cd9a5b163db0b787c88c5",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2000:aime-ii:12/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "5d6f90380831408aa07172578a75e275"
+    ],
+    "generation_attempts_sha256": "45b1413b35d2cf64ed474be63d7ffd6da217e008a653ab6c8a68d4ec2de1e056",
+    "generation_request_id": "ac2d6a8b1c1592b2cf287effe177d41924733e3cd228ca2d16151bb223b03a43",
+    "generation_response_id": "d8216a68-9ad2-4430-83f0-c6eecca99df7",
+    "question_id": "aime:2000:aime-ii:12",
+    "request_id": "0306f642cc28392995d1a5d4deccc91a17cdd3a21b37104e83b7a52f6c123899",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2011:aime-ii:14/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "ce6eebf70c7b406a8428974788cfe240"
+    ],
+    "generation_attempts_sha256": "9827f9b5d61bdc59950881f96b3ca3cda139edf0bb9dfcdfe1b73d66cada4be5",
+    "generation_request_id": "b94417f0f03f4f668f93725bb2dcc226c6fcc11223955c86a9ae4834a3ad0f0c",
+    "generation_response_id": "55675976-95d5-4528-89f6-932fca82ea82",
+    "question_id": "aime:2011:aime-ii:14",
+    "request_id": "8acf4d287a3a9dab066a482108801258e9e3e786461e0a50ab19381044802af5",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2011:aime-ii:14/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "b4d3f670b93a4dde9aa5d8e808a2b9fb"
+    ],
+    "generation_attempts_sha256": "c55ebc379ed878800cc4a8976b5975db0b9482f2a276afc0d1afce093c31c589",
+    "generation_request_id": "aca26fc157a9484d68afb5f5d447d97b536c537dd467fc11a6a31ba2a6b7d5a4",
+    "generation_response_id": "b2ddac46-b3da-4f07-a8a7-65d48d89811b",
+    "question_id": "aime:2011:aime-ii:14",
+    "request_id": "6bc9ca6646895cf9ec4ceafc901a604ae40ddb66c722fe9904eef049017d3aec",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2011:aime-ii:14/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "cb22ad517f574008867d4f01f9fac0c6"
+    ],
+    "generation_attempts_sha256": "33114d3077a12d2ea19d73ce7c2d78d6b25c72eadfec7e6dc4bd74ca46e713d5",
+    "generation_request_id": "f38d031770431b41c88e04d929ed7c410d11f75c0a39d747f404efcd21508536",
+    "generation_response_id": "f8952859-a047-470f-96f0-b1b3421ab206",
+    "question_id": "aime:2011:aime-ii:14",
+    "request_id": "54290e1dd92bdc60ff303d02f545ed346fad128d99464d534ed0e6949a627fb5",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2011:aime-ii:14/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "e40bde3ba240494fb2623d2587b022df"
+    ],
+    "generation_attempts_sha256": "bcf2a3b9da842ac35f77dd64b18f78f82c7f8a6531431d149a619a300574d9c9",
+    "generation_request_id": "2b24c465c2a420f846a59ab882b77928fd9a8d15260dc507e36bd0d941a8e440",
+    "generation_response_id": "5d13d83b-4286-40c6-9934-9d303081ef0f",
+    "question_id": "aime:2011:aime-ii:14",
+    "request_id": "fa0ff998b90d09202f2ff4f57f345606b4d7a2373e2c05ec8a175213d79ba659",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2011:aime-ii:14/5",
+    "candidate_index": 5,
+    "eligible": false,
+    "generation_attempt_ids": [
+      "5f3f8b9c9fb34c6eb53defc2154b6b56"
+    ],
+    "generation_attempts_sha256": "5a34a78fe3d86396673946e565c9384665cbb4e12f50ca8ee09a647dd550a47d",
+    "generation_request_id": "f7512b9a4d2a50eb530419395331daa6183c26ad71dc691c6703fae735d69522",
+    "generation_response_id": "b2134371-5333-4a71-8071-8a4d714c3258",
+    "question_id": "aime:2011:aime-ii:14",
+    "request_id": null,
+    "source_parse_status": "extraction_failure",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2011:aime-ii:14/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "5437dfaf8533413a861479bfb5ebef80"
+    ],
+    "generation_attempts_sha256": "45a4f4ddccb7704a50be028691e00c86d9bac618506c85e05fe40ac2ad2f0d48",
+    "generation_request_id": "c61d35c1d779648747f846d994e9bf6ad2defff4a6356d9b407b3b73e6f7a0b2",
+    "generation_response_id": "f81ec38b-4d98-4225-9d7b-2d3e17b3dfbf",
+    "question_id": "aime:2011:aime-ii:14",
+    "request_id": "4ba21938fbcdf74e0cc1630f1a4e4c67a15d28f214c81860c94955afb58f520b",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2011:aime-ii:14/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "136227e913bf4933bf0b9e72dd649467"
+    ],
+    "generation_attempts_sha256": "2f40256c49a47f887dfd3aa9f4b0a2f50ef953e7798da29b70df201b49c55560",
+    "generation_request_id": "c3d7ef842a2d20e18fc1fc6fa017febbff00997b3a0717ab61ea18e84cc7771c",
+    "generation_response_id": "f7fa94d9-5adb-4557-980b-d325feec9ed0",
+    "question_id": "aime:2011:aime-ii:14",
+    "request_id": "80bf809fe29d44a5caef2ab9a39c338c2eca4b6c069803276333f7862f0359b4",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2011:aime-ii:14/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "ece09c85cea54b589f388f6076c90af5"
+    ],
+    "generation_attempts_sha256": "2592809ab2633dbec047f455b32d2de02b6eedb4d28ff62bb81fa463d6cb3bed",
+    "generation_request_id": "a7b84af7d1edeae2f3605d6a72cce0b73ed520f52764f30851469c4dd5ee652c",
+    "generation_response_id": "5ddeb7b4-b2ce-4be6-98b6-9508c5b04baf",
+    "question_id": "aime:2011:aime-ii:14",
+    "request_id": "cdd729821f4f087d2dacb255f08bc8db137881865388f9bdda5cf1613e3d8ace",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2016:aime-i:14/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "41451c9bcb084911a259ef92d5baf157"
+    ],
+    "generation_attempts_sha256": "eeccc848aed793da5f85cdf832c77904eb606f81f1dd41b66655a992c1fd5d93",
+    "generation_request_id": "93fb613eef378e115bebf470ee7270ae67ce71b47f1521a222f0ba18064c16a7",
+    "generation_response_id": "e9ddaa27-5542-4e39-ad66-007541a28e6d",
+    "question_id": "aime:2016:aime-i:14",
+    "request_id": "1eba1bcca1ee529a25addcc8cf53dd58ff9653ac7f0f39200a9959e8679416e7",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2016:aime-i:14/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "20cb2c128b54430a8181a8bb82b37491"
+    ],
+    "generation_attempts_sha256": "5e566fd40f50d1679df4b0512ccf52453912a38608635ff52e9881c6dbc7007d",
+    "generation_request_id": "185299aa691d0fbbcaee8e3b722bb639bc74ec03a1902753213fbafbb2bd4a84",
+    "generation_response_id": "6180280b-1d22-4866-bc80-5e546a414754",
+    "question_id": "aime:2016:aime-i:14",
+    "request_id": "2acbee4782c0d635a2110b1cd72d2e72852036499ebb5422f46936f268052344",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2016:aime-i:14/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "aa08dc2504a7489d9b3f18e2bbb19d10"
+    ],
+    "generation_attempts_sha256": "7567cd6aefd72675662ed4e1110f614c5bd42835ff8897363e211e041ce822bd",
+    "generation_request_id": "7478134f5d99fffcc35c98a73b4688f40cdd6e67d98f79123d9ffae63e59d294",
+    "generation_response_id": "0e42aa34-3cff-4251-84f9-b3c3796fd869",
+    "question_id": "aime:2016:aime-i:14",
+    "request_id": "8db1ecf3a175b1fb4b65f6345f9bf9c17a9d73b7a00d8b54678e0e67f8d805c6",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2016:aime-i:14/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "cb64886d1d0940209db188afb78c8a42"
+    ],
+    "generation_attempts_sha256": "97eceb04cd1a72415118f2de9a262ea10a08961287919cb4ea09aa5d2407349c",
+    "generation_request_id": "a0ed302ca44992d2885744c3224a66c5bdab70fef7e356ec5508d0451e130f24",
+    "generation_response_id": "44a29d05-8d0d-4d1b-89dd-762684c41cc0",
+    "question_id": "aime:2016:aime-i:14",
+    "request_id": "9ff4f7c754d5d24b3a418d00e38034d262e89b51083fc5dc5037e08f44b63c89",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2016:aime-i:14/5",
+    "candidate_index": 5,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "74cb8b4ad8a94e0daff5f1c27765e9df"
+    ],
+    "generation_attempts_sha256": "70c57fedfa021af618e1580de7cfee6a1a96059f708f24c2c41d405141621bc6",
+    "generation_request_id": "a0ca9ecb1f22f0065d62721eb64dccec3cae817f9a169d3eed949669ecedaba3",
+    "generation_response_id": "dde803b8-e7c1-4d72-800e-376bb57f1102",
+    "question_id": "aime:2016:aime-i:14",
+    "request_id": "aa06d1337dc4d14b0fb77e52e8ed9311560dad78f57e1e6c54c83462b759271f",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2016:aime-i:14/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "cfacb6921ce64ec8a97d2c194c4ff537"
+    ],
+    "generation_attempts_sha256": "5bd1bc4c2589b1a7a4f5e2901a69bd94eddf59f0e3bcf78543dbc0fba7b3d346",
+    "generation_request_id": "8a4ed6bc10f86784ac74fc140ab986299055a7d4dff17f7c5f8099af7112fc4c",
+    "generation_response_id": "2e6ed293-c788-4422-b2ca-9c68fc7d8af8",
+    "question_id": "aime:2016:aime-i:14",
+    "request_id": "e84a8207b480d30fc5da62944a71bc47224ea50499a2d7cec709eb084cb816ca",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2016:aime-i:14/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "561e86fff49848f493dde673f82bdfce"
+    ],
+    "generation_attempts_sha256": "3b90b8ddc6ca964ebddacdce5f5c5a5c2de0bcb4f0f2a466344159df90c67c9d",
+    "generation_request_id": "1dda8865656b143baed4740ce5df4e8fdd4c6ba865c713825c84bd6085384949",
+    "generation_response_id": "1d3f8da5-78bd-484f-ad4d-24d0c5aa0bf7",
+    "question_id": "aime:2016:aime-i:14",
+    "request_id": "83ed7034abb74015d99859be344c8058bc5cd3ea5fb49e1e27007e03ea30fe8b",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "aime",
+    "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2016:aime-i:14/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "2c438b9db8c64174bb0dba139b5a98cc"
+    ],
+    "generation_attempts_sha256": "c9d13355fe1099b556cc467cc0c462120dadd2b4e72484856d1a2a6f53f2583f",
+    "generation_request_id": "d234be323f26b05bd2f6e70f957c466c2344cb03ff68d5ba0053911e2d7bd233",
+    "generation_response_id": "846253d6-a27a-47fc-aa80-1ec1017d54b1",
+    "question_id": "aime:2016:aime-i:14",
+    "request_id": "9bd2f8892bb83d05703df71260b8b503ec6424fd37ec3fadb16027e27297d9d1",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-0-EN/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "8c8b036393934f02b9b2f167170066c5"
+    ],
+    "generation_attempts_sha256": "4f32d1fa1744e95eabe4e24910d28ca78fe768d3729145b8ac00d19f46af3f3d",
+    "generation_request_id": "4f1785f97b67e12738cbd0f6fdb58d4cb755a1759f37dcbf6d29990d81dc5a3f",
+    "generation_response_id": "7bdac004-e86d-4a77-abaa-2b4fd8e5d137",
+    "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+    "request_id": "a6f00e18f12bc8558f5147009d5ddb84942fdfa0ca17332ec8242952eb2dc2f4",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-0-EN/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "b354b45a87c5440aa308f1aef6148e62"
+    ],
+    "generation_attempts_sha256": "0d0c909283bcc5f061e631fede9d4bde224d7c571e997bc4950cf0bb6ca01429",
+    "generation_request_id": "c08fb55daaa4c56b3e1297fb34ce82642ad00aadca58b6d0383dd30830ab414b",
+    "generation_response_id": "1c82159c-624e-477c-8269-7bbb11671432",
+    "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+    "request_id": "9b9ca7d9427ecbb13fe3973cf987a1f4919c00f92cda9e63869a2916bbe30818",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-0-EN/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "08af0c70c95248648d240d7e1555425e"
+    ],
+    "generation_attempts_sha256": "8fae1993bec0aaf2d779604eb91d1360f6e487777a63c53c9665c180e6dd11b8",
+    "generation_request_id": "1c5422e9d00b7350f31baabd9ebc2dba085adeaa2b3419afc5812a6afdeb36cc",
+    "generation_response_id": "679316f9-a41f-4476-b458-73e541768732",
+    "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+    "request_id": "0220ec0768ddca41553ae8c136adab6f2e01f86e1213f4f1fdf3a09db75779f8",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-0-EN/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "9815a685916149dc9184163722dba851"
+    ],
+    "generation_attempts_sha256": "4073815c3c6f80b1ee4827568d036183863fa01f8f34bebea01600545ad0f0aa",
+    "generation_request_id": "a7c7fccd2e7aee1850c54cc0766d169c859d4e75b1b89cc53e811252f334a5ab",
+    "generation_response_id": "186f0ef4-d45d-41e4-b302-bbf04bafc194",
+    "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+    "request_id": "7d8bc45f5029139da1fca7a3ef14617f2baf7105244da747d00cd40482a4a476",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-0-EN/5",
+    "candidate_index": 5,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "f84ed2abcbd64e5c982fb352307287fc"
+    ],
+    "generation_attempts_sha256": "ed3c34bf689e6ae0568e89d644f998e0a9a52f06d8c0fa30b0b4480db574b49e",
+    "generation_request_id": "3837380b22b31d25fc01a71fd267f4f2139a08803c9cb8eaeb8169bd9eaad221",
+    "generation_response_id": "ecc35c20-768f-4a1b-9922-d2907ef6a442",
+    "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+    "request_id": "3e8dd34354c3289a444108f52dd9c926e41d3a17fb706f8aafe704d6cc747052",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-0-EN/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "b8b99640839843e1875846708110f1b5"
+    ],
+    "generation_attempts_sha256": "d7c91dd36644ec2faaa5841e57e93e0722329c632bb9229fb61fc1b294506447",
+    "generation_request_id": "fdbbf6ec3c41aef52be0d33f7f1bf3997935cc3ab17957186158d73566313cba",
+    "generation_response_id": "8aa7e497-4604-433c-8166-e08c59130585",
+    "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+    "request_id": "29327893c935456df12d1e08664898df8086dc72b35be1764fd865ca4d4fa8bb",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-0-EN/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "1fd2e2adb0514b06b1e56273c68aab11"
+    ],
+    "generation_attempts_sha256": "d016827e4d497673800ba02649c2b10a7f77d1ea7aaadba6c218f96ad42bdbe9",
+    "generation_request_id": "8441babd47aa3f908174936751a0d2266473b641e29bf48f94f4fa4f9b0b8d35",
+    "generation_response_id": "7d88da02-9f58-4417-9e83-4755111b1c90",
+    "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+    "request_id": "2bb8a44fddabdb6bd195edfde336b7016e90d7ab4a0ff5fbce31402e0c5fe9ee",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-0-EN/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "8d14e4047e2b4fff914f9fc0faaf76c8"
+    ],
+    "generation_attempts_sha256": "bffc0f6f6c0aa6c58edf435fc7fbcf761692db2b1f4993488abe71048f6d6a55",
+    "generation_request_id": "ece85bb17e3d370d3c547227ce9fbb97f4918b1d5ccd6b4b69d9f98eddbc06db",
+    "generation_response_id": "351aff34-a587-4ed2-be72-5d1fba57076b",
+    "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+    "request_id": "376875f84d87053a8c28da43767d3d915c9a93b71ee05e611d1372adfb51720a",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-12-EN/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "664fc37b844e49ad83b3881fbd8d11aa"
+    ],
+    "generation_attempts_sha256": "a438dd4a0b76b5cfdf58b550fe50bf9440b0d9e86cb26d200cd001dde6bac278",
+    "generation_request_id": "8566be7527234d6f5fcb835ec940f8843da563afcdb5834af1b050311578f10f",
+    "generation_response_id": "70d4dc9a-013c-4988-ab93-51ac821f4a8e",
+    "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+    "request_id": "0a75b2d1a1fab4967a4541ee062c4f7892910a507da963fb39bffe0a6e31eff7",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-12-EN/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "4f3e5080949545aca853083235ff6d75"
+    ],
+    "generation_attempts_sha256": "819c4b9fed46eede89ddf6c201ddb08cae7c30309cc3d03e452f6279d778ff16",
+    "generation_request_id": "bf0557260e44bde42314619ecab46d6b1b98f0473da64e6d602b48862a203fb3",
+    "generation_response_id": "e874b5e8-bf3d-4b7c-bb44-08ed267e6fd0",
+    "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+    "request_id": "b5da635e022cf0becfd8342aa9f804ec9be3b97b95464d3c7bc8e6178c01c2ae",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-12-EN/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "d8ef446819474a30a54fbda87ff046b1"
+    ],
+    "generation_attempts_sha256": "e2c19a62e8fca1273ade917685759a0a66b21bf41dc5187ac7fc3e0a9787099d",
+    "generation_request_id": "8e7a348d3b97401cd1f4ddc684d0ce1fad10a3d53afabdcda040e0f5a72692b8",
+    "generation_response_id": "761cd8d1-6f83-4de6-a7d1-f67c8de6258e",
+    "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+    "request_id": "e24887e1e6609a87f8655dd0c3f680430e97debdd1f1482af5fd71ad3e9f0651",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-12-EN/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "029f97a936a84cf8b45646dfaa9aee50"
+    ],
+    "generation_attempts_sha256": "bf75a5ee842d773c281546ad47bd2ff0cde58e4eaa59413337eacf5255ddf568",
+    "generation_request_id": "f3a0a847a8b057e33536549babbcb7ba570a24ef48250ef45ccac06a394eab5f",
+    "generation_response_id": "5d632d83-4d47-4e9e-9953-3f91e591e003",
+    "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+    "request_id": "8aaecdfccc3e764def63b8496431141cc0f39ed4af31aca7fd0d98d6850ada30",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-12-EN/5",
+    "candidate_index": 5,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "9aa372e974d843acb4170d434f887f15"
+    ],
+    "generation_attempts_sha256": "e300a5a97c88cd034022c5c74babe5171c977ef62d3630ccf2096d449a532d15",
+    "generation_request_id": "0578d3ca3379af65a07696fbf3c34265565f5f11b876bfa13b26a038d6b0b933",
+    "generation_response_id": "8a7560aa-0ab3-47ff-8b85-37bf24b06af2",
+    "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+    "request_id": "f828451e392ef2afa13177d7f32880a2355344dfacb705fa42ca5683b6e369d7",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-12-EN/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "d266b4c696104961ad104bb099bb90b8"
+    ],
+    "generation_attempts_sha256": "1c84f099541e79ca411a1c8e46e1ddb8f69f5f49c8133249981be29d3b201121",
+    "generation_request_id": "3bb1edd6843ce776b57cc6f5ada54a9f0d85655abcb4008998ad1092494c36a4",
+    "generation_response_id": "72386e7e-288e-4311-8d54-9c273ff8fb54",
+    "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+    "request_id": "7d52a05cc18dee8461191bb5353ad87c2ea48adc2d417667a86e6689a5021208",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-12-EN/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "21b7962229694660abf348d43e2b1c9d"
+    ],
+    "generation_attempts_sha256": "21eeaa3d63f460fad1a0b1626c7aefba2ab55caee737c9b5626d484948735ed7",
+    "generation_request_id": "d8ab253f2ed30e246b673dad357434d169032c31a6a0344e69c5618707f8e6f1",
+    "generation_response_id": "15df5ea7-5cbf-4b92-b0bc-34cf8fa5323e",
+    "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+    "request_id": "7f442fe71c3cd273450b3bc8fef48a07088e8eb31727dc6877edd98a58197dd7",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-12-EN/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "56cddc4842be4137a9467a37d4d59bb4"
+    ],
+    "generation_attempts_sha256": "843306d6c69067d35049b015000dc8d62b00b85cada599beb6c48800f28a34e6",
+    "generation_request_id": "ac07a5e221198b27e7cf979a02715122b6628bee23804baa8a86deeb128f0119",
+    "generation_response_id": "4da56862-26b4-49c5-acd7-74356f60acb9",
+    "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+    "request_id": "4fc405e50ac02035a151381e5ed212611d1aad94d42b56edb1bc56c0adf069e1",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-17-EN/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "8d4fb88fd7d145e5a949716c6788ca90"
+    ],
+    "generation_attempts_sha256": "d4b0f7fcd90791c053349609bd31dcc9be8b9748f7604d979536e72860587402",
+    "generation_request_id": "3430d4460fd2dff91655e8df72fd698cb9e1bc70da0298a8cfcffb7bde09ee97",
+    "generation_response_id": "2d756041-3be3-49b6-9bca-1e64e7c1c5ee",
+    "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+    "request_id": "aa45871afe9f95ebea935afd6c4d42d2419c01ddb6af302eecaf2f6cf071c34e",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-17-EN/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "f58b408e02544bf38c6ee04c96ed4d68"
+    ],
+    "generation_attempts_sha256": "4639cceb26fc162d780567ad5c60d168f7cc463bc0873c2fae7607189abf6d1e",
+    "generation_request_id": "0a94d23d4469dcbdaa9870e97b8d25e9864d74e6f0613da48260d387e9f7bd2c",
+    "generation_response_id": "1eb8ea54-14ea-41a7-87a0-27bc85d8aaf6",
+    "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+    "request_id": "c38a95e2ba324d99e12ec503834274b7ba3bcf194cdf316c46f0aa86bc36f95a",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-17-EN/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "04126f9c09994ba4b43568f3fc363e23"
+    ],
+    "generation_attempts_sha256": "ea7f0e923879ae1da9048523b3205004398e56febc4eb9d6c65b126b7bfb34a2",
+    "generation_request_id": "56d7ce4f66015fbb3b3a19e50cd57f18420c5e44742187bc4c8818253437ff0b",
+    "generation_response_id": "8100679c-b8be-4338-ba82-a6bb77d28a37",
+    "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+    "request_id": "eba7c07c6c1f0d9e5572ee2e367572feef9045085635bbf09b7cddcf481257c5",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-17-EN/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "958b6bec16d24d90939b362badf5b639"
+    ],
+    "generation_attempts_sha256": "54ea5cd9959d3f7f7a9ece5466a4061f616200200d4ddcf17a464420f0663396",
+    "generation_request_id": "e777e39f0818a07176999dc5564cb3f1f727eff8c7a8b219b6d35ec023fcbd9a",
+    "generation_response_id": "c93d165d-415c-4c6e-8f1e-91e4141cb0e3",
+    "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+    "request_id": "c9f725eb857742fe03f3c4b9b96c66d18007247711243d368d54ab5f68b65872",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-17-EN/5",
+    "candidate_index": 5,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "b523e79fb3954d938b1a515ee96c105c"
+    ],
+    "generation_attempts_sha256": "6b149415680bebd4963d498bbb700fa7696fa016be973c0e0f0401f7b58215ad",
+    "generation_request_id": "5bd7de2e583aefbac748853b9e5fabe9570563c346b57598515f7227eafb3e50",
+    "generation_response_id": "f8bc7279-f4ad-4bb4-8e68-c3e9552f85c9",
+    "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+    "request_id": "ec33f9d06306569b5975f664918c7bd87d4d36d6d6a88f3d573c239abad7f5fa",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-17-EN/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "1ab85a09d54444fba3bdbf4f6ed327f2"
+    ],
+    "generation_attempts_sha256": "c6bc2ce16ab1084133cc96464c678cfa5c34a7411664fe523f40a158cd13dedc",
+    "generation_request_id": "c816cad6c5c6f85d1fb3b729481e6768687dd68fcc25a6697ba3d57e38197ca6",
+    "generation_response_id": "e2b96b41-fc2e-4614-bbf0-6304c7ce11e3",
+    "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+    "request_id": "28d0e638b04e51bdd4cb3770bd44e00fbfce32ec270ef949920b971082e61b80",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-17-EN/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "ecd7e7face49432883433d22ab24e67e"
+    ],
+    "generation_attempts_sha256": "eccd0f253dea08070d65854be479a0ad09a952ea05f66c7caae9d66ccd44365b",
+    "generation_request_id": "1532d555550b2be1c0f69d6dbdb201f91e7f8a7af53120261e56c28b5d34a726",
+    "generation_response_id": "80e95f63-975f-4afe-a7bb-8b096e49f277",
+    "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+    "request_id": "251de3c4916b5f8b96b79caa61e4d1a8be497f0ce251d0cab46c987d5d30399a",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-17-EN/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "0ddfe0e56ec647059628529f42b38ceb"
+    ],
+    "generation_attempts_sha256": "44b906cdeae5e15ba0a57481428447cb1998c5a364df8cff4875009ad852f5c9",
+    "generation_request_id": "3799d1a3d7836de497d78387976265bdc159bd1090d248d209368324744c451a",
+    "generation_response_id": "f715d587-8f41-4f3f-a0ef-eb564105590e",
+    "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+    "request_id": "cf6bfefb811f035f58b47f65d55a36c287e056b5bcfe079a43f943db0373ba34",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-18-EN/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "2f50de656e254d8aa6b8a5da5082f629"
+    ],
+    "generation_attempts_sha256": "41b55208cb3c3e84b0f477008c511629a087fcbfd1cca73a134bff3786303700",
+    "generation_request_id": "b5cfce389137a5b2ef6c71bb6da8eb04e96b0ef1255c903e6369d347cb133111",
+    "generation_response_id": "01f13d53-3bad-4f7c-aa88-6ae36d2c032c",
+    "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+    "request_id": "7b221665bfa08fc1bb3fc856cd1a0f63d2bbbe97da0ebb6eeca007a834511731",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-18-EN/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "b3f02b97bbf449a387e940524a091df9"
+    ],
+    "generation_attempts_sha256": "f61faab6312dc046b01ed32d4af42e374fbc075d2fb97c3b1342478da82d868c",
+    "generation_request_id": "3c02b85d06f837aa50bc3753b98e1eb3f08e2c4501e734a476813dc54f6b1eda",
+    "generation_response_id": "0b1c1486-daf6-4fdf-84cb-b645e958ec02",
+    "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+    "request_id": "47cacb85cdaf69abeb5bda13b15ae5771f52b18504a2b9501972c503d80a9847",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-18-EN/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "4f737934c8204a939132d14f84a23c70"
+    ],
+    "generation_attempts_sha256": "10aabee49bc27fe36f85c17b9b7ed662ee034b506ac79a226ecdc5d534b94219",
+    "generation_request_id": "1c8b2a5e94e28fb792e037bb0a1801b4606f47cc63eead1a0e60d48ba9ba3d77",
+    "generation_response_id": "baa5742a-f1e6-4d1e-a434-f1386f13a25c",
+    "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+    "request_id": "dd3455e2cc825ddab0ee7d0da6bacd8a50e92a3978731044b377ff5538a4542c",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-18-EN/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "61e7c31f4fcf4af7801ff611e5857e2d"
+    ],
+    "generation_attempts_sha256": "5659a43189cad427f4fcd0f56cad309080e1f5d827e7e40cab6a27af5908335c",
+    "generation_request_id": "2ffed2695f58f898d8e66ccd1e8074f19a3c7aa019aed54cd3b5fad07b0d3f18",
+    "generation_response_id": "84bb91f1-08f7-411f-b5f9-254e63ad4a17",
+    "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+    "request_id": "29edf3928b70beafd81a6c3b03ef114ccc0c7cbb23c4b266709f49ce1248c4ab",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-18-EN/5",
+    "candidate_index": 5,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "d92297c2c6174705bb82a2449e5f79f7"
+    ],
+    "generation_attempts_sha256": "f5fdecbf9d0b6fd74ed8f021b13cac6e42c4b5a3c74a6cf79157ec601a87d30f",
+    "generation_request_id": "28c72453c64a9994791ed2d5c2125d812899eba577d2a6aa19d9fc86b197405e",
+    "generation_response_id": "bb05deef-5dce-481f-a920-12bac03381bc",
+    "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+    "request_id": "402893d0365d9184f3cbcc27003cc05c398b7f8eb15416dcde659b27bf3db365",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-18-EN/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "235631e2befb4b6ea15c5a940c555deb"
+    ],
+    "generation_attempts_sha256": "da8808da56ffee76ba33ecdbfd65808b5afc8d4a72e9f57b2d77f4202ea76d71",
+    "generation_request_id": "74777d00cf5aa758eb53e54db278b9fbbff62832a65e35bb24a20fb79de364c3",
+    "generation_response_id": "cda6ab6e-a74a-4e1c-9707-61440732b90c",
+    "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+    "request_id": "49a4ed6c2bae0460d9e7d48c896f804e6b2d121004e3b0d51e3ae212e7927239",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-18-EN/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "beae3ac9c6c64746a4a36c1423f05432"
+    ],
+    "generation_attempts_sha256": "2ffd996a3a8fb54a80f9b2d9e0288270abaea5d05a6329ffe2da4e658ed45dc3",
+    "generation_request_id": "23eeb6ee7e5a169782fcf40c2d876f453cdacce1c6181f7586a119b6de029029",
+    "generation_response_id": "62f03e72-c5c1-4a0f-b408-a8856bf96633",
+    "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+    "request_id": "e30284bea0ef222e668ac6b793415fe80fbbf4479a65e00e5cdfe635e861a228",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-18-EN/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "d4db7a6480be4248ac7a859237263e31"
+    ],
+    "generation_attempts_sha256": "1a57eb356ae85c9dddc060261dcb3a3b28e0b1541026c6664cd011b80591445a",
+    "generation_request_id": "45ba179beb489f899cda3262a42cbf86b0b68e127c021cb8de1340760c9eb379",
+    "generation_response_id": "1f183c25-1f64-4e16-9afd-4b8ef4800504",
+    "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+    "request_id": "a2daf7a44ae6e62b7cec0581bcda7913a2abbb9a6f6b7f9d4d8194e6ba6b6b84",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-33-EN/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "849c673689d2405fa5d41a40cb823f49"
+    ],
+    "generation_attempts_sha256": "16fcbfbff5a07ac52b3c4f3cb4098bb2b688f5b82a7fb756172b7d1f357df6ef",
+    "generation_request_id": "9e5022048ed1bef1c9d5e449bc1e2eaa781c1fea937b0dcfb724e41fb54c077e",
+    "generation_response_id": "57650382-edbc-45c6-9085-695f57b924f8",
+    "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+    "request_id": "4bf39979ec2c76479ae412d132ef4502a742b8b3090568a878ef7875b4a24a1d",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-33-EN/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "a04ce9d658e94f76aa0dccc311e4eb58"
+    ],
+    "generation_attempts_sha256": "53301e5de0767ebf8fdc20153908ece919a6b5695550c027d64d72e39a8585ea",
+    "generation_request_id": "9012db9921e3efaa75b28a07dbaea8268fead1fdc75fee4ee4627dcda2bd77c5",
+    "generation_response_id": "b7db6587-917a-4597-b300-22d61191918b",
+    "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+    "request_id": "0de3f03f290e19ccec9bdb6ec3e59a772898f04d51d06d4f6dae6284c1791972",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-33-EN/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "50e0abb57858439e90c8fc3c3ebc7285"
+    ],
+    "generation_attempts_sha256": "3712abac9093d41a735bef18121bad84b74507ba283e16fcfdf58eed4ec6101c",
+    "generation_request_id": "9d0079eca54ea223e444117bbee26b7c20bdb53c4313ffce9db1123e4006620c",
+    "generation_response_id": "50656865-4a17-41df-bb66-7cbbfddb68e5",
+    "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+    "request_id": "1c56887a8180e5f5ede13d78f46e8bfd746f9a7c6681f4faad24a6c0c4a3807c",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-33-EN/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "6b18ab7b1dab4a168d6a22c6e32d6dab"
+    ],
+    "generation_attempts_sha256": "de9dad8019e77ef56fc814bf3ca112418a320369ffe9e71cecd8d56004059450",
+    "generation_request_id": "389f02c334cd45407852a40a811dab69f7cc520dc21f9f133e62613a1c3ff6fd",
+    "generation_response_id": "ef084167-7eb2-4b19-ade1-285e006ac3d8",
+    "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+    "request_id": "258aca41cb1f9334cd4b98e3cefea651071deeb82ab4df0fe02c98bf4930f188",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-33-EN/5",
+    "candidate_index": 5,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "a3e968a6bd7b43408f53bbbb6efc197d"
+    ],
+    "generation_attempts_sha256": "cd0fd0b0089a3e43bacd2b374025ed2cf8c0ff4ac035327972338f048eb2b3fe",
+    "generation_request_id": "2e4a3da65a47577e343300355f1d9994c24e3a78fef2444d263f356d6e97c7b9",
+    "generation_response_id": "ef331865-9cd5-4478-87de-7557da25ffc6",
+    "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+    "request_id": "d676788177def780281bc4b481548c8764050f2ca20877a09ec2c00eea8b3497",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-33-EN/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "81c6282f8ec84784ac99f3d5cce9b3ab"
+    ],
+    "generation_attempts_sha256": "d7018715bdf6699b2159a745874e9abeea5af566f70a76ebd42c662478114e6c",
+    "generation_request_id": "f6a1701330803787bff2d4f8241cb8a57bcb62f9a94efbd4f2f8965984835024",
+    "generation_response_id": "18d82e6d-3ece-4362-b575-d4c0e51caf5e",
+    "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+    "request_id": "9d82e903757d113d6a75d9fd8d6e8cf087450763cdd3005e033b1db1b695ba22",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-33-EN/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "42402af402d542c1a909bcbdc532f484"
+    ],
+    "generation_attempts_sha256": "b2820c73f2990528e8fd407b7f361db2b3b4789476cc1443e8a0612d70f734ce",
+    "generation_request_id": "1974431b1b3ac9148e9c2f1b6b90aad44e452f776641556593bc4479f87f48bd",
+    "generation_response_id": "75263fa5-48bb-4113-82af-952fa65d52ec",
+    "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+    "request_id": "ccae8a8335739e3f9107e9b151d018b188eb0585e79d0d68c74d654d42a70094",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-33-EN/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "f336bce5ec1e481081ce139630e8c9de"
+    ],
+    "generation_attempts_sha256": "cd9aa4d59ac99ee0c8662f2b2e0456565bb9f329a1938fd2844c74941552dc38",
+    "generation_request_id": "c1b8568203e4d98426ea8c5baf08dc3aed3422bdacdf77fdd210b5444ffaed34",
+    "generation_response_id": "f2b43b59-2037-4c7d-a0d9-55415f3f37b4",
+    "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+    "request_id": "612ec07fb0f5b7b15ea7c2285f4c707bb9198623a8feb8befb331e289317d5b7",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-34-EN/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "c22287bf556e4e429213455f80226146"
+    ],
+    "generation_attempts_sha256": "ae9ccb956e6fee0bdfd76b77a8cdf3019d05b59e6b8b25fd59ccd76d87e84704",
+    "generation_request_id": "e4aabe5d46a88065178b0d8ab876887b85efbd029dcaa4ef54931f30d613141a",
+    "generation_response_id": "acd4f7c3-227e-4da7-8192-af1a0be72f1b",
+    "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+    "request_id": "3b03eae2f05ecbc0fe22f5dec3f5e53307301b7d664377f9658c315c4323f27f",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-34-EN/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "3a45b5da192443c98bbd4bada04ab603"
+    ],
+    "generation_attempts_sha256": "c3f487b9dcee564b2d67faaaaf045189447c7e7494ce01939a3f51a62e34eb3a",
+    "generation_request_id": "d3b6f4f1802433777a108621731d63e5310c1ea1f36f18f1416190f8585e5055",
+    "generation_response_id": "7ab3c67d-aa1e-4b2d-9ad3-7021aadf8eeb",
+    "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+    "request_id": "df129a1876759fae69fbf495dddc25186829cf22c93073a5bbe169b711a5a65d",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-34-EN/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "7115e945d350474eb8382ffe19909463"
+    ],
+    "generation_attempts_sha256": "6cc36eb0985eb17f966e235e1f84b339d17e92de37044a7f3fd48c27e3cc64f2",
+    "generation_request_id": "d5ca735b5b2e1dbec2a3dbe6c2d7be214a2ddee948ed782260bccdc1f267aba7",
+    "generation_response_id": "7098d878-4131-4d75-b729-b33791fe0314",
+    "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+    "request_id": "a888db14ecf6cd5d6260ccd14680881b33a12f79e0ebb83a5debc876a8c334af",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-34-EN/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "7ca64b9965a643e884d444bea2b04682"
+    ],
+    "generation_attempts_sha256": "435d150d1d557b36b34256427f5ec1edd50f0507ed2ee21c8d9901e8e932478b",
+    "generation_request_id": "2a6e1b25a482465002ef8244d720b880f5c242c0db4f2019d27c765543efb902",
+    "generation_response_id": "3c61cc10-9256-44ad-95de-0fc8f183dc34",
+    "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+    "request_id": "46424861ae06f8c73db6a8ea1bc5c90ea01bc0aa078533aee99fc55816cebbb1",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-34-EN/5",
+    "candidate_index": 5,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "dac8b2ebbe684c2b90bbef891ccce0c4"
+    ],
+    "generation_attempts_sha256": "c47e0bdb0c0b3ff82fbe0f0234455dbf4f462e603ca960d4c96ac004de8d374c",
+    "generation_request_id": "8fb904ed6e4441784076b3f2c3857296870df0653058d693176346a41adb69e9",
+    "generation_response_id": "a6a6942f-8406-4a9d-a5a4-e4dbd9ee8bc6",
+    "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+    "request_id": "760030a7c629616ba41b0990274997355a9d6409588dbf3e9c23f3d698b3d3fd",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-34-EN/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "7ab8312bd20a434e8011d48abc56a965"
+    ],
+    "generation_attempts_sha256": "a5cc2ab7c52a6f0612ebc72a21321524506fdd5d1bde90641b64db8ebbabae43",
+    "generation_request_id": "0f6831a13162820c9b3c2c6363c0403c2b0b93911d7b8ae708121f73511a2c77",
+    "generation_response_id": "45cca5dc-9139-43c0-ab3f-8765a3d2ef6b",
+    "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+    "request_id": "8320f41be96acbae901a3de42c63403269cb138ebf02cfea8ca3974bd6b5a90c",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-34-EN/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "e29de8384fd94d3a94348c31b1518fef"
+    ],
+    "generation_attempts_sha256": "48ffd53928e4b211c9167fe48c30a608b39f56ef779a408af18ccf3d0f6e2187",
+    "generation_request_id": "8265cbe1aa4fc07c9c156da6115106e0d04084e176362c5c8f3e37ac114c4395",
+    "generation_response_id": "ff4485dc-adde-40ac-b9f2-92ac174777bb",
+    "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+    "request_id": "15b2bdc0fd2837c0112d745d7dbc8f8d00bc672c1fdaae3d2ac22dd9cc883533",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-34-EN/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "603bd6ea3b914a779de3dcbe37790688"
+    ],
+    "generation_attempts_sha256": "dd8cc95780712a465cb2a6165d1cc9bfc1a914053cf7cb435235197ed6834d2b",
+    "generation_request_id": "3576521bf7c6a12d05851d4fdce6f5e9a35a53ce537def2a614e7d67ea900896",
+    "generation_response_id": "29f192cb-fffa-4459-bd70-d2aaebd05b57",
+    "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+    "request_id": "d2610a00ace4254017e0f4f23954800fcc026119b6dad8fafc563c554501cd30",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-44-EN/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "ba487f7e438b4c7598bb0d6497bd2e87"
+    ],
+    "generation_attempts_sha256": "7e3a710914d75844116fd452111047d940f37926467a3b9435f5f8f9ead0295b",
+    "generation_request_id": "0856ddbca899800ebe621c6f96f8dc09f060f3d8f50e808e2516a6c8af72c831",
+    "generation_response_id": "fbb367a2-84e3-4647-b616-754316dcd670",
+    "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+    "request_id": "973167a353007b71adafa7dab507663a2e28a02172add711f6972ec925bf0d7d",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-44-EN/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "7aed86aba22e49fdbbac31003a5f96b5"
+    ],
+    "generation_attempts_sha256": "99d7f5d2691fa92c9663862db541637c8fea1ff0ca7f9dfd89a7d671173ecef7",
+    "generation_request_id": "665d7272a9f27c98b5fbaa5309a1ec622af08d31de678c45a54e7d390647f2a3",
+    "generation_response_id": "e9541471-2e09-4c53-a8ef-0ce706867c05",
+    "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+    "request_id": "560ff968585aa8706c75e90f37f40e52a4df76c33645fa59f935f184ab60a757",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-44-EN/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "7bc8f1133dcf40d4b79bb46c99016bbd"
+    ],
+    "generation_attempts_sha256": "b881bf4684adf03d251a35476bb508bd17fd1ad69baf4cf3bbbda98d40557b2e",
+    "generation_request_id": "7b32b5933b72c76d11e31bc4ebff4465436dd2c9d11395fbdd3dd96c89956ae6",
+    "generation_response_id": "3a46a7ba-e111-45a2-ac1a-c00b53def48d",
+    "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+    "request_id": "b1bce1e153aef4c5c35cad26d69e11e88b7b453816dc22c32b05defa7505c6fd",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-44-EN/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "27c7bb8a618d412da2586d3fa694c9ed"
+    ],
+    "generation_attempts_sha256": "efe3d79f60e4df6c382e7395b55ea3aca15e9a87f82f1f3921ebf7be58505ec5",
+    "generation_request_id": "26b0b8be7539050ed7dbab1fc5faeb3b05605a907e3f95a2af8e5d3b77190ed7",
+    "generation_response_id": "3e715595-111c-4fbf-9252-a7032376eba3",
+    "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+    "request_id": "4d63b76514cc0994fd1ee8a52441482d6dfe648b39d7123dfb7f5dddb80ce004",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-44-EN/5",
+    "candidate_index": 5,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "0a201f4d2c4f42eb870311539a36c151"
+    ],
+    "generation_attempts_sha256": "384d92d7ce5bda1c2c220067c87e7a29db7719734d1dea334148539a816261f5",
+    "generation_request_id": "f07b0a8e27d642267a7080176e69665b741910591404ea546ab667329bffb611",
+    "generation_response_id": "8194546a-ee82-4455-a20a-25f2a17456e9",
+    "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+    "request_id": "ab56bfa59bfadc414892c5476368b388317c63a5c98b4df7a65b46069c18a6c4",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-44-EN/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "cf935235f675479488e63082d334a01a"
+    ],
+    "generation_attempts_sha256": "b965fcfbd34bc386d648d2858e51291fec00e792b54e81f3bdb7f162c92ee068",
+    "generation_request_id": "f494e1064a07d0f60909489d5dd0b44e4bd8c08b95801a14e5a3efbbc67e4ad1",
+    "generation_response_id": "317cac41-fcf2-4284-a2cd-edc4b6e416ae",
+    "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+    "request_id": "2e95c32b37f71e3e652b6b1b53b5e4f2047f995f598c0f167d8da082b623036d",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-44-EN/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "b9c7a0d97ea04ed09ec90ca4e615dd44"
+    ],
+    "generation_attempts_sha256": "b4462aa3109d0428ef93180fb97c50f82c2d245a617417c51c4ef78f59f22db4",
+    "generation_request_id": "3f3660910d5ae38a2066f96919885ca784df1695bc49cc9ff42042cadb23319e",
+    "generation_response_id": "bb248196-e86f-40ab-9146-4ff2a595b9d2",
+    "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+    "request_id": "3bb6de679431a292acfbbcf0a42c095910c9ca35aacbe836b4c66dfd78acbffc",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-44-EN/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "378e001a911144a3bc2ace07029f6637"
+    ],
+    "generation_attempts_sha256": "573b2098c3baf14caa6517792253d16a1037048e1099638597257f88e7939808",
+    "generation_request_id": "2342707b8d67d579a12dc4c9afa405c374a336f10fd32c1821950dcdce80ce3d",
+    "generation_response_id": "0640fce5-ac3e-469a-a331-0ee8a7d35bdb",
+    "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+    "request_id": "093ff80e3bb7f2b190d9cca5867e94b9f1d389717defd65dd301132282fbc10b",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-80-EN/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "d85efd706f5244c9813a766f816dfec7"
+    ],
+    "generation_attempts_sha256": "dd9f7f90021ef0f8c480743d4df1e0b830036acedbdc7e625e84730836a36e02",
+    "generation_request_id": "0a425753593e3ec69df67438d4abc052168602b8be6bb075cdcb1860ddd86e6c",
+    "generation_response_id": "abfefe9e-c1f7-4c9e-9574-54b501c27c27",
+    "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+    "request_id": "3abf11c894ee08894748d0401fb52b55a0002309835aac9a02795a856a4bca18",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-80-EN/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "a9a09837489940a7a7508396f4f4af6d"
+    ],
+    "generation_attempts_sha256": "ff76d9308098413fca5aeca406eacadabde55f31a97c719ccf7c04cda1e5f957",
+    "generation_request_id": "cdd025b7f632d93e551d98ff46870297bb9b7502d07035ffce1fb561ba1342d4",
+    "generation_response_id": "2b8edaaf-dacf-4715-aa25-67552d267142",
+    "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+    "request_id": "da6b6d5ab394eb6d42faffb157e1f4a442d22681a96c8eff6e090b443bc4d5dc",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-80-EN/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "d3474c1d578d4ead86c7089121db9760"
+    ],
+    "generation_attempts_sha256": "f0bec01cd327f4c560e2d7300bdb4e44704255c759bcf88d17c8a58c81f185cf",
+    "generation_request_id": "351cfd9b124716fbbcc1e035a1fbd8bc3f14158089c7ce70246d6e8936ab2fcb",
+    "generation_response_id": "6240af9d-f720-4017-bb6e-546aff4a8503",
+    "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+    "request_id": "782bcd37c953cfa53f7ea3358f58156f21511edc4715dccc17dcef27cc83ac8e",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-80-EN/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "d502e3f9fc294e1f81798adc7430fd13"
+    ],
+    "generation_attempts_sha256": "9900c37c9ad1db5d00e5efbe95a6ae48ada0572fedf9db2d125652e8b63d90b2",
+    "generation_request_id": "c7c2e9cb1bd96f394b21520db89d2376302f520d65a2dbe0b1d52950b1ea5dc2",
+    "generation_response_id": "5b9a7431-d390-4bc3-8deb-cf6526b0b410",
+    "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+    "request_id": "29cd7a677f3739f2e72df98a3c7153468e1ff787054e0a0a24da70923894a723",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-80-EN/5",
+    "candidate_index": 5,
+    "eligible": false,
+    "generation_attempt_ids": [
+      "66a671a43ab74c4fb7f363725e09c804"
+    ],
+    "generation_attempts_sha256": "96edb6653617573a123791ac79e9ced0656562297998dd96e0a28b43c4d6b2c6",
+    "generation_request_id": "556456a45d6e5d68768e4a11c12930f33f1a7adb25e73f259e4c84d3c9681378",
+    "generation_response_id": "97f9553b-f52e-4c5e-98eb-7b7aa630806e",
+    "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+    "request_id": null,
+    "source_parse_status": "extraction_failure",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-80-EN/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "90a5d3cec77d419ba65d425acd6a91b6"
+    ],
+    "generation_attempts_sha256": "87c21876d70ea45cb24e817fa2e9aa65bdd1a8107d0be606ae08a786964b7b02",
+    "generation_request_id": "6cef66699b596f39fd13490740bcbb2d9368b44a32be0325c981ee389be8af37",
+    "generation_response_id": "a6a59659-efc6-4790-989b-d96a8f66d644",
+    "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+    "request_id": "a4acaaafd278c9cef668c7254a9802e0410231354dc9fdda4c6cb8f2b7e504f7",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-80-EN/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "89745c1e6c884762ba63819ce93c8b3c"
+    ],
+    "generation_attempts_sha256": "2907d28f4452096f61b24387db41f5f53a20e98cdcb4b81727f93b0560331639",
+    "generation_request_id": "063c612adb0099e9581dc906721743b303ebd3b5f3cf08f528d10023553be0ed",
+    "generation_response_id": "3cfcfa49-7c5b-4444-88a6-96e87e2452e7",
+    "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+    "request_id": "367d0010d2c4f3873a8e027cb2ca12706654e64295b9a20b409e4187480cfb37",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-80-EN/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "58e39155dc3c42c389ed8d6c5da6cd99"
+    ],
+    "generation_attempts_sha256": "34f99421c8f0a47429cda05af85cc4a9d2bb387860bc203adc9313496cdecc6c",
+    "generation_request_id": "35b790d7bfdb43b03060fb5b20d16cc4cd63c2ad7447b57f96d391d9fd174d78",
+    "generation_response_id": "586bd202-a25e-495d-8710-3fb0740de099",
+    "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+    "request_id": "94d78b1a23ed837136edfdcf8098b0e70bfd90202ceeee6fdafefa1df616241e",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-95-EN/1",
+    "candidate_index": 1,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "7bc1ea4ddbf44b568fe69dbe2fdc353c"
+    ],
+    "generation_attempts_sha256": "f3c513562d5aa2b18419a6941a1be429aff83554e81dbbb49b3b556665e41239",
+    "generation_request_id": "0f61678a1fc65a9b0ef623c54c3a62e0e57369cbfa296cc8e7f058a838002cdb",
+    "generation_response_id": "f33fc63a-2457-400a-bcc7-a948b149eb24",
+    "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+    "request_id": "5b5f3016f454fef0a8ec6e8301b8d9c67ce2ba68b40cad61d8ae6c861313c8f4",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-95-EN/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "306f35c4bce24addbb7120f799de6e80"
+    ],
+    "generation_attempts_sha256": "064b52af73180c195ff8dd5ce4f77b4bc546391575cf7b8a26afd1a1fc7b75e3",
+    "generation_request_id": "6c0b8b5ea3f97e3e19c32a9089e71c444f53dbe856abaeb05f7411144662ee3a",
+    "generation_response_id": "405b19df-81cb-4094-9cbf-80c3137e04af",
+    "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+    "request_id": "fda301165f1802ac30deaa32d21c318c939966c52fc3839e96d62b86744cda72",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-95-EN/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "22a07dcf8a134df68cc079c4dd895685"
+    ],
+    "generation_attempts_sha256": "0147f00fc856cb28225f406ea62fedf4f599466823fdd5fc5dfd3c809cbaf7ae",
+    "generation_request_id": "c3078f85cdbcbda4edf2d0ed7ac7ddea816e109949ff1a97338f4d575dcceedc",
+    "generation_response_id": "8e55ac73-6897-4797-be78-8cbf151ac8f4",
+    "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+    "request_id": "5d7377ad317e6246071cb57d977a2ff7a88742b141012eaf78ab959c15f3b29f",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-95-EN/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "1b269c724e994cc8bfe8346790f710ff"
+    ],
+    "generation_attempts_sha256": "818ab8a10b0be7611ed05a08aa492aa783ed6b8d841820f8a1a709c161a9b09b",
+    "generation_request_id": "5b7d015489f11b889e20015a462327a9a92c6837d09ae4908df44aba1f556c61",
+    "generation_response_id": "2fb8602d-5ff0-4ff9-ade8-41d283388eef",
+    "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+    "request_id": "4a2797b471ff4a1cc11b9ea1b4e8831a3ab2910a5aca060bc18b124dcc600611",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-95-EN/5",
+    "candidate_index": 5,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "2c65586f82214b1a90d94c010491113a"
+    ],
+    "generation_attempts_sha256": "e5c4992bae1ca53b32ecaae4f83909b83d7b324685d58537d2f6c5dfb7b89d91",
+    "generation_request_id": "509d0ba11ad763473f5c43e949f2d231efe99c290fc2cae15ed85b73f0dfa2bf",
+    "generation_response_id": "c70363cb-7dbd-4bb0-964f-3b74d20ccf73",
+    "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+    "request_id": "f57c1b22c0f13a7abe322ac80fa33f98ff3134c21afa8da0d192bee515e25729",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-95-EN/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "d8def201f975405188db41cdf7a9ba3d"
+    ],
+    "generation_attempts_sha256": "ad1776b1d2851c2eb9b8a8c2d35bd2ca7149f970d264a7a9af268e6f1762b253",
+    "generation_request_id": "e4cda143ec639700546486cfe774b06d0495c29bbb47178a94abd156cabad2cf",
+    "generation_response_id": "e251fc42-c760-40df-bca7-f594644b9947",
+    "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+    "request_id": "fd07311f4f4d56918d585776dce802c7760d874e243cbb7393dd1c46a4af6409",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-95-EN/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "32d6651c6fed43ba98dd6f3d26ee8998"
+    ],
+    "generation_attempts_sha256": "f0c9a983f1870e03d5a7191459138ee157718599002511250b9c4e480f7a1291",
+    "generation_request_id": "4e4fc2ea5f29b22465e5afcfc1f59f398d050c53c66f15ebda47d8ac32be3c49",
+    "generation_response_id": "041ae78e-0d9c-438a-80c2-e91c1a49a5f2",
+    "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+    "request_id": "14f61c697a940d10168922b04d3655dae443d78665be90b16f63b6b99ff922b9",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-95-EN/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "491c1409be374feb8529fcff1b27ab56"
+    ],
+    "generation_attempts_sha256": "939ac12eb46bfa30e0beb8d73f69576d9ed1dd29d44db40c7ac2db06b092c349",
+    "generation_request_id": "73f09b0cf6df2c6cd7a534338789105c2b303939faf74f47f66ac96d982bad60",
+    "generation_response_id": "3610fb7a-9e85-4dce-829e-dca47e4fe2ff",
+    "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+    "request_id": "af125ad3fa6c493440bc1739bf7b05991b2df1a585d365433f39a7948e61e7ed",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-97-EN/1",
+    "candidate_index": 1,
+    "eligible": false,
+    "generation_attempt_ids": [
+      "ae0aa19d698d426282bc0ffc160f73a5"
+    ],
+    "generation_attempts_sha256": "a02307e74ea3aa98393019043d5824522a7a734a75e9959bfff0d66f92c5108b",
+    "generation_request_id": "d87fe3d6f946b26d00c3dc858e4a4dfd13df003da537b403eb64ce0b9a22cfd7",
+    "generation_response_id": "ddb55f61-ed44-448e-b116-dc0f4f03c72b",
+    "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+    "request_id": null,
+    "source_parse_status": "truncated",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-97-EN/2",
+    "candidate_index": 2,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "33f7c1f497994febae456e6618af9faf"
+    ],
+    "generation_attempts_sha256": "2f83c46bd84fd3682190fd72df3b08334981ccc5d02f498e60e2d287c9b74f3f",
+    "generation_request_id": "f9b57cf4f3be9846461a35e65a12860cd1245262d3fdaa8b82b3db1b999aefe1",
+    "generation_response_id": "60906d46-07e7-4f5c-9c93-2eb1954a7526",
+    "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+    "request_id": "8333f02b11efa9d2cc665afac23efb8257c987780f780d04432c0168c9cf47fa",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-97-EN/3",
+    "candidate_index": 3,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "86104f029a1f4fc48a79ea6192fae930"
+    ],
+    "generation_attempts_sha256": "2c98f3a87d2883e90dec0deb8876b8f9d9f1d905e554f30825ef2214bab53478",
+    "generation_request_id": "902f96076b430da9982a7164ab4be5bef26ef2481a843eb33744a9bb844fdc81",
+    "generation_response_id": "1b72f3b6-fa05-40d9-b25c-270789e8d9ae",
+    "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+    "request_id": "1c9761c7795fa6ead3c41cbf42f46c539e61bd24e191290d588bd2a275422468",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-97-EN/4",
+    "candidate_index": 4,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "1c31b7e97fbe461685d3c871f1cd66c0"
+    ],
+    "generation_attempts_sha256": "2b01ea3589d2695235d4f603341b8b4865540f7f0b428dda2cfedad25c25cb79",
+    "generation_request_id": "6d14f25eb3cef42d9e279371c23c9ef19041d424659fd46687f075fdbcb37682",
+    "generation_response_id": "3e487952-944b-40b3-baae-99025324c489",
+    "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+    "request_id": "542e7f5968e96530707c475549e6de6176b61498b709cae39c55b2fe53d4ae9f",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-97-EN/5",
+    "candidate_index": 5,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "32f49412de9a477e9d0956f9dbeafd66"
+    ],
+    "generation_attempts_sha256": "1dd9eefbc312652bdd3c7cb9b3d5787e693c45abbd5021b33a2cb5db4da9d699",
+    "generation_request_id": "da943bec0705c800f4aec1a4068da5fd6fef11d30c9d79d85c5d854516c5bf7a",
+    "generation_response_id": "368a6fd8-68c3-4ac2-a5d9-4113acfcc8c7",
+    "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+    "request_id": "79d02bbad113d6e6cff5d2915223f9f39f0845b5f51912dbbe515efdfaa91b7e",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-97-EN/6",
+    "candidate_index": 6,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "8ae4afff411d49beb7603f1373b1d160"
+    ],
+    "generation_attempts_sha256": "00cc4243416c72a7a107042a05219bbb43f948a32cc7be8244a3d5558ace5566",
+    "generation_request_id": "6798e63fab5fc47f2ef25c46b20fc9d0350580ec14464241443d9ea5eae97490",
+    "generation_response_id": "5b43ba2d-2ade-4213-b1f4-238b7efc3966",
+    "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+    "request_id": "f0758398895f162cfae2fcf8fa286ec54b35fd096297a818a8ca435b6a17e6cd",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-97-EN/7",
+    "candidate_index": 7,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "e6a82990d09f4854aa7fb13ba8caf630"
+    ],
+    "generation_attempts_sha256": "7ac924256562ebbf337ba90a2c500b325e99011f57859a91157f18d48d2afa14",
+    "generation_request_id": "ac2efde3ff7fb721b5d609fe506d3164d9b8b571fa7c7520a7d75b7ee269097f",
+    "generation_response_id": "8ab39b19-abb4-4ba7-bd76-cac5016994ec",
+    "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+    "request_id": "c593915007f0bebabb090521c4624e6d6de8928f6ef5b9bae262e7e22944f7bd",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  },
+  {
+    "benchmark": "olymmath-hard",
+    "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-97-EN/8",
+    "candidate_index": 8,
+    "eligible": true,
+    "generation_attempt_ids": [
+      "e280d8afd3d14810aa461ad9508c962d"
+    ],
+    "generation_attempts_sha256": "3832b9cad825876c6b03fdb84bcc212ba37ef7de5401699cd85cc05d4f60c843",
+    "generation_request_id": "06fef6058c52c00367eefe258f5e87b1e0769b19861bf71354c8001ea25e3e17",
+    "generation_response_id": "ca9327a9-ee41-4e21-b379-201e1b03d3c1",
+    "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+    "request_id": "9ab6dae49d174ab2e15e5c98197b2a0f713eb4d7d9ff95f6dd52a77a1d96f9d2",
+    "source_parse_status": "parsed",
+    "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292"
+  }
+]

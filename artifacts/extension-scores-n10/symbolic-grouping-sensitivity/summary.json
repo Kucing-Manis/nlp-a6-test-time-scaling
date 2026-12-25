@@ -1,0 +1,4301 @@
+{
+  "task": "parsed-value vs symbolic-equivalence answer grouping — dev N=10 sensitivity",
+  "diagnostic_only": true,
+  "n": 10,
+  "inputs": {
+    "candidate_evaluations": {
+      "aime": "artifacts/extension-scores-n10/labels/aime/candidate-evaluations.jsonl",
+      "olymmath": "artifacts/extension-scores-n10/labels/olymmath/candidate-evaluations.jsonl"
+    },
+    "parse_cache": {
+      "aime": "artifacts/v3-orm/parsed/aime-n10.json",
+      "olymmath": "artifacts/v3-orm/parsed/olym-n10.json"
+    },
+    "frozen_gate": "artifacts/extension-scores-n10/phase2-b/gate-gonly-per-benchmark-b-v4min-v1v2candidate.json",
+    "v4_root": "artifacts/extension-scores-n10-v4min",
+    "frozen_gate_sha256": "04bf4dea694272d41d5c272c9bbfe1479dfd8c12e5d162f6c7b5e3320c0b53ba"
+  },
+  "method": {
+    "baseline_grouping": "frozen parsed_groups (repr(parsed.value)); tags aime-n10 / olym-n10; timeout 8.0",
+    "alternative_grouping": "complete-link in ascending candidate_index using tts.answer_evaluation.compare_candidates(bidirectional=True) with timeout 8.0 s; joins only if equivalent to every member; multiple matches -> record ambiguity, choose earliest; unparsed -> bad:<candidate_id>",
+    "unresolved_policy": "evaluator_error / timeout comparisons are recorded and the question is flagged unresolved; never coerced into equivalent or different; affected candidate does not join the group",
+    "aime_control": "same complete-link algorithm must equal baseline partition",
+    "gate": "frozen per-benchmark G-only gate, convention B: buckets tie+near; m_b=ceil(f*Q_b/100); order (p1, question_id); f=5/10/30/50%; V4 min; V1/V2 candidate-level; denominators 50/30/80"
+  },
+  "baseline_reproduction": {
+    "ok": true,
+    "problems": [],
+    "checks": {
+      "questions": {
+        "aime": 50,
+        "olymmath": 30,
+        "total": 80
+      },
+      "buckets_pooled": {
+        "unanimous": 20,
+        "tie": 6,
+        "near": 11,
+        "clear": 43
+      },
+      "eligible": {
+        "aime": 8,
+        "olymmath": 9,
+        "total": 17
+      },
+      "verified": {
+        "5": {
+          "aime": 3,
+          "olymmath": 2,
+          "total": 5
+        },
+        "10": {
+          "aime": 5,
+          "olymmath": 3,
+          "total": 8
+        },
+        "30": {
+          "aime": 8,
+          "olymmath": 9,
+          "total": 17
+        },
+        "50": {
+          "aime": 8,
+          "olymmath": 9,
+          "total": 17
+        }
+      },
+      "gate_equals_frozen": true,
+      "accuracy_cells": {
+        "match": 120,
+        "total": 120,
+        "mismatches": []
+      }
+    }
+  },
+  "aime_control": {
+    "passed": true,
+    "questions": 50,
+    "signals_equal": true,
+    "problems": []
+  },
+  "unresolved": {
+    "timeout_seconds": 8.0,
+    "comparisons": 712,
+    "worker_calls": 344,
+    "cache_hits": 2644,
+    "status_counts": {
+      "different": 587,
+      "equivalent": 125
+    },
+    "comparison_count": 0,
+    "question_count": 0,
+    "questions": [],
+    "comparisons_detail": [],
+    "note": "No evaluator_error/timeout comparison occurred."
+  },
+  "comparison": {
+    "buckets": {
+      "baseline": {
+        "aime": {
+          "unanimous": 19,
+          "tie": 2,
+          "near": 6,
+          "clear": 23
+        },
+        "olymmath": {
+          "unanimous": 1,
+          "tie": 4,
+          "near": 5,
+          "clear": 20
+        },
+        "pooled": {
+          "unanimous": 20,
+          "tie": 6,
+          "near": 11,
+          "clear": 43
+        }
+      },
+      "alternative": {
+        "aime": {
+          "unanimous": 19,
+          "tie": 2,
+          "near": 6,
+          "clear": 23
+        },
+        "olymmath": {
+          "unanimous": 1,
+          "tie": 4,
+          "near": 4,
+          "clear": 21
+        },
+        "pooled": {
+          "unanimous": 20,
+          "tie": 6,
+          "near": 10,
+          "clear": 44
+        }
+      },
+      "changed_questions": [
+        {
+          "question_id": "olymmath-hard:OlymMATH-HARD-60-EN",
+          "benchmark": "olymmath",
+          "baseline_bucket": "near",
+          "alternative_bucket": "clear",
+          "baseline_p1": 0.4,
+          "alternative_p1": 0.5,
+          "baseline_n1": 4,
+          "alternative_n1": 5,
+          "baseline_n2": 3,
+          "alternative_n2": 3
+        }
+      ]
+    },
+    "eligible": {
+      "aime": {
+        "baseline_count": 8,
+        "alternative_count": 8,
+        "baseline_ids": [
+          "aime:1994:aime:15",
+          "aime:2000:aime-ii:11",
+          "aime:2016:aime-ii:11",
+          "aime:2001:aime-ii:13",
+          "aime:2003:aime-ii:14",
+          "aime:2004:aime-i:14",
+          "aime:2004:aime-ii:15",
+          "aime:2012:aime-i:11"
+        ],
+        "alternative_ids": [
+          "aime:1994:aime:15",
+          "aime:2000:aime-ii:11",
+          "aime:2016:aime-ii:11",
+          "aime:2001:aime-ii:13",
+          "aime:2003:aime-ii:14",
+          "aime:2004:aime-i:14",
+          "aime:2004:aime-ii:15",
+          "aime:2012:aime-i:11"
+        ],
+        "added": [],
+        "removed": [],
+        "order_changed": [],
+        "baseline_ranks": {
+          "aime:1994:aime:15": 1,
+          "aime:2000:aime-ii:11": 2,
+          "aime:2016:aime-ii:11": 3,
+          "aime:2001:aime-ii:13": 4,
+          "aime:2003:aime-ii:14": 5,
+          "aime:2004:aime-i:14": 6,
+          "aime:2004:aime-ii:15": 7,
+          "aime:2012:aime-i:11": 8
+        },
+        "alternative_ranks": {
+          "aime:1994:aime:15": 1,
+          "aime:2000:aime-ii:11": 2,
+          "aime:2016:aime-ii:11": 3,
+          "aime:2001:aime-ii:13": 4,
+          "aime:2003:aime-ii:14": 5,
+          "aime:2004:aime-i:14": 6,
+          "aime:2004:aime-ii:15": 7,
+          "aime:2012:aime-i:11": 8
+        }
+      },
+      "olymmath": {
+        "baseline_count": 9,
+        "alternative_count": 8,
+        "baseline_ids": [
+          "olymmath-hard:OlymMATH-HARD-20-EN",
+          "olymmath-hard:OlymMATH-HARD-48-EN",
+          "olymmath-hard:OlymMATH-HARD-80-EN",
+          "olymmath-hard:OlymMATH-HARD-99-EN",
+          "olymmath-hard:OlymMATH-HARD-44-EN",
+          "olymmath-hard:OlymMATH-HARD-55-EN",
+          "olymmath-hard:OlymMATH-HARD-60-EN",
+          "olymmath-hard:OlymMATH-HARD-78-EN",
+          "olymmath-hard:OlymMATH-HARD-95-EN"
+        ],
+        "alternative_ids": [
+          "olymmath-hard:OlymMATH-HARD-48-EN",
+          "olymmath-hard:OlymMATH-HARD-20-EN",
+          "olymmath-hard:OlymMATH-HARD-80-EN",
+          "olymmath-hard:OlymMATH-HARD-99-EN",
+          "olymmath-hard:OlymMATH-HARD-44-EN",
+          "olymmath-hard:OlymMATH-HARD-55-EN",
+          "olymmath-hard:OlymMATH-HARD-78-EN",
+          "olymmath-hard:OlymMATH-HARD-95-EN"
+        ],
+        "added": [],
+        "removed": [
+          "olymmath-hard:OlymMATH-HARD-60-EN"
+        ],
+        "order_changed": [
+          "olymmath-hard:OlymMATH-HARD-48-EN",
+          "olymmath-hard:OlymMATH-HARD-20-EN",
+          "olymmath-hard:OlymMATH-HARD-78-EN",
+          "olymmath-hard:OlymMATH-HARD-95-EN"
+        ],
+        "baseline_ranks": {
+          "olymmath-hard:OlymMATH-HARD-20-EN": 1,
+          "olymmath-hard:OlymMATH-HARD-48-EN": 2,
+          "olymmath-hard:OlymMATH-HARD-80-EN": 3,
+          "olymmath-hard:OlymMATH-HARD-99-EN": 4,
+          "olymmath-hard:OlymMATH-HARD-44-EN": 5,
+          "olymmath-hard:OlymMATH-HARD-55-EN": 6,
+          "olymmath-hard:OlymMATH-HARD-60-EN": 7,
+          "olymmath-hard:OlymMATH-HARD-78-EN": 8,
+          "olymmath-hard:OlymMATH-HARD-95-EN": 9
+        },
+        "alternative_ranks": {
+          "olymmath-hard:OlymMATH-HARD-48-EN": 1,
+          "olymmath-hard:OlymMATH-HARD-20-EN": 2,
+          "olymmath-hard:OlymMATH-HARD-80-EN": 3,
+          "olymmath-hard:OlymMATH-HARD-99-EN": 4,
+          "olymmath-hard:OlymMATH-HARD-44-EN": 5,
+          "olymmath-hard:OlymMATH-HARD-55-EN": 6,
+          "olymmath-hard:OlymMATH-HARD-78-EN": 7,
+          "olymmath-hard:OlymMATH-HARD-95-EN": 8
+        }
+      },
+      "pooled": {
+        "baseline_count": 17,
+        "alternative_count": 16
+      }
+    },
+    "verified_sets": {
+      "5": {
+        "aime": {
+          "m_b": 3,
+          "baseline_count": 3,
+          "alternative_count": 3,
+          "baseline_ids": [
+            "aime:1994:aime:15",
+            "aime:2000:aime-ii:11",
+            "aime:2016:aime-ii:11"
+          ],
+          "alternative_ids": [
+            "aime:1994:aime:15",
+            "aime:2000:aime-ii:11",
+            "aime:2016:aime-ii:11"
+          ],
+          "added": [],
+          "removed": []
+        },
+        "olymmath": {
+          "m_b": 2,
+          "baseline_count": 2,
+          "alternative_count": 2,
+          "baseline_ids": [
+            "olymmath-hard:OlymMATH-HARD-20-EN",
+            "olymmath-hard:OlymMATH-HARD-48-EN"
+          ],
+          "alternative_ids": [
+            "olymmath-hard:OlymMATH-HARD-48-EN",
+            "olymmath-hard:OlymMATH-HARD-20-EN"
+          ],
+          "added": [],
+          "removed": []
+        },
+        "pooled": {
+          "baseline_count": 5,
+          "alternative_count": 5,
+          "baseline_ids": [
+            "aime:1994:aime:15",
+            "aime:2000:aime-ii:11",
+            "aime:2016:aime-ii:11",
+            "olymmath-hard:OlymMATH-HARD-20-EN",
+            "olymmath-hard:OlymMATH-HARD-48-EN"
+          ],
+          "alternative_ids": [
+            "aime:1994:aime:15",
+            "aime:2000:aime-ii:11",
+            "aime:2016:aime-ii:11",
+            "olymmath-hard:OlymMATH-HARD-20-EN",
+            "olymmath-hard:OlymMATH-HARD-48-EN"
+          ],
+          "added": [],
+          "removed": []
+        }
+      },
+      "10": {
+        "aime": {
+          "m_b": 5,
+          "baseline_count": 5,
+          "alternative_count": 5,
+          "baseline_ids": [
+            "aime:1994:aime:15",
+            "aime:2000:aime-ii:11",
+            "aime:2016:aime-ii:11",
+            "aime:2001:aime-ii:13",
+            "aime:2003:aime-ii:14"
+          ],
+          "alternative_ids": [
+            "aime:1994:aime:15",
+            "aime:2000:aime-ii:11",
+            "aime:2016:aime-ii:11",
+            "aime:2001:aime-ii:13",
+            "aime:2003:aime-ii:14"
+          ],
+          "added": [],
+          "removed": []
+        },
+        "olymmath": {
+          "m_b": 3,
+          "baseline_count": 3,
+          "alternative_count": 3,
+          "baseline_ids": [
+            "olymmath-hard:OlymMATH-HARD-20-EN",
+            "olymmath-hard:OlymMATH-HARD-48-EN",
+            "olymmath-hard:OlymMATH-HARD-80-EN"
+          ],
+          "alternative_ids": [
+            "olymmath-hard:OlymMATH-HARD-48-EN",
+            "olymmath-hard:OlymMATH-HARD-20-EN",
+            "olymmath-hard:OlymMATH-HARD-80-EN"
+          ],
+          "added": [],
+          "removed": []
+        },
+        "pooled": {
+          "baseline_count": 8,
+          "alternative_count": 8,
+          "baseline_ids": [
+            "aime:1994:aime:15",
+            "aime:2000:aime-ii:11",
+            "aime:2001:aime-ii:13",
+            "aime:2003:aime-ii:14",
+            "aime:2016:aime-ii:11",
+            "olymmath-hard:OlymMATH-HARD-20-EN",
+            "olymmath-hard:OlymMATH-HARD-48-EN",
+            "olymmath-hard:OlymMATH-HARD-80-EN"
+          ],
+          "alternative_ids": [
+            "aime:1994:aime:15",
+            "aime:2000:aime-ii:11",
+            "aime:2001:aime-ii:13",
+            "aime:2003:aime-ii:14",
+            "aime:2016:aime-ii:11",
+            "olymmath-hard:OlymMATH-HARD-20-EN",
+            "olymmath-hard:OlymMATH-HARD-48-EN",
+            "olymmath-hard:OlymMATH-HARD-80-EN"
+          ],
+          "added": [],
+          "removed": []
+        }
+      },
+      "30": {
+        "aime": {
+          "m_b": 15,
+          "baseline_count": 8,
+          "alternative_count": 8,
+          "baseline_ids": [
+            "aime:1994:aime:15",
+            "aime:2000:aime-ii:11",
+            "aime:2016:aime-ii:11",
+            "aime:2001:aime-ii:13",
+            "aime:2003:aime-ii:14",
+            "aime:2004:aime-i:14",
+            "aime:2004:aime-ii:15",
+            "aime:2012:aime-i:11"
+          ],
+          "alternative_ids": [
+            "aime:1994:aime:15",
+            "aime:2000:aime-ii:11",
+            "aime:2016:aime-ii:11",
+            "aime:2001:aime-ii:13",
+            "aime:2003:aime-ii:14",
+            "aime:2004:aime-i:14",
+            "aime:2004:aime-ii:15",
+            "aime:2012:aime-i:11"
+          ],
+          "added": [],
+          "removed": []
+        },
+        "olymmath": {
+          "m_b": 9,
+          "baseline_count": 9,
+          "alternative_count": 8,
+          "baseline_ids": [
+            "olymmath-hard:OlymMATH-HARD-20-EN",
+            "olymmath-hard:OlymMATH-HARD-48-EN",
+            "olymmath-hard:OlymMATH-HARD-80-EN",
+            "olymmath-hard:OlymMATH-HARD-99-EN",
+            "olymmath-hard:OlymMATH-HARD-44-EN",
+            "olymmath-hard:OlymMATH-HARD-55-EN",
+            "olymmath-hard:OlymMATH-HARD-60-EN",
+            "olymmath-hard:OlymMATH-HARD-78-EN",
+            "olymmath-hard:OlymMATH-HARD-95-EN"
+          ],
+          "alternative_ids": [
+            "olymmath-hard:OlymMATH-HARD-48-EN",
+            "olymmath-hard:OlymMATH-HARD-20-EN",
+            "olymmath-hard:OlymMATH-HARD-80-EN",
+            "olymmath-hard:OlymMATH-HARD-99-EN",
+            "olymmath-hard:OlymMATH-HARD-44-EN",
+            "olymmath-hard:OlymMATH-HARD-55-EN",
+            "olymmath-hard:OlymMATH-HARD-78-EN",
+            "olymmath-hard:OlymMATH-HARD-95-EN"
+          ],
+          "added": [],
+          "removed": [
+            "olymmath-hard:OlymMATH-HARD-60-EN"
+          ]
+        },
+        "pooled": {
+          "baseline_count": 17,
+          "alternative_count": 16,
+          "baseline_ids": [
+            "aime:1994:aime:15",
+            "aime:2000:aime-ii:11",
+            "aime:2001:aime-ii:13",
+            "aime:2003:aime-ii:14",
+            "aime:2004:aime-i:14",
+            "aime:2004:aime-ii:15",
+            "aime:2012:aime-i:11",
+            "aime:2016:aime-ii:11",
+            "olymmath-hard:OlymMATH-HARD-20-EN",
+            "olymmath-hard:OlymMATH-HARD-44-EN",
+            "olymmath-hard:OlymMATH-HARD-48-EN",
+            "olymmath-hard:OlymMATH-HARD-55-EN",
+            "olymmath-hard:OlymMATH-HARD-60-EN",
+            "olymmath-hard:OlymMATH-HARD-78-EN",
+            "olymmath-hard:OlymMATH-HARD-80-EN",
+            "olymmath-hard:OlymMATH-HARD-95-EN",
+            "olymmath-hard:OlymMATH-HARD-99-EN"
+          ],
+          "alternative_ids": [
+            "aime:1994:aime:15",
+            "aime:2000:aime-ii:11",
+            "aime:2001:aime-ii:13",
+            "aime:2003:aime-ii:14",
+            "aime:2004:aime-i:14",
+            "aime:2004:aime-ii:15",
+            "aime:2012:aime-i:11",
+            "aime:2016:aime-ii:11",
+            "olymmath-hard:OlymMATH-HARD-20-EN",
+            "olymmath-hard:OlymMATH-HARD-44-EN",
+            "olymmath-hard:OlymMATH-HARD-48-EN",
+            "olymmath-hard:OlymMATH-HARD-55-EN",
+            "olymmath-hard:OlymMATH-HARD-78-EN",
+            "olymmath-hard:OlymMATH-HARD-80-EN",
+            "olymmath-hard:OlymMATH-HARD-95-EN",
+            "olymmath-hard:OlymMATH-HARD-99-EN"
+          ],
+          "added": [],
+          "removed": [
+            "olymmath-hard:OlymMATH-HARD-60-EN"
+          ]
+        }
+      },
+      "50": {
+        "aime": {
+          "m_b": 25,
+          "baseline_count": 8,
+          "alternative_count": 8,
+          "baseline_ids": [
+            "aime:1994:aime:15",
+            "aime:2000:aime-ii:11",
+            "aime:2016:aime-ii:11",
+            "aime:2001:aime-ii:13",
+            "aime:2003:aime-ii:14",
+            "aime:2004:aime-i:14",
+            "aime:2004:aime-ii:15",
+            "aime:2012:aime-i:11"
+          ],
+          "alternative_ids": [
+            "aime:1994:aime:15",
+            "aime:2000:aime-ii:11",
+            "aime:2016:aime-ii:11",
+            "aime:2001:aime-ii:13",
+            "aime:2003:aime-ii:14",
+            "aime:2004:aime-i:14",
+            "aime:2004:aime-ii:15",
+            "aime:2012:aime-i:11"
+          ],
+          "added": [],
+          "removed": []
+        },
+        "olymmath": {
+          "m_b": 15,
+          "baseline_count": 9,
+          "alternative_count": 8,
+          "baseline_ids": [
+            "olymmath-hard:OlymMATH-HARD-20-EN",
+            "olymmath-hard:OlymMATH-HARD-48-EN",
+            "olymmath-hard:OlymMATH-HARD-80-EN",
+            "olymmath-hard:OlymMATH-HARD-99-EN",
+            "olymmath-hard:OlymMATH-HARD-44-EN",
+            "olymmath-hard:OlymMATH-HARD-55-EN",
+            "olymmath-hard:OlymMATH-HARD-60-EN",
+            "olymmath-hard:OlymMATH-HARD-78-EN",
+            "olymmath-hard:OlymMATH-HARD-95-EN"
+          ],
+          "alternative_ids": [
+            "olymmath-hard:OlymMATH-HARD-48-EN",
+            "olymmath-hard:OlymMATH-HARD-20-EN",
+            "olymmath-hard:OlymMATH-HARD-80-EN",
+            "olymmath-hard:OlymMATH-HARD-99-EN",
+            "olymmath-hard:OlymMATH-HARD-44-EN",
+            "olymmath-hard:OlymMATH-HARD-55-EN",
+            "olymmath-hard:OlymMATH-HARD-78-EN",
+            "olymmath-hard:OlymMATH-HARD-95-EN"
+          ],
+          "added": [],
+          "removed": [
+            "olymmath-hard:OlymMATH-HARD-60-EN"
+          ]
+        },
+        "pooled": {
+          "baseline_count": 17,
+          "alternative_count": 16,
+          "baseline_ids": [
+            "aime:1994:aime:15",
+            "aime:2000:aime-ii:11",
+            "aime:2001:aime-ii:13",
+            "aime:2003:aime-ii:14",
+            "aime:2004:aime-i:14",
+            "aime:2004:aime-ii:15",
+            "aime:2012:aime-i:11",
+            "aime:2016:aime-ii:11",
+            "olymmath-hard:OlymMATH-HARD-20-EN",
+            "olymmath-hard:OlymMATH-HARD-44-EN",
+            "olymmath-hard:OlymMATH-HARD-48-EN",
+            "olymmath-hard:OlymMATH-HARD-55-EN",
+            "olymmath-hard:OlymMATH-HARD-60-EN",
+            "olymmath-hard:OlymMATH-HARD-78-EN",
+            "olymmath-hard:OlymMATH-HARD-80-EN",
+            "olymmath-hard:OlymMATH-HARD-95-EN",
+            "olymmath-hard:OlymMATH-HARD-99-EN"
+          ],
+          "alternative_ids": [
+            "aime:1994:aime:15",
+            "aime:2000:aime-ii:11",
+            "aime:2001:aime-ii:13",
+            "aime:2003:aime-ii:14",
+            "aime:2004:aime-i:14",
+            "aime:2004:aime-ii:15",
+            "aime:2012:aime-i:11",
+            "aime:2016:aime-ii:11",
+            "olymmath-hard:OlymMATH-HARD-20-EN",
+            "olymmath-hard:OlymMATH-HARD-44-EN",
+            "olymmath-hard:OlymMATH-HARD-48-EN",
+            "olymmath-hard:OlymMATH-HARD-55-EN",
+            "olymmath-hard:OlymMATH-HARD-78-EN",
+            "olymmath-hard:OlymMATH-HARD-80-EN",
+            "olymmath-hard:OlymMATH-HARD-95-EN",
+            "olymmath-hard:OlymMATH-HARD-99-EN"
+          ],
+          "added": [],
+          "removed": [
+            "olymmath-hard:OlymMATH-HARD-60-EN"
+          ]
+        }
+      }
+    },
+    "p1_changes": [
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+        "benchmark": "olymmath",
+        "baseline_p1": 0.7,
+        "alternative_p1": 0.7,
+        "delta_p1": 0.0,
+        "baseline_n1": 7,
+        "alternative_n1": 7,
+        "baseline_n2": 2,
+        "alternative_n2": 3,
+        "baseline_k": 3,
+        "alternative_k": 2,
+        "baseline_bucket": "clear",
+        "alternative_bucket": "clear",
+        "baseline_vote_size": 7
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-20-EN",
+        "benchmark": "olymmath",
+        "baseline_p1": 0.2,
+        "alternative_p1": 0.3,
+        "delta_p1": 0.09999999999999998,
+        "baseline_n1": 2,
+        "alternative_n1": 3,
+        "baseline_n2": 1,
+        "alternative_n2": 2,
+        "baseline_k": 9,
+        "alternative_k": 7,
+        "baseline_bucket": "near",
+        "alternative_bucket": "near",
+        "baseline_vote_size": 2
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-52-EN",
+        "benchmark": "olymmath",
+        "baseline_p1": 0.5,
+        "alternative_p1": 0.7,
+        "delta_p1": 0.19999999999999996,
+        "baseline_n1": 5,
+        "alternative_n1": 7,
+        "baseline_n2": 2,
+        "alternative_n2": 1,
+        "baseline_k": 5,
+        "alternative_k": 4,
+        "baseline_bucket": "clear",
+        "alternative_bucket": "clear",
+        "baseline_vote_size": 5
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-58-EN",
+        "benchmark": "olymmath",
+        "baseline_p1": 0.5,
+        "alternative_p1": 0.5,
+        "delta_p1": 0.0,
+        "baseline_n1": 5,
+        "alternative_n1": 5,
+        "baseline_n2": 3,
+        "alternative_n2": 3,
+        "baseline_k": 4,
+        "alternative_k": 3,
+        "baseline_bucket": "clear",
+        "alternative_bucket": "clear",
+        "baseline_vote_size": 5
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-60-EN",
+        "benchmark": "olymmath",
+        "baseline_p1": 0.4,
+        "alternative_p1": 0.5,
+        "delta_p1": 0.09999999999999998,
+        "baseline_n1": 4,
+        "alternative_n1": 5,
+        "baseline_n2": 3,
+        "alternative_n2": 3,
+        "baseline_k": 4,
+        "alternative_k": 3,
+        "baseline_bucket": "near",
+        "alternative_bucket": "clear",
+        "baseline_vote_size": 4
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-9-EN",
+        "benchmark": "olymmath",
+        "baseline_p1": 0.5,
+        "alternative_p1": 0.8,
+        "delta_p1": 0.30000000000000004,
+        "baseline_n1": 5,
+        "alternative_n1": 8,
+        "baseline_n2": 3,
+        "alternative_n2": 1,
+        "baseline_k": 4,
+        "alternative_k": 3,
+        "baseline_bucket": "clear",
+        "alternative_bucket": "clear",
+        "baseline_vote_size": 5
+      }
+    ],
+    "order_changes": {
+      "aime": {
+        "baseline_order": [
+          "aime:1994:aime:15",
+          "aime:2000:aime-ii:11",
+          "aime:2016:aime-ii:11",
+          "aime:2001:aime-ii:13",
+          "aime:2003:aime-ii:14",
+          "aime:2004:aime-i:14",
+          "aime:2004:aime-ii:15",
+          "aime:2022:aime-ii:14",
+          "aime:1986:aime:15",
+          "aime:2011:aime-ii:12",
+          "aime:2012:aime-i:11",
+          "aime:2021:aime-i:12",
+          "aime:2003:aime-i:14",
+          "aime:2007:aime-ii:11",
+          "aime:2023:aime-ii:12",
+          "aime:2023:aime-ii:15",
+          "aime:2005:aime-i:14",
+          "aime:2008:aime-i:13",
+          "aime:1986:aime:13",
+          "aime:1996:aime:13",
+          "aime:1996:aime:15",
+          "aime:2005:aime-i:11",
+          "aime:2011:aime-ii:14",
+          "aime:2013:aime-ii:15",
+          "aime:2016:aime-i:14",
+          "aime:1986:aime:14",
+          "aime:1995:aime:14",
+          "aime:1995:aime:15",
+          "aime:2006:aime-ii:11",
+          "aime:2012:aime-ii:14",
+          "aime:2013:aime-ii:14",
+          "aime:1984:aime:12",
+          "aime:1987:aime:11",
+          "aime:1987:aime:12",
+          "aime:1988:aime:11",
+          "aime:1988:aime:13",
+          "aime:1990:aime:12",
+          "aime:1998:aime:13",
+          "aime:1999:aime:14",
+          "aime:2000:aime-ii:12",
+          "aime:2001:aime-ii:11",
+          "aime:2004:aime-ii:14",
+          "aime:2005:aime-i:12",
+          "aime:2005:aime-ii:15",
+          "aime:2008:aime-ii:11",
+          "aime:2015:aime-ii:12",
+          "aime:2018:aime-i:12",
+          "aime:2018:aime-ii:13",
+          "aime:2020:aime-i:13",
+          "aime:2024:aime-ii:13"
+        ],
+        "alternative_order": [
+          "aime:1994:aime:15",
+          "aime:2000:aime-ii:11",
+          "aime:2016:aime-ii:11",
+          "aime:2001:aime-ii:13",
+          "aime:2003:aime-ii:14",
+          "aime:2004:aime-i:14",
+          "aime:2004:aime-ii:15",
+          "aime:2022:aime-ii:14",
+          "aime:1986:aime:15",
+          "aime:2011:aime-ii:12",
+          "aime:2012:aime-i:11",
+          "aime:2021:aime-i:12",
+          "aime:2003:aime-i:14",
+          "aime:2007:aime-ii:11",
+          "aime:2023:aime-ii:12",
+          "aime:2023:aime-ii:15",
+          "aime:2005:aime-i:14",
+          "aime:2008:aime-i:13",
+          "aime:1986:aime:13",
+          "aime:1996:aime:13",
+          "aime:1996:aime:15",
+          "aime:2005:aime-i:11",
+          "aime:2011:aime-ii:14",
+          "aime:2013:aime-ii:15",
+          "aime:2016:aime-i:14",
+          "aime:1986:aime:14",
+          "aime:1995:aime:14",
+          "aime:1995:aime:15",
+          "aime:2006:aime-ii:11",
+          "aime:2012:aime-ii:14",
+          "aime:2013:aime-ii:14",
+          "aime:1984:aime:12",
+          "aime:1987:aime:11",
+          "aime:1987:aime:12",
+          "aime:1988:aime:11",
+          "aime:1988:aime:13",
+          "aime:1990:aime:12",
+          "aime:1998:aime:13",
+          "aime:1999:aime:14",
+          "aime:2000:aime-ii:12",
+          "aime:2001:aime-ii:11",
+          "aime:2004:aime-ii:14",
+          "aime:2005:aime-i:12",
+          "aime:2005:aime-ii:15",
+          "aime:2008:aime-ii:11",
+          "aime:2015:aime-ii:12",
+          "aime:2018:aime-i:12",
+          "aime:2018:aime-ii:13",
+          "aime:2020:aime-i:13",
+          "aime:2024:aime-ii:13"
+        ],
+        "changed": []
+      },
+      "olymmath": {
+        "baseline_order": [
+          "olymmath-hard:OlymMATH-HARD-20-EN",
+          "olymmath-hard:OlymMATH-HARD-48-EN",
+          "olymmath-hard:OlymMATH-HARD-80-EN",
+          "olymmath-hard:OlymMATH-HARD-99-EN",
+          "olymmath-hard:OlymMATH-HARD-0-EN",
+          "olymmath-hard:OlymMATH-HARD-30-EN",
+          "olymmath-hard:OlymMATH-HARD-41-EN",
+          "olymmath-hard:OlymMATH-HARD-44-EN",
+          "olymmath-hard:OlymMATH-HARD-55-EN",
+          "olymmath-hard:OlymMATH-HARD-60-EN",
+          "olymmath-hard:OlymMATH-HARD-78-EN",
+          "olymmath-hard:OlymMATH-HARD-90-EN",
+          "olymmath-hard:OlymMATH-HARD-93-EN",
+          "olymmath-hard:OlymMATH-HARD-95-EN",
+          "olymmath-hard:OlymMATH-HARD-23-EN",
+          "olymmath-hard:OlymMATH-HARD-42-EN",
+          "olymmath-hard:OlymMATH-HARD-52-EN",
+          "olymmath-hard:OlymMATH-HARD-58-EN",
+          "olymmath-hard:OlymMATH-HARD-9-EN",
+          "olymmath-hard:OlymMATH-HARD-94-EN",
+          "olymmath-hard:OlymMATH-HARD-97-EN",
+          "olymmath-hard:OlymMATH-HARD-33-EN",
+          "olymmath-hard:OlymMATH-HARD-81-EN",
+          "olymmath-hard:OlymMATH-HARD-98-EN",
+          "olymmath-hard:OlymMATH-HARD-18-EN",
+          "olymmath-hard:OlymMATH-HARD-34-EN",
+          "olymmath-hard:OlymMATH-HARD-91-EN",
+          "olymmath-hard:OlymMATH-HARD-17-EN",
+          "olymmath-hard:OlymMATH-HARD-12-EN",
+          "olymmath-hard:OlymMATH-HARD-45-EN"
+        ],
+        "alternative_order": [
+          "olymmath-hard:OlymMATH-HARD-48-EN",
+          "olymmath-hard:OlymMATH-HARD-20-EN",
+          "olymmath-hard:OlymMATH-HARD-80-EN",
+          "olymmath-hard:OlymMATH-HARD-99-EN",
+          "olymmath-hard:OlymMATH-HARD-0-EN",
+          "olymmath-hard:OlymMATH-HARD-30-EN",
+          "olymmath-hard:OlymMATH-HARD-41-EN",
+          "olymmath-hard:OlymMATH-HARD-44-EN",
+          "olymmath-hard:OlymMATH-HARD-55-EN",
+          "olymmath-hard:OlymMATH-HARD-78-EN",
+          "olymmath-hard:OlymMATH-HARD-90-EN",
+          "olymmath-hard:OlymMATH-HARD-93-EN",
+          "olymmath-hard:OlymMATH-HARD-95-EN",
+          "olymmath-hard:OlymMATH-HARD-23-EN",
+          "olymmath-hard:OlymMATH-HARD-42-EN",
+          "olymmath-hard:OlymMATH-HARD-58-EN",
+          "olymmath-hard:OlymMATH-HARD-60-EN",
+          "olymmath-hard:OlymMATH-HARD-94-EN",
+          "olymmath-hard:OlymMATH-HARD-97-EN",
+          "olymmath-hard:OlymMATH-HARD-33-EN",
+          "olymmath-hard:OlymMATH-HARD-81-EN",
+          "olymmath-hard:OlymMATH-HARD-98-EN",
+          "olymmath-hard:OlymMATH-HARD-18-EN",
+          "olymmath-hard:OlymMATH-HARD-34-EN",
+          "olymmath-hard:OlymMATH-HARD-52-EN",
+          "olymmath-hard:OlymMATH-HARD-91-EN",
+          "olymmath-hard:OlymMATH-HARD-17-EN",
+          "olymmath-hard:OlymMATH-HARD-9-EN",
+          "olymmath-hard:OlymMATH-HARD-12-EN",
+          "olymmath-hard:OlymMATH-HARD-45-EN"
+        ],
+        "changed": [
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-20-EN",
+            "baseline_rank": 1,
+            "alternative_rank": 2,
+            "baseline_p1": 0.2,
+            "alternative_p1": 0.3
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-48-EN",
+            "baseline_rank": 2,
+            "alternative_rank": 1,
+            "baseline_p1": 0.2,
+            "alternative_p1": 0.2
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-60-EN",
+            "baseline_rank": 10,
+            "alternative_rank": 17,
+            "baseline_p1": 0.4,
+            "alternative_p1": 0.5
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-78-EN",
+            "baseline_rank": 11,
+            "alternative_rank": 10,
+            "baseline_p1": 0.4,
+            "alternative_p1": 0.4
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-90-EN",
+            "baseline_rank": 12,
+            "alternative_rank": 11,
+            "baseline_p1": 0.4,
+            "alternative_p1": 0.4
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-93-EN",
+            "baseline_rank": 13,
+            "alternative_rank": 12,
+            "baseline_p1": 0.4,
+            "alternative_p1": 0.4
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+            "baseline_rank": 14,
+            "alternative_rank": 13,
+            "baseline_p1": 0.4,
+            "alternative_p1": 0.4
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-23-EN",
+            "baseline_rank": 15,
+            "alternative_rank": 14,
+            "baseline_p1": 0.5,
+            "alternative_p1": 0.5
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-42-EN",
+            "baseline_rank": 16,
+            "alternative_rank": 15,
+            "baseline_p1": 0.5,
+            "alternative_p1": 0.5
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-52-EN",
+            "baseline_rank": 17,
+            "alternative_rank": 25,
+            "baseline_p1": 0.5,
+            "alternative_p1": 0.7
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-58-EN",
+            "baseline_rank": 18,
+            "alternative_rank": 16,
+            "baseline_p1": 0.5,
+            "alternative_p1": 0.5
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-9-EN",
+            "baseline_rank": 19,
+            "alternative_rank": 28,
+            "baseline_p1": 0.5,
+            "alternative_p1": 0.8
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-94-EN",
+            "baseline_rank": 20,
+            "alternative_rank": 18,
+            "baseline_p1": 0.5,
+            "alternative_p1": 0.5
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+            "baseline_rank": 21,
+            "alternative_rank": 19,
+            "baseline_p1": 0.5,
+            "alternative_p1": 0.5
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+            "baseline_rank": 22,
+            "alternative_rank": 20,
+            "baseline_p1": 0.6,
+            "alternative_p1": 0.6
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-81-EN",
+            "baseline_rank": 23,
+            "alternative_rank": 21,
+            "baseline_p1": 0.6,
+            "alternative_p1": 0.6
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-98-EN",
+            "baseline_rank": 24,
+            "alternative_rank": 22,
+            "baseline_p1": 0.6,
+            "alternative_p1": 0.6
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+            "baseline_rank": 25,
+            "alternative_rank": 23,
+            "baseline_p1": 0.7,
+            "alternative_p1": 0.7
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+            "baseline_rank": 26,
+            "alternative_rank": 24,
+            "baseline_p1": 0.7,
+            "alternative_p1": 0.7
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-91-EN",
+            "baseline_rank": 27,
+            "alternative_rank": 26,
+            "baseline_p1": 0.7,
+            "alternative_p1": 0.7
+          },
+          {
+            "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+            "baseline_rank": 28,
+            "alternative_rank": 27,
+            "baseline_p1": 0.8,
+            "alternative_p1": 0.8
+          }
+        ]
+      }
+    }
+  },
+  "grouping": {
+    "merged_group_count": 7,
+    "merged_questions": [
+      "olymmath-hard:OlymMATH-HARD-18-EN",
+      "olymmath-hard:OlymMATH-HARD-20-EN",
+      "olymmath-hard:OlymMATH-HARD-52-EN",
+      "olymmath-hard:OlymMATH-HARD-58-EN",
+      "olymmath-hard:OlymMATH-HARD-60-EN",
+      "olymmath-hard:OlymMATH-HARD-9-EN"
+    ],
+    "merged_groups": [
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+        "alternative_group_key": "sym:pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-18-EN/2",
+        "size": 3,
+        "baseline_keys": [
+          "'-\\\\frac{4\\\\sqrt{3}}{3}'",
+          "'-\\\\frac{4}{\\\\sqrt{3}}'"
+        ],
+        "members": [
+          {
+            "candidate_index": 2,
+            "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-18-EN/2",
+            "baseline_key": "'-\\\\frac{4}{\\\\sqrt{3}}'"
+          },
+          {
+            "candidate_index": 5,
+            "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-18-EN/5",
+            "baseline_key": "'-\\\\frac{4\\\\sqrt{3}}{3}'"
+          },
+          {
+            "candidate_index": 10,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-18-EN/10",
+            "baseline_key": "'-\\\\frac{4\\\\sqrt{3}}{3}'"
+          }
+        ]
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-20-EN",
+        "alternative_group_key": "sym:pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-20-EN/3",
+        "size": 2,
+        "baseline_keys": [
+          "'3 \\\\cdot 2^{4043}'",
+          "'3 \\\\times 2^{4043}'"
+        ],
+        "members": [
+          {
+            "candidate_index": 3,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-20-EN/3",
+            "baseline_key": "'3 \\\\times 2^{4043}'"
+          },
+          {
+            "candidate_index": 8,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-20-EN/8",
+            "baseline_key": "'3 \\\\cdot 2^{4043}'"
+          }
+        ]
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-20-EN",
+        "alternative_group_key": "sym:pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-20-EN/4",
+        "size": 3,
+        "baseline_keys": [
+          "'3 \\\\cdot 2^{2023}'",
+          "'6 \\\\cdot 2^{2022}'"
+        ],
+        "members": [
+          {
+            "candidate_index": 4,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-20-EN/4",
+            "baseline_key": "'3 \\\\cdot 2^{2023}'"
+          },
+          {
+            "candidate_index": 6,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-20-EN/6",
+            "baseline_key": "'3 \\\\cdot 2^{2023}'"
+          },
+          {
+            "candidate_index": 9,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-20-EN/9",
+            "baseline_key": "'6 \\\\cdot 2^{2022}'"
+          }
+        ]
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-52-EN",
+        "alternative_group_key": "sym:pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-52-EN/2",
+        "size": 7,
+        "baseline_keys": [
+          "'\\\\frac{7\\\\sqrt{2}}{4}'",
+          "'\\\\frac{7}{2\\\\sqrt{2}}'"
+        ],
+        "members": [
+          {
+            "candidate_index": 2,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-52-EN/2",
+            "baseline_key": "'\\\\frac{7\\\\sqrt{2}}{4}'"
+          },
+          {
+            "candidate_index": 3,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-52-EN/3",
+            "baseline_key": "'\\\\frac{7\\\\sqrt{2}}{4}'"
+          },
+          {
+            "candidate_index": 4,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-52-EN/4",
+            "baseline_key": "'\\\\frac{7\\\\sqrt{2}}{4}'"
+          },
+          {
+            "candidate_index": 5,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-52-EN/5",
+            "baseline_key": "'\\\\frac{7}{2\\\\sqrt{2}}'"
+          },
+          {
+            "candidate_index": 8,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-52-EN/8",
+            "baseline_key": "'\\\\frac{7\\\\sqrt{2}}{4}'"
+          },
+          {
+            "candidate_index": 9,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-52-EN/9",
+            "baseline_key": "'\\\\frac{7\\\\sqrt{2}}{4}'"
+          },
+          {
+            "candidate_index": 10,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-52-EN/10",
+            "baseline_key": "'\\\\frac{7}{2\\\\sqrt{2}}'"
+          }
+        ]
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-58-EN",
+        "alternative_group_key": "sym:pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-58-EN/5",
+        "size": 2,
+        "baseline_keys": [
+          "'21.5'",
+          "'\\\\frac{43}{2}'"
+        ],
+        "members": [
+          {
+            "candidate_index": 5,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-58-EN/5",
+            "baseline_key": "'21.5'"
+          },
+          {
+            "candidate_index": 8,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-58-EN/8",
+            "baseline_key": "'\\\\frac{43}{2}'"
+          }
+        ]
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-60-EN",
+        "alternative_group_key": "sym:pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-60-EN/3",
+        "size": 5,
+        "baseline_keys": [
+          "'\\\\frac{\\\\sqrt{15}}{3}'",
+          "'\\\\sqrt{\\\\frac{5}{3}}'"
+        ],
+        "members": [
+          {
+            "candidate_index": 3,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-60-EN/3",
+            "baseline_key": "'\\\\frac{\\\\sqrt{15}}{3}'"
+          },
+          {
+            "candidate_index": 5,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-60-EN/5",
+            "baseline_key": "'\\\\sqrt{\\\\frac{5}{3}}'"
+          },
+          {
+            "candidate_index": 6,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-60-EN/6",
+            "baseline_key": "'\\\\frac{\\\\sqrt{15}}{3}'"
+          },
+          {
+            "candidate_index": 9,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-60-EN/9",
+            "baseline_key": "'\\\\frac{\\\\sqrt{15}}{3}'"
+          },
+          {
+            "candidate_index": 10,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-60-EN/10",
+            "baseline_key": "'\\\\frac{\\\\sqrt{15}}{3}'"
+          }
+        ]
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-9-EN",
+        "alternative_group_key": "sym:pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-9-EN/1",
+        "size": 8,
+        "baseline_keys": [
+          "'3^{1/4}'",
+          "'\\\\sqrt[4]{3}'"
+        ],
+        "members": [
+          {
+            "candidate_index": 1,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-9-EN/1",
+            "baseline_key": "'\\\\sqrt[4]{3}'"
+          },
+          {
+            "candidate_index": 2,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-9-EN/2",
+            "baseline_key": "'\\\\sqrt[4]{3}'"
+          },
+          {
+            "candidate_index": 3,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-9-EN/3",
+            "baseline_key": "'3^{1/4}'"
+          },
+          {
+            "candidate_index": 4,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-9-EN/4",
+            "baseline_key": "'\\\\sqrt[4]{3}'"
+          },
+          {
+            "candidate_index": 5,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-9-EN/5",
+            "baseline_key": "'3^{1/4}'"
+          },
+          {
+            "candidate_index": 6,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-9-EN/6",
+            "baseline_key": "'\\\\sqrt[4]{3}'"
+          },
+          {
+            "candidate_index": 7,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-9-EN/7",
+            "baseline_key": "'\\\\sqrt[4]{3}'"
+          },
+          {
+            "candidate_index": 10,
+            "candidate_id": "pilot-748aae3e4534487c92c42f94d968d2c9/olymmath-hard:OlymMATH-HARD-9-EN/10",
+            "baseline_key": "'3^{1/4}'"
+          }
+        ]
+      }
+    ],
+    "split_group_count": 0,
+    "split_groups": []
+  },
+  "gate_accuracy": {
+    "cells": 120,
+    "changed_count": 24,
+    "changed": [
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 5,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "changed": true
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 10,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "changed": true
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 30,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 6
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 5
+        },
+        "changed": true
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 50,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 6
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 5
+        },
+        "changed": true
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 5,
+        "baseline": {
+          "correct": 52,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 52,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "changed": true
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 10,
+        "baseline": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 5
+        },
+        "alternative": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 4
+        },
+        "changed": true
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 30,
+        "baseline": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 2,
+          "changed": 9
+        },
+        "alternative": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 2,
+          "changed": 8
+        },
+        "changed": true
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 50,
+        "baseline": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 2,
+          "changed": 9
+        },
+        "alternative": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 2,
+          "changed": 8
+        },
+        "changed": true
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 5,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "changed": true
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 10,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "changed": true
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 30,
+        "baseline": {
+          "correct": 5,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 3,
+          "changed": 7
+        },
+        "alternative": {
+          "correct": 6,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 5
+        },
+        "changed": true
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 50,
+        "baseline": {
+          "correct": 5,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 3,
+          "changed": 7
+        },
+        "alternative": {
+          "correct": 6,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 5
+        },
+        "changed": true
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 5,
+        "baseline": {
+          "correct": 51,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 4
+        },
+        "alternative": {
+          "correct": 51,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 3
+        },
+        "changed": true
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 10,
+        "baseline": {
+          "correct": 51,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 5
+        },
+        "alternative": {
+          "correct": 51,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 4
+        },
+        "changed": true
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 30,
+        "baseline": {
+          "correct": 48,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 5,
+          "changed": 10
+        },
+        "alternative": {
+          "correct": 49,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 4,
+          "changed": 8
+        },
+        "changed": true
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 50,
+        "baseline": {
+          "correct": 48,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 5,
+          "changed": 10
+        },
+        "alternative": {
+          "correct": 49,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 4,
+          "changed": 8
+        },
+        "changed": true
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 30,
+        "baseline": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 8
+        },
+        "alternative": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 7
+        },
+        "changed": true
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 50,
+        "baseline": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 8
+        },
+        "alternative": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 7
+        },
+        "changed": true
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 30,
+        "baseline": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 4,
+          "changed": 14
+        },
+        "alternative": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 4,
+          "changed": 13
+        },
+        "changed": true
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 50,
+        "baseline": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 4,
+          "changed": 14
+        },
+        "alternative": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 4,
+          "changed": 13
+        },
+        "changed": true
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 30,
+        "baseline": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 8
+        },
+        "alternative": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 7
+        },
+        "changed": true
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 50,
+        "baseline": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 8
+        },
+        "alternative": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 7
+        },
+        "changed": true
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 30,
+        "baseline": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 4,
+          "changed": 14
+        },
+        "alternative": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 4,
+          "changed": 13
+        },
+        "changed": true
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 50,
+        "baseline": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 4,
+          "changed": 14
+        },
+        "alternative": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 4,
+          "changed": 13
+        },
+        "changed": true
+      }
+    ],
+    "rows": [
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 5,
+        "baseline": {
+          "correct": 44,
+          "questions": 50,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 44,
+          "questions": 50,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 10,
+        "baseline": {
+          "correct": 45,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 4
+        },
+        "alternative": {
+          "correct": 45,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 4
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 30,
+        "baseline": {
+          "correct": 44,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 5
+        },
+        "alternative": {
+          "correct": 44,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 5
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 50,
+        "baseline": {
+          "correct": 44,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 5
+        },
+        "alternative": {
+          "correct": 44,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 5
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 5,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 10,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 30,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 5
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 5
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 50,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 5
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 5
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 5,
+        "baseline": {
+          "correct": 51,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 51,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 10,
+        "baseline": {
+          "correct": 52,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 5
+        },
+        "alternative": {
+          "correct": 52,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 5
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 30,
+        "baseline": {
+          "correct": 51,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 4,
+          "changed": 10
+        },
+        "alternative": {
+          "correct": 51,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 4,
+          "changed": 10
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 50,
+        "baseline": {
+          "correct": 51,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 4,
+          "changed": 10
+        },
+        "alternative": {
+          "correct": 51,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 4,
+          "changed": 10
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 5,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 10,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 30,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 50,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 5,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 10,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 30,
+        "baseline": {
+          "correct": 9,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 9,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 50,
+        "baseline": {
+          "correct": 9,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 9,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 5,
+        "baseline": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 10,
+        "baseline": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 30,
+        "baseline": {
+          "correct": 55,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 1,
+          "changed": 4
+        },
+        "alternative": {
+          "correct": 55,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 1,
+          "changed": 4
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_0.6b",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 50,
+        "baseline": {
+          "correct": 55,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 1,
+          "changed": 4
+        },
+        "alternative": {
+          "correct": 55,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 1,
+          "changed": 4
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 5,
+        "baseline": {
+          "correct": 45,
+          "questions": 50,
+          "fixes": 0,
+          "breaks": 0,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 45,
+          "questions": 50,
+          "fixes": 0,
+          "breaks": 0,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 10,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 30,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 50,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 5,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "changed": true
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 10,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "changed": true
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 30,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 6
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 5
+        },
+        "changed": true
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 50,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 6
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 5
+        },
+        "changed": true
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 5,
+        "baseline": {
+          "correct": 52,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 52,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "changed": true
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 10,
+        "baseline": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 5
+        },
+        "alternative": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 4
+        },
+        "changed": true
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 30,
+        "baseline": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 2,
+          "changed": 9
+        },
+        "alternative": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 2,
+          "changed": 8
+        },
+        "changed": true
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 50,
+        "baseline": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 2,
+          "changed": 9
+        },
+        "alternative": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 2,
+          "changed": 8
+        },
+        "changed": true
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 5,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 10,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 30,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 50,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 5,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 10,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 30,
+        "baseline": {
+          "correct": 8,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 8,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 50,
+        "baseline": {
+          "correct": 8,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 8,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 5,
+        "baseline": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 10,
+        "baseline": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 30,
+        "baseline": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "orm_1.7b",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 50,
+        "baseline": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 5,
+        "baseline": {
+          "correct": 44,
+          "questions": 50,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 44,
+          "questions": 50,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "changed": false
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 10,
+        "baseline": {
+          "correct": 44,
+          "questions": 50,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 44,
+          "questions": 50,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "changed": false
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 30,
+        "baseline": {
+          "correct": 43,
+          "questions": 50,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 43,
+          "questions": 50,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 50,
+        "baseline": {
+          "correct": 43,
+          "questions": 50,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 43,
+          "questions": 50,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 5,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "changed": true
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 10,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "changed": true
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 30,
+        "baseline": {
+          "correct": 5,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 3,
+          "changed": 7
+        },
+        "alternative": {
+          "correct": 6,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 5
+        },
+        "changed": true
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 50,
+        "baseline": {
+          "correct": 5,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 3,
+          "changed": 7
+        },
+        "alternative": {
+          "correct": 6,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 5
+        },
+        "changed": true
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 5,
+        "baseline": {
+          "correct": 51,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 4
+        },
+        "alternative": {
+          "correct": 51,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 3
+        },
+        "changed": true
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 10,
+        "baseline": {
+          "correct": 51,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 5
+        },
+        "alternative": {
+          "correct": 51,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 4
+        },
+        "changed": true
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 30,
+        "baseline": {
+          "correct": 48,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 5,
+          "changed": 10
+        },
+        "alternative": {
+          "correct": 49,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 4,
+          "changed": 8
+        },
+        "changed": true
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 50,
+        "baseline": {
+          "correct": 48,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 5,
+          "changed": 10
+        },
+        "alternative": {
+          "correct": 49,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 4,
+          "changed": 8
+        },
+        "changed": true
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 5,
+        "baseline": {
+          "correct": 45,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 45,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "changed": false
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 10,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 30,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 50,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 5,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 10,
+        "baseline": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 30,
+        "baseline": {
+          "correct": 8,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 8,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "changed": false
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 50,
+        "baseline": {
+          "correct": 8,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 8,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "changed": false
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 5,
+        "baseline": {
+          "correct": 52,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 52,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 2,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 10,
+        "baseline": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 2,
+          "changed": 4
+        },
+        "alternative": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 2,
+          "changed": 4
+        },
+        "changed": false
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 30,
+        "baseline": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 2,
+          "changed": 5
+        },
+        "alternative": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 2,
+          "changed": 5
+        },
+        "changed": false
+      },
+      {
+        "verifier": "prm",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 50,
+        "baseline": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 2,
+          "changed": 5
+        },
+        "alternative": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 2,
+          "changed": 5
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 5,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 10,
+        "baseline": {
+          "correct": 47,
+          "questions": 50,
+          "fixes": 3,
+          "breaks": 1,
+          "changed": 5
+        },
+        "alternative": {
+          "correct": 47,
+          "questions": 50,
+          "fixes": 3,
+          "breaks": 1,
+          "changed": 5
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 30,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 3,
+          "breaks": 2,
+          "changed": 6
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 3,
+          "breaks": 2,
+          "changed": 6
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 50,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 3,
+          "breaks": 2,
+          "changed": 6
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 3,
+          "breaks": 2,
+          "changed": 6
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 5,
+        "baseline": {
+          "correct": 8,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 8,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 10,
+        "baseline": {
+          "correct": 9,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 9,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 30,
+        "baseline": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 8
+        },
+        "alternative": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 7
+        },
+        "changed": true
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 50,
+        "baseline": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 8
+        },
+        "alternative": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 7
+        },
+        "changed": true
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 5,
+        "baseline": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 2,
+          "changed": 5
+        },
+        "alternative": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 2,
+          "changed": 5
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 10,
+        "baseline": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 5,
+          "breaks": 2,
+          "changed": 8
+        },
+        "alternative": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 5,
+          "breaks": 2,
+          "changed": 8
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 30,
+        "baseline": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 4,
+          "changed": 14
+        },
+        "alternative": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 4,
+          "changed": 13
+        },
+        "changed": true
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 50,
+        "baseline": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 4,
+          "changed": 14
+        },
+        "alternative": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 4,
+          "changed": 13
+        },
+        "changed": true
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 5,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 10,
+        "baseline": {
+          "correct": 47,
+          "questions": 50,
+          "fixes": 3,
+          "breaks": 1,
+          "changed": 5
+        },
+        "alternative": {
+          "correct": 47,
+          "questions": 50,
+          "fixes": 3,
+          "breaks": 1,
+          "changed": 5
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 30,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 3,
+          "breaks": 2,
+          "changed": 6
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 3,
+          "breaks": 2,
+          "changed": 6
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 50,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 3,
+          "breaks": 2,
+          "changed": 6
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 3,
+          "breaks": 2,
+          "changed": 6
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 5,
+        "baseline": {
+          "correct": 8,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 8,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 2
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 10,
+        "baseline": {
+          "correct": 9,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 9,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 30,
+        "baseline": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 8
+        },
+        "alternative": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 7
+        },
+        "changed": true
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 50,
+        "baseline": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 8
+        },
+        "alternative": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 7
+        },
+        "changed": true
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 5,
+        "baseline": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 2,
+          "changed": 5
+        },
+        "alternative": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 2,
+          "changed": 5
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 10,
+        "baseline": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 5,
+          "breaks": 2,
+          "changed": 8
+        },
+        "alternative": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 5,
+          "breaks": 2,
+          "changed": 8
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 30,
+        "baseline": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 4,
+          "changed": 14
+        },
+        "alternative": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 4,
+          "changed": 13
+        },
+        "changed": true
+      },
+      {
+        "verifier": "v1",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 50,
+        "baseline": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 4,
+          "changed": 14
+        },
+        "alternative": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 4,
+          "changed": 13
+        },
+        "changed": true
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 5,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 10,
+        "baseline": {
+          "correct": 47,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 47,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 30,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 4
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 4
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "best",
+        "benchmark": "aime",
+        "fraction": 50,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 4
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 4
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 5,
+        "baseline": {
+          "correct": 9,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 9,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 10,
+        "baseline": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 2
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 30,
+        "baseline": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "best",
+        "benchmark": "olymmath",
+        "fraction": 50,
+        "baseline": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 5,
+        "baseline": {
+          "correct": 55,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 55,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 2
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 10,
+        "baseline": {
+          "correct": 57,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 0,
+          "changed": 5
+        },
+        "alternative": {
+          "correct": 57,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 0,
+          "changed": 5
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 30,
+        "baseline": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 1,
+          "changed": 7
+        },
+        "alternative": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 1,
+          "changed": 7
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "best",
+        "benchmark": "pooled",
+        "fraction": 50,
+        "baseline": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 1,
+          "changed": 7
+        },
+        "alternative": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 1,
+          "changed": 7
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 5,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 10,
+        "baseline": {
+          "correct": 47,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 47,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 30,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 4
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 4
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "sum",
+        "benchmark": "aime",
+        "fraction": 50,
+        "baseline": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 4
+        },
+        "alternative": {
+          "correct": 46,
+          "questions": 50,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 4
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 5,
+        "baseline": {
+          "correct": 9,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "alternative": {
+          "correct": 9,
+          "questions": 30,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 1
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 10,
+        "baseline": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 2
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 30,
+        "baseline": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "sum",
+        "benchmark": "olymmath",
+        "fraction": 50,
+        "baseline": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 3
+        },
+        "alternative": {
+          "correct": 10,
+          "questions": 30,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 3
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 5,
+        "baseline": {
+          "correct": 55,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 2
+        },
+        "alternative": {
+          "correct": 55,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 2
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 10,
+        "baseline": {
+          "correct": 57,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 0,
+          "changed": 5
+        },
+        "alternative": {
+          "correct": 57,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 0,
+          "changed": 5
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 30,
+        "baseline": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 1,
+          "changed": 7
+        },
+        "alternative": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 1,
+          "changed": 7
+        },
+        "changed": false
+      },
+      {
+        "verifier": "v2",
+        "aggregation": "sum",
+        "benchmark": "pooled",
+        "fraction": 50,
+        "baseline": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 1,
+          "changed": 7
+        },
+        "alternative": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 1,
+          "changed": 7
+        },
+        "changed": false
+      }
+    ]
+  },
+  "timing": {
+    "elapsed_seconds": 337.97,
+    "compare_seconds": 337.683,
+    "compare_calls": 712,
+    "worker_calls": 344,
+    "cache_hits": 2644,
+    "status_counts": {
+      "different": 587,
+      "equivalent": 125
+    },
+    "timeout_seconds": 8.0
+  }
+}

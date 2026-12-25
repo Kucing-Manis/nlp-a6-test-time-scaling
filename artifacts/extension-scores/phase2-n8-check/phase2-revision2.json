@@ -1,0 +1,2084 @@
+{
+  "script": "scripts/phase2_buckets.py",
+  "revision": 2,
+  "questions": 20,
+  "composition": {
+    "aime": 10,
+    "olymmath": 10
+  },
+  "question_ids": [
+    "aime:1986:aime:13",
+    "aime:1987:aime:12",
+    "aime:1988:aime:11",
+    "aime:1988:aime:13",
+    "aime:1990:aime:12",
+    "aime:1998:aime:13",
+    "aime:1999:aime:14",
+    "aime:2000:aime-ii:12",
+    "aime:2011:aime-ii:14",
+    "aime:2016:aime-i:14",
+    "olymmath-hard:OlymMATH-HARD-0-EN",
+    "olymmath-hard:OlymMATH-HARD-12-EN",
+    "olymmath-hard:OlymMATH-HARD-17-EN",
+    "olymmath-hard:OlymMATH-HARD-18-EN",
+    "olymmath-hard:OlymMATH-HARD-33-EN",
+    "olymmath-hard:OlymMATH-HARD-34-EN",
+    "olymmath-hard:OlymMATH-HARD-44-EN",
+    "olymmath-hard:OlymMATH-HARD-80-EN",
+    "olymmath-hard:OlymMATH-HARD-95-EN",
+    "olymmath-hard:OlymMATH-HARD-97-EN"
+  ],
+  "excluded_aime": [
+    "aime:1984:aime:12",
+    "aime:1986:aime:14",
+    "aime:1986:aime:15",
+    "aime:1987:aime:11",
+    "aime:1994:aime:15",
+    "aime:1995:aime:14",
+    "aime:1995:aime:15",
+    "aime:1996:aime:13",
+    "aime:1996:aime:15",
+    "aime:2000:aime-ii:11",
+    "aime:2001:aime-ii:11",
+    "aime:2001:aime-ii:13",
+    "aime:2003:aime-i:14",
+    "aime:2003:aime-ii:14",
+    "aime:2004:aime-i:14",
+    "aime:2004:aime-ii:14",
+    "aime:2004:aime-ii:15",
+    "aime:2005:aime-i:11",
+    "aime:2005:aime-i:12",
+    "aime:2005:aime-i:14",
+    "aime:2005:aime-ii:15",
+    "aime:2006:aime-ii:11",
+    "aime:2007:aime-ii:11",
+    "aime:2008:aime-i:13",
+    "aime:2008:aime-ii:11",
+    "aime:2011:aime-ii:12",
+    "aime:2012:aime-i:11",
+    "aime:2012:aime-ii:14",
+    "aime:2013:aime-ii:14",
+    "aime:2013:aime-ii:15",
+    "aime:2015:aime-ii:12",
+    "aime:2016:aime-ii:11",
+    "aime:2018:aime-i:12",
+    "aime:2018:aime-ii:13",
+    "aime:2020:aime-i:13",
+    "aime:2021:aime-i:12",
+    "aime:2022:aime-ii:14",
+    "aime:2023:aime-ii:12",
+    "aime:2023:aime-ii:15",
+    "aime:2024:aime-ii:13"
+  ],
+  "not_evaluable_at_this_n": [],
+  "n": 8,
+  "allowed_buckets": [
+    "tie",
+    "near"
+  ],
+  "fractions": [
+    0,
+    30,
+    50,
+    70,
+    100
+  ],
+  "rules": [
+    {
+      "key": "vote",
+      "label": "vote",
+      "usable_slots": 160,
+      "questions": 20,
+      "correct": 14,
+      "aime": 10,
+      "olymmath": 4,
+      "fixes": 0,
+      "breaks": 0,
+      "aime_fixes": 0,
+      "aime_breaks": 0,
+      "unavailable": 0
+    },
+    {
+      "key": "v1",
+      "label": "V1 outcome",
+      "usable_slots": 135,
+      "questions": 20,
+      "correct": 16,
+      "aime": 10,
+      "olymmath": 6,
+      "fixes": 3,
+      "breaks": 1,
+      "aime_fixes": 0,
+      "aime_breaks": 0,
+      "unavailable": 0
+    },
+    {
+      "key": "v2",
+      "label": "V2 process",
+      "usable_slots": 156,
+      "questions": 20,
+      "correct": 16,
+      "aime": 10,
+      "olymmath": 6,
+      "fixes": 2,
+      "breaks": 0,
+      "aime_fixes": 0,
+      "aime_breaks": 0,
+      "unavailable": 0
+    },
+    {
+      "key": "orm_0.6b",
+      "label": "ORM 0.6B",
+      "usable_slots": 160,
+      "questions": 20,
+      "correct": 14,
+      "aime": 10,
+      "olymmath": 4,
+      "fixes": 2,
+      "breaks": 2,
+      "aime_fixes": 0,
+      "aime_breaks": 0,
+      "unavailable": 0
+    },
+    {
+      "key": "orm_1.7b",
+      "label": "ORM 1.7B",
+      "usable_slots": 160,
+      "questions": 20,
+      "correct": 14,
+      "aime": 10,
+      "olymmath": 4,
+      "fixes": 1,
+      "breaks": 1,
+      "aime_fixes": 0,
+      "aime_breaks": 0,
+      "unavailable": 0
+    },
+    {
+      "key": "prm",
+      "label": "PRM min",
+      "usable_slots": 160,
+      "questions": 20,
+      "correct": 12,
+      "aime": 10,
+      "olymmath": 2,
+      "fixes": 0,
+      "breaks": 2,
+      "aime_fixes": 0,
+      "aime_breaks": 0,
+      "unavailable": 0
+    }
+  ],
+  "buckets": [
+    {
+      "bucket": "unanimous",
+      "rule": "vote",
+      "label": "vote",
+      "questions": 7,
+      "vote": 7,
+      "correct": 7,
+      "fixes": 0,
+      "breaks": 0,
+      "oracle": 7
+    },
+    {
+      "bucket": "unanimous",
+      "rule": "v1",
+      "label": "V1 outcome",
+      "questions": 7,
+      "vote": 7,
+      "correct": 7,
+      "fixes": 0,
+      "breaks": 0,
+      "oracle": 7
+    },
+    {
+      "bucket": "unanimous",
+      "rule": "v2",
+      "label": "V2 process",
+      "questions": 7,
+      "vote": 7,
+      "correct": 7,
+      "fixes": 0,
+      "breaks": 0,
+      "oracle": 7
+    },
+    {
+      "bucket": "unanimous",
+      "rule": "orm_0.6b",
+      "label": "ORM 0.6B",
+      "questions": 7,
+      "vote": 7,
+      "correct": 7,
+      "fixes": 0,
+      "breaks": 0,
+      "oracle": 7
+    },
+    {
+      "bucket": "unanimous",
+      "rule": "orm_1.7b",
+      "label": "ORM 1.7B",
+      "questions": 7,
+      "vote": 7,
+      "correct": 7,
+      "fixes": 0,
+      "breaks": 0,
+      "oracle": 7
+    },
+    {
+      "bucket": "unanimous",
+      "rule": "prm",
+      "label": "PRM min",
+      "questions": 7,
+      "vote": 7,
+      "correct": 7,
+      "fixes": 0,
+      "breaks": 0,
+      "oracle": 7
+    },
+    {
+      "bucket": "tie",
+      "rule": "vote",
+      "label": "vote",
+      "questions": 2,
+      "vote": 0,
+      "correct": 0,
+      "fixes": 0,
+      "breaks": 0,
+      "oracle": 2
+    },
+    {
+      "bucket": "tie",
+      "rule": "v1",
+      "label": "V1 outcome",
+      "questions": 2,
+      "vote": 0,
+      "correct": 2,
+      "fixes": 2,
+      "breaks": 0,
+      "oracle": 2
+    },
+    {
+      "bucket": "tie",
+      "rule": "v2",
+      "label": "V2 process",
+      "questions": 2,
+      "vote": 0,
+      "correct": 1,
+      "fixes": 1,
+      "breaks": 0,
+      "oracle": 2
+    },
+    {
+      "bucket": "tie",
+      "rule": "orm_0.6b",
+      "label": "ORM 0.6B",
+      "questions": 2,
+      "vote": 0,
+      "correct": 1,
+      "fixes": 1,
+      "breaks": 0,
+      "oracle": 2
+    },
+    {
+      "bucket": "tie",
+      "rule": "orm_1.7b",
+      "label": "ORM 1.7B",
+      "questions": 2,
+      "vote": 0,
+      "correct": 1,
+      "fixes": 1,
+      "breaks": 0,
+      "oracle": 2
+    },
+    {
+      "bucket": "tie",
+      "rule": "prm",
+      "label": "PRM min",
+      "questions": 2,
+      "vote": 0,
+      "correct": 0,
+      "fixes": 0,
+      "breaks": 0,
+      "oracle": 2
+    },
+    {
+      "bucket": "near",
+      "rule": "vote",
+      "label": "vote",
+      "questions": 1,
+      "vote": 0,
+      "correct": 0,
+      "fixes": 0,
+      "breaks": 0,
+      "oracle": 0
+    },
+    {
+      "bucket": "near",
+      "rule": "v1",
+      "label": "V1 outcome",
+      "questions": 1,
+      "vote": 0,
+      "correct": 0,
+      "fixes": 0,
+      "breaks": 0,
+      "oracle": 0
+    },
+    {
+      "bucket": "near",
+      "rule": "v2",
+      "label": "V2 process",
+      "questions": 1,
+      "vote": 0,
+      "correct": 0,
+      "fixes": 0,
+      "breaks": 0,
+      "oracle": 0
+    },
+    {
+      "bucket": "near",
+      "rule": "orm_0.6b",
+      "label": "ORM 0.6B",
+      "questions": 1,
+      "vote": 0,
+      "correct": 0,
+      "fixes": 0,
+      "breaks": 0,
+      "oracle": 0
+    },
+    {
+      "bucket": "near",
+      "rule": "orm_1.7b",
+      "label": "ORM 1.7B",
+      "questions": 1,
+      "vote": 0,
+      "correct": 0,
+      "fixes": 0,
+      "breaks": 0,
+      "oracle": 0
+    },
+    {
+      "bucket": "near",
+      "rule": "prm",
+      "label": "PRM min",
+      "questions": 1,
+      "vote": 0,
+      "correct": 0,
+      "fixes": 0,
+      "breaks": 0,
+      "oracle": 0
+    },
+    {
+      "bucket": "clear",
+      "rule": "vote",
+      "label": "vote",
+      "questions": 10,
+      "vote": 7,
+      "correct": 7,
+      "fixes": 0,
+      "breaks": 0,
+      "oracle": 9
+    },
+    {
+      "bucket": "clear",
+      "rule": "v1",
+      "label": "V1 outcome",
+      "questions": 10,
+      "vote": 7,
+      "correct": 7,
+      "fixes": 1,
+      "breaks": 1,
+      "oracle": 9
+    },
+    {
+      "bucket": "clear",
+      "rule": "v2",
+      "label": "V2 process",
+      "questions": 10,
+      "vote": 7,
+      "correct": 8,
+      "fixes": 1,
+      "breaks": 0,
+      "oracle": 9
+    },
+    {
+      "bucket": "clear",
+      "rule": "orm_0.6b",
+      "label": "ORM 0.6B",
+      "questions": 10,
+      "vote": 7,
+      "correct": 6,
+      "fixes": 1,
+      "breaks": 2,
+      "oracle": 9
+    },
+    {
+      "bucket": "clear",
+      "rule": "orm_1.7b",
+      "label": "ORM 1.7B",
+      "questions": 10,
+      "vote": 7,
+      "correct": 6,
+      "fixes": 0,
+      "breaks": 1,
+      "oracle": 9
+    },
+    {
+      "bucket": "clear",
+      "rule": "prm",
+      "label": "PRM min",
+      "questions": 10,
+      "vote": 7,
+      "correct": 5,
+      "fixes": 0,
+      "breaks": 2,
+      "oracle": 9
+    }
+  ],
+  "per_question": {
+    "vote": [
+      {
+        "question_id": "aime:1986:aime:13",
+        "benchmark": "aime",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1987:aime:12",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1988:aime:11",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1988:aime:13",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1990:aime:12",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1998:aime:13",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1999:aime:14",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:2000:aime-ii:12",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:2011:aime-ii:14",
+        "benchmark": "aime",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:2016:aime-i:14",
+        "benchmark": "aime",
+        "bucket": "clear",
+        "p1": 0.875,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.5,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.875,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.875,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.625,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+        "benchmark": "olymmath",
+        "bucket": "tie",
+        "p1": 0.375,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+        "benchmark": "olymmath",
+        "bucket": "tie",
+        "p1": 0.25,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.5,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+        "benchmark": "olymmath",
+        "bucket": "near",
+        "p1": 0.5,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      }
+    ],
+    "v1": [
+      {
+        "question_id": "aime:1986:aime:13",
+        "benchmark": "aime",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1987:aime:12",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1988:aime:11",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1988:aime:13",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1990:aime:12",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1998:aime:13",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1999:aime:14",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:2000:aime-ii:12",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:2011:aime-ii:14",
+        "benchmark": "aime",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:2016:aime-i:14",
+        "benchmark": "aime",
+        "bucket": "clear",
+        "p1": 0.875,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.5,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.875,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.875,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": false,
+        "correct": true,
+        "available": true,
+        "fix": true,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.625,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+        "benchmark": "olymmath",
+        "bucket": "tie",
+        "p1": 0.375,
+        "vote_correct": false,
+        "correct": true,
+        "available": true,
+        "fix": true,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+        "benchmark": "olymmath",
+        "bucket": "tie",
+        "p1": 0.25,
+        "vote_correct": false,
+        "correct": true,
+        "available": true,
+        "fix": true,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.5,
+        "vote_correct": true,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": true
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+        "benchmark": "olymmath",
+        "bucket": "near",
+        "p1": 0.5,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      }
+    ],
+    "v2": [
+      {
+        "question_id": "aime:1986:aime:13",
+        "benchmark": "aime",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1987:aime:12",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1988:aime:11",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1988:aime:13",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1990:aime:12",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1998:aime:13",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1999:aime:14",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:2000:aime-ii:12",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:2011:aime-ii:14",
+        "benchmark": "aime",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:2016:aime-i:14",
+        "benchmark": "aime",
+        "bucket": "clear",
+        "p1": 0.875,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.5,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.875,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.875,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": false,
+        "correct": true,
+        "available": true,
+        "fix": true,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.625,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+        "benchmark": "olymmath",
+        "bucket": "tie",
+        "p1": 0.375,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+        "benchmark": "olymmath",
+        "bucket": "tie",
+        "p1": 0.25,
+        "vote_correct": false,
+        "correct": true,
+        "available": true,
+        "fix": true,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.5,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+        "benchmark": "olymmath",
+        "bucket": "near",
+        "p1": 0.5,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      }
+    ],
+    "orm_0.6b": [
+      {
+        "question_id": "aime:1986:aime:13",
+        "benchmark": "aime",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1987:aime:12",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1988:aime:11",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1988:aime:13",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1990:aime:12",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1998:aime:13",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1999:aime:14",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:2000:aime-ii:12",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:2011:aime-ii:14",
+        "benchmark": "aime",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:2016:aime-i:14",
+        "benchmark": "aime",
+        "bucket": "clear",
+        "p1": 0.875,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.5,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.875,
+        "vote_correct": true,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": true
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.875,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": false,
+        "correct": true,
+        "available": true,
+        "fix": true,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.625,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+        "benchmark": "olymmath",
+        "bucket": "tie",
+        "p1": 0.375,
+        "vote_correct": false,
+        "correct": true,
+        "available": true,
+        "fix": true,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+        "benchmark": "olymmath",
+        "bucket": "tie",
+        "p1": 0.25,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.5,
+        "vote_correct": true,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": true
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+        "benchmark": "olymmath",
+        "bucket": "near",
+        "p1": 0.5,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      }
+    ],
+    "orm_1.7b": [
+      {
+        "question_id": "aime:1986:aime:13",
+        "benchmark": "aime",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1987:aime:12",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1988:aime:11",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1988:aime:13",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1990:aime:12",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1998:aime:13",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1999:aime:14",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:2000:aime-ii:12",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:2011:aime-ii:14",
+        "benchmark": "aime",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:2016:aime-i:14",
+        "benchmark": "aime",
+        "bucket": "clear",
+        "p1": 0.875,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.5,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.875,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.875,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.625,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+        "benchmark": "olymmath",
+        "bucket": "tie",
+        "p1": 0.375,
+        "vote_correct": false,
+        "correct": true,
+        "available": true,
+        "fix": true,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+        "benchmark": "olymmath",
+        "bucket": "tie",
+        "p1": 0.25,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.5,
+        "vote_correct": true,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": true
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+        "benchmark": "olymmath",
+        "bucket": "near",
+        "p1": 0.5,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      }
+    ],
+    "prm": [
+      {
+        "question_id": "aime:1986:aime:13",
+        "benchmark": "aime",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1987:aime:12",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1988:aime:11",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1988:aime:13",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1990:aime:12",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1998:aime:13",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:1999:aime:14",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:2000:aime-ii:12",
+        "benchmark": "aime",
+        "bucket": "unanimous",
+        "p1": 1.0,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:2011:aime-ii:14",
+        "benchmark": "aime",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "aime:2016:aime-i:14",
+        "benchmark": "aime",
+        "bucket": "clear",
+        "p1": 0.875,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.5,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.875,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.875,
+        "vote_correct": true,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": true
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.625,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.75,
+        "vote_correct": true,
+        "correct": true,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+        "benchmark": "olymmath",
+        "bucket": "tie",
+        "p1": 0.375,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+        "benchmark": "olymmath",
+        "bucket": "tie",
+        "p1": 0.25,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+        "benchmark": "olymmath",
+        "bucket": "clear",
+        "p1": 0.5,
+        "vote_correct": true,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": true
+      },
+      {
+        "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+        "benchmark": "olymmath",
+        "bucket": "near",
+        "p1": 0.5,
+        "vote_correct": false,
+        "correct": false,
+        "available": true,
+        "fix": false,
+        "break": false
+      }
+    ]
+  },
+  "two_level": {
+    "aime": {
+      "orm_0.6b": {
+        "eligible": 9,
+        "vote_accuracy": 45,
+        "rows": [
+          {
+            "fraction": 0,
+            "verify": 0,
+            "eligible": 9,
+            "correct": 45,
+            "questions": 50,
+            "flat_verify": 0,
+            "flat_correct": 45
+          },
+          {
+            "fraction": 30,
+            "verify": 9,
+            "eligible": 9,
+            "correct": 45,
+            "questions": 50,
+            "flat_verify": 15,
+            "flat_correct": 44
+          },
+          {
+            "fraction": 50,
+            "verify": 9,
+            "eligible": 9,
+            "correct": 45,
+            "questions": 50,
+            "flat_verify": 25,
+            "flat_correct": 44
+          },
+          {
+            "fraction": 70,
+            "verify": 9,
+            "eligible": 9,
+            "correct": 45,
+            "questions": 50,
+            "flat_verify": 35,
+            "flat_correct": 43
+          },
+          {
+            "fraction": 100,
+            "verify": 9,
+            "eligible": 9,
+            "correct": 45,
+            "questions": 50,
+            "flat_verify": 50,
+            "flat_correct": 43
+          }
+        ]
+      },
+      "orm_1.7b": {
+        "eligible": 9,
+        "vote_accuracy": 45,
+        "rows": [
+          {
+            "fraction": 0,
+            "verify": 0,
+            "eligible": 9,
+            "correct": 45,
+            "questions": 50,
+            "flat_verify": 0,
+            "flat_correct": 45
+          },
+          {
+            "fraction": 30,
+            "verify": 9,
+            "eligible": 9,
+            "correct": 46,
+            "questions": 50,
+            "flat_verify": 15,
+            "flat_correct": 46
+          },
+          {
+            "fraction": 50,
+            "verify": 9,
+            "eligible": 9,
+            "correct": 46,
+            "questions": 50,
+            "flat_verify": 25,
+            "flat_correct": 46
+          },
+          {
+            "fraction": 70,
+            "verify": 9,
+            "eligible": 9,
+            "correct": 46,
+            "questions": 50,
+            "flat_verify": 35,
+            "flat_correct": 45
+          },
+          {
+            "fraction": 100,
+            "verify": 9,
+            "eligible": 9,
+            "correct": 46,
+            "questions": 50,
+            "flat_verify": 50,
+            "flat_correct": 45
+          }
+        ]
+      },
+      "prm": {
+        "eligible": 9,
+        "vote_accuracy": 45,
+        "rows": [
+          {
+            "fraction": 0,
+            "verify": 0,
+            "eligible": 9,
+            "correct": 45,
+            "questions": 50,
+            "flat_verify": 0,
+            "flat_correct": 45
+          },
+          {
+            "fraction": 30,
+            "verify": 9,
+            "eligible": 9,
+            "correct": 43,
+            "questions": 50,
+            "flat_verify": 15,
+            "flat_correct": 40
+          },
+          {
+            "fraction": 50,
+            "verify": 9,
+            "eligible": 9,
+            "correct": 43,
+            "questions": 50,
+            "flat_verify": 25,
+            "flat_correct": 38
+          },
+          {
+            "fraction": 70,
+            "verify": 9,
+            "eligible": 9,
+            "correct": 43,
+            "questions": 50,
+            "flat_verify": 35,
+            "flat_correct": 37
+          },
+          {
+            "fraction": 100,
+            "verify": 9,
+            "eligible": 9,
+            "correct": 43,
+            "questions": 50,
+            "flat_verify": 50,
+            "flat_correct": 37
+          }
+        ]
+      }
+    },
+    "olymmath": {
+      "orm_0.6b": {
+        "eligible": 3,
+        "vote_accuracy": 4,
+        "rows": [
+          {
+            "fraction": 0,
+            "verify": 0,
+            "eligible": 3,
+            "correct": 4,
+            "questions": 10,
+            "flat_verify": 0,
+            "flat_correct": 4
+          },
+          {
+            "fraction": 30,
+            "verify": 3,
+            "eligible": 3,
+            "correct": 5,
+            "questions": 10,
+            "flat_verify": 3,
+            "flat_correct": 5
+          },
+          {
+            "fraction": 50,
+            "verify": 3,
+            "eligible": 3,
+            "correct": 5,
+            "questions": 10,
+            "flat_verify": 5,
+            "flat_correct": 4
+          },
+          {
+            "fraction": 70,
+            "verify": 3,
+            "eligible": 3,
+            "correct": 5,
+            "questions": 10,
+            "flat_verify": 7,
+            "flat_correct": 5
+          },
+          {
+            "fraction": 100,
+            "verify": 3,
+            "eligible": 3,
+            "correct": 5,
+            "questions": 10,
+            "flat_verify": 10,
+            "flat_correct": 4
+          }
+        ]
+      },
+      "orm_1.7b": {
+        "eligible": 3,
+        "vote_accuracy": 4,
+        "rows": [
+          {
+            "fraction": 0,
+            "verify": 0,
+            "eligible": 3,
+            "correct": 4,
+            "questions": 10,
+            "flat_verify": 0,
+            "flat_correct": 4
+          },
+          {
+            "fraction": 30,
+            "verify": 3,
+            "eligible": 3,
+            "correct": 5,
+            "questions": 10,
+            "flat_verify": 3,
+            "flat_correct": 5
+          },
+          {
+            "fraction": 50,
+            "verify": 3,
+            "eligible": 3,
+            "correct": 5,
+            "questions": 10,
+            "flat_verify": 5,
+            "flat_correct": 4
+          },
+          {
+            "fraction": 70,
+            "verify": 3,
+            "eligible": 3,
+            "correct": 5,
+            "questions": 10,
+            "flat_verify": 7,
+            "flat_correct": 4
+          },
+          {
+            "fraction": 100,
+            "verify": 3,
+            "eligible": 3,
+            "correct": 5,
+            "questions": 10,
+            "flat_verify": 10,
+            "flat_correct": 4
+          }
+        ]
+      },
+      "prm": {
+        "eligible": 3,
+        "vote_accuracy": 4,
+        "rows": [
+          {
+            "fraction": 0,
+            "verify": 0,
+            "eligible": 3,
+            "correct": 4,
+            "questions": 10,
+            "flat_verify": 0,
+            "flat_correct": 4
+          },
+          {
+            "fraction": 30,
+            "verify": 3,
+            "eligible": 3,
+            "correct": 4,
+            "questions": 10,
+            "flat_verify": 3,
+            "flat_correct": 4
+          },
+          {
+            "fraction": 50,
+            "verify": 3,
+            "eligible": 3,
+            "correct": 4,
+            "questions": 10,
+            "flat_verify": 5,
+            "flat_correct": 3
+          },
+          {
+            "fraction": 70,
+            "verify": 3,
+            "eligible": 3,
+            "correct": 4,
+            "questions": 10,
+            "flat_verify": 7,
+            "flat_correct": 3
+          },
+          {
+            "fraction": 100,
+            "verify": 3,
+            "eligible": 3,
+            "correct": 4,
+            "questions": 10,
+            "flat_verify": 10,
+            "flat_correct": 2
+          }
+        ]
+      }
+    }
+  }
+}

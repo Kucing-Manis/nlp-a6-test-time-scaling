@@ -1,0 +1,1148 @@
+{
+  "candidate_slots": 160,
+  "config": {
+    "budgets": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "method": "M3-V1",
+    "pool_size": 8,
+    "prompt": "Evaluate the following proposed solution to a mathematical problem.\n\nAssess whether the reasoning and calculations support a correct final answer to the original problem. Check for mathematical errors, unsupported assumptions, missing cases, and inconsistencies.\n\nYou may independently derive a solution to cross-check the proposed answer if necessary. Assess the correctness of the proposed answer, rather than substituting your own answer.\n\nAssign an overall correctness score between 0 and 100, where:\n\n- 0 indicates that the final answer is certainly incorrect.\n- 50 indicates substantial uncertainty about the correctness of the final answer.\n- 100 indicates that the final answer is certainly correct.\n\nDo not revise or replace the proposed solution. Briefly explain the main reasons for your assessment.\n\nProblem:\n{question}\n\nProposed solution:\n{candidate_solution}\n\nConclude with exactly one line in the following format:\n\nFINAL_SCORE: <integer between 0 and 100>",
+    "prompt_version": "independent-outcome-score-v1",
+    "request_parameters": {
+      "base_url": "https://api.deepseek.com",
+      "completions": 1,
+      "initial_backoff_seconds": 0.5,
+      "max_backoff_seconds": 8.0,
+      "max_concurrency": 5,
+      "max_retries": 2,
+      "max_tokens": 4096,
+      "model": "deepseek-flash",
+      "stream": false,
+      "temperature": 0.0,
+      "thinking_enabled": false,
+      "timeout_seconds": 60
+    },
+    "subsample_budgets": [
+      1,
+      2,
+      4
+    ],
+    "subsample_draws": 100,
+    "subsample_seed": 42
+  },
+  "config_id": "m3-v1-45f829db0c14de0c73351bede50911d7065d3300d7f3b172f83a282fad227ca0",
+  "eligibility_sha256": "ac550e3eb92d39116600aa56638abeedb19988d96eeecd8c5d0850e8ad45c004",
+  "plan_sha256": "4e33abf6a21cb7eba725800153a408052a908cb88eb56f49b8cfdc8e7794c04b",
+  "planned_verifier_requests": 157,
+  "run_id": "m3-v1-136ebcd32e2844af8a2054ad9e30318f",
+  "schema_version": 1,
+  "sources": {
+    "generation_runs": {
+      "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292": {
+        "config": {
+          "candidates_per_question": 8,
+          "format_examples": {
+            "gsm": "FINAL_ANSWER: 42",
+            "math": "FINAL_ANSWER: $\\boxed{\\frac{1}{2}}$"
+          },
+          "mode": "olymmath-hard",
+          "prefixes": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "prompt_rule": "Solve the problem using natural reasoning. End with exactly one FINAL_ANSWER line containing a single boxed LaTeX answer. Use the following line only as a formatting example and substitute your own answer:\n{example}\n\n{question_text}",
+          "questions_per_benchmark": 10,
+          "request_parameters": {
+            "base_url": "https://api.deepseek.com",
+            "completions": 1,
+            "initial_backoff_seconds": 0.5,
+            "max_backoff_seconds": 8.0,
+            "max_concurrency": 5,
+            "max_retries": 2,
+            "max_tokens": 8192,
+            "model": "deepseek-flash",
+            "stream": false,
+            "temperature": 0.7,
+            "thinking_enabled": false,
+            "timeout_seconds": 60.0
+          },
+          "subsampling": {
+            "rounds": 100,
+            "seed": 42
+          }
+        },
+        "config_id": "pilot-4b1bd9d1dfb2980b57234ab6e25c73e2afde7fbb56f5cc86c9eb1fca1eb4aae0",
+        "manifest_sha256": "4ea2ba7429b994bdee6705a8b1a4c242f4f561910ca4fe341f06cf5d75be231b",
+        "run_id": "pilot-8498fa5f49ee4ff4b10a20151254a292",
+        "subset": {
+          "manifest_sha256": "10ff28bce0a272e1ceff0cea674f7b48e6ba67b4aaf4f28c96ef506b1e2ae4a6",
+          "metadata": {
+            "audit_sha256": {
+              "answer-compatibility.json": "0861a744a4c633a3800ecbaf1d89cce9bf53e5f6fc88bb09aa7528dd1910bc82",
+              "audit-summary.json": "4062f1f9a3e83bc74a30ba10254d87a71d0bfb8916d685b02f6f1c5b3fda96bb",
+              "proposed-development.json": "2fd01661f5b5cae5fab07aedfaf42e9b4e619701603348eb025e3503b7399982",
+              "source-metadata.json": "15af29089ac7581442486a234facfc9e17883ceafd4989a49228aa17412026a1"
+            },
+            "eligible_question_count": 90,
+            "held_out_policy": {
+              "allocated": false,
+              "allow_known_template_groups_across_splits": false,
+              "preferred_max_test_representatives_per_known_group": 1
+            },
+            "known_template_groups": [
+              {
+                "source_example_ids": [
+                  "OlymMATH-HARD-38-EN",
+                  "OlymMATH-HARD-54-EN"
+                ],
+                "source_rows": [
+                  38,
+                  54
+                ]
+              }
+            ],
+            "python_version": "3.12.9",
+            "questions_per_benchmark": 10,
+            "questions_sha256": "7212d126811729e38fdd97686b322f269b94bd244e7a67930e1f43c1e0371b7f",
+            "sampling": "Allocate 10 slots proportionally by largest remainder; break remainder ties alphabetically. Use one fresh Python Random(42) and sample without replacement within each subject, processing subjects alphabetically and candidates in ascending zero-based JSONL row order. Emit in source order.",
+            "schema_version": 1,
+            "seed": 42,
+            "source_file": "data/OlymMATH-EN-HARD.jsonl",
+            "source_sha256": "f43b48f5569a5e6d3068e110f8ce6c5ec641ba4d6ba06d9a91a1c944526b7be4",
+            "sources": [
+              {
+                "benchmark": "olymmath-hard",
+                "config": "en-hard",
+                "dataset": "RUC-AIBOX/OlymMATH",
+                "revision": "b30d1a2812371c1675d3f1ea28b9026a3b0b4eea",
+                "selected": [
+                  {
+                    "instance_id": null,
+                    "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+                    "source_example_id": "OlymMATH-HARD-0-EN",
+                    "source_row_index": 0,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+                    "source_example_id": "OlymMATH-HARD-12-EN",
+                    "source_row_index": 12,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+                    "source_example_id": "OlymMATH-HARD-17-EN",
+                    "source_row_index": 17,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+                    "source_example_id": "OlymMATH-HARD-18-EN",
+                    "source_row_index": 18,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+                    "source_example_id": "OlymMATH-HARD-33-EN",
+                    "source_row_index": 33,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+                    "source_example_id": "OlymMATH-HARD-34-EN",
+                    "source_row_index": 34,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+                    "source_example_id": "OlymMATH-HARD-44-EN",
+                    "source_row_index": 44,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+                    "source_example_id": "OlymMATH-HARD-80-EN",
+                    "source_row_index": 80,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+                    "source_example_id": "OlymMATH-HARD-95-EN",
+                    "source_row_index": 95,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+                    "source_example_id": "OlymMATH-HARD-97-EN",
+                    "source_row_index": 97,
+                    "template_id": null
+                  }
+                ],
+                "selected_template_ids": [],
+                "source_row_count": 100,
+                "split": "test"
+              }
+            ],
+            "subject_allocation": {
+              "Algebra": 3,
+              "Combinatorics": 2,
+              "Geometry": 2,
+              "Number Theory": 3
+            }
+          },
+          "questions_sha256": "7212d126811729e38fdd97686b322f269b94bd244e7a67930e1f43c1e0371b7f"
+        }
+      },
+      "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4": {
+        "config": {
+          "candidates_per_question": 32,
+          "format_examples": {
+            "aime": "FINAL_ANSWER: 007",
+            "gsm": "FINAL_ANSWER: 42",
+            "math": "FINAL_ANSWER: $\\boxed{\\frac{1}{2}}$"
+          },
+          "mode": "aime-late",
+          "prefixes": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "prompt_rule": "Solve the problem using natural reasoning. End with exactly one final-answer line containing one integer from 0 to 999. Use the following line only as a formatting example and substitute your own answer:\n{example}\n\n{question_text}",
+          "questions_per_benchmark": 50,
+          "request_parameters": {
+            "base_url": "https://api.deepseek.com",
+            "completions": 1,
+            "initial_backoff_seconds": 0.5,
+            "max_backoff_seconds": 8.0,
+            "max_concurrency": 5,
+            "max_retries": 2,
+            "max_tokens": 8192,
+            "model": "deepseek-flash",
+            "stream": false,
+            "temperature": 0.7,
+            "thinking_enabled": false,
+            "timeout_seconds": 60.0
+          },
+          "stage_limits": [
+            8,
+            16,
+            32
+          ],
+          "subsampling": {
+            "rounds": 100,
+            "seed": 42
+          }
+        },
+        "config_id": "pilot-2b23020848b37427c5fcd238ed27aa4cca2981840209f0782e2cf146297c6640",
+        "manifest_sha256": "5ed65d3a93e137a0d2699ef6f0ebf1516acdda3d23f7753feb9670b38a288017",
+        "run_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+        "subset": {
+          "manifest_sha256": "5801b217b244b2268112f7942b3a9f2a8cebc93003a0ef71f7c99b1c5e374f89",
+          "metadata": {
+            "additional_sampling_pool_size": 298,
+            "audit": {
+              "audit_software": {
+                "datasets": "5.2.0",
+                "huggingface-hub": "2.5.0",
+                "platform": "Windows",
+                "pyarrow": "26.0.1",
+                "python": "3.12.9"
+              },
+              "development_inputs": {
+                "math-level5-seed-42": {
+                  "questions_sha256": "38c654611a3bde9c7e8b74c390996bd93fa62f6ce04d7a1aa9334c757a50604d",
+                  "row_count": 20
+                },
+                "seed-42": {
+                  "questions_sha256": "3e364164f624e847849a64997ed9d30a0e7e75f5d65f3274510b4946e74230a0",
+                  "row_count": 60
+                }
+              },
+              "flagged_rows_sha256": "d4af19a8f3f7a67b20509914c9ca1272c95c916caabaa41fd2dab4c22edc5553",
+              "source_provenance": {
+                "license": "The pinned Hub card has no explicit license field and the repository has no license file. The card points to AoPS Wiki terms. No blanket redistribution permission was established for problems or human-written solutions.",
+                "local_arrow_sha256": {
+                  "data-00000-of-00001.arrow": "f4aef7beb46c1f0a7568b3d62c73ebb5ff9409962f5df2f37b1ce39827f9c1e7"
+                },
+                "reported_upstream": "Art of Problem Solving Wiki: AIME Problems and Solutions",
+                "source_parquet_sha256": "046308535b5fc06b501bd3311c7c5080eaaef00239e7069bb0181b73b88b2d63",
+                "upstream_url": "https://artofproblemsolving.com/wiki/index.php/AIME_Problems_and_Solutions"
+              },
+              "summary_sha256": "c1b60961262292b12007a5c6db70d47134a6a42d00ae0563c82b9ad7a7a9c648"
+            },
+            "band_allocation": {
+              "1-5": 0,
+              "11-15": 50,
+              "6-10": 0
+            },
+            "corrected_questions_sha256": "91192da3c47d46bbeeda7d49b742f456b4459f895c290722f332e8821cb4615d",
+            "datasets_version": "5.2.0",
+            "eligibility_amendment": {
+              "exclusion": {
+                "classification": "confirmed_incomplete_statement",
+                "question_id": "aime:1997:aime:13",
+                "reason": "The defining equation is absent from the pinned statement and present in the published competition record.",
+                "source_row_index": 222,
+                "statement_source": "https://live.poshenloh.com/past-contests/aime/1997/problem/13"
+              },
+              "filename": "eligibility-amendment-v2.json",
+              "frozen_audit": {
+                "flagged_rows_sha256": "d4af19a8f3f7a67b20509914c9ca1272c95c916caabaa41fd2dab4c22edc5553",
+                "summary_sha256": "c1b60961262292b12007a5c6db70d47134a6a42d00ae0563c82b9ad7a7a9c648"
+              },
+              "proposal": {
+                "manifest_sha256": "58245e050aa3655997a0900b4d9e5c1743601f1215265620d1ba9b6aa538ea7a",
+                "questions_sha256": "b4db3520162af558576623b62e9112aea747eb74ca664a26d55147a25d1bb683",
+                "validation_sha256": "aca4c3b5b2614f5bd8ab81cfa91adf863f99032db75497307e4dc133ebc54e30"
+              },
+              "replacement_verification": {
+                "answer_key_source": "https://live.poshenloh.com/images/past-contests/pdf/aime-2000II-answers.pdf",
+                "published_answer": 131,
+                "question_id": "aime:2000:aime-ii:11",
+                "source_row_index": 280,
+                "statement_check": "English contest statement matches the pinned conditions and requested quantity; only presentation differs.",
+                "statement_sha256": "1880b2c750fc6f862207519e128660dddc14336197a41712064e95ee2fcd949d",
+                "statement_source": "https://live.poshenloh.com/es/past-contests/aime/2000II/problem/11"
+              },
+              "schema_version": 2,
+              "sha256": "3e396664a12e6347fefa2fcfd420b2e0607fbdff6c6d271cc707158a04894a9a",
+              "source_revision": "8836c8d579b5b303336c0ce12b91288ee2a8b0cf"
+            },
+            "eligibility_policy": "conservative_text_only",
+            "eligible_band_counts": {
+              "1-5": 317,
+              "11-15": 307,
+              "6-10": 307
+            },
+            "eligible_question_count": 931,
+            "excluded_question_ids": {
+              "aime:1983:aime:04": [
+                "any_visual_flag"
+              ],
+              "aime:1983:aime:12": [
+                "any_visual_flag"
+              ],
+              "aime:1983:aime:14": [
+                "any_visual_flag"
+              ],
+              "aime:1983:aime:15": [
+                "any_visual_flag"
+              ],
+              "aime:1984:aime:03": [
+                "any_visual_flag"
+              ],
+              "aime:1984:aime:15": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:1985:aime:06": [
+                "any_visual_flag"
+              ],
+              "aime:1985:aime:15": [
+                "any_visual_flag"
+              ],
+              "aime:1987:aime:06": [
+                "any_visual_flag"
+              ],
+              "aime:1987:aime:09": [
+                "any_visual_flag"
+              ],
+              "aime:1987:aime:13": [
+                "any_visual_flag"
+              ],
+              "aime:1987:aime:15": [
+                "any_visual_flag"
+              ],
+              "aime:1988:aime:01": [
+                "any_visual_flag"
+              ],
+              "aime:1988:aime:06": [
+                "any_visual_flag"
+              ],
+              "aime:1988:aime:12": [
+                "any_visual_flag"
+              ],
+              "aime:1989:aime:03": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:1989:aime:10": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:1989:aime:12": [
+                "any_visual_flag"
+              ],
+              "aime:1989:aime:14": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:1989:aime:15": [
+                "any_visual_flag"
+              ],
+              "aime:1990:aime:04": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:1990:aime:14": [
+                "any_visual_flag"
+              ],
+              "aime:1991:aime:06": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:1991:aime:07": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:1991:aime:11": [
+                "any_visual_flag"
+              ],
+              "aime:1992:aime:04": [
+                "any_visual_flag"
+              ],
+              "aime:1992:aime:12": [
+                "any_visual_flag"
+              ],
+              "aime:1993:aime:03": [
+                "any_visual_flag",
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:1993:aime:09": [
+                "any_visual_flag"
+              ],
+              "aime:1994:aime:06": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:1994:aime:07": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:1994:aime:13": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:1994:aime:14": [
+                "any_visual_flag"
+              ],
+              "aime:1995:aime:09": [
+                "any_visual_flag"
+              ],
+              "aime:1996:aime:01": [
+                "any_visual_flag"
+              ],
+              "aime:1997:aime:13": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:1998:aime:01": [
+                "no_normalized_development_overlap"
+              ],
+              "aime:1999:aime:04": [
+                "any_visual_flag"
+              ],
+              "aime:2000:aime-i:04": [
+                "any_visual_flag"
+              ],
+              "aime:2000:aime-ii:15": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:2002:aime-i:02": [
+                "any_visual_flag"
+              ],
+              "aime:2002:aime-i:06": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:2002:aime-i:10": [
+                "any_visual_flag"
+              ],
+              "aime:2004:aime-i:08": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:2004:aime-ii:07": [
+                "any_visual_flag"
+              ],
+              "aime:2005:aime-i:15": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:2006:aime-i:07": [
+                "any_visual_flag"
+              ],
+              "aime:2006:aime-i:08": [
+                "any_visual_flag"
+              ],
+              "aime:2006:aime-i:10": [
+                "any_visual_flag"
+              ],
+              "aime:2006:aime-ii:04": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:2006:aime-ii:08": [
+                "any_visual_flag"
+              ],
+              "aime:2007:aime-ii:03": [
+                "any_visual_flag"
+              ],
+              "aime:2007:aime-ii:13": [
+                "any_visual_flag"
+              ],
+              "aime:2008:aime-i:11": [
+                "no_normalized_development_overlap"
+              ],
+              "aime:2008:aime-i:15": [
+                "any_visual_flag"
+              ],
+              "aime:2008:aime-ii:10": [
+                "any_visual_flag"
+              ],
+              "aime:2008:aime-ii:15": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:2009:aime-ii:05": [
+                "any_visual_flag"
+              ],
+              "aime:2012:aime-i:07": [
+                "any_visual_flag"
+              ],
+              "aime:2012:aime-i:08": [
+                "any_visual_flag"
+              ],
+              "aime:2012:aime-i:15": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:2012:aime-ii:05": [
+                "any_visual_flag"
+              ],
+              "aime:2013:aime-i:02": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:2013:aime-i:04": [
+                "any_visual_flag"
+              ],
+              "aime:2013:aime-i:09": [
+                "any_visual_flag"
+              ],
+              "aime:2014:aime-i:01": [
+                "any_visual_flag"
+              ],
+              "aime:2014:aime-i:13": [
+                "any_visual_flag"
+              ],
+              "aime:2014:aime-ii:03": [
+                "any_visual_flag"
+              ],
+              "aime:2015:aime-i:06": [
+                "any_visual_flag"
+              ],
+              "aime:2015:aime-i:07": [
+                "any_visual_flag"
+              ],
+              "aime:2015:aime-i:15": [
+                "any_visual_flag"
+              ],
+              "aime:2015:aime-ii:09": [
+                "any_visual_flag"
+              ],
+              "aime:2015:aime-ii:15": [
+                "any_visual_flag"
+              ],
+              "aime:2016:aime-i:03": [
+                "any_visual_flag"
+              ],
+              "aime:2016:aime-ii:12": [
+                "any_visual_flag"
+              ],
+              "aime:2017:aime-i:15": [
+                "any_visual_flag"
+              ],
+              "aime:2017:aime-ii:12": [
+                "any_visual_flag"
+              ],
+              "aime:2018:aime-i:10": [
+                "any_visual_flag"
+              ],
+              "aime:2018:aime-ii:09": [
+                "any_visual_flag"
+              ],
+              "aime:2021:aime-i:02": [
+                "any_visual_flag"
+              ],
+              "aime:2021:aime-ii:02": [
+                "any_visual_flag"
+              ],
+              "aime:2022:aime-i:11": [
+                "any_visual_flag"
+              ],
+              "aime:2022:aime-ii:08": [
+                "unambiguous_integer_reference"
+              ],
+              "aime:2022:aime-ii:09": [
+                "any_visual_flag"
+              ],
+              "aime:2022:aime-ii:15": [
+                "any_visual_flag"
+              ],
+              "aime:2023:aime-i:13": [
+                "any_visual_flag"
+              ],
+              "aime:2023:aime-i:14": [
+                "any_visual_flag"
+              ],
+              "aime:2023:aime-i:15": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:2023:aime-ii:06": [
+                "any_visual_flag"
+              ],
+              "aime:2023:aime-ii:10": [
+                "any_visual_flag"
+              ],
+              "aime:2023:aime-ii:14": [
+                "any_visual_flag"
+              ],
+              "aime:2024:aime-i:05": [
+                "any_visual_flag"
+              ],
+              "aime:2024:aime-i:06": [
+                "any_visual_flag"
+              ],
+              "aime:2024:aime-i:08": [
+                "any_visual_flag"
+              ],
+              "aime:2024:aime-ii:03": [
+                "any_visual_flag"
+              ],
+              "aime:2024:aime-ii:08": [
+                "any_visual_flag"
+              ],
+              "aime:2024:aime-ii:09": [
+                "nonempty_single_coherent_statement"
+              ],
+              "aime:2024:aime-ii:15": [
+                "any_visual_flag"
+              ],
+              "aime:2025:aime-i:02": [
+                "any_visual_flag"
+              ],
+              "aime:2025:aime-i:10": [
+                "any_visual_flag"
+              ],
+              "aime:2025:aime-i:11": [
+                "any_visual_flag"
+              ],
+              "aime:2025:aime-ii:03": [
+                "any_visual_flag"
+              ],
+              "aime:2025:aime-ii:05": [
+                "any_visual_flag"
+              ],
+              "aime:2025:aime-ii:06": [
+                "any_visual_flag"
+              ]
+            },
+            "new_question_ids": [
+              "aime:1984:aime:12",
+              "aime:1986:aime:13",
+              "aime:1986:aime:15",
+              "aime:1988:aime:11",
+              "aime:1988:aime:13",
+              "aime:1990:aime:12",
+              "aime:1994:aime:15",
+              "aime:1995:aime:15",
+              "aime:1996:aime:13",
+              "aime:1996:aime:15",
+              "aime:1998:aime:13",
+              "aime:1999:aime:14",
+              "aime:2000:aime-ii:11",
+              "aime:2000:aime-ii:12",
+              "aime:2001:aime-ii:11",
+              "aime:2001:aime-ii:13",
+              "aime:2003:aime-ii:14",
+              "aime:2004:aime-ii:14",
+              "aime:2004:aime-ii:15",
+              "aime:2005:aime-i:11",
+              "aime:2005:aime-i:14",
+              "aime:2005:aime-ii:15",
+              "aime:2006:aime-ii:11",
+              "aime:2007:aime-ii:11",
+              "aime:2008:aime-i:13",
+              "aime:2008:aime-ii:11",
+              "aime:2011:aime-ii:12",
+              "aime:2011:aime-ii:14",
+              "aime:2012:aime-i:11",
+              "aime:2012:aime-ii:14",
+              "aime:2013:aime-ii:14",
+              "aime:2013:aime-ii:15",
+              "aime:2016:aime-i:14",
+              "aime:2016:aime-ii:11",
+              "aime:2018:aime-i:12",
+              "aime:2018:aime-ii:13",
+              "aime:2021:aime-i:12",
+              "aime:2022:aime-ii:14",
+              "aime:2023:aime-ii:15",
+              "aime:2024:aime-ii:13"
+            ],
+            "original_proposal": {
+              "manifest_sha256": "58245e050aa3655997a0900b4d9e5c1743601f1215265620d1ba9b6aa538ea7a",
+              "question_ids": [
+                "aime:1984:aime:12",
+                "aime:1986:aime:13",
+                "aime:1986:aime:14",
+                "aime:1986:aime:15",
+                "aime:1987:aime:11",
+                "aime:1987:aime:12",
+                "aime:1988:aime:11",
+                "aime:1988:aime:13",
+                "aime:1990:aime:12",
+                "aime:1994:aime:15",
+                "aime:1995:aime:14",
+                "aime:1995:aime:15",
+                "aime:1996:aime:13",
+                "aime:1996:aime:15",
+                "aime:1997:aime:13",
+                "aime:1998:aime:13",
+                "aime:1999:aime:14",
+                "aime:2000:aime-ii:12",
+                "aime:2001:aime-ii:11",
+                "aime:2001:aime-ii:13",
+                "aime:2003:aime-i:14",
+                "aime:2003:aime-ii:14",
+                "aime:2004:aime-i:14",
+                "aime:2004:aime-ii:14",
+                "aime:2004:aime-ii:15",
+                "aime:2005:aime-i:11",
+                "aime:2005:aime-i:12",
+                "aime:2005:aime-i:14",
+                "aime:2005:aime-ii:15",
+                "aime:2006:aime-ii:11",
+                "aime:2007:aime-ii:11",
+                "aime:2008:aime-i:13",
+                "aime:2008:aime-ii:11",
+                "aime:2011:aime-ii:12",
+                "aime:2011:aime-ii:14",
+                "aime:2012:aime-i:11",
+                "aime:2012:aime-ii:14",
+                "aime:2013:aime-ii:14",
+                "aime:2013:aime-ii:15",
+                "aime:2015:aime-ii:12",
+                "aime:2016:aime-i:14",
+                "aime:2016:aime-ii:11",
+                "aime:2018:aime-i:12",
+                "aime:2018:aime-ii:13",
+                "aime:2020:aime-i:13",
+                "aime:2021:aime-i:12",
+                "aime:2022:aime-ii:14",
+                "aime:2023:aime-ii:12",
+                "aime:2023:aime-ii:15",
+                "aime:2024:aime-ii:13"
+              ],
+              "questions_sha256": "b4db3520162af558576623b62e9112aea747eb74ca664a26d55147a25d1bb683",
+              "validation_sha256": "aca4c3b5b2614f5bd8ab81cfa91adf863f99032db75497307e4dc133ebc54e30"
+            },
+            "previous_aime": {
+              "manifest_sha256": "c330e0fe4bed90e8c8304a2327f440ad8cb67f1754b6ea1d0ea2e8a859baef38",
+              "questions_sha256": "14feeae24a83e8d60f24412a7e4475e59e9b99a543999e4f9eb18547df2f4150",
+              "retained_question_ids": [
+                "aime:1986:aime:14",
+                "aime:1987:aime:11",
+                "aime:1987:aime:12",
+                "aime:1995:aime:14",
+                "aime:2003:aime-i:14",
+                "aime:2004:aime-i:14",
+                "aime:2005:aime-i:12",
+                "aime:2015:aime-ii:12",
+                "aime:2020:aime-i:13",
+                "aime:2023:aime-ii:12"
+              ]
+            },
+            "python_version": "3.12.9",
+            "questions_per_benchmark": 50,
+            "replacement_question_id": "aime:2000:aime-ii:11",
+            "replacement_sampling_pool_size": 258,
+            "sampling": "Keep the 10 original AIME positions 11-15. From the remaining eligible positions 11-15 in ascending pinned source row order, draw 40 with one fresh Python Random(42).sample call without replacement. Output is sorted by source row index. Amendment v2 retains 49, then draws one replacement with fresh Random(42).sample from remaining eligible late rows in ascending source order. Output is sorted by source index.",
+            "schema_version": 1,
+            "seed": 42,
+            "selected_validation_issues": {},
+            "sources": [
+              {
+                "benchmark": "aime",
+                "config": "default",
+                "dataset": "Pandores/aime-1983-2025",
+                "revision": "8836c8d579b5b303336c0ce12b91288ee2a8b0cf",
+                "selected": [
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:1984:aime:12",
+                    "source_example_id": "1984:aime:12",
+                    "source_row_index": 26,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:1986:aime:13",
+                    "source_example_id": "1986:aime:13",
+                    "source_row_index": 57,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:1986:aime:14",
+                    "source_example_id": "1986:aime:14",
+                    "source_row_index": 58,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:1986:aime:15",
+                    "source_example_id": "1986:aime:15",
+                    "source_row_index": 59,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:1987:aime:11",
+                    "source_example_id": "1987:aime:11",
+                    "source_row_index": 70,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:1987:aime:12",
+                    "source_example_id": "1987:aime:12",
+                    "source_row_index": 71,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:1988:aime:11",
+                    "source_example_id": "1988:aime:11",
+                    "source_row_index": 85,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:1988:aime:13",
+                    "source_example_id": "1988:aime:13",
+                    "source_row_index": 87,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:1990:aime:12",
+                    "source_example_id": "1990:aime:12",
+                    "source_row_index": 116,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:1994:aime:15",
+                    "source_example_id": "1994:aime:15",
+                    "source_row_index": 179,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:1995:aime:14",
+                    "source_example_id": "1995:aime:14",
+                    "source_row_index": 193,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:1995:aime:15",
+                    "source_example_id": "1995:aime:15",
+                    "source_row_index": 194,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:1996:aime:13",
+                    "source_example_id": "1996:aime:13",
+                    "source_row_index": 207,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:1996:aime:15",
+                    "source_example_id": "1996:aime:15",
+                    "source_row_index": 209,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:1998:aime:13",
+                    "source_example_id": "1998:aime:13",
+                    "source_row_index": 237,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:1999:aime:14",
+                    "source_example_id": "1999:aime:14",
+                    "source_row_index": 253,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2000:aime-ii:11",
+                    "source_example_id": "2000:aime-ii:11",
+                    "source_row_index": 280,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2000:aime-ii:12",
+                    "source_example_id": "2000:aime-ii:12",
+                    "source_row_index": 281,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2001:aime-ii:11",
+                    "source_example_id": "2001:aime-ii:11",
+                    "source_row_index": 310,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2001:aime-ii:13",
+                    "source_example_id": "2001:aime-ii:13",
+                    "source_row_index": 312,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2003:aime-i:14",
+                    "source_example_id": "2003:aime-i:14",
+                    "source_row_index": 358,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2003:aime-ii:14",
+                    "source_example_id": "2003:aime-ii:14",
+                    "source_row_index": 373,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2004:aime-i:14",
+                    "source_example_id": "2004:aime-i:14",
+                    "source_row_index": 388,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2004:aime-ii:14",
+                    "source_example_id": "2004:aime-ii:14",
+                    "source_row_index": 403,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2004:aime-ii:15",
+                    "source_example_id": "2004:aime-ii:15",
+                    "source_row_index": 404,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2005:aime-i:11",
+                    "source_example_id": "2005:aime-i:11",
+                    "source_row_index": 415,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2005:aime-i:12",
+                    "source_example_id": "2005:aime-i:12",
+                    "source_row_index": 416,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2005:aime-i:14",
+                    "source_example_id": "2005:aime-i:14",
+                    "source_row_index": 418,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2005:aime-ii:15",
+                    "source_example_id": "2005:aime-ii:15",
+                    "source_row_index": 434,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2006:aime-ii:11",
+                    "source_example_id": "2006:aime-ii:11",
+                    "source_row_index": 460,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2007:aime-ii:11",
+                    "source_example_id": "2007:aime-ii:11",
+                    "source_row_index": 490,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2008:aime-i:13",
+                    "source_example_id": "2008:aime-i:13",
+                    "source_row_index": 507,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2008:aime-ii:11",
+                    "source_example_id": "2008:aime-ii:11",
+                    "source_row_index": 520,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2011:aime-ii:12",
+                    "source_example_id": "2011:aime-ii:12",
+                    "source_row_index": 611,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2011:aime-ii:14",
+                    "source_example_id": "2011:aime-ii:14",
+                    "source_row_index": 613,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2012:aime-i:11",
+                    "source_example_id": "2012:aime-i:11",
+                    "source_row_index": 625,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2012:aime-ii:14",
+                    "source_example_id": "2012:aime-ii:14",
+                    "source_row_index": 643,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2013:aime-ii:14",
+                    "source_example_id": "2013:aime-ii:14",
+                    "source_row_index": 673,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2013:aime-ii:15",
+                    "source_example_id": "2013:aime-ii:15",
+                    "source_row_index": 674,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2015:aime-ii:12",
+                    "source_example_id": "2015:aime-ii:12",
+                    "source_row_index": 731,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2016:aime-i:14",
+                    "source_example_id": "2016:aime-i:14",
+                    "source_row_index": 748,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2016:aime-ii:11",
+                    "source_example_id": "2016:aime-ii:11",
+                    "source_row_index": 760,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2018:aime-i:12",
+                    "source_example_id": "2018:aime-i:12",
+                    "source_row_index": 806,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2018:aime-ii:13",
+                    "source_example_id": "2018:aime-ii:13",
+                    "source_row_index": 822,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2020:aime-i:13",
+                    "source_example_id": "2020:aime-i:13",
+                    "source_row_index": 867,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2021:aime-i:12",
+                    "source_example_id": "2021:aime-i:12",
+                    "source_row_index": 896,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2022:aime-ii:14",
+                    "source_example_id": "2022:aime-ii:14",
+                    "source_row_index": 943,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2023:aime-ii:12",
+                    "source_example_id": "2023:aime-ii:12",
+                    "source_row_index": 971,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2023:aime-ii:15",
+                    "source_example_id": "2023:aime-ii:15",
+                    "source_row_index": 974,
+                    "template_id": null
+                  },
+                  {
+                    "instance_id": null,
+                    "question_id": "aime:2024:aime-ii:13",
+                    "source_example_id": "2024:aime-ii:13",
+                    "source_row_index": 1002,
+                    "template_id": null
+                  }
+                ],
+                "selected_template_ids": [],
+                "source_row_count": 1035,
+                "split": "train"
+              }
+            ]
+          },
+          "questions_sha256": "91192da3c47d46bbeeda7d49b742f456b4459f895c290722f332e8821cb4615d"
+        }
+      }
+    },
+    "m2_manifest_sha256": "7d6cf83a81210b42829a1c2416e80fb52ee68d8c555f7ccf820578b47448b220",
+    "m2_run_id": "m2-ab2dffe7b8a049478d5bb918511a9c43"
+  }
+}

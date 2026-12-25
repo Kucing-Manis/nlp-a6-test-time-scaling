@@ -1,0 +1,10 @@
+benchmark,n,source_evaluation,method,correct,resolved,planned,accuracy,coverage
+aime,1,artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6,B1,10,10,10,1.0,1.0
+aime,2,artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6,M1,10,10,10,1.0,1.0
+aime,4,artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6,M1,10,10,10,1.0,1.0
+aime,8,artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6,M1,10,10,10,1.0,1.0
+aime,16,artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6,M1,10,10,10,1.0,1.0
+olymmath-hard,1,artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/evaluation-df4c13ac303843baa99c98bf44757232,B1,3,10,10,0.3,1.0
+olymmath-hard,2,artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/evaluation-df4c13ac303843baa99c98bf44757232,M1,3,10,10,0.3,1.0
+olymmath-hard,4,artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/evaluation-df4c13ac303843baa99c98bf44757232,M1,4,10,10,0.4,1.0
+olymmath-hard,8,artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/evaluation-df4c13ac303843baa99c98bf44757232,M1,4,10,10,0.4,1.0

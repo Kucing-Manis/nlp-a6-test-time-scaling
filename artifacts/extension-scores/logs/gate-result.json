@@ -1,0 +1,74 @@
+[
+  {
+    "name": "dev-olymmath-orm-0.6b",
+    "n_staging": 80,
+    "n_existing": 80,
+    "ids_equal": true,
+    "max_abs_diff": 0.0,
+    "n_mismatches": 0,
+    "mismatches": [],
+    "only_in_staging": [],
+    "only_in_existing": [],
+    "ok": true
+  },
+  {
+    "name": "dev-olymmath-orm-1.7b",
+    "n_staging": 80,
+    "n_existing": 80,
+    "ids_equal": true,
+    "max_abs_diff": 0.0,
+    "n_mismatches": 0,
+    "mismatches": [],
+    "only_in_staging": [],
+    "only_in_existing": [],
+    "ok": true
+  },
+  {
+    "name": "dev-olymmath-prm",
+    "n_staging": 80,
+    "n_existing": 80,
+    "ids_equal": true,
+    "max_abs_diff": 0.0,
+    "n_mismatches": 0,
+    "mismatches": [],
+    "only_in_staging": [],
+    "only_in_existing": [],
+    "ok": true
+  },
+  {
+    "name": "dev-aime-orm-0.6b",
+    "n_staging": 800,
+    "n_existing": 800,
+    "ids_equal": true,
+    "max_abs_diff": 0.0,
+    "n_mismatches": 0,
+    "mismatches": [],
+    "only_in_staging": [],
+    "only_in_existing": [],
+    "ok": true
+  },
+  {
+    "name": "dev-aime-orm-1.7b",
+    "n_staging": 800,
+    "n_existing": 800,
+    "ids_equal": true,
+    "max_abs_diff": 0.0,
+    "n_mismatches": 0,
+    "mismatches": [],
+    "only_in_staging": [],
+    "only_in_existing": [],
+    "ok": true
+  },
+  {
+    "name": "dev-aime-prm",
+    "n_staging": 800,
+    "n_existing": 800,
+    "ids_equal": true,
+    "max_abs_diff": 0.0,
+    "n_mismatches": 0,
+    "mismatches": [],
+    "only_in_staging": [],
+    "only_in_existing": [],
+    "ok": true
+  }
+]

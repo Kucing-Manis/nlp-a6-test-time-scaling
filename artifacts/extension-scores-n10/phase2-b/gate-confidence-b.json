@@ -1,0 +1,6413 @@
+{
+  "convention": "B",
+  "n": 10,
+  "questions": 80,
+  "candidates": 800,
+  "parseable_slots": 772,
+  "definitions": {
+    "gate": "low-confidence gate from local ORM 1.7B scores",
+    "sensor": "orm_1.7b",
+    "aggregation": "best",
+    "confidence": "c_q = (s(v) - max{s(g): g != v}) / sigma_q; s(g) = max usable candidate score in parsed answer group g; sigma_q = population stdev of usable candidate scores; +inf when no other parsed group has a score",
+    "ordering": [
+      "c_q",
+      "question_id"
+    ],
+    "direction": "low confidence -> spend",
+    "budget": "k = 0..80: gate the first k questions in ascending confidence order",
+    "cost_rule": "one judge call per parseable candidate slot on a gated question; parseable slots = len(parsed_ids); non-gated questions cost 0",
+    "judge_rules": "existing candidate-level V1/V2 rules: largest usable raw_score among parsed candidates, earliest candidate_index on ties; no usable pick falls back to the vote",
+    "primary_judge": "v1",
+    "secondary_judge": "v2",
+    "fractions": "not applicable (full sweep k = 0..80)"
+  },
+  "confidence_summary": {
+    "s_v_defined": 80,
+    "sigma_positive": 80,
+    "negative": 23,
+    "zero": 0,
+    "positive": 35,
+    "infinite": 22
+  },
+  "order": [
+    {
+      "rank": 1,
+      "question_id": "olymmath-hard:OlymMATH-HARD-58-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 8.1875,
+      "max_other": 11.625,
+      "sigma": 1.397615854991993,
+      "c": -2.4595456524923964,
+      "c_infinite": false,
+      "parsed_groups": 4,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 2,
+      "question_id": "olymmath-hard:OlymMATH-HARD-93-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 1.5703125,
+      "max_other": 7.125,
+      "sigma": 2.2807126157463595,
+      "c": -2.4355052283438337,
+      "c_infinite": false,
+      "parsed_groups": 4,
+      "parseable_slots": 8
+    },
+    {
+      "rank": 3,
+      "question_id": "olymmath-hard:OlymMATH-HARD-94-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 3.609375,
+      "max_other": 11.875,
+      "sigma": 3.53787162837987,
+      "c": -2.336326997761972,
+      "c_infinite": false,
+      "parsed_groups": 4,
+      "parseable_slots": 9
+    },
+    {
+      "rank": 4,
+      "question_id": "olymmath-hard:OlymMATH-HARD-30-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 5.71875,
+      "max_other": 8.0,
+      "sigma": 1.3277573020416795,
+      "c": -1.7181227295772683,
+      "c_infinite": false,
+      "parsed_groups": 5,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 5,
+      "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+      "benchmark": "olymmath",
+      "bucket": "near",
+      "s_v": 10.5625,
+      "max_other": 12.375,
+      "sigma": 1.342353925945017,
+      "c": -1.3502400260974394,
+      "c_infinite": false,
+      "parsed_groups": 4,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 6,
+      "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+      "benchmark": "olymmath",
+      "bucket": "tie",
+      "s_v": 8.625,
+      "max_other": 11.375,
+      "sigma": 2.06734516122127,
+      "c": -1.3302084487795236,
+      "c_infinite": false,
+      "parsed_groups": 4,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 7,
+      "question_id": "olymmath-hard:OlymMATH-HARD-91-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 7.84375,
+      "max_other": 10.4375,
+      "sigma": 2.064030950696258,
+      "c": -1.2566429777252381,
+      "c_infinite": false,
+      "parsed_groups": 3,
+      "parseable_slots": 9
+    },
+    {
+      "rank": 8,
+      "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 8.3125,
+      "max_other": 10.875,
+      "sigma": 2.1158543890175174,
+      "c": -1.2110946827441558,
+      "c_infinite": false,
+      "parsed_groups": 3,
+      "parseable_slots": 9
+    },
+    {
+      "rank": 9,
+      "question_id": "olymmath-hard:OlymMATH-HARD-48-EN",
+      "benchmark": "olymmath",
+      "bucket": "tie",
+      "s_v": 9.125,
+      "max_other": 11.375,
+      "sigma": 1.9676609090808812,
+      "c": -1.1434897088294562,
+      "c_infinite": false,
+      "parsed_groups": 6,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 10,
+      "question_id": "olymmath-hard:OlymMATH-HARD-42-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 7.96875,
+      "max_other": 9.3125,
+      "sigma": 1.2913399377687282,
+      "c": -1.0405857982847102,
+      "c_infinite": false,
+      "parsed_groups": 3,
+      "parseable_slots": 9
+    },
+    {
+      "rank": 11,
+      "question_id": "olymmath-hard:OlymMATH-HARD-41-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 7.6875,
+      "max_other": 9.75,
+      "sigma": 2.0495718159913916,
+      "c": -1.0063077487247525,
+      "c_infinite": false,
+      "parsed_groups": 5,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 12,
+      "question_id": "aime:2012:aime-ii:14",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 8.5,
+      "max_other": 9.25,
+      "sigma": 0.8360820552583341,
+      "c": -0.897041140020956,
+      "c_infinite": false,
+      "parsed_groups": 2,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 13,
+      "question_id": "olymmath-hard:OlymMATH-HARD-90-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 8.75,
+      "max_other": 10.8125,
+      "sigma": 2.454334022329492,
+      "c": -0.8403501647434326,
+      "c_infinite": false,
+      "parsed_groups": 5,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 14,
+      "question_id": "olymmath-hard:OlymMATH-HARD-55-EN",
+      "benchmark": "olymmath",
+      "bucket": "tie",
+      "s_v": 6.71875,
+      "max_other": 7.625,
+      "sigma": 1.1739200905113814,
+      "c": -0.7719861064863629,
+      "c_infinite": false,
+      "parsed_groups": 3,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 15,
+      "question_id": "aime:2003:aime-ii:14",
+      "benchmark": "aime",
+      "bucket": "near",
+      "s_v": 9.875,
+      "max_other": 11.75,
+      "sigma": 2.7486862096111024,
+      "c": -0.6821440706632294,
+      "c_infinite": false,
+      "parsed_groups": 6,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 16,
+      "question_id": "aime:2001:aime-ii:13",
+      "benchmark": "aime",
+      "bucket": "near",
+      "s_v": 6.15625,
+      "max_other": 6.96875,
+      "sigma": 1.1956096444387692,
+      "c": -0.6795696269089527,
+      "c_infinite": false,
+      "parsed_groups": 6,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 17,
+      "question_id": "olymmath-hard:OlymMATH-HARD-23-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 10.0,
+      "max_other": 11.0,
+      "sigma": 1.6088257557920933,
+      "c": -0.6215713519004782,
+      "c_infinite": false,
+      "parsed_groups": 3,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 18,
+      "question_id": "olymmath-hard:OlymMATH-HARD-99-EN",
+      "benchmark": "olymmath",
+      "bucket": "near",
+      "s_v": 11.0625,
+      "max_other": 12.125,
+      "sigma": 1.7547953272746655,
+      "c": -0.6054837185201226,
+      "c_infinite": false,
+      "parsed_groups": 7,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 19,
+      "question_id": "aime:2022:aime-ii:14",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 8.4375,
+      "max_other": 9.875,
+      "sigma": 2.443926314167764,
+      "c": -0.5881928565794404,
+      "c_infinite": false,
+      "parsed_groups": 7,
+      "parseable_slots": 9
+    },
+    {
+      "rank": 20,
+      "question_id": "olymmath-hard:OlymMATH-HARD-52-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 9.25,
+      "max_other": 9.875,
+      "sigma": 1.2780447713206295,
+      "c": -0.48902825161138513,
+      "c_infinite": false,
+      "parsed_groups": 5,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 21,
+      "question_id": "aime:2016:aime-ii:11",
+      "benchmark": "aime",
+      "bucket": "tie",
+      "s_v": 10.5,
+      "max_other": 10.875,
+      "sigma": 2.638671614776079,
+      "c": -0.1421169644225786,
+      "c_infinite": false,
+      "parsed_groups": 7,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 22,
+      "question_id": "olymmath-hard:OlymMATH-HARD-20-EN",
+      "benchmark": "olymmath",
+      "bucket": "near",
+      "s_v": 9.75,
+      "max_other": 9.9375,
+      "sigma": 1.3946570759061168,
+      "c": -0.13444165109776549,
+      "c_infinite": false,
+      "parsed_groups": 7,
+      "parseable_slots": 8
+    },
+    {
+      "rank": 23,
+      "question_id": "aime:2011:aime-ii:12",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 9.6875,
+      "max_other": 9.75,
+      "sigma": 0.7939173659459889,
+      "c": -0.07872355824529469,
+      "c_infinite": false,
+      "parsed_groups": 4,
+      "parseable_slots": 9
+    },
+    {
+      "rank": 24,
+      "question_id": "aime:2021:aime-i:12",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 9.75,
+      "max_other": 9.3125,
+      "sigma": 2.921049348586052,
+      "c": 0.1497749431079533,
+      "c_infinite": false,
+      "parsed_groups": 6,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 25,
+      "question_id": "aime:2023:aime-ii:15",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 10.5625,
+      "max_other": 10.0,
+      "sigma": 2.778439591299404,
+      "c": 0.2024517652863323,
+      "c_infinite": false,
+      "parsed_groups": 4,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 26,
+      "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 10.875,
+      "max_other": 10.625,
+      "sigma": 0.8830876230590031,
+      "c": 0.28309761508603587,
+      "c_infinite": false,
+      "parsed_groups": 2,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 27,
+      "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 10.75,
+      "max_other": 10.3125,
+      "sigma": 1.472844470177803,
+      "c": 0.2970442628930023,
+      "c_infinite": false,
+      "parsed_groups": 4,
+      "parseable_slots": 9
+    },
+    {
+      "rank": 28,
+      "question_id": "aime:2006:aime-ii:11",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 9.0625,
+      "max_other": 8.75,
+      "sigma": 1.033161107959451,
+      "c": 0.3024697673891388,
+      "c_infinite": false,
+      "parsed_groups": 2,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 29,
+      "question_id": "aime:2007:aime-ii:11",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 10.25,
+      "max_other": 9.8125,
+      "sigma": 1.093732142711368,
+      "c": 0.40000653077218257,
+      "c_infinite": false,
+      "parsed_groups": 5,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 30,
+      "question_id": "aime:2000:aime-ii:11",
+      "benchmark": "aime",
+      "bucket": "near",
+      "s_v": 10.0625,
+      "max_other": 9.3125,
+      "sigma": 1.309566084274342,
+      "c": 0.572708784234887,
+      "c_infinite": false,
+      "parsed_groups": 7,
+      "parseable_slots": 8
+    },
+    {
+      "rank": 31,
+      "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 10.0625,
+      "max_other": 9.5625,
+      "sigma": 0.6620576353309431,
+      "c": 0.7552212576629598,
+      "c_infinite": false,
+      "parsed_groups": 3,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 32,
+      "question_id": "aime:2023:aime-ii:12",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 8.375,
+      "max_other": 6.6875,
+      "sigma": 2.2196658541109855,
+      "c": 0.7602495649850292,
+      "c_infinite": false,
+      "parsed_groups": 4,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 33,
+      "question_id": "aime:2004:aime-i:14",
+      "benchmark": "aime",
+      "bucket": "near",
+      "s_v": 7.75,
+      "max_other": 6.0,
+      "sigma": 2.0159090980759147,
+      "c": 0.8680946981539437,
+      "c_infinite": false,
+      "parsed_groups": 6,
+      "parseable_slots": 9
+    },
+    {
+      "rank": 34,
+      "question_id": "aime:2012:aime-i:11",
+      "benchmark": "aime",
+      "bucket": "near",
+      "s_v": 10.5625,
+      "max_other": 9.1875,
+      "sigma": 1.350163241730787,
+      "c": 1.0183953743529373,
+      "c_infinite": false,
+      "parsed_groups": 3,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 35,
+      "question_id": "olymmath-hard:OlymMATH-HARD-60-EN",
+      "benchmark": "olymmath",
+      "bucket": "near",
+      "s_v": 11.0625,
+      "max_other": 8.75,
+      "sigma": 1.9702598377181118,
+      "c": 1.173703059733613,
+      "c_infinite": false,
+      "parsed_groups": 4,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 36,
+      "question_id": "aime:2004:aime-ii:15",
+      "benchmark": "aime",
+      "bucket": "near",
+      "s_v": 10.4375,
+      "max_other": 8.625,
+      "sigma": 1.5431172792435448,
+      "c": 1.1745704778113235,
+      "c_infinite": false,
+      "parsed_groups": 7,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 37,
+      "question_id": "olymmath-hard:OlymMATH-HARD-9-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 9.25,
+      "max_other": 8.125,
+      "sigma": 0.9481010707894485,
+      "c": 1.186582353570442,
+      "c_infinite": false,
+      "parsed_groups": 3,
+      "parseable_slots": 9
+    },
+    {
+      "rank": 38,
+      "question_id": "aime:1994:aime:15",
+      "benchmark": "aime",
+      "bucket": "tie",
+      "s_v": 9.0625,
+      "max_other": 7.03125,
+      "sigma": 1.6540927873667637,
+      "c": 1.2280145439928147,
+      "c_infinite": false,
+      "parsed_groups": 6,
+      "parseable_slots": 8
+    },
+    {
+      "rank": 39,
+      "question_id": "aime:1986:aime:13",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 11.0,
+      "max_other": 10.25,
+      "sigma": 0.6077622890571609,
+      "c": 1.2340351046845908,
+      "c_infinite": false,
+      "parsed_groups": 3,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 40,
+      "question_id": "aime:2008:aime-i:13",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 10.625,
+      "max_other": 6.75,
+      "sigma": 3.0716842514531013,
+      "c": 1.2615228919335961,
+      "c_infinite": false,
+      "parsed_groups": 4,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 41,
+      "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+      "benchmark": "olymmath",
+      "bucket": "near",
+      "s_v": 8.1875,
+      "max_other": 6.15625,
+      "sigma": 1.6028659348950285,
+      "c": 1.2672613197266722,
+      "c_infinite": false,
+      "parsed_groups": 6,
+      "parseable_slots": 9
+    },
+    {
+      "rank": 42,
+      "question_id": "olymmath-hard:OlymMATH-HARD-98-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 9.625,
+      "max_other": 7.96875,
+      "sigma": 1.2155356869186686,
+      "c": 1.3625679754401316,
+      "c_infinite": false,
+      "parsed_groups": 3,
+      "parseable_slots": 9
+    },
+    {
+      "rank": 43,
+      "question_id": "olymmath-hard:OlymMATH-HARD-78-EN",
+      "benchmark": "olymmath",
+      "bucket": "tie",
+      "s_v": 11.0,
+      "max_other": 7.65625,
+      "sigma": 1.7804384115997947,
+      "c": 1.8780486750987964,
+      "c_infinite": false,
+      "parsed_groups": 4,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 44,
+      "question_id": "olymmath-hard:OlymMATH-HARD-81-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 11.1875,
+      "max_other": 9.25,
+      "sigma": 1.0160864336388908,
+      "c": 1.9068259705636148,
+      "c_infinite": false,
+      "parsed_groups": 2,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 45,
+      "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 13.5,
+      "max_other": 9.6875,
+      "sigma": 1.9803946300232689,
+      "c": 1.9251213582391933,
+      "c_infinite": false,
+      "parsed_groups": 4,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 46,
+      "question_id": "aime:1986:aime:15",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 8.9375,
+      "max_other": 5.90625,
+      "sigma": 1.5380715401111875,
+      "c": 1.9708120987537876,
+      "c_infinite": false,
+      "parsed_groups": 5,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 47,
+      "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 11.4375,
+      "max_other": 7.1875,
+      "sigma": 2.1316279906740294,
+      "c": 1.9937812876327135,
+      "c_infinite": false,
+      "parsed_groups": 6,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 48,
+      "question_id": "aime:2005:aime-i:14",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 9.0,
+      "max_other": 5.4375,
+      "sigma": 1.7601886717497786,
+      "c": 2.0239307621827662,
+      "c_infinite": false,
+      "parsed_groups": 3,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 49,
+      "question_id": "aime:2003:aime-i:14",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 8.3125,
+      "max_other": 6.90625,
+      "sigma": 0.652623079334891,
+      "c": 2.1547659660353324,
+      "c_infinite": false,
+      "parsed_groups": 2,
+      "parseable_slots": 7
+    },
+    {
+      "rank": 50,
+      "question_id": "aime:2005:aime-i:11",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 7.375,
+      "max_other": 5.15625,
+      "sigma": 0.9744990700354721,
+      "c": 2.276810792563647,
+      "c_infinite": false,
+      "parsed_groups": 3,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 51,
+      "question_id": "aime:2013:aime-ii:14",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 11.0,
+      "max_other": 9.9375,
+      "sigma": 0.4305247524823631,
+      "c": 2.4679184968430508,
+      "c_infinite": false,
+      "parsed_groups": 2,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 52,
+      "question_id": "aime:1996:aime:15",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 10.0625,
+      "max_other": 6.40625,
+      "sigma": 1.4462910538684806,
+      "c": 2.5280181262411956,
+      "c_infinite": false,
+      "parsed_groups": 2,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 53,
+      "question_id": "aime:1995:aime:15",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 8.9375,
+      "max_other": 7.25,
+      "sigma": 0.6605883386232306,
+      "c": 2.554541007364759,
+      "c_infinite": false,
+      "parsed_groups": 2,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 54,
+      "question_id": "aime:2016:aime-i:14",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 10.5,
+      "max_other": 7.875,
+      "sigma": 0.954026213279803,
+      "c": 2.7514967235288355,
+      "c_infinite": false,
+      "parsed_groups": 2,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 55,
+      "question_id": "aime:2011:aime-ii:14",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 9.9375,
+      "max_other": 4.09375,
+      "sigma": 1.7492833629662798,
+      "c": 3.340653734961891,
+      "c_infinite": false,
+      "parsed_groups": 2,
+      "parseable_slots": 9
+    },
+    {
+      "rank": 56,
+      "question_id": "aime:1995:aime:14",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 10.25,
+      "max_other": 7.75,
+      "sigma": 0.7450094378596824,
+      "c": 3.3556621875585666,
+      "c_infinite": false,
+      "parsed_groups": 2,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 57,
+      "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+      "benchmark": "olymmath",
+      "bucket": "clear",
+      "s_v": 12.75,
+      "max_other": 3.609375,
+      "sigma": 2.5994540692871135,
+      "c": 3.5163633425947656,
+      "c_infinite": false,
+      "parsed_groups": 2,
+      "parseable_slots": 9
+    },
+    {
+      "rank": 58,
+      "question_id": "aime:2013:aime-ii:15",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 10.8125,
+      "max_other": 2.0625,
+      "sigma": 2.3954307230152643,
+      "c": 3.652787749580952,
+      "c_infinite": false,
+      "parsed_groups": 2,
+      "parseable_slots": 9
+    },
+    {
+      "rank": 59,
+      "question_id": "aime:1984:aime:12",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 10.5625,
+      "max_other": null,
+      "sigma": 0.6949595311958819,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 60,
+      "question_id": "aime:1986:aime:14",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 14.125,
+      "max_other": null,
+      "sigma": 0.871022706681953,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 9
+    },
+    {
+      "rank": 61,
+      "question_id": "aime:1987:aime:11",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 8.625,
+      "max_other": null,
+      "sigma": 0.5830951894845301,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 62,
+      "question_id": "aime:1987:aime:12",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 8.5,
+      "max_other": null,
+      "sigma": 0.854840308551837,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 63,
+      "question_id": "aime:1988:aime:11",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 9.0,
+      "max_other": null,
+      "sigma": 1.3870213138232592,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 64,
+      "question_id": "aime:1988:aime:13",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 9.5625,
+      "max_other": null,
+      "sigma": 1.1244139098325847,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 65,
+      "question_id": "aime:1990:aime:12",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 10.5625,
+      "max_other": null,
+      "sigma": 0.9314177701225159,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 66,
+      "question_id": "aime:1996:aime:13",
+      "benchmark": "aime",
+      "bucket": "clear",
+      "s_v": 7.21875,
+      "max_other": null,
+      "sigma": 0.46927054430253773,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 8
+    },
+    {
+      "rank": 67,
+      "question_id": "aime:1998:aime:13",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 11.75,
+      "max_other": null,
+      "sigma": 0.7194018782989102,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 68,
+      "question_id": "aime:1999:aime:14",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 8.9375,
+      "max_other": null,
+      "sigma": 0.743828777340592,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 69,
+      "question_id": "aime:2000:aime-ii:12",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 10.5,
+      "max_other": null,
+      "sigma": 0.8435416409401494,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 70,
+      "question_id": "aime:2001:aime-ii:11",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 10.0,
+      "max_other": null,
+      "sigma": 0.8855612627029256,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 71,
+      "question_id": "aime:2004:aime-ii:14",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 9.0625,
+      "max_other": null,
+      "sigma": 0.72008029066209,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 72,
+      "question_id": "aime:2005:aime-i:12",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 10.4375,
+      "max_other": null,
+      "sigma": 0.470247607649417,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 73,
+      "question_id": "aime:2005:aime-ii:15",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 10.375,
+      "max_other": null,
+      "sigma": 0.4074022121933066,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 74,
+      "question_id": "aime:2008:aime-ii:11",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 11.4375,
+      "max_other": null,
+      "sigma": 0.9965761699438734,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 75,
+      "question_id": "aime:2015:aime-ii:12",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 9.625,
+      "max_other": null,
+      "sigma": 0.6792185882504983,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 76,
+      "question_id": "aime:2018:aime-i:12",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 9.0,
+      "max_other": null,
+      "sigma": 0.8838890007376492,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 77,
+      "question_id": "aime:2018:aime-ii:13",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 9.0,
+      "max_other": null,
+      "sigma": 0.38125,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 78,
+      "question_id": "aime:2020:aime-i:13",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 7.90625,
+      "max_other": null,
+      "sigma": 0.40485336851754117,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 79,
+      "question_id": "aime:2024:aime-ii:13",
+      "benchmark": "aime",
+      "bucket": "unanimous",
+      "s_v": 9.9375,
+      "max_other": null,
+      "sigma": 0.4437059837324712,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    },
+    {
+      "rank": 80,
+      "question_id": "olymmath-hard:OlymMATH-HARD-45-EN",
+      "benchmark": "olymmath",
+      "bucket": "unanimous",
+      "s_v": 11.5625,
+      "max_other": null,
+      "sigma": 0.7396420164512019,
+      "c": "inf",
+      "c_infinite": true,
+      "parsed_groups": 1,
+      "parseable_slots": 10
+    }
+  ],
+  "sweep": {
+    "v1": [
+      {
+        "k": 0,
+        "calls": 0,
+        "last_gated_question_id": null,
+        "last_gated_c": null,
+        "overall": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 0,
+          "changed": 0
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 8,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          }
+        }
+      },
+      {
+        "k": 1,
+        "calls": 10,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-58-EN",
+        "last_gated_c": -2.4595456524923964,
+        "overall": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 0,
+          "changed": 0
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 8,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          }
+        }
+      },
+      {
+        "k": 2,
+        "calls": 18,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-93-EN",
+        "last_gated_c": -2.4355052283438337,
+        "overall": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 0,
+          "changed": 0
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 8,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          }
+        }
+      },
+      {
+        "k": 3,
+        "calls": 27,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-94-EN",
+        "last_gated_c": -2.336326997761972,
+        "overall": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 0,
+          "changed": 1
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 8,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 1
+          }
+        }
+      },
+      {
+        "k": 4,
+        "calls": 37,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-30-EN",
+        "last_gated_c": -1.7181227295772683,
+        "overall": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 0,
+          "changed": 1
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 8,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 1
+          }
+        }
+      },
+      {
+        "k": 5,
+        "calls": 47,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+        "last_gated_c": -1.3502400260974394,
+        "overall": {
+          "correct": 52,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 7,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 1,
+            "changed": 2
+          }
+        }
+      },
+      {
+        "k": 6,
+        "calls": 57,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+        "last_gated_c": -1.3302084487795236,
+        "overall": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 1,
+          "changed": 3
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 8,
+            "questions": 30,
+            "fixes": 1,
+            "breaks": 1,
+            "changed": 3
+          }
+        }
+      },
+      {
+        "k": 7,
+        "calls": 66,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-91-EN",
+        "last_gated_c": -1.2566429777252381,
+        "overall": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 4
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 9,
+            "questions": 30,
+            "fixes": 2,
+            "breaks": 1,
+            "changed": 4
+          }
+        }
+      },
+      {
+        "k": 8,
+        "calls": 75,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+        "last_gated_c": -1.2110946827441558,
+        "overall": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 1,
+          "changed": 5
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 9,
+            "questions": 30,
+            "fixes": 2,
+            "breaks": 1,
+            "changed": 5
+          }
+        }
+      },
+      {
+        "k": 9,
+        "calls": 85,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-48-EN",
+        "last_gated_c": -1.1434897088294562,
+        "overall": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 2,
+          "changed": 6
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 8,
+            "questions": 30,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 6
+          }
+        }
+      },
+      {
+        "k": 10,
+        "calls": 94,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-42-EN",
+        "last_gated_c": -1.0405857982847102,
+        "overall": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 2,
+          "changed": 6
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 8,
+            "questions": 30,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 6
+          }
+        }
+      },
+      {
+        "k": 11,
+        "calls": 104,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-41-EN",
+        "last_gated_c": -1.0063077487247525,
+        "overall": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 2,
+          "changed": 6
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 8,
+            "questions": 30,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 6
+          }
+        }
+      },
+      {
+        "k": 12,
+        "calls": 114,
+        "last_gated_question_id": "aime:2012:aime-ii:14",
+        "last_gated_c": -0.897041140020956,
+        "overall": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 2,
+          "changed": 6
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 8,
+            "questions": 30,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 6
+          }
+        }
+      },
+      {
+        "k": 13,
+        "calls": 124,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-90-EN",
+        "last_gated_c": -0.8403501647434326,
+        "overall": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 2,
+          "changed": 7
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 9,
+            "questions": 30,
+            "fixes": 3,
+            "breaks": 2,
+            "changed": 7
+          }
+        }
+      },
+      {
+        "k": 14,
+        "calls": 134,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-55-EN",
+        "last_gated_c": -0.7719861064863629,
+        "overall": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 2,
+          "changed": 7
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 9,
+            "questions": 30,
+            "fixes": 3,
+            "breaks": 2,
+            "changed": 7
+          }
+        }
+      },
+      {
+        "k": 15,
+        "calls": 144,
+        "last_gated_question_id": "aime:2003:aime-ii:14",
+        "last_gated_c": -0.6821440706632294,
+        "overall": {
+          "correct": 55,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 8
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 1
+          },
+          "olymmath": {
+            "correct": 9,
+            "questions": 30,
+            "fixes": 3,
+            "breaks": 2,
+            "changed": 7
+          }
+        }
+      },
+      {
+        "k": 16,
+        "calls": 154,
+        "last_gated_question_id": "aime:2001:aime-ii:13",
+        "last_gated_c": -0.6795696269089527,
+        "overall": {
+          "correct": 55,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 9
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 2
+          },
+          "olymmath": {
+            "correct": 9,
+            "questions": 30,
+            "fixes": 3,
+            "breaks": 2,
+            "changed": 7
+          }
+        }
+      },
+      {
+        "k": 17,
+        "calls": 164,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-23-EN",
+        "last_gated_c": -0.6215713519004782,
+        "overall": {
+          "correct": 55,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 10
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 2
+          },
+          "olymmath": {
+            "correct": 9,
+            "questions": 30,
+            "fixes": 3,
+            "breaks": 2,
+            "changed": 8
+          }
+        }
+      },
+      {
+        "k": 18,
+        "calls": 174,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-99-EN",
+        "last_gated_c": -0.6054837185201226,
+        "overall": {
+          "correct": 55,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 11
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 2
+          },
+          "olymmath": {
+            "correct": 9,
+            "questions": 30,
+            "fixes": 3,
+            "breaks": 2,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 19,
+        "calls": 183,
+        "last_gated_question_id": "aime:2022:aime-ii:14",
+        "last_gated_c": -0.5881928565794404,
+        "overall": {
+          "correct": 55,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 12
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 3
+          },
+          "olymmath": {
+            "correct": 9,
+            "questions": 30,
+            "fixes": 3,
+            "breaks": 2,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 20,
+        "calls": 193,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-52-EN",
+        "last_gated_c": -0.48902825161138513,
+        "overall": {
+          "correct": 55,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 2,
+          "changed": 13
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 3
+          },
+          "olymmath": {
+            "correct": 9,
+            "questions": 30,
+            "fixes": 3,
+            "breaks": 2,
+            "changed": 10
+          }
+        }
+      },
+      {
+        "k": 21,
+        "calls": 203,
+        "last_gated_question_id": "aime:2016:aime-ii:11",
+        "last_gated_c": -0.1421169644225786,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 5,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 47,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 0,
+            "changed": 4
+          },
+          "olymmath": {
+            "correct": 9,
+            "questions": 30,
+            "fixes": 3,
+            "breaks": 2,
+            "changed": 10
+          }
+        }
+      },
+      {
+        "k": 22,
+        "calls": 211,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-20-EN",
+        "last_gated_c": -0.13444165109776549,
+        "overall": {
+          "correct": 57,
+          "questions": 80,
+          "fixes": 6,
+          "breaks": 2,
+          "changed": 15
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 47,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 0,
+            "changed": 4
+          },
+          "olymmath": {
+            "correct": 10,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 2,
+            "changed": 11
+          }
+        }
+      },
+      {
+        "k": 23,
+        "calls": 220,
+        "last_gated_question_id": "aime:2011:aime-ii:12",
+        "last_gated_c": -0.07872355824529469,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 6,
+          "breaks": 3,
+          "changed": 16
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 1,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 10,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 2,
+            "changed": 11
+          }
+        }
+      },
+      {
+        "k": 24,
+        "calls": 230,
+        "last_gated_question_id": "aime:2021:aime-i:12",
+        "last_gated_c": 0.1497749431079533,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 6,
+          "breaks": 3,
+          "changed": 16
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 1,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 10,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 2,
+            "changed": 11
+          }
+        }
+      },
+      {
+        "k": 25,
+        "calls": 240,
+        "last_gated_question_id": "aime:2023:aime-ii:15",
+        "last_gated_c": 0.2024517652863323,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 6,
+          "breaks": 3,
+          "changed": 16
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 1,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 10,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 2,
+            "changed": 11
+          }
+        }
+      },
+      {
+        "k": 26,
+        "calls": 250,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+        "last_gated_c": 0.28309761508603587,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 6,
+          "breaks": 3,
+          "changed": 16
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 1,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 10,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 2,
+            "changed": 11
+          }
+        }
+      },
+      {
+        "k": 27,
+        "calls": 259,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+        "last_gated_c": 0.2970442628930023,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 6,
+          "breaks": 3,
+          "changed": 17
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 1,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 10,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 2,
+            "changed": 12
+          }
+        }
+      },
+      {
+        "k": 28,
+        "calls": 269,
+        "last_gated_question_id": "aime:2006:aime-ii:11",
+        "last_gated_c": 0.3024697673891388,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 6,
+          "breaks": 3,
+          "changed": 17
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 1,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 10,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 2,
+            "changed": 12
+          }
+        }
+      },
+      {
+        "k": 29,
+        "calls": 279,
+        "last_gated_question_id": "aime:2007:aime-ii:11",
+        "last_gated_c": 0.40000653077218257,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 6,
+          "breaks": 3,
+          "changed": 17
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 1,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 10,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 2,
+            "changed": 12
+          }
+        }
+      },
+      {
+        "k": 30,
+        "calls": 287,
+        "last_gated_question_id": "aime:2000:aime-ii:11",
+        "last_gated_c": 0.572708784234887,
+        "overall": {
+          "correct": 57,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 3,
+          "changed": 18
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 47,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 1,
+            "changed": 6
+          },
+          "olymmath": {
+            "correct": 10,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 2,
+            "changed": 12
+          }
+        }
+      },
+      {
+        "k": 31,
+        "calls": 297,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+        "last_gated_c": 0.7552212576629598,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 8,
+          "breaks": 3,
+          "changed": 19
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 47,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 1,
+            "changed": 6
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 2,
+            "changed": 13
+          }
+        }
+      },
+      {
+        "k": 32,
+        "calls": 307,
+        "last_gated_question_id": "aime:2023:aime-ii:12",
+        "last_gated_c": 0.7602495649850292,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 8,
+          "breaks": 3,
+          "changed": 19
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 47,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 1,
+            "changed": 6
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 2,
+            "changed": 13
+          }
+        }
+      },
+      {
+        "k": 33,
+        "calls": 316,
+        "last_gated_question_id": "aime:2004:aime-i:14",
+        "last_gated_c": 0.8680946981539437,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 8,
+          "breaks": 3,
+          "changed": 19
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 47,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 1,
+            "changed": 6
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 2,
+            "changed": 13
+          }
+        }
+      },
+      {
+        "k": 34,
+        "calls": 326,
+        "last_gated_question_id": "aime:2012:aime-i:11",
+        "last_gated_c": 1.0183953743529373,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 8,
+          "breaks": 3,
+          "changed": 19
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 47,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 1,
+            "changed": 6
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 2,
+            "changed": 13
+          }
+        }
+      },
+      {
+        "k": 35,
+        "calls": 336,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-60-EN",
+        "last_gated_c": 1.173703059733613,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 8,
+          "breaks": 3,
+          "changed": 20
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 47,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 1,
+            "changed": 6
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 2,
+            "changed": 14
+          }
+        }
+      },
+      {
+        "k": 36,
+        "calls": 346,
+        "last_gated_question_id": "aime:2004:aime-ii:15",
+        "last_gated_c": 1.1745704778113235,
+        "overall": {
+          "correct": 57,
+          "questions": 80,
+          "fixes": 8,
+          "breaks": 4,
+          "changed": 21
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 2,
+            "changed": 7
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 2,
+            "changed": 14
+          }
+        }
+      },
+      {
+        "k": 37,
+        "calls": 355,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-9-EN",
+        "last_gated_c": 1.186582353570442,
+        "overall": {
+          "correct": 57,
+          "questions": 80,
+          "fixes": 8,
+          "breaks": 4,
+          "changed": 22
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 2,
+            "changed": 7
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 2,
+            "changed": 15
+          }
+        }
+      },
+      {
+        "k": 38,
+        "calls": 363,
+        "last_gated_question_id": "aime:1994:aime:15",
+        "last_gated_c": 1.2280145439928147,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 8,
+          "breaks": 5,
+          "changed": 23
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 2,
+            "changed": 15
+          }
+        }
+      },
+      {
+        "k": 39,
+        "calls": 373,
+        "last_gated_question_id": "aime:1986:aime:13",
+        "last_gated_c": 1.2340351046845908,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 8,
+          "breaks": 5,
+          "changed": 23
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 2,
+            "changed": 15
+          }
+        }
+      },
+      {
+        "k": 40,
+        "calls": 383,
+        "last_gated_question_id": "aime:2008:aime-i:13",
+        "last_gated_c": 1.2615228919335961,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 8,
+          "breaks": 5,
+          "changed": 23
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 2,
+            "changed": 15
+          }
+        }
+      },
+      {
+        "k": 41,
+        "calls": 392,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+        "last_gated_c": 1.2672613197266722,
+        "overall": {
+          "correct": 57,
+          "questions": 80,
+          "fixes": 9,
+          "breaks": 5,
+          "changed": 24
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 12,
+            "questions": 30,
+            "fixes": 6,
+            "breaks": 2,
+            "changed": 16
+          }
+        }
+      },
+      {
+        "k": 42,
+        "calls": 401,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-98-EN",
+        "last_gated_c": 1.3625679754401316,
+        "overall": {
+          "correct": 57,
+          "questions": 80,
+          "fixes": 9,
+          "breaks": 5,
+          "changed": 24
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 12,
+            "questions": 30,
+            "fixes": 6,
+            "breaks": 2,
+            "changed": 16
+          }
+        }
+      },
+      {
+        "k": 43,
+        "calls": 411,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-78-EN",
+        "last_gated_c": 1.8780486750987964,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 44,
+        "calls": 421,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-81-EN",
+        "last_gated_c": 1.9068259705636148,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 45,
+        "calls": 431,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+        "last_gated_c": 1.9251213582391933,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 46,
+        "calls": 441,
+        "last_gated_question_id": "aime:1986:aime:15",
+        "last_gated_c": 1.9708120987537876,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 47,
+        "calls": 451,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+        "last_gated_c": 1.9937812876327135,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 48,
+        "calls": 461,
+        "last_gated_question_id": "aime:2005:aime-i:14",
+        "last_gated_c": 2.0239307621827662,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 49,
+        "calls": 468,
+        "last_gated_question_id": "aime:2003:aime-i:14",
+        "last_gated_c": 2.1547659660353324,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 50,
+        "calls": 478,
+        "last_gated_question_id": "aime:2005:aime-i:11",
+        "last_gated_c": 2.276810792563647,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 51,
+        "calls": 488,
+        "last_gated_question_id": "aime:2013:aime-ii:14",
+        "last_gated_c": 2.4679184968430508,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 52,
+        "calls": 498,
+        "last_gated_question_id": "aime:1996:aime:15",
+        "last_gated_c": 2.5280181262411956,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 53,
+        "calls": 508,
+        "last_gated_question_id": "aime:1995:aime:15",
+        "last_gated_c": 2.554541007364759,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 54,
+        "calls": 518,
+        "last_gated_question_id": "aime:2016:aime-i:14",
+        "last_gated_c": 2.7514967235288355,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 55,
+        "calls": 527,
+        "last_gated_question_id": "aime:2011:aime-ii:14",
+        "last_gated_c": 3.340653734961891,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 56,
+        "calls": 537,
+        "last_gated_question_id": "aime:1995:aime:14",
+        "last_gated_c": 3.3556621875585666,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 57,
+        "calls": 546,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+        "last_gated_c": 3.5163633425947656,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 58,
+        "calls": 555,
+        "last_gated_question_id": "aime:2013:aime-ii:15",
+        "last_gated_c": 3.652787749580952,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 59,
+        "calls": 565,
+        "last_gated_question_id": "aime:1984:aime:12",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 60,
+        "calls": 574,
+        "last_gated_question_id": "aime:1986:aime:14",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 61,
+        "calls": 584,
+        "last_gated_question_id": "aime:1987:aime:11",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 62,
+        "calls": 594,
+        "last_gated_question_id": "aime:1987:aime:12",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 63,
+        "calls": 604,
+        "last_gated_question_id": "aime:1988:aime:11",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 64,
+        "calls": 614,
+        "last_gated_question_id": "aime:1988:aime:13",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 65,
+        "calls": 624,
+        "last_gated_question_id": "aime:1990:aime:12",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 66,
+        "calls": 632,
+        "last_gated_question_id": "aime:1996:aime:13",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 67,
+        "calls": 642,
+        "last_gated_question_id": "aime:1998:aime:13",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 68,
+        "calls": 652,
+        "last_gated_question_id": "aime:1999:aime:14",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 69,
+        "calls": 662,
+        "last_gated_question_id": "aime:2000:aime-ii:12",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 70,
+        "calls": 672,
+        "last_gated_question_id": "aime:2001:aime-ii:11",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 71,
+        "calls": 682,
+        "last_gated_question_id": "aime:2004:aime-ii:14",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 72,
+        "calls": 692,
+        "last_gated_question_id": "aime:2005:aime-i:12",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 73,
+        "calls": 702,
+        "last_gated_question_id": "aime:2005:aime-ii:15",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 74,
+        "calls": 712,
+        "last_gated_question_id": "aime:2008:aime-ii:11",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 75,
+        "calls": 722,
+        "last_gated_question_id": "aime:2015:aime-ii:12",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 76,
+        "calls": 732,
+        "last_gated_question_id": "aime:2018:aime-i:12",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 77,
+        "calls": 742,
+        "last_gated_question_id": "aime:2018:aime-ii:13",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 78,
+        "calls": 752,
+        "last_gated_question_id": "aime:2020:aime-i:13",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 79,
+        "calls": 762,
+        "last_gated_question_id": "aime:2024:aime-ii:13",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      },
+      {
+        "k": 80,
+        "calls": 772,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-45-EN",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 10,
+          "breaks": 5,
+          "changed": 25
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 3,
+            "breaks": 3,
+            "changed": 8
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 17
+          }
+        }
+      }
+    ],
+    "v2": [
+      {
+        "k": 0,
+        "calls": 0,
+        "last_gated_question_id": null,
+        "last_gated_c": null,
+        "overall": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 0,
+          "changed": 0
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 8,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          }
+        }
+      },
+      {
+        "k": 1,
+        "calls": 10,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-58-EN",
+        "last_gated_c": -2.4595456524923964,
+        "overall": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 0,
+          "changed": 0
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 8,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          }
+        }
+      },
+      {
+        "k": 2,
+        "calls": 18,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-93-EN",
+        "last_gated_c": -2.4355052283438337,
+        "overall": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 0,
+          "changed": 0
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 8,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          }
+        }
+      },
+      {
+        "k": 3,
+        "calls": 27,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-94-EN",
+        "last_gated_c": -2.336326997761972,
+        "overall": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 0,
+          "changed": 0
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 8,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          }
+        }
+      },
+      {
+        "k": 4,
+        "calls": 37,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-30-EN",
+        "last_gated_c": -1.7181227295772683,
+        "overall": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 0,
+          "changed": 0
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 8,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          }
+        }
+      },
+      {
+        "k": 5,
+        "calls": 47,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+        "last_gated_c": -1.3502400260974394,
+        "overall": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 0,
+          "changed": 0
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 8,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          }
+        }
+      },
+      {
+        "k": 6,
+        "calls": 57,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+        "last_gated_c": -1.3302084487795236,
+        "overall": {
+          "correct": 53,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 0,
+          "changed": 1
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 8,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 1
+          }
+        }
+      },
+      {
+        "k": 7,
+        "calls": 66,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-91-EN",
+        "last_gated_c": -1.2566429777252381,
+        "overall": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 2
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 9,
+            "questions": 30,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 2
+          }
+        }
+      },
+      {
+        "k": 8,
+        "calls": 75,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+        "last_gated_c": -1.2110946827441558,
+        "overall": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 2
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 9,
+            "questions": 30,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 2
+          }
+        }
+      },
+      {
+        "k": 9,
+        "calls": 85,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-48-EN",
+        "last_gated_c": -1.1434897088294562,
+        "overall": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 2
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 9,
+            "questions": 30,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 2
+          }
+        }
+      },
+      {
+        "k": 10,
+        "calls": 94,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-42-EN",
+        "last_gated_c": -1.0405857982847102,
+        "overall": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 3
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 9,
+            "questions": 30,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 3
+          }
+        }
+      },
+      {
+        "k": 11,
+        "calls": 104,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-41-EN",
+        "last_gated_c": -1.0063077487247525,
+        "overall": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 3
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 9,
+            "questions": 30,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 3
+          }
+        }
+      },
+      {
+        "k": 12,
+        "calls": 114,
+        "last_gated_question_id": "aime:2012:aime-ii:14",
+        "last_gated_c": -0.897041140020956,
+        "overall": {
+          "correct": 54,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 0,
+          "changed": 3
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 9,
+            "questions": 30,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 3
+          }
+        }
+      },
+      {
+        "k": 13,
+        "calls": 124,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-90-EN",
+        "last_gated_c": -0.8403501647434326,
+        "overall": {
+          "correct": 55,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 4
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 10,
+            "questions": 30,
+            "fixes": 2,
+            "breaks": 0,
+            "changed": 4
+          }
+        }
+      },
+      {
+        "k": 14,
+        "calls": 134,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-55-EN",
+        "last_gated_c": -0.7719861064863629,
+        "overall": {
+          "correct": 55,
+          "questions": 80,
+          "fixes": 2,
+          "breaks": 0,
+          "changed": 4
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 0,
+            "changed": 0
+          },
+          "olymmath": {
+            "correct": 10,
+            "questions": 30,
+            "fixes": 2,
+            "breaks": 0,
+            "changed": 4
+          }
+        }
+      },
+      {
+        "k": 15,
+        "calls": 144,
+        "last_gated_question_id": "aime:2003:aime-ii:14",
+        "last_gated_c": -0.6821440706632294,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 0,
+          "changed": 5
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 1
+          },
+          "olymmath": {
+            "correct": 10,
+            "questions": 30,
+            "fixes": 2,
+            "breaks": 0,
+            "changed": 4
+          }
+        }
+      },
+      {
+        "k": 16,
+        "calls": 154,
+        "last_gated_question_id": "aime:2001:aime-ii:13",
+        "last_gated_c": -0.6795696269089527,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 0,
+          "changed": 6
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 2
+          },
+          "olymmath": {
+            "correct": 10,
+            "questions": 30,
+            "fixes": 2,
+            "breaks": 0,
+            "changed": 4
+          }
+        }
+      },
+      {
+        "k": 17,
+        "calls": 164,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-23-EN",
+        "last_gated_c": -0.6215713519004782,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 0,
+          "changed": 6
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 2
+          },
+          "olymmath": {
+            "correct": 10,
+            "questions": 30,
+            "fixes": 2,
+            "breaks": 0,
+            "changed": 4
+          }
+        }
+      },
+      {
+        "k": 18,
+        "calls": 174,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-99-EN",
+        "last_gated_c": -0.6054837185201226,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 0,
+          "changed": 6
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 2
+          },
+          "olymmath": {
+            "correct": 10,
+            "questions": 30,
+            "fixes": 2,
+            "breaks": 0,
+            "changed": 4
+          }
+        }
+      },
+      {
+        "k": 19,
+        "calls": 183,
+        "last_gated_question_id": "aime:2022:aime-ii:14",
+        "last_gated_c": -0.5881928565794404,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 0,
+          "changed": 6
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 2
+          },
+          "olymmath": {
+            "correct": 10,
+            "questions": 30,
+            "fixes": 2,
+            "breaks": 0,
+            "changed": 4
+          }
+        }
+      },
+      {
+        "k": 20,
+        "calls": 193,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-52-EN",
+        "last_gated_c": -0.48902825161138513,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 0,
+          "changed": 7
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 2
+          },
+          "olymmath": {
+            "correct": 10,
+            "questions": 30,
+            "fixes": 2,
+            "breaks": 0,
+            "changed": 5
+          }
+        }
+      },
+      {
+        "k": 21,
+        "calls": 203,
+        "last_gated_question_id": "aime:2016:aime-ii:11",
+        "last_gated_c": -0.1421169644225786,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 3,
+          "breaks": 0,
+          "changed": 7
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 2
+          },
+          "olymmath": {
+            "correct": 10,
+            "questions": 30,
+            "fixes": 2,
+            "breaks": 0,
+            "changed": 5
+          }
+        }
+      },
+      {
+        "k": 22,
+        "calls": 211,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-20-EN",
+        "last_gated_c": -0.13444165109776549,
+        "overall": {
+          "correct": 57,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 0,
+          "changed": 8
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 2
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 3,
+            "breaks": 0,
+            "changed": 6
+          }
+        }
+      },
+      {
+        "k": 23,
+        "calls": 220,
+        "last_gated_question_id": "aime:2011:aime-ii:12",
+        "last_gated_c": -0.07872355824529469,
+        "overall": {
+          "correct": 57,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 0,
+          "changed": 8
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 0,
+            "changed": 2
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 3,
+            "breaks": 0,
+            "changed": 6
+          }
+        }
+      },
+      {
+        "k": 24,
+        "calls": 230,
+        "last_gated_question_id": "aime:2021:aime-i:12",
+        "last_gated_c": 0.1497749431079533,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 1,
+          "changed": 9
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 1,
+            "changed": 3
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 3,
+            "breaks": 0,
+            "changed": 6
+          }
+        }
+      },
+      {
+        "k": 25,
+        "calls": 240,
+        "last_gated_question_id": "aime:2023:aime-ii:15",
+        "last_gated_c": 0.2024517652863323,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 1,
+          "changed": 9
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 1,
+            "changed": 3
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 3,
+            "breaks": 0,
+            "changed": 6
+          }
+        }
+      },
+      {
+        "k": 26,
+        "calls": 250,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+        "last_gated_c": 0.28309761508603587,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 1,
+          "changed": 9
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 1,
+            "changed": 3
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 3,
+            "breaks": 0,
+            "changed": 6
+          }
+        }
+      },
+      {
+        "k": 27,
+        "calls": 259,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+        "last_gated_c": 0.2970442628930023,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 1,
+          "changed": 10
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 1,
+            "changed": 3
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 3,
+            "breaks": 0,
+            "changed": 7
+          }
+        }
+      },
+      {
+        "k": 28,
+        "calls": 269,
+        "last_gated_question_id": "aime:2006:aime-ii:11",
+        "last_gated_c": 0.3024697673891388,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 1,
+          "changed": 10
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 1,
+            "changed": 3
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 3,
+            "breaks": 0,
+            "changed": 7
+          }
+        }
+      },
+      {
+        "k": 29,
+        "calls": 279,
+        "last_gated_question_id": "aime:2007:aime-ii:11",
+        "last_gated_c": 0.40000653077218257,
+        "overall": {
+          "correct": 56,
+          "questions": 80,
+          "fixes": 4,
+          "breaks": 1,
+          "changed": 10
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 1,
+            "breaks": 1,
+            "changed": 3
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 3,
+            "breaks": 0,
+            "changed": 7
+          }
+        }
+      },
+      {
+        "k": 30,
+        "calls": 287,
+        "last_gated_question_id": "aime:2000:aime-ii:11",
+        "last_gated_c": 0.572708784234887,
+        "overall": {
+          "correct": 57,
+          "questions": 80,
+          "fixes": 5,
+          "breaks": 1,
+          "changed": 11
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 1,
+            "changed": 4
+          },
+          "olymmath": {
+            "correct": 11,
+            "questions": 30,
+            "fixes": 3,
+            "breaks": 0,
+            "changed": 7
+          }
+        }
+      },
+      {
+        "k": 31,
+        "calls": 297,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+        "last_gated_c": 0.7552212576629598,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 6,
+          "breaks": 1,
+          "changed": 12
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 1,
+            "changed": 4
+          },
+          "olymmath": {
+            "correct": 12,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 0,
+            "changed": 8
+          }
+        }
+      },
+      {
+        "k": 32,
+        "calls": 307,
+        "last_gated_question_id": "aime:2023:aime-ii:12",
+        "last_gated_c": 0.7602495649850292,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 6,
+          "breaks": 1,
+          "changed": 12
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 1,
+            "changed": 4
+          },
+          "olymmath": {
+            "correct": 12,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 0,
+            "changed": 8
+          }
+        }
+      },
+      {
+        "k": 33,
+        "calls": 316,
+        "last_gated_question_id": "aime:2004:aime-i:14",
+        "last_gated_c": 0.8680946981539437,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 6,
+          "breaks": 1,
+          "changed": 12
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 1,
+            "changed": 4
+          },
+          "olymmath": {
+            "correct": 12,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 0,
+            "changed": 8
+          }
+        }
+      },
+      {
+        "k": 34,
+        "calls": 326,
+        "last_gated_question_id": "aime:2012:aime-i:11",
+        "last_gated_c": 1.0183953743529373,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 6,
+          "breaks": 1,
+          "changed": 12
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 1,
+            "changed": 4
+          },
+          "olymmath": {
+            "correct": 12,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 0,
+            "changed": 8
+          }
+        }
+      },
+      {
+        "k": 35,
+        "calls": 336,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-60-EN",
+        "last_gated_c": 1.173703059733613,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 6,
+          "breaks": 1,
+          "changed": 12
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 46,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 1,
+            "changed": 4
+          },
+          "olymmath": {
+            "correct": 12,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 0,
+            "changed": 8
+          }
+        }
+      },
+      {
+        "k": 36,
+        "calls": 346,
+        "last_gated_question_id": "aime:2004:aime-ii:15",
+        "last_gated_c": 1.1745704778113235,
+        "overall": {
+          "correct": 57,
+          "questions": 80,
+          "fixes": 6,
+          "breaks": 2,
+          "changed": 13
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 12,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 0,
+            "changed": 8
+          }
+        }
+      },
+      {
+        "k": 37,
+        "calls": 355,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-9-EN",
+        "last_gated_c": 1.186582353570442,
+        "overall": {
+          "correct": 57,
+          "questions": 80,
+          "fixes": 6,
+          "breaks": 2,
+          "changed": 13
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 12,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 0,
+            "changed": 8
+          }
+        }
+      },
+      {
+        "k": 38,
+        "calls": 363,
+        "last_gated_question_id": "aime:1994:aime:15",
+        "last_gated_c": 1.2280145439928147,
+        "overall": {
+          "correct": 57,
+          "questions": 80,
+          "fixes": 6,
+          "breaks": 2,
+          "changed": 13
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 12,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 0,
+            "changed": 8
+          }
+        }
+      },
+      {
+        "k": 39,
+        "calls": 373,
+        "last_gated_question_id": "aime:1986:aime:13",
+        "last_gated_c": 1.2340351046845908,
+        "overall": {
+          "correct": 57,
+          "questions": 80,
+          "fixes": 6,
+          "breaks": 2,
+          "changed": 13
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 12,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 0,
+            "changed": 8
+          }
+        }
+      },
+      {
+        "k": 40,
+        "calls": 383,
+        "last_gated_question_id": "aime:2008:aime-i:13",
+        "last_gated_c": 1.2615228919335961,
+        "overall": {
+          "correct": 57,
+          "questions": 80,
+          "fixes": 6,
+          "breaks": 2,
+          "changed": 13
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 12,
+            "questions": 30,
+            "fixes": 4,
+            "breaks": 0,
+            "changed": 8
+          }
+        }
+      },
+      {
+        "k": 41,
+        "calls": 392,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+        "last_gated_c": 1.2672613197266722,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 42,
+        "calls": 401,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-98-EN",
+        "last_gated_c": 1.3625679754401316,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 43,
+        "calls": 411,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-78-EN",
+        "last_gated_c": 1.8780486750987964,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 44,
+        "calls": 421,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-81-EN",
+        "last_gated_c": 1.9068259705636148,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 45,
+        "calls": 431,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+        "last_gated_c": 1.9251213582391933,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 46,
+        "calls": 441,
+        "last_gated_question_id": "aime:1986:aime:15",
+        "last_gated_c": 1.9708120987537876,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 47,
+        "calls": 451,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+        "last_gated_c": 1.9937812876327135,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 48,
+        "calls": 461,
+        "last_gated_question_id": "aime:2005:aime-i:14",
+        "last_gated_c": 2.0239307621827662,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 49,
+        "calls": 468,
+        "last_gated_question_id": "aime:2003:aime-i:14",
+        "last_gated_c": 2.1547659660353324,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 50,
+        "calls": 478,
+        "last_gated_question_id": "aime:2005:aime-i:11",
+        "last_gated_c": 2.276810792563647,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 51,
+        "calls": 488,
+        "last_gated_question_id": "aime:2013:aime-ii:14",
+        "last_gated_c": 2.4679184968430508,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 52,
+        "calls": 498,
+        "last_gated_question_id": "aime:1996:aime:15",
+        "last_gated_c": 2.5280181262411956,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 53,
+        "calls": 508,
+        "last_gated_question_id": "aime:1995:aime:15",
+        "last_gated_c": 2.554541007364759,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 54,
+        "calls": 518,
+        "last_gated_question_id": "aime:2016:aime-i:14",
+        "last_gated_c": 2.7514967235288355,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 55,
+        "calls": 527,
+        "last_gated_question_id": "aime:2011:aime-ii:14",
+        "last_gated_c": 3.340653734961891,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 56,
+        "calls": 537,
+        "last_gated_question_id": "aime:1995:aime:14",
+        "last_gated_c": 3.3556621875585666,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 57,
+        "calls": 546,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+        "last_gated_c": 3.5163633425947656,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 58,
+        "calls": 555,
+        "last_gated_question_id": "aime:2013:aime-ii:15",
+        "last_gated_c": 3.652787749580952,
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 59,
+        "calls": 565,
+        "last_gated_question_id": "aime:1984:aime:12",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 60,
+        "calls": 574,
+        "last_gated_question_id": "aime:1986:aime:14",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 61,
+        "calls": 584,
+        "last_gated_question_id": "aime:1987:aime:11",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 62,
+        "calls": 594,
+        "last_gated_question_id": "aime:1987:aime:12",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 63,
+        "calls": 604,
+        "last_gated_question_id": "aime:1988:aime:11",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 64,
+        "calls": 614,
+        "last_gated_question_id": "aime:1988:aime:13",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 65,
+        "calls": 624,
+        "last_gated_question_id": "aime:1990:aime:12",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 66,
+        "calls": 632,
+        "last_gated_question_id": "aime:1996:aime:13",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 67,
+        "calls": 642,
+        "last_gated_question_id": "aime:1998:aime:13",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 68,
+        "calls": 652,
+        "last_gated_question_id": "aime:1999:aime:14",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 69,
+        "calls": 662,
+        "last_gated_question_id": "aime:2000:aime-ii:12",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 70,
+        "calls": 672,
+        "last_gated_question_id": "aime:2001:aime-ii:11",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 71,
+        "calls": 682,
+        "last_gated_question_id": "aime:2004:aime-ii:14",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 72,
+        "calls": 692,
+        "last_gated_question_id": "aime:2005:aime-i:12",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 73,
+        "calls": 702,
+        "last_gated_question_id": "aime:2005:aime-ii:15",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 74,
+        "calls": 712,
+        "last_gated_question_id": "aime:2008:aime-ii:11",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 75,
+        "calls": 722,
+        "last_gated_question_id": "aime:2015:aime-ii:12",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 76,
+        "calls": 732,
+        "last_gated_question_id": "aime:2018:aime-i:12",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 77,
+        "calls": 742,
+        "last_gated_question_id": "aime:2018:aime-ii:13",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 78,
+        "calls": 752,
+        "last_gated_question_id": "aime:2020:aime-i:13",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 79,
+        "calls": 762,
+        "last_gated_question_id": "aime:2024:aime-ii:13",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      },
+      {
+        "k": 80,
+        "calls": 772,
+        "last_gated_question_id": "olymmath-hard:OlymMATH-HARD-45-EN",
+        "last_gated_c": "inf",
+        "overall": {
+          "correct": 58,
+          "questions": 80,
+          "fixes": 7,
+          "breaks": 2,
+          "changed": 14
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50,
+            "fixes": 2,
+            "breaks": 2,
+            "changed": 5
+          },
+          "olymmath": {
+            "correct": 13,
+            "questions": 30,
+            "fixes": 5,
+            "breaks": 0,
+            "changed": 9
+          }
+        }
+      }
+    ]
+  },
+  "reference": {
+    "existing_gate": {
+      "source": "gate-gonly-per-benchmark-b.json",
+      "aggregation": "best",
+      "family": "g_only",
+      "fractions": {
+        "5": {
+          "per_benchmark": {
+            "aime": {
+              "m_b": 3,
+              "verified": 3,
+              "calls": 26,
+              "v1": {
+                "correct": 46,
+                "questions": 50,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 3
+              },
+              "v2": {
+                "correct": 46,
+                "questions": 50,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1
+              }
+            },
+            "olymmath": {
+              "m_b": 2,
+              "verified": 2,
+              "calls": 18,
+              "v1": {
+                "correct": 8,
+                "questions": 30,
+                "fixes": 1,
+                "breaks": 1,
+                "changed": 2
+              },
+              "v2": {
+                "correct": 9,
+                "questions": 30,
+                "fixes": 1,
+                "breaks": 0,
+                "changed": 1
+              }
+            }
+          },
+          "pooled": {
+            "verified": 5,
+            "calls": 44,
+            "v1": {
+              "correct": 54,
+              "questions": 80,
+              "fixes": 3,
+              "breaks": 2,
+              "changed": 5
+            },
+            "v2": {
+              "correct": 55,
+              "questions": 80,
+              "fixes": 2,
+              "breaks": 0,
+              "changed": 2
+            }
+          }
+        },
+        "10": {
+          "per_benchmark": {
+            "aime": {
+              "m_b": 5,
+              "verified": 5,
+              "calls": 46,
+              "v1": {
+                "correct": 47,
+                "questions": 50,
+                "fixes": 3,
+                "breaks": 1,
+                "changed": 5
+              },
+              "v2": {
+                "correct": 47,
+                "questions": 50,
+                "fixes": 2,
+                "breaks": 0,
+                "changed": 3
+              }
+            },
+            "olymmath": {
+              "m_b": 3,
+              "verified": 3,
+              "calls": 27,
+              "v1": {
+                "correct": 9,
+                "questions": 30,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 3
+              },
+              "v2": {
+                "correct": 10,
+                "questions": 30,
+                "fixes": 2,
+                "breaks": 0,
+                "changed": 2
+              }
+            }
+          },
+          "pooled": {
+            "verified": 8,
+            "calls": 73,
+            "v1": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 5,
+              "breaks": 2,
+              "changed": 8
+            },
+            "v2": {
+              "correct": 57,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 0,
+              "changed": 5
+            }
+          }
+        },
+        "30": {
+          "per_benchmark": {
+            "aime": {
+              "m_b": 15,
+              "verified": 8,
+              "calls": 75,
+              "v1": {
+                "correct": 46,
+                "questions": 50,
+                "fixes": 3,
+                "breaks": 2,
+                "changed": 6
+              },
+              "v2": {
+                "correct": 46,
+                "questions": 50,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 4
+              }
+            },
+            "olymmath": {
+              "m_b": 9,
+              "verified": 9,
+              "calls": 87,
+              "v1": {
+                "correct": 10,
+                "questions": 30,
+                "fixes": 4,
+                "breaks": 2,
+                "changed": 8
+              },
+              "v2": {
+                "correct": 10,
+                "questions": 30,
+                "fixes": 2,
+                "breaks": 0,
+                "changed": 3
+              }
+            }
+          },
+          "pooled": {
+            "verified": 17,
+            "calls": 162,
+            "v1": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 7,
+              "breaks": 4,
+              "changed": 14
+            },
+            "v2": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 1,
+              "changed": 7
+            }
+          }
+        },
+        "50": {
+          "per_benchmark": {
+            "aime": {
+              "m_b": 25,
+              "verified": 8,
+              "calls": 75,
+              "v1": {
+                "correct": 46,
+                "questions": 50,
+                "fixes": 3,
+                "breaks": 2,
+                "changed": 6
+              },
+              "v2": {
+                "correct": 46,
+                "questions": 50,
+                "fixes": 2,
+                "breaks": 1,
+                "changed": 4
+              }
+            },
+            "olymmath": {
+              "m_b": 15,
+              "verified": 9,
+              "calls": 87,
+              "v1": {
+                "correct": 10,
+                "questions": 30,
+                "fixes": 4,
+                "breaks": 2,
+                "changed": 8
+              },
+              "v2": {
+                "correct": 10,
+                "questions": 30,
+                "fixes": 2,
+                "breaks": 0,
+                "changed": 3
+              }
+            }
+          },
+          "pooled": {
+            "verified": 17,
+            "calls": 162,
+            "v1": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 7,
+              "breaks": 4,
+              "changed": 14
+            },
+            "v2": {
+              "correct": 56,
+              "questions": 80,
+              "fixes": 4,
+              "breaks": 1,
+              "changed": 7
+            }
+          }
+        }
+      }
+    },
+    "baselines": {
+      "vote_only": {
+        "calls": 0,
+        "overall": {
+          "correct": 53,
+          "questions": 80
+        },
+        "per_benchmark": {
+          "aime": {
+            "correct": 45,
+            "questions": 50
+          },
+          "olymmath": {
+            "correct": 8,
+            "questions": 30
+          }
+        }
+      },
+      "all_call": {
+        "calls": 772,
+        "v1": {
+          "overall": {
+            "correct": 58,
+            "questions": 80,
+            "fixes": 10,
+            "breaks": 5,
+            "changed": 25
+          },
+          "per_benchmark": {
+            "aime": {
+              "correct": 45,
+              "questions": 50,
+              "fixes": 3,
+              "breaks": 3,
+              "changed": 8
+            },
+            "olymmath": {
+              "correct": 13,
+              "questions": 30,
+              "fixes": 7,
+              "breaks": 2,
+              "changed": 17
+            }
+          }
+        },
+        "v2": {
+          "overall": {
+            "correct": 58,
+            "questions": 80,
+            "fixes": 7,
+            "breaks": 2,
+            "changed": 14
+          },
+          "per_benchmark": {
+            "aime": {
+              "correct": 45,
+              "questions": 50,
+              "fixes": 2,
+              "breaks": 2,
+              "changed": 5
+            },
+            "olymmath": {
+              "correct": 13,
+              "questions": 30,
+              "fixes": 5,
+              "breaks": 0,
+              "changed": 9
+            }
+          }
+        }
+      }
+    }
+  },
+  "acceptance": [
+    {
+      "name": "questions total",
+      "expected": 80,
+      "actual": 80,
+      "pass": true
+    },
+    {
+      "name": "questions aime",
+      "expected": 50,
+      "actual": 50,
+      "pass": true
+    },
+    {
+      "name": "questions olymmath",
+      "expected": 30,
+      "actual": 30,
+      "pass": true
+    },
+    {
+      "name": "candidates",
+      "expected": 800,
+      "actual": 800,
+      "pass": true
+    },
+    {
+      "name": "parseable candidate slots",
+      "expected": 772,
+      "actual": 772,
+      "pass": true
+    },
+    {
+      "name": "s(v) defined",
+      "expected": 80,
+      "actual": 80,
+      "pass": true
+    },
+    {
+      "name": "sigma_q > 0",
+      "expected": 80,
+      "actual": 80,
+      "pass": true
+    },
+    {
+      "name": "confidence count negative",
+      "expected": 23,
+      "actual": 23,
+      "pass": true
+    },
+    {
+      "name": "confidence count zero",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "confidence count positive",
+      "expected": 35,
+      "actual": 35,
+      "pass": true
+    },
+    {
+      "name": "confidence count infinite",
+      "expected": 22,
+      "actual": 22,
+      "pass": true
+    },
+    {
+      "name": "k=0 vote total",
+      "expected": 53,
+      "actual": 53,
+      "pass": true
+    },
+    {
+      "name": "k=0 vote aime",
+      "expected": 45,
+      "actual": 45,
+      "pass": true
+    },
+    {
+      "name": "k=0 vote olymmath",
+      "expected": 8,
+      "actual": 8,
+      "pass": true
+    },
+    {
+      "name": "k=0 v1 total equals vote",
+      "expected": 53,
+      "actual": 53,
+      "pass": true
+    },
+    {
+      "name": "k=0 v1 aime equals vote",
+      "expected": 45,
+      "actual": 45,
+      "pass": true
+    },
+    {
+      "name": "k=0 v1 olymmath equals vote",
+      "expected": 8,
+      "actual": 8,
+      "pass": true
+    },
+    {
+      "name": "k=0 v1 calls",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "k=0 v2 total equals vote",
+      "expected": 53,
+      "actual": 53,
+      "pass": true
+    },
+    {
+      "name": "k=0 v2 aime equals vote",
+      "expected": 45,
+      "actual": 45,
+      "pass": true
+    },
+    {
+      "name": "k=0 v2 olymmath equals vote",
+      "expected": 8,
+      "actual": 8,
+      "pass": true
+    },
+    {
+      "name": "k=0 v2 calls",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "k=80 v1 total",
+      "expected": 58,
+      "actual": 58,
+      "pass": true
+    },
+    {
+      "name": "k=80 v1 aime",
+      "expected": 45,
+      "actual": 45,
+      "pass": true
+    },
+    {
+      "name": "k=80 v1 olymmath",
+      "expected": 13,
+      "actual": 13,
+      "pass": true
+    },
+    {
+      "name": "k=80 v1 calls",
+      "expected": 772,
+      "actual": 772,
+      "pass": true
+    },
+    {
+      "name": "k=80 v2 total",
+      "expected": 58,
+      "actual": 58,
+      "pass": true
+    },
+    {
+      "name": "k=80 v2 aime",
+      "expected": 45,
+      "actual": 45,
+      "pass": true
+    },
+    {
+      "name": "k=80 v2 olymmath",
+      "expected": 13,
+      "actual": 13,
+      "pass": true
+    },
+    {
+      "name": "k=80 v2 calls",
+      "expected": 772,
+      "actual": 772,
+      "pass": true
+    },
+    {
+      "name": "candidate-level picks parseable",
+      "expected": 160,
+      "actual": 160,
+      "pass": true
+    },
+    {
+      "name": "reference cells match existing gate JSON",
+      "expected": 24,
+      "actual": 24,
+      "pass": true
+    },
+    {
+      "name": "reference 30% pooled v1",
+      "expected": "56/80",
+      "actual": "56/80",
+      "pass": true
+    },
+    {
+      "name": "reference 30% pooled v2",
+      "expected": "56/80",
+      "actual": "56/80",
+      "pass": true
+    },
+    {
+      "name": "reference 50% pooled v1",
+      "expected": "56/80",
+      "actual": "56/80",
+      "pass": true
+    },
+    {
+      "name": "reference 50% pooled v2",
+      "expected": "56/80",
+      "actual": "56/80",
+      "pass": true
+    },
+    {
+      "name": "reference 5% calls pooled = sum of benchmarks",
+      "expected": 44,
+      "actual": 44,
+      "pass": true
+    },
+    {
+      "name": "reference 10% calls pooled = sum of benchmarks",
+      "expected": 73,
+      "actual": 73,
+      "pass": true
+    },
+    {
+      "name": "reference 30% calls pooled = sum of benchmarks",
+      "expected": 162,
+      "actual": 162,
+      "pass": true
+    },
+    {
+      "name": "reference 50% calls pooled = sum of benchmarks",
+      "expected": 162,
+      "actual": 162,
+      "pass": true
+    },
+    {
+      "name": "c=+inf questions at end of order",
+      "expected": 22,
+      "actual": 22,
+      "pass": true
+    },
+    {
+      "name": "last finite question before the +inf block",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "v1 accuracy unchanged gating +inf block",
+      "expected": 58,
+      "actual": 58,
+      "pass": true
+    },
+    {
+      "name": "v1 aime accuracy unchanged gating +inf block",
+      "expected": 45,
+      "actual": 45,
+      "pass": true
+    },
+    {
+      "name": "v1 olymmath accuracy unchanged gating +inf block",
+      "expected": 13,
+      "actual": 13,
+      "pass": true
+    },
+    {
+      "name": "v1 calls added by +inf block",
+      "expected": 217,
+      "actual": 217,
+      "pass": true
+    },
+    {
+      "name": "v1 +inf block adds calls",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "v2 accuracy unchanged gating +inf block",
+      "expected": 58,
+      "actual": 58,
+      "pass": true
+    },
+    {
+      "name": "v2 aime accuracy unchanged gating +inf block",
+      "expected": 45,
+      "actual": 45,
+      "pass": true
+    },
+    {
+      "name": "v2 olymmath accuracy unchanged gating +inf block",
+      "expected": 13,
+      "actual": 13,
+      "pass": true
+    },
+    {
+      "name": "v2 calls added by +inf block",
+      "expected": 217,
+      "actual": 217,
+      "pass": true
+    },
+    {
+      "name": "v2 +inf block adds calls",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ]
+}

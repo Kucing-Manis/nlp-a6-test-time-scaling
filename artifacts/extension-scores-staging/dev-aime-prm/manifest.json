@@ -1,0 +1,56 @@
+{
+  "method": "v4-prm",
+  "verifier": "prm",
+  "cohort": "dev",
+  "benchmark": "aime",
+  "packet": "artifacts\\packets\\dev-aime",
+  "model_id": "ZaandaTeika/Qwen2.5-Math-1.5B-SHARP-Step",
+  "model_revision": "0a13e2756ae08bfe09288704e85aed583ff4746d",
+  "model_path": null,
+  "weights_sha256": null,
+  "config": {
+    "model_id": "ZaandaTeika/Qwen2.5-Math-1.5B-SHARP-Step",
+    "revision": "0a13e2756ae08bfe09288704e85aed583ff4746d",
+    "max_positions": 4096,
+    "dtype": "bfloat16",
+    "step_token": "<extra_0>",
+    "char_caps": [
+      600,
+      400,
+      250,
+      150
+    ],
+    "primary": "mean"
+  },
+  "config_sha256": "84f56d89dfacb4a2352400d65b4c7d5c2983a0029293bf3916bf50f24feae48b",
+  "dtype": "bfloat16",
+  "device": "cuda",
+  "batch_size": 1,
+  "max_tokens": null,
+  "max_positions": 4096,
+  "segmentation_policy": "markdown headers matching ^#{1,6}\\s*Step\\b (>= 2 headers) -> blank-line paragraphs -> numbered markers -> single block; each step capped at 600/400/250/150 characters, the first cap whose prompt fits the position limit wins; trailing steps are dropped only when no cap fits",
+  "primary_aggregation": "mean",
+  "questions": 50,
+  "candidates": 800,
+  "counts": {
+    "scored": 800,
+    "failed": 0,
+    "skipped": 800,
+    "attempted": 800,
+    "total_considered": 1600,
+    "coverage": 1.0,
+    "pool_coverage": 0.5
+  },
+  "truncated": 43,
+  "steps_dropped": 43,
+  "chars_capped": 222,
+  "load_seconds": 8.4,
+  "score_seconds": 537.1,
+  "seconds_per_candidate": 0.671,
+  "python": "3.13.13",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "memory_gb": 6.0
+  }
+}

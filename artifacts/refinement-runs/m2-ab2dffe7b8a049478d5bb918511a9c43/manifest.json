@@ -1,0 +1,1080 @@
+{
+  "config": {
+    "answer_formats": {
+      "aime": "End with exactly one FINAL_ANSWER line giving one integer from 0 to 999. Formatting example: FINAL_ANSWER: 007",
+      "olymmath-hard": "End with exactly one FINAL_ANSWER line containing a single boxed LaTeX answer. Formatting example: FINAL_ANSWER: $\\boxed{\\frac{1}{2}}$"
+    },
+    "depths": [
+      1,
+      2,
+      4
+    ],
+    "max_depth": 4,
+    "method": "M2",
+    "prompt_template": "Review the following proposed solution to the mathematical problem.\n\nCarefully check its reasoning, assumptions, calculations, and final answer. Correct any errors you identify. If the existing solution is correct, preserve its valid reasoning and answer.\n\nYou may revise the existing reasoning or adopt an entirely different solution approach if appropriate.\n\nProduce a complete, self-contained solution to the original problem.\n\nProblem:\n{question}\n\nPrevious solution:\n{previous_solution}\n\n{answer_format}",
+    "prompt_version": "m2-unrestricted-v1",
+    "request_parameters": {
+      "base_url": "https://api.deepseek.com",
+      "completions": 1,
+      "initial_backoff_seconds": 0.5,
+      "max_backoff_seconds": 8.0,
+      "max_concurrency": 5,
+      "max_retries": 2,
+      "max_tokens": 8192,
+      "model": "deepseek-flash",
+      "stream": false,
+      "temperature": 0.7,
+      "thinking_enabled": false,
+      "timeout_seconds": 60.0
+    },
+    "seed": 42,
+    "selection": "Sort question IDs lexicographically; Random(42).sample 10 AIME IDs; emit sorted. Use all OlymMATH IDs sorted. Reuse candidate index 1 for each question."
+  },
+  "config_id": "m2-8326b8e04eea125ed73ff979092ac7ea550cae6fd5e3b2c65eaee8edd8bf5e7c",
+  "initial_solutions": [
+    {
+      "attempt_ids": [
+        "2dfbc008dc2445eda0bd3a8fa7c91f5d"
+      ],
+      "attempts_sha256": "f7606d1b654d3f17b87dcecb4bbf603137002f127dd55ec66bc6ae43c2581869",
+      "benchmark": "aime",
+      "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1986:aime:13/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 1096,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 169,
+        "prompt_tokens": 169,
+        "raw": {
+          "completion_tokens": 1096,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 169,
+          "prompt_tokens": 169,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 1265
+        },
+        "total_tokens": 1265
+      },
+      "logical_latency_seconds": 6.3439999999973224,
+      "question_id": "aime:1986:aime:13",
+      "request_id": "65bb780b7937731deca59dc13c15d9c90591fbd0d5d3231a1f34ecf88f4f3a52",
+      "response_id": "0be26c07-8b92-41b9-846d-c623038d54b6",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-2b23020848b37427c5fcd238ed27aa4cca2981840209f0782e2cf146297c6640",
+      "source_evaluation": "evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6",
+      "source_manifest_sha256": "5ed65d3a93e137a0d2699ef6f0ebf1516acdda3d23f7753feb9670b38a288017",
+      "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_run_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_subset_sha256": "91192da3c47d46bbeeda7d49b742f456b4459f895c290722f332e8821cb4615d"
+    },
+    {
+      "attempt_ids": [
+        "f03d719a6a5947aba14ed1bf79782509"
+      ],
+      "attempts_sha256": "3d257c2761b0ea5a799c5dba39e1bcc15c7eccb33918420ff01afa6103746a26",
+      "benchmark": "aime",
+      "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1987:aime:12/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 1106,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 100,
+        "prompt_tokens": 100,
+        "raw": {
+          "completion_tokens": 1106,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 100,
+          "prompt_tokens": 100,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 1206
+        },
+        "total_tokens": 1206
+      },
+      "logical_latency_seconds": 5.311999999990803,
+      "question_id": "aime:1987:aime:12",
+      "request_id": "8d3309117f7538f073dad838a0200e9544e0d78ecd8a6568d451c68794516faf",
+      "response_id": "663fa2f7-f4ce-4ce2-8847-3ab8bb60fc39",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-2b23020848b37427c5fcd238ed27aa4cca2981840209f0782e2cf146297c6640",
+      "source_evaluation": "evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6",
+      "source_manifest_sha256": "5ed65d3a93e137a0d2699ef6f0ebf1516acdda3d23f7753feb9670b38a288017",
+      "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_run_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_subset_sha256": "91192da3c47d46bbeeda7d49b742f456b4459f895c290722f332e8821cb4615d"
+    },
+    {
+      "attempt_ids": [
+        "cadec9bc4fd94c579bc2726bfa42dff4"
+      ],
+      "attempts_sha256": "5ecb3a42204ca2c3517207a74b4482f34a5cbf54277fb5422fbd750ddeb462eb",
+      "benchmark": "aime",
+      "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:11/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 990,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 241,
+        "prompt_tokens": 241,
+        "raw": {
+          "completion_tokens": 990,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 241,
+          "prompt_tokens": 241,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 1231
+        },
+        "total_tokens": 1231
+      },
+      "logical_latency_seconds": 5.64100000000326,
+      "question_id": "aime:1988:aime:11",
+      "request_id": "f65471255a24e86b9cb0244b39d5f83d90dae20ee227c8b16d346c81365f71e9",
+      "response_id": "f6cd2d97-b772-4f03-86a7-772e58da3cbe",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-2b23020848b37427c5fcd238ed27aa4cca2981840209f0782e2cf146297c6640",
+      "source_evaluation": "evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6",
+      "source_manifest_sha256": "5ed65d3a93e137a0d2699ef6f0ebf1516acdda3d23f7753feb9670b38a288017",
+      "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_run_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_subset_sha256": "91192da3c47d46bbeeda7d49b742f456b4459f895c290722f332e8821cb4615d"
+    },
+    {
+      "attempt_ids": [
+        "c73e9d70aa5a414095ce499d8a89bf82"
+      ],
+      "attempts_sha256": "a722f9a8f45159caf0a1154eb8e4f67dccacb59ddb418dfeb211ef2348b2ae75",
+      "benchmark": "aime",
+      "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1988:aime:13/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 1006,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 96,
+        "prompt_tokens": 96,
+        "raw": {
+          "completion_tokens": 1006,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 96,
+          "prompt_tokens": 96,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 1102
+        },
+        "total_tokens": 1102
+      },
+      "logical_latency_seconds": 4.780999999988126,
+      "question_id": "aime:1988:aime:13",
+      "request_id": "429964dfa6626c7cb20caa6f9f1dd39033e9e4c3af5d5065eef9a7526d00a0f9",
+      "response_id": "b7b6acfc-a283-4ebf-9413-cd699b460b89",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-2b23020848b37427c5fcd238ed27aa4cca2981840209f0782e2cf146297c6640",
+      "source_evaluation": "evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6",
+      "source_manifest_sha256": "5ed65d3a93e137a0d2699ef6f0ebf1516acdda3d23f7753feb9670b38a288017",
+      "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_run_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_subset_sha256": "91192da3c47d46bbeeda7d49b742f456b4459f895c290722f332e8821cb4615d"
+    },
+    {
+      "attempt_ids": [
+        "0662da69ee324c75ac46ec695c5c3a2c"
+      ],
+      "attempts_sha256": "4be4a0737207a1b91eb9a8414406a5f6e004d2c343f3555c23b8e5c103b9ebe2",
+      "benchmark": "aime",
+      "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1990:aime:12/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 1226,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 153,
+        "prompt_tokens": 153,
+        "raw": {
+          "completion_tokens": 1226,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 153,
+          "prompt_tokens": 153,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 1379
+        },
+        "total_tokens": 1379
+      },
+      "logical_latency_seconds": 5.546999999991385,
+      "question_id": "aime:1990:aime:12",
+      "request_id": "b4d7e319e70ff9836a52215b930fd7cd233c707699904b55dd1f364c3c4eba66",
+      "response_id": "c69057a1-b2f9-4329-8671-afa836a8c894",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-2b23020848b37427c5fcd238ed27aa4cca2981840209f0782e2cf146297c6640",
+      "source_evaluation": "evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6",
+      "source_manifest_sha256": "5ed65d3a93e137a0d2699ef6f0ebf1516acdda3d23f7753feb9670b38a288017",
+      "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_run_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_subset_sha256": "91192da3c47d46bbeeda7d49b742f456b4459f895c290722f332e8821cb4615d"
+    },
+    {
+      "attempt_ids": [
+        "1c40485fb4664ae6900b4904bdd90d4d"
+      ],
+      "attempts_sha256": "be9383c48328ff85749b0bf313f7955c01a7b2c61cce6835cda6bf4f3697f7da",
+      "benchmark": "aime",
+      "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1998:aime:13/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 2692,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 230,
+        "prompt_tokens": 230,
+        "raw": {
+          "completion_tokens": 2692,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 230,
+          "prompt_tokens": 230,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 2922
+        },
+        "total_tokens": 2922
+      },
+      "logical_latency_seconds": 12.26600000000326,
+      "question_id": "aime:1998:aime:13",
+      "request_id": "d0b0587576252bb8e77ce8e30627cbfd3faef91bb3d51679f41a86028cba1b16",
+      "response_id": "a0a31291-e86c-479e-b5fe-c6aa7696ffd5",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-2b23020848b37427c5fcd238ed27aa4cca2981840209f0782e2cf146297c6640",
+      "source_evaluation": "evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6",
+      "source_manifest_sha256": "5ed65d3a93e137a0d2699ef6f0ebf1516acdda3d23f7753feb9670b38a288017",
+      "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_run_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_subset_sha256": "91192da3c47d46bbeeda7d49b742f456b4459f895c290722f332e8821cb4615d"
+    },
+    {
+      "attempt_ids": [
+        "80557d837c3c4461a93ec4f5c402622b"
+      ],
+      "attempts_sha256": "ef59fb93642484005009e43ea681198de63ae822386e344599cb4104ca416feb",
+      "benchmark": "aime",
+      "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:1999:aime:14/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 744,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 139,
+        "prompt_tokens": 139,
+        "raw": {
+          "completion_tokens": 744,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 139,
+          "prompt_tokens": 139,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 883
+        },
+        "total_tokens": 883
+      },
+      "logical_latency_seconds": 3.936999999990803,
+      "question_id": "aime:1999:aime:14",
+      "request_id": "59b219f956d75e2ff22948e577bf0b28da8ddf2e66d5c740689cf864e9823acd",
+      "response_id": "953b32b3-7cb9-4922-a802-67bcb2f45768",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-2b23020848b37427c5fcd238ed27aa4cca2981840209f0782e2cf146297c6640",
+      "source_evaluation": "evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6",
+      "source_manifest_sha256": "5ed65d3a93e137a0d2699ef6f0ebf1516acdda3d23f7753feb9670b38a288017",
+      "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_run_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_subset_sha256": "91192da3c47d46bbeeda7d49b742f456b4459f895c290722f332e8821cb4615d"
+    },
+    {
+      "attempt_ids": [
+        "0dd135a368b54c7197ee891c822d99cd"
+      ],
+      "attempts_sha256": "626b30082c625b0ac9bdfb88724452f09c3a42899fa376e1731c179381c9bfe4",
+      "benchmark": "aime",
+      "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2000:aime-ii:12/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 953,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 168,
+        "prompt_tokens": 168,
+        "raw": {
+          "completion_tokens": 953,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 168,
+          "prompt_tokens": 168,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 1121
+        },
+        "total_tokens": 1121
+      },
+      "logical_latency_seconds": 7.6560000000026776,
+      "question_id": "aime:2000:aime-ii:12",
+      "request_id": "b925369b3a98b363d87a28b4105529f4303a653383e998cf8a8a2c67353592c6",
+      "response_id": "741a7c52-23eb-4f58-b3e6-01c84c1b9288",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-2b23020848b37427c5fcd238ed27aa4cca2981840209f0782e2cf146297c6640",
+      "source_evaluation": "evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6",
+      "source_manifest_sha256": "5ed65d3a93e137a0d2699ef6f0ebf1516acdda3d23f7753feb9670b38a288017",
+      "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_run_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_subset_sha256": "91192da3c47d46bbeeda7d49b742f456b4459f895c290722f332e8821cb4615d"
+    },
+    {
+      "attempt_ids": [
+        "ce6eebf70c7b406a8428974788cfe240"
+      ],
+      "attempts_sha256": "9827f9b5d61bdc59950881f96b3ca3cda139edf0bb9dfcdfe1b73d66cada4be5",
+      "benchmark": "aime",
+      "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2011:aime-ii:14/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 1953,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 157,
+        "prompt_tokens": 157,
+        "raw": {
+          "completion_tokens": 1953,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 157,
+          "prompt_tokens": 157,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 2110
+        },
+        "total_tokens": 2110
+      },
+      "logical_latency_seconds": 10.797000000005937,
+      "question_id": "aime:2011:aime-ii:14",
+      "request_id": "b94417f0f03f4f668f93725bb2dcc226c6fcc11223955c86a9ae4834a3ad0f0c",
+      "response_id": "55675976-95d5-4528-89f6-932fca82ea82",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-2b23020848b37427c5fcd238ed27aa4cca2981840209f0782e2cf146297c6640",
+      "source_evaluation": "evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6",
+      "source_manifest_sha256": "5ed65d3a93e137a0d2699ef6f0ebf1516acdda3d23f7753feb9670b38a288017",
+      "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_run_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_subset_sha256": "91192da3c47d46bbeeda7d49b742f456b4459f895c290722f332e8821cb4615d"
+    },
+    {
+      "attempt_ids": [
+        "41451c9bcb084911a259ef92d5baf157"
+      ],
+      "attempts_sha256": "eeccc848aed793da5f85cdf832c77904eb606f81f1dd41b66655a992c1fd5d93",
+      "benchmark": "aime",
+      "candidate_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4/aime:2016:aime-i:14/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 3215,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 134,
+        "prompt_tokens": 134,
+        "raw": {
+          "completion_tokens": 3215,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 134,
+          "prompt_tokens": 134,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 3349
+        },
+        "total_tokens": 3349
+      },
+      "logical_latency_seconds": 18.828000000008615,
+      "question_id": "aime:2016:aime-i:14",
+      "request_id": "93fb613eef378e115bebf470ee7270ae67ce71b47f1521a222f0ba18064c16a7",
+      "response_id": "e9ddaa27-5542-4e39-ad66-007541a28e6d",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-2b23020848b37427c5fcd238ed27aa4cca2981840209f0782e2cf146297c6640",
+      "source_evaluation": "evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6",
+      "source_manifest_sha256": "5ed65d3a93e137a0d2699ef6f0ebf1516acdda3d23f7753feb9670b38a288017",
+      "source_run": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_run_id": "pilot-ac8fffa00b9f42cc9995e7dc398d02a4",
+      "source_subset_sha256": "91192da3c47d46bbeeda7d49b742f456b4459f895c290722f332e8821cb4615d"
+    },
+    {
+      "attempt_ids": [
+        "8c8b036393934f02b9b2f167170066c5"
+      ],
+      "attempts_sha256": "4f32d1fa1744e95eabe4e24910d28ca78fe768d3729145b8ac00d19f46af3f3d",
+      "benchmark": "olymmath-hard",
+      "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-0-EN/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 4028,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 128,
+        "prompt_tokens": 128,
+        "raw": {
+          "completion_tokens": 4028,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 128,
+          "prompt_tokens": 128,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 4156
+        },
+        "total_tokens": 4156
+      },
+      "logical_latency_seconds": 20.76600000000326,
+      "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+      "request_id": "4f1785f97b67e12738cbd0f6fdb58d4cb755a1759f37dcbf6d29990d81dc5a3f",
+      "response_id": "7bdac004-e86d-4a77-abaa-2b4fd8e5d137",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-4b1bd9d1dfb2980b57234ab6e25c73e2afde7fbb56f5cc86c9eb1fca1eb4aae0",
+      "source_evaluation": "evaluation-df4c13ac303843baa99c98bf44757232",
+      "source_manifest_sha256": "4ea2ba7429b994bdee6705a8b1a4c242f4f561910ca4fe341f06cf5d75be231b",
+      "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_run_id": "pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_subset_sha256": "7212d126811729e38fdd97686b322f269b94bd244e7a67930e1f43c1e0371b7f"
+    },
+    {
+      "attempt_ids": [
+        "664fc37b844e49ad83b3881fbd8d11aa"
+      ],
+      "attempts_sha256": "a438dd4a0b76b5cfdf58b550fe50bf9440b0d9e86cb26d200cd001dde6bac278",
+      "benchmark": "olymmath-hard",
+      "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-12-EN/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 3317,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 186,
+        "prompt_tokens": 186,
+        "raw": {
+          "completion_tokens": 3317,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 186,
+          "prompt_tokens": 186,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 3503
+        },
+        "total_tokens": 3503
+      },
+      "logical_latency_seconds": 16.953000000008615,
+      "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+      "request_id": "8566be7527234d6f5fcb835ec940f8843da563afcdb5834af1b050311578f10f",
+      "response_id": "70d4dc9a-013c-4988-ab93-51ac821f4a8e",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-4b1bd9d1dfb2980b57234ab6e25c73e2afde7fbb56f5cc86c9eb1fca1eb4aae0",
+      "source_evaluation": "evaluation-df4c13ac303843baa99c98bf44757232",
+      "source_manifest_sha256": "4ea2ba7429b994bdee6705a8b1a4c242f4f561910ca4fe341f06cf5d75be231b",
+      "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_run_id": "pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_subset_sha256": "7212d126811729e38fdd97686b322f269b94bd244e7a67930e1f43c1e0371b7f"
+    },
+    {
+      "attempt_ids": [
+        "8d4fb88fd7d145e5a949716c6788ca90"
+      ],
+      "attempts_sha256": "d4b0f7fcd90791c053349609bd31dcc9be8b9748f7604d979536e72860587402",
+      "benchmark": "olymmath-hard",
+      "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-17-EN/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 5471,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 128,
+        "prompt_tokens": 128,
+        "raw": {
+          "completion_tokens": 5471,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 128,
+          "prompt_tokens": 128,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 5599
+        },
+        "total_tokens": 5599
+      },
+      "logical_latency_seconds": 26.25,
+      "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+      "request_id": "3430d4460fd2dff91655e8df72fd698cb9e1bc70da0298a8cfcffb7bde09ee97",
+      "response_id": "2d756041-3be3-49b6-9bca-1e64e7c1c5ee",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-4b1bd9d1dfb2980b57234ab6e25c73e2afde7fbb56f5cc86c9eb1fca1eb4aae0",
+      "source_evaluation": "evaluation-df4c13ac303843baa99c98bf44757232",
+      "source_manifest_sha256": "4ea2ba7429b994bdee6705a8b1a4c242f4f561910ca4fe341f06cf5d75be231b",
+      "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_run_id": "pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_subset_sha256": "7212d126811729e38fdd97686b322f269b94bd244e7a67930e1f43c1e0371b7f"
+    },
+    {
+      "attempt_ids": [
+        "2f50de656e254d8aa6b8a5da5082f629"
+      ],
+      "attempts_sha256": "41b55208cb3c3e84b0f477008c511629a087fcbfd1cca73a134bff3786303700",
+      "benchmark": "olymmath-hard",
+      "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-18-EN/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 3625,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 151,
+        "prompt_tokens": 151,
+        "raw": {
+          "completion_tokens": 3625,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 151,
+          "prompt_tokens": 151,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 3776
+        },
+        "total_tokens": 3776
+      },
+      "logical_latency_seconds": 20.656000000002678,
+      "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+      "request_id": "b5cfce389137a5b2ef6c71bb6da8eb04e96b0ef1255c903e6369d347cb133111",
+      "response_id": "01f13d53-3bad-4f7c-aa88-6ae36d2c032c",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-4b1bd9d1dfb2980b57234ab6e25c73e2afde7fbb56f5cc86c9eb1fca1eb4aae0",
+      "source_evaluation": "evaluation-df4c13ac303843baa99c98bf44757232",
+      "source_manifest_sha256": "4ea2ba7429b994bdee6705a8b1a4c242f4f561910ca4fe341f06cf5d75be231b",
+      "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_run_id": "pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_subset_sha256": "7212d126811729e38fdd97686b322f269b94bd244e7a67930e1f43c1e0371b7f"
+    },
+    {
+      "attempt_ids": [
+        "849c673689d2405fa5d41a40cb823f49"
+      ],
+      "attempts_sha256": "16fcbfbff5a07ac52b3c4f3cb4098bb2b688f5b82a7fb756172b7d1f357df6ef",
+      "benchmark": "olymmath-hard",
+      "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-33-EN/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 4338,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 111,
+        "prompt_tokens": 111,
+        "raw": {
+          "completion_tokens": 4338,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 111,
+          "prompt_tokens": 111,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 4449
+        },
+        "total_tokens": 4449
+      },
+      "logical_latency_seconds": 23.593999999997322,
+      "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+      "request_id": "9e5022048ed1bef1c9d5e449bc1e2eaa781c1fea937b0dcfb724e41fb54c077e",
+      "response_id": "57650382-edbc-45c6-9085-695f57b924f8",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-4b1bd9d1dfb2980b57234ab6e25c73e2afde7fbb56f5cc86c9eb1fca1eb4aae0",
+      "source_evaluation": "evaluation-df4c13ac303843baa99c98bf44757232",
+      "source_manifest_sha256": "4ea2ba7429b994bdee6705a8b1a4c242f4f561910ca4fe341f06cf5d75be231b",
+      "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_run_id": "pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_subset_sha256": "7212d126811729e38fdd97686b322f269b94bd244e7a67930e1f43c1e0371b7f"
+    },
+    {
+      "attempt_ids": [
+        "c22287bf556e4e429213455f80226146"
+      ],
+      "attempts_sha256": "ae9ccb956e6fee0bdfd76b77a8cdf3019d05b59e6b8b25fd59ccd76d87e84704",
+      "benchmark": "olymmath-hard",
+      "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-34-EN/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 3502,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 195,
+        "prompt_tokens": 195,
+        "raw": {
+          "completion_tokens": 3502,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 195,
+          "prompt_tokens": 195,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 3697
+        },
+        "total_tokens": 3697
+      },
+      "logical_latency_seconds": 21.656999999991967,
+      "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+      "request_id": "e4aabe5d46a88065178b0d8ab876887b85efbd029dcaa4ef54931f30d613141a",
+      "response_id": "acd4f7c3-227e-4da7-8192-af1a0be72f1b",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-4b1bd9d1dfb2980b57234ab6e25c73e2afde7fbb56f5cc86c9eb1fca1eb4aae0",
+      "source_evaluation": "evaluation-df4c13ac303843baa99c98bf44757232",
+      "source_manifest_sha256": "4ea2ba7429b994bdee6705a8b1a4c242f4f561910ca4fe341f06cf5d75be231b",
+      "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_run_id": "pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_subset_sha256": "7212d126811729e38fdd97686b322f269b94bd244e7a67930e1f43c1e0371b7f"
+    },
+    {
+      "attempt_ids": [
+        "ba487f7e438b4c7598bb0d6497bd2e87"
+      ],
+      "attempts_sha256": "7e3a710914d75844116fd452111047d940f37926467a3b9435f5f8f9ead0295b",
+      "benchmark": "olymmath-hard",
+      "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-44-EN/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 3102,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 202,
+        "prompt_tokens": 202,
+        "raw": {
+          "completion_tokens": 3102,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 202,
+          "prompt_tokens": 202,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 3304
+        },
+        "total_tokens": 3304
+      },
+      "logical_latency_seconds": 16.577999999994063,
+      "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+      "request_id": "0856ddbca899800ebe621c6f96f8dc09f060f3d8f50e808e2516a6c8af72c831",
+      "response_id": "fbb367a2-84e3-4647-b616-754316dcd670",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-4b1bd9d1dfb2980b57234ab6e25c73e2afde7fbb56f5cc86c9eb1fca1eb4aae0",
+      "source_evaluation": "evaluation-df4c13ac303843baa99c98bf44757232",
+      "source_manifest_sha256": "4ea2ba7429b994bdee6705a8b1a4c242f4f561910ca4fe341f06cf5d75be231b",
+      "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_run_id": "pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_subset_sha256": "7212d126811729e38fdd97686b322f269b94bd244e7a67930e1f43c1e0371b7f"
+    },
+    {
+      "attempt_ids": [
+        "d85efd706f5244c9813a766f816dfec7"
+      ],
+      "attempts_sha256": "dd9f7f90021ef0f8c480743d4df1e0b830036acedbdc7e625e84730836a36e02",
+      "benchmark": "olymmath-hard",
+      "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-80-EN/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 2310,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 183,
+        "prompt_tokens": 183,
+        "raw": {
+          "completion_tokens": 2310,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 183,
+          "prompt_tokens": 183,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 2493
+        },
+        "total_tokens": 2493
+      },
+      "logical_latency_seconds": 10.671999999991385,
+      "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+      "request_id": "0a425753593e3ec69df67438d4abc052168602b8be6bb075cdcb1860ddd86e6c",
+      "response_id": "abfefe9e-c1f7-4c9e-9574-54b501c27c27",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-4b1bd9d1dfb2980b57234ab6e25c73e2afde7fbb56f5cc86c9eb1fca1eb4aae0",
+      "source_evaluation": "evaluation-df4c13ac303843baa99c98bf44757232",
+      "source_manifest_sha256": "4ea2ba7429b994bdee6705a8b1a4c242f4f561910ca4fe341f06cf5d75be231b",
+      "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_run_id": "pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_subset_sha256": "7212d126811729e38fdd97686b322f269b94bd244e7a67930e1f43c1e0371b7f"
+    },
+    {
+      "attempt_ids": [
+        "7bc1ea4ddbf44b568fe69dbe2fdc353c"
+      ],
+      "attempts_sha256": "f3c513562d5aa2b18419a6941a1be429aff83554e81dbbb49b3b556665e41239",
+      "benchmark": "olymmath-hard",
+      "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-95-EN/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 3138,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 147,
+        "prompt_tokens": 147,
+        "raw": {
+          "completion_tokens": 3138,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 147,
+          "prompt_tokens": 147,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 3285
+        },
+        "total_tokens": 3285
+      },
+      "logical_latency_seconds": 18.953000000008615,
+      "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+      "request_id": "0f61678a1fc65a9b0ef623c54c3a62e0e57369cbfa296cc8e7f058a838002cdb",
+      "response_id": "f33fc63a-2457-400a-bcc7-a948b149eb24",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-4b1bd9d1dfb2980b57234ab6e25c73e2afde7fbb56f5cc86c9eb1fca1eb4aae0",
+      "source_evaluation": "evaluation-df4c13ac303843baa99c98bf44757232",
+      "source_manifest_sha256": "4ea2ba7429b994bdee6705a8b1a4c242f4f561910ca4fe341f06cf5d75be231b",
+      "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_run_id": "pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_subset_sha256": "7212d126811729e38fdd97686b322f269b94bd244e7a67930e1f43c1e0371b7f"
+    },
+    {
+      "attempt_ids": [
+        "ae0aa19d698d426282bc0ffc160f73a5"
+      ],
+      "attempts_sha256": "a02307e74ea3aa98393019043d5824522a7a734a75e9959bfff0d66f92c5108b",
+      "benchmark": "olymmath-hard",
+      "candidate_id": "pilot-8498fa5f49ee4ff4b10a20151254a292/olymmath-hard:OlymMATH-HARD-97-EN/1",
+      "initial_parameters": {
+        "base_url": "https://api.deepseek.com",
+        "completions": 1,
+        "initial_backoff_seconds": 0.5,
+        "max_backoff_seconds": 8.0,
+        "max_concurrency": 5,
+        "max_retries": 2,
+        "max_tokens": 8192,
+        "model": "deepseek-flash",
+        "stream": false,
+        "temperature": 0.7,
+        "thinking_enabled": false,
+        "timeout_seconds": 60.0
+      },
+      "initial_response_usage": {
+        "completion_tokens": 8192,
+        "completion_tokens_details": null,
+        "issues": [],
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 121,
+        "prompt_tokens": 121,
+        "raw": {
+          "completion_tokens": 8192,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 121,
+          "prompt_tokens": 121,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 8313
+        },
+        "total_tokens": 8313
+      },
+      "logical_latency_seconds": 39.96899999999732,
+      "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+      "request_id": "d87fe3d6f946b26d00c3dc858e4a4dfd13df003da537b403eb64ce0b9a22cfd7",
+      "response_id": "ddb55f61-ed44-448e-b116-dc0f4f03c72b",
+      "returned_model": "deepseek-flash",
+      "source_config_id": "pilot-4b1bd9d1dfb2980b57234ab6e25c73e2afde7fbb56f5cc86c9eb1fca1eb4aae0",
+      "source_evaluation": "evaluation-df4c13ac303843baa99c98bf44757232",
+      "source_manifest_sha256": "4ea2ba7429b994bdee6705a8b1a4c242f4f561910ca4fe341f06cf5d75be231b",
+      "source_run": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_run_id": "pilot-8498fa5f49ee4ff4b10a20151254a292",
+      "source_subset_sha256": "7212d126811729e38fdd97686b322f269b94bd244e7a67930e1f43c1e0371b7f"
+    }
+  ],
+  "plan_sha256": "bc2cb387eaba3262258bedce60e4a1c89abe49c7ce53d688d10965e26095f005",
+  "planned_refinements": 60,
+  "run_id": "m2-ab2dffe7b8a049478d5bb918511a9c43",
+  "schema_version": 1
+}

@@ -1,0 +1,103 @@
+{
+  "cohort": "repeat",
+  "config_sha256": {
+    "orm_0.6b": "e849f1f6abee05a74f54817505208e161f30b0ae05e23943c10c4b9162984b74",
+    "orm_1.7b": "3124556dc75ddd70c42befc5f5124486e2cae1abc0ad20725ff1b7326b280f22",
+    "prm": "6ff9efe475fde7c93de240bcd1fc775a8d32a27055219869fcc02e7ca4adbd60"
+  },
+  "frozen_commit": "484ddba96156b10f133e3f67c96aece5ccdf4bf6",
+  "inputs": {
+    "local_scores": {
+      "aime-orm-0.6b": {
+        "config_sha256": "e849f1f6abee05a74f54817505208e161f30b0ae05e23943c10c4b9162984b74",
+        "failed_rows": 0,
+        "manifest_sha256": "7fc861b23d762081f70b201a448195131ed8b2130904a58421ed8bcf6972d28b",
+        "questions_covered": 1,
+        "required_candidates": 10,
+        "rows": 10,
+        "scores_sha256": "ba2c846c87cf7d021bde34bea8e7b5a1f31e2fb235c3ae0da6ba8c47b5268a44",
+        "truncated_rows": 1,
+        "usable": 9
+      },
+      "aime-orm-1.7b": {
+        "config_sha256": "3124556dc75ddd70c42befc5f5124486e2cae1abc0ad20725ff1b7326b280f22",
+        "failed_rows": 0,
+        "manifest_sha256": "60ca111e55bf2963c45e9b98f5f9f9db7ca8d5072db12d797abdb9fb6443bc4c",
+        "questions_covered": 1,
+        "required_candidates": 10,
+        "rows": 10,
+        "scores_sha256": "f89343f3c4f8ec10ca6646e6e2cfff43a486a905e5979308c306502c6b188718",
+        "truncated_rows": 1,
+        "usable": 9
+      },
+      "aime-prm": {
+        "config_sha256": "6ff9efe475fde7c93de240bcd1fc775a8d32a27055219869fcc02e7ca4adbd60",
+        "failed_rows": 0,
+        "manifest_sha256": "c8a20bdebc9a16b212f719b2efc5354e43c2164b5a8a197eff9968f9d51d2176",
+        "questions_covered": 1,
+        "required_candidates": 10,
+        "rows": 10,
+        "scores_sha256": "095904f6538e4a72c34397a1b088630fc5abc80e4e864593c36737ec499cd6bd",
+        "truncated_rows": 4,
+        "usable": 6
+      },
+      "olymmath-hard-orm-0.6b": {
+        "config_sha256": "e849f1f6abee05a74f54817505208e161f30b0ae05e23943c10c4b9162984b74",
+        "failed_rows": 0,
+        "manifest_sha256": "b3eade3ae7282d53fcf9a8a0df3296720d1e73fa7f2c02bf5fdbd13953fdaf7e",
+        "questions_covered": 6,
+        "required_candidates": 60,
+        "rows": 60,
+        "scores_sha256": "ff5b47fe1e8c6f6762b54cbfd58927f280394045cb80f91e9e19d9f34e5f5f28",
+        "truncated_rows": 4,
+        "usable": 56
+      },
+      "olymmath-hard-orm-1.7b": {
+        "config_sha256": "3124556dc75ddd70c42befc5f5124486e2cae1abc0ad20725ff1b7326b280f22",
+        "failed_rows": 0,
+        "manifest_sha256": "ee61f11d67ca80b32e4a08ea7cca449831331698efb73ff208cfb41712c1ba0a",
+        "questions_covered": 6,
+        "required_candidates": 60,
+        "rows": 60,
+        "scores_sha256": "167e69a6bab0dd6f76cfbb5144f1f50b0d6ca52788f6f59b06784c0b892c620c",
+        "truncated_rows": 4,
+        "usable": 56
+      },
+      "olymmath-hard-prm": {
+        "config_sha256": "6ff9efe475fde7c93de240bcd1fc775a8d32a27055219869fcc02e7ca4adbd60",
+        "failed_rows": 0,
+        "manifest_sha256": "cb8578cac37de842b0954a87a0aad3e4755c312d4f208ddfa70e9d519b2bbe58",
+        "questions_covered": 6,
+        "required_candidates": 60,
+        "rows": 60,
+        "scores_sha256": "4bd9f433523f4a22d10973f98ea80f2e7d74ad4df5c476e248d4793453a16d6e",
+        "truncated_rows": 10,
+        "usable": 50
+      }
+    },
+    "packets/candidates.jsonl": "a6f0556239e42628e1fdb6ca890be385d5daeebc2b190f2d65a04fd8382655ab",
+    "packets/questions.jsonl": "71a88ce1fbd5b9b4dbde2965eb08d4e7903f3e4858a515f9ab466ffb6e6f145b",
+    "packets/slot-status.jsonl": "da65bfef1f05d011e4cc00a0049a92b6531a6740c6f11f89cf40330498663b21",
+    "scores/v1.jsonl": "c3a71cdfb2a86cf05c66018040ca63df1d595456eb54fe6606b4baa4df1cdd25",
+    "scores/v2.jsonl": "100bb7b41894247e12ee11b58bde1abd74282e0cc876c8c8f2b707b3dd539303"
+  },
+  "outputs": {
+    "predictions_path": "repeat-predictions.jsonl",
+    "predictions_rows": 1000,
+    "predictions_sha256": "3309b519cb302842f74427b6ad86762c02fbf61fc535c2fb955e24343735a957",
+    "summary_path": "repeat-summary.json",
+    "summary_sha256": "332be64d4eea094d6da104ae783ad7d51c5a6ade17dc7b888a2a790b59bb68d5"
+  },
+  "parse": {
+    "candidates": 500,
+    "parse_map_sha256": "7e6f4a63b28662e5ac83e70748334c74d0b48ab1d7381c5c608ead68c018ef93",
+    "parse_mismatch_details": [],
+    "parse_mismatches_vs_slot_status": 0
+  },
+  "row_counts": {
+    "per_question_verifier_fraction": 20,
+    "predictions": 1000,
+    "questions": 50
+  },
+  "runner": "scripts/run_heldout_blind.py"
+}

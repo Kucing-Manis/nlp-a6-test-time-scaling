@@ -1,0 +1,5 @@
+benchmark,n,source_evaluation,method,correct,resolved,planned,accuracy,coverage
+olymmath-hard,1,artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/evaluation-df4c13ac303843baa99c98bf44757232,B1,3,10,10,0.3,1.0
+olymmath-hard,2,artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/evaluation-df4c13ac303843baa99c98bf44757232,M1,3,10,10,0.3,1.0
+olymmath-hard,4,artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/evaluation-df4c13ac303843baa99c98bf44757232,M1,4,10,10,0.4,1.0
+olymmath-hard,8,artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/evaluation-df4c13ac303843baa99c98bf44757232,M1,4,10,10,0.4,1.0

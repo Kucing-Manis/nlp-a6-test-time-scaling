@@ -1,0 +1,50 @@
+packet: 18 questions, 180 candidates  verifier=orm  model=E:/models/skywork-1.7b
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   3%|▎         | 8/311 [00:00<00:03, 78.93it/s]Loading weights:   5%|▌         | 16/311 [00:00<00:05, 50.95it/s]Loading weights:   7%|▋         | 22/311 [00:00<00:07, 38.70it/s]Loading weights:  12%|█▏        | 38/311 [00:00<00:04, 68.21it/s]Loading weights:  15%|█▌        | 47/311 [00:00<00:05, 48.41it/s]Loading weights:  17%|█▋        | 54/311 [00:01<00:05, 51.21it/s]Loading weights:  20%|█▉        | 61/311 [00:01<00:05, 44.42it/s]Loading weights:  22%|██▏       | 67/311 [00:01<00:06, 39.34it/s]Loading weights:  23%|██▎       | 72/311 [00:01<00:06, 39.76it/s]Loading weights:  25%|██▍       | 77/311 [00:01<00:05, 41.64it/s]Loading weights:  26%|██▋       | 82/311 [00:01<00:05, 43.26it/s]Loading weights:  28%|██▊       | 87/311 [00:02<00:06, 34.37it/s]Loading weights:  29%|██▉       | 91/311 [00:02<00:06, 32.82it/s]Loading weights:  31%|███       | 95/311 [00:03<00:17, 12.02it/s]Loading weights: 100%|██████████| 311/311 [00:03<00:00, 98.98it/s]
+{
+  "method": "v3-orm",
+  "verifier": "orm",
+  "cohort": "main",
+  "benchmark": "olymmath-hard",
+  "packet": "artifacts\\held-out\\packets-verified\\main\\olymmath-hard",
+  "model_id": "E:/models/skywork-1.7b",
+  "model_revision": null,
+  "model_path": "E:/models/skywork-1.7b",
+  "weights_sha256": "117da8e3a6c3e9c9b9b66e74d69373b8f186e7fe27be2d64e0bb18510c9a07d9",
+  "config": {
+    "model_id": "E:/models/skywork-1.7b",
+    "revision": null,
+    "max_tokens": 8192,
+    "dtype": "bfloat16"
+  },
+  "config_sha256": "3124556dc75ddd70c42befc5f5124486e2cae1abc0ad20725ff1b7326b280f22",
+  "dtype": "bfloat16",
+  "device": "cuda",
+  "batch_size": 1,
+  "max_tokens": 8192,
+  "max_positions": null,
+  "segmentation_policy": "chat template, user turn = question_text, assistant turn = candidate content, no system prompt; one input per candidate, truncated at the token limit",
+  "primary_aggregation": "score",
+  "questions": 18,
+  "candidates": 180,
+  "counts": {
+    "scored": 180,
+    "failed": 0,
+    "skipped": null,
+    "attempted": 180,
+    "total_considered": 180,
+    "coverage": 1.0,
+    "pool_coverage": 1.0
+  },
+  "truncated": 16,
+  "steps_dropped": 0,
+  "chars_capped": 0,
+  "load_seconds": 19.2,
+  "score_seconds": 321.5,
+  "seconds_per_candidate": 1.786,
+  "python": "3.13.13",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "memory_gb": 6.0
+  }
+}

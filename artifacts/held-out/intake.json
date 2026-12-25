@@ -1,0 +1,126 @@
+{
+  "zip_path": "artifacts/teammate-dev/a6-adaptive-verification-held-out.zip",
+  "zip_sha256": "cf22a9ac0416a2e98f4db6cbadadcb27dcaa5a0b9ad9a74914defc8e79cff720",
+  "zip_sidecar_sha256": "cf22a9ac0416a2e98f4db6cbadadcb27dcaa5a0b9ad9a74914defc8e79cff720",
+  "extracted_to": "artifacts/held-out/",
+  "members": [
+    {
+      "path": "README.md",
+      "bytes": 3461,
+      "lines": 54,
+      "sha256": "ae90385a3a2101874602901cf2d1d4bba791ba64edaec20453771e8b4fc7d1a5"
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "bytes": 1090,
+      "lines": 12,
+      "sha256": "ea49884869253c3517129b086cef4445755d50b4b1e98f39bd8127b8b02658dd"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 10498,
+      "lines": 278,
+      "sha256": "38c656fbef638b3e40d6c53b62ce979fe47e6f1e479e53cc71bd51fb10952c9c"
+    },
+    {
+      "path": "packets/main/questions.jsonl",
+      "bytes": 60577,
+      "lines": 150,
+      "sha256": "a5c858614b4a470fea324e9bea80d059fadcc602265474ff5c07b353b1834f5c"
+    },
+    {
+      "path": "packets/main/candidates.jsonl",
+      "bytes": 15033671,
+      "lines": 1800,
+      "sha256": "54b1c989bc0e8c67b1779d185b9659168cfdce431fc60495ce6a8951681482d5"
+    },
+    {
+      "path": "packets/main/slot-status.jsonl",
+      "bytes": 619781,
+      "lines": 1800,
+      "sha256": "076a3526bcf5a899c7d700b97e3093366e1ce0373538567fd6ea9b9de1b488ff"
+    },
+    {
+      "path": "packets/repeat/questions.jsonl",
+      "bytes": 19613,
+      "lines": 50,
+      "sha256": "71a88ce1fbd5b9b4dbde2965eb08d4e7903f3e4858a515f9ab466ffb6e6f145b"
+    },
+    {
+      "path": "packets/repeat/candidates.jsonl",
+      "bytes": 5240482,
+      "lines": 600,
+      "sha256": "a6f0556239e42628e1fdb6ca890be385d5daeebc2b190f2d65a04fd8382655ab"
+    },
+    {
+      "path": "packets/repeat/slot-status.jsonl",
+      "bytes": 211425,
+      "lines": 600,
+      "sha256": "da65bfef1f05d011e4cc00a0049a92b6531a6740c6f11f89cf40330498663b21"
+    },
+    {
+      "path": "scores/main/v1.jsonl",
+      "bytes": 1566354,
+      "lines": 1500,
+      "sha256": "8e3a3eb1a055d47cfc19150e5b07c6d976ac3b6370a9183606b6fb1da3d09c1f"
+    },
+    {
+      "path": "scores/main/v2.jsonl",
+      "bytes": 3612811,
+      "lines": 1500,
+      "sha256": "f596a04dcb76ddc5cfbb080039ae4dbecc6402018a87c8f3259f69308f21a538"
+    },
+    {
+      "path": "scores/repeat/v1.jsonl",
+      "bytes": 527565,
+      "lines": 500,
+      "sha256": "c3a71cdfb2a86cf05c66018040ca63df1d595456eb54fe6606b4baa4df1cdd25"
+    },
+    {
+      "path": "scores/repeat/v2.jsonl",
+      "bytes": 1232827,
+      "lines": 500,
+      "sha256": "100bb7b41894247e12ee11b58bde1abd74282e0cc876c8c8f2b707b3dd539303"
+    }
+  ],
+  "cohorts": {
+    "main": {
+      "questions": 150,
+      "by_benchmark": {
+        "aime": 100,
+        "olymmath-hard": 50
+      },
+      "candidates_total": 1800,
+      "slots_per_question": 12,
+      "matched_prefix_n": 10,
+      "matched_candidates": 1500,
+      "v1_rows": 1500,
+      "v2_rows": 1500
+    },
+    "repeat": {
+      "questions": 50,
+      "by_benchmark": {
+        "aime": 25,
+        "olymmath-hard": 25
+      },
+      "candidates_total": 600,
+      "slots_per_question": 12,
+      "matched_prefix_n": 10,
+      "matched_candidates": 500,
+      "v1_rows": 500,
+      "v2_rows": 500
+    }
+  },
+  "sanitization": {
+    "forbidden_fields_found": [],
+    "other_method_scores_found": [],
+    "reference_answers_found": false,
+    "correctness_labels_found": false,
+    "oracle_found": false
+  },
+  "repeat_check": {
+    "question_ids_subset_of_main": true,
+    "repeat_candidate_contents_identical_to_main": 0,
+    "repeat_question_text_identical": true
+  }
+}

@@ -1,0 +1,10 @@
+questions 80 Counter({'aime': 50, 'olymmath-hard': 30})
+candidates 800 | per benchmark Counter({'aime': 500, 'olymmath-hard': 300})
+slots per question all 10: True
+existing questions using legacy slots 1-8: 10
+existing questions slots 9-10 from extension run: True
+new questions all 10 from extension run: True
+v1: new rows 640 + existing 160 = 800 records | scored 651 | questions 80 | missing 0
+   new-row statuses {'scored': 516, 'truncated': 83, 'ineligible': 25, 'unexpected_trailing_output': 13, 'missing_score': 1, 'malformed_score': 2}
+v2: new rows 640 + existing 160 = 800 records | scored 771 | questions 80 | missing 0
+   new-row statuses {'scored': 615, 'ineligible': 25}

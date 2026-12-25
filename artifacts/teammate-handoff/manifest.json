@@ -1,0 +1,541 @@
+{
+  "git_commit": "d29ef0bed0d6b195659ad562f79302727f3445b0",
+  "datasets": {
+    "aime-late-dev50-seed-42-v2": {
+      "question_count": 50,
+      "question_ids": [
+        "aime:1984:aime:12",
+        "aime:1986:aime:13",
+        "aime:1986:aime:14",
+        "aime:1986:aime:15",
+        "aime:1987:aime:11",
+        "aime:1987:aime:12",
+        "aime:1988:aime:11",
+        "aime:1988:aime:13",
+        "aime:1990:aime:12",
+        "aime:1994:aime:15",
+        "aime:1995:aime:14",
+        "aime:1995:aime:15",
+        "aime:1996:aime:13",
+        "aime:1996:aime:15",
+        "aime:1998:aime:13",
+        "aime:1999:aime:14",
+        "aime:2000:aime-ii:11",
+        "aime:2000:aime-ii:12",
+        "aime:2001:aime-ii:11",
+        "aime:2001:aime-ii:13",
+        "aime:2003:aime-i:14",
+        "aime:2003:aime-ii:14",
+        "aime:2004:aime-i:14",
+        "aime:2004:aime-ii:14",
+        "aime:2004:aime-ii:15",
+        "aime:2005:aime-i:11",
+        "aime:2005:aime-i:12",
+        "aime:2005:aime-i:14",
+        "aime:2005:aime-ii:15",
+        "aime:2006:aime-ii:11",
+        "aime:2007:aime-ii:11",
+        "aime:2008:aime-i:13",
+        "aime:2008:aime-ii:11",
+        "aime:2011:aime-ii:12",
+        "aime:2011:aime-ii:14",
+        "aime:2012:aime-i:11",
+        "aime:2012:aime-ii:14",
+        "aime:2013:aime-ii:14",
+        "aime:2013:aime-ii:15",
+        "aime:2015:aime-ii:12",
+        "aime:2016:aime-i:14",
+        "aime:2016:aime-ii:11",
+        "aime:2018:aime-i:12",
+        "aime:2018:aime-ii:13",
+        "aime:2020:aime-i:13",
+        "aime:2021:aime-i:12",
+        "aime:2022:aime-ii:14",
+        "aime:2023:aime-ii:12",
+        "aime:2023:aime-ii:15",
+        "aime:2024:aime-ii:13"
+      ],
+      "sources": [
+        {
+          "dataset": "Pandores/aime-1983-2025",
+          "revision": "8836c8d579b5b303336c0ce12b91288ee2a8b0cf",
+          "split": "train"
+        }
+      ]
+    },
+    "olymmath-hard-seed-42": {
+      "question_count": 10,
+      "question_ids": [
+        "olymmath-hard:OlymMATH-HARD-0-EN",
+        "olymmath-hard:OlymMATH-HARD-12-EN",
+        "olymmath-hard:OlymMATH-HARD-17-EN",
+        "olymmath-hard:OlymMATH-HARD-18-EN",
+        "olymmath-hard:OlymMATH-HARD-33-EN",
+        "olymmath-hard:OlymMATH-HARD-34-EN",
+        "olymmath-hard:OlymMATH-HARD-44-EN",
+        "olymmath-hard:OlymMATH-HARD-80-EN",
+        "olymmath-hard:OlymMATH-HARD-95-EN",
+        "olymmath-hard:OlymMATH-HARD-97-EN"
+      ],
+      "sources": [
+        {
+          "dataset": "RUC-AIBOX/OlymMATH",
+          "revision": "b30d1a2812371c1675d3f1ea28b9026a3b0b4eea",
+          "split": "test"
+        }
+      ]
+    }
+  },
+  "runs": {
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4": {
+      "evaluation_ids": [
+        "evaluation-b324c36b10824581817b626dbd8ff217",
+        "evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6"
+      ],
+      "questions": 50,
+      "completed_candidates": 800,
+      "planned_slots": 1600,
+      "request_attempts": 805,
+      "completed_candidate_ids_sha256": "5401f2a49d56ee034809e4a5584f50142796beb81e2bcf578c80362fcd23be12"
+    },
+    "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292": {
+      "evaluation_ids": [
+        "evaluation-df4c13ac303843baa99c98bf44757232"
+      ],
+      "questions": 10,
+      "completed_candidates": 80,
+      "planned_slots": 80,
+      "request_attempts": 80,
+      "completed_candidate_ids_sha256": "ef2f5f3d5c596730f608954112ee36f17fa48b67cf39d53c107c44ef92cb245e"
+    },
+    "artifacts/refinement-runs/m2-ab2dffe7b8a049478d5bb918511a9c43": {
+      "evaluation_ids": [
+        "evaluation-bd359f695c4b4924bfae10c22eba6163",
+        "evaluation-638a5740cda84437bbe911d4d94b4609"
+      ],
+      "questions": 20,
+      "completed_revisions": 60,
+      "request_attempts": 60
+    },
+    "artifacts/refinement-runs/m2-13cb5fb997c94bb19b74313c10d70d61": {
+      "evaluation_ids": [
+        "evaluation-c1b5a62850784b12b0c3fd9bb35ee3b9"
+      ],
+      "questions": 10,
+      "completed_revisions": 30,
+      "request_attempts": 31
+    },
+    "artifacts/verifier-runs/m3-v1-136ebcd32e2844af8a2054ad9e30318f": {
+      "evaluation_ids": [
+        "evaluation-522e804dcd4b47b2ba72da24b7e652da",
+        "evaluation-0d0e3b0f18944be0a2460faab7f96a91"
+      ],
+      "questions": 20,
+      "eligible_candidates": 157,
+      "candidate_slots": 160,
+      "completed_verifier_responses": 157,
+      "request_attempts": 157
+    },
+    "artifacts/verifier-runs/m3-v2-8a729918178249a4ace95beab2e57ca2": {
+      "evaluation_ids": [
+        "evaluation-25e7c039cac54997b65f3d11769bb55e",
+        "evaluation-57b28614551e4a5d942c86d438a1bca6"
+      ],
+      "questions": 20,
+      "eligible_candidates": 157,
+      "candidate_slots": 160,
+      "completed_verifier_responses": 157,
+      "request_attempts": 157
+    }
+  },
+  "files": {
+    "artifacts/pilot-data/aime-late-dev50-seed-42-v2/manifest.json": {
+      "sha256": "5801b217b244b2268112f7942b3a9f2a8cebc93003a0ef71f7c99b1c5e374f89",
+      "size_bytes": 26212
+    },
+    "artifacts/pilot-data/aime-late-dev50-seed-42-v2/questions.jsonl": {
+      "sha256": "91192da3c47d46bbeeda7d49b742f456b4459f895c290722f332e8821cb4615d",
+      "size_bytes": 41462
+    },
+    "artifacts/pilot-data/olymmath-hard-seed-42/manifest.json": {
+      "sha256": "10ff28bce0a272e1ceff0cea674f7b48e6ba67b4aaf4f28c96ef506b1e2ae4a6",
+      "size_bytes": 4318
+    },
+    "artifacts/pilot-data/olymmath-hard-seed-42/questions.jsonl": {
+      "sha256": "7212d126811729e38fdd97686b322f269b94bd244e7a67930e1f43c1e0371b7f",
+      "size_bytes": 7923
+    },
+    "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/candidates.jsonl": {
+      "sha256": "9ede05845afef9fa1fb00e5fdf451c10fcfa0b768e46ab68b89a806a3d47a7f6",
+      "size_bytes": 882163
+    },
+    "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/dispatch.jsonl": {
+      "sha256": "c1afa4409feb48157a7ba70a3568f70fbe944238a63573d108a25a312422ce5e",
+      "size_bytes": 14152
+    },
+    "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/evaluation-df4c13ac303843baa99c98bf44757232/candidate-evaluations.jsonl": {
+      "sha256": "64a396779efe93366167860a6ec9141318a1bd788b445c0a42572c5065fdfeb3",
+      "size_bytes": 903832
+    },
+    "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/evaluation-df4c13ac303843baa99c98bf44757232/candidates.jsonl": {
+      "sha256": "9ede05845afef9fa1fb00e5fdf451c10fcfa0b768e46ab68b89a806a3d47a7f6",
+      "size_bytes": 882163
+    },
+    "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/evaluation-df4c13ac303843baa99c98bf44757232/manual-candidates.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/evaluation-df4c13ac303843baa99c98bf44757232/manual-references.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/evaluation-df4c13ac303843baa99c98bf44757232/question-results.jsonl": {
+      "sha256": "250a21fb0036a042bd15b8b838d9d0962b03cf03c01bb6a0cc78c33da3e45b92",
+      "size_bytes": 32675
+    },
+    "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/evaluation-df4c13ac303843baa99c98bf44757232/subsample-plan.json": {
+      "sha256": "902dec6bcd3169c3d5a7eb56bd057ff3a7e0927fd71723fe758d9ef7a46fe3bd",
+      "size_bytes": 12632
+    },
+    "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/evaluation-df4c13ac303843baa99c98bf44757232/subsample-results.jsonl": {
+      "sha256": "09c15437a1c2db431f2397e2895b30f7eaf0eba521e9476d3dba946eb950b767",
+      "size_bytes": 1358502
+    },
+    "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/evaluation-df4c13ac303843baa99c98bf44757232/summary.csv": {
+      "sha256": "4ac35748e4a42291c028089a96a9595e04c39a89d2ad12560f41c5b7527a8dc0",
+      "size_bytes": 2851
+    },
+    "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/evaluation-df4c13ac303843baa99c98bf44757232/summary.json": {
+      "sha256": "cc20553eb77a0ac5e48f7610d4ffffceddcf2eb1785b41c003c095353fa609e5",
+      "size_bytes": 14892
+    },
+    "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/manifest.json": {
+      "sha256": "4ea2ba7429b994bdee6705a8b1a4c242f4f561910ca4fe341f06cf5d75be231b",
+      "size_bytes": 6263
+    },
+    "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/plan.json": {
+      "sha256": "ab8cc7d6d7a52d3e1dcaf0bf75f5c6c5ddbc7d56c0f6eb6e8d0c56adbf31ec05",
+      "size_bytes": 24627
+    },
+    "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/requests.jsonl": {
+      "sha256": "e3193445ed2f8af80739d440add42aa8060851078fdb4a052dc49caf4441849c",
+      "size_bytes": 1918915
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/candidates.jsonl": {
+      "sha256": "ff152f7905fc262e2ca8435dee240a858881b3c987c15cf9e86716ca3b861c82",
+      "size_bytes": 6844713
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/dispatch.jsonl": {
+      "sha256": "6d6cb0e187cf16149305d7db8e2e9db1a0a39cf09f51cfb633919bcfea44e843",
+      "size_bytes": 130606
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-b324c36b10824581817b626dbd8ff217/candidate-evaluations.jsonl": {
+      "sha256": "bf10f576a01faaa5106dace853dbaf908d1271a6c22b0e536a280f5257fed09b",
+      "size_bytes": 4101853
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-b324c36b10824581817b626dbd8ff217/candidates.jsonl": {
+      "sha256": "7f7c412cf91096f6ce28e8f1693af345c701ab084497ee1900a56eeb07a1a416",
+      "size_bytes": 3710126
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-b324c36b10824581817b626dbd8ff217/manual-candidates.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-b324c36b10824581817b626dbd8ff217/manual-references.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-b324c36b10824581817b626dbd8ff217/question-results.jsonl": {
+      "sha256": "4ab89884ddc141445aacb32730d95234971731bb03d374def4406e58938b6a3e",
+      "size_bytes": 145167
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-b324c36b10824581817b626dbd8ff217/subsample-plan.json": {
+      "sha256": "902dec6bcd3169c3d5a7eb56bd057ff3a7e0927fd71723fe758d9ef7a46fe3bd",
+      "size_bytes": 12632
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-b324c36b10824581817b626dbd8ff217/subsample-results.jsonl": {
+      "sha256": "82139e100f30dd17090740ec8467bfcd4a73572d6e6f3c8eed86ccfdd8612e01",
+      "size_bytes": 6226418
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-b324c36b10824581817b626dbd8ff217/summary.csv": {
+      "sha256": "a20318219f49ee191ea8da335e53a609c6acc0fdc21f54083dd62c3bee8aba72",
+      "size_bytes": 2886
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-b324c36b10824581817b626dbd8ff217/summary.json": {
+      "sha256": "b8db915c88956734c200195769d51421850c62070d7ee5e2e6cd994dcc5e276c",
+      "size_bytes": 15105
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6/candidate-evaluations.jsonl": {
+      "sha256": "d829093a732ac5f1503c6cfa00244934507d2f3124c11d1c87c9782967015acc",
+      "size_bytes": 7241309
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6/candidates.jsonl": {
+      "sha256": "ff152f7905fc262e2ca8435dee240a858881b3c987c15cf9e86716ca3b861c82",
+      "size_bytes": 6844713
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6/manual-candidates.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6/manual-references.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6/question-results.jsonl": {
+      "sha256": "af618e62cafd5d80875cf229226b582dfcf29d525e7858c9dc037b90279e3936",
+      "size_bytes": 222344
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6/subsample-plan.json": {
+      "sha256": "5d747117d1cad1b3e8ff6a818a69f002beaf6561be699d8440c231cd7215bec1",
+      "size_bytes": 23704
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6/subsample-results.jsonl": {
+      "sha256": "694c73353a654f93ad3576380b14c97eb1b67909c7419b217af0679ab4061573",
+      "size_bytes": 8317493
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6/summary.csv": {
+      "sha256": "73d3d4132bb23cdce95d215988166050dee8024fde6a4f2b1a7a64060b22470a",
+      "size_bytes": 3191
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/evaluation-f2659d6ce0e94b9bb38ed55bfeba1cf6/summary.json": {
+      "sha256": "b8a1682125ebe1f5f76d7509b55d27b775609fc8feba5cd66647c2ed2b74cf77",
+      "size_bytes": 18211
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/manifest.json": {
+      "sha256": "5ed65d3a93e137a0d2699ef6f0ebf1516acdda3d23f7753feb9670b38a288017",
+      "size_bytes": 30539
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/plan.json": {
+      "sha256": "09dc8ba2a4604b238af6670239200a85ffaff44341ea6ca6ee710e3264627613",
+      "size_bytes": 435327
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/requests.jsonl": {
+      "sha256": "58446de012a088c1bb0c83d00f9e733a19aebe2757b1e923e5b228b035075c76",
+      "size_bytes": 14575995
+    },
+    "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/stages.jsonl": {
+      "sha256": "522b973f28e5e41c8419b8f93d6e70fdfbd61f179b1b878e8a2d7fb91ceed1ea",
+      "size_bytes": 47
+    },
+    "artifacts/refinement-runs/m2-13cb5fb997c94bb19b74313c10d70d61/dispatch.jsonl": {
+      "sha256": "e7b6d4a3872460b3c7b26e0ae48221642c65b0dff26d6f431e746c5a3f076463",
+      "size_bytes": 8204
+    },
+    "artifacts/refinement-runs/m2-13cb5fb997c94bb19b74313c10d70d61/evaluation-c1b5a62850784b12b0c3fd9bb35ee3b9/depth-outcomes.jsonl": {
+      "sha256": "310eedd4c2c9de232b00699b648a548861a3862fed178ab10e59fb1c3f4b6c9a",
+      "size_bytes": 22280
+    },
+    "artifacts/refinement-runs/m2-13cb5fb997c94bb19b74313c10d70d61/evaluation-c1b5a62850784b12b0c3fd9bb35ee3b9/saved-b1-m1.csv": {
+      "sha256": "6815034cf88061537074ee4791253600abeb3ab66bceb3d741b76d318e1b4dbe",
+      "size_bytes": 641
+    },
+    "artifacts/refinement-runs/m2-13cb5fb997c94bb19b74313c10d70d61/evaluation-c1b5a62850784b12b0c3fd9bb35ee3b9/step-evaluations.jsonl": {
+      "sha256": "4773f2ac589447110a3848341b9f95ad7e4399df7e2ad5c9dbe1b6373c312ed4",
+      "size_bytes": 708860
+    },
+    "artifacts/refinement-runs/m2-13cb5fb997c94bb19b74313c10d70d61/evaluation-c1b5a62850784b12b0c3fd9bb35ee3b9/summary.json": {
+      "sha256": "8bd20a64f658dde63a1d910133383ea22d6fdb5c0e38d4aea807a9ec08ad49f4",
+      "size_bytes": 53608
+    },
+    "artifacts/refinement-runs/m2-13cb5fb997c94bb19b74313c10d70d61/manifest.json": {
+      "sha256": "ad4f3e320997ea8f513a62b028d8107d3ae88eb25e37e061a507c8e6260148fa",
+      "size_bytes": 23658
+    },
+    "artifacts/refinement-runs/m2-13cb5fb997c94bb19b74313c10d70d61/plan.json": {
+      "sha256": "a778ba4525bdf4c2af1160f85dd60cf474f38820d8ac482dc99806dd44abfefc",
+      "size_bytes": 12254
+    },
+    "artifacts/refinement-runs/m2-13cb5fb997c94bb19b74313c10d70d61/requests.jsonl": {
+      "sha256": "a52b2faf30eef87b424cafea13b6eca405787789ea3c68aaa7a9011bbac9f4ba",
+      "size_bytes": 1711356
+    },
+    "artifacts/refinement-runs/m2-13cb5fb997c94bb19b74313c10d70d61/trajectories.jsonl": {
+      "sha256": "ec9f09098c8bc29a33035a688ca7d0e82a45dc09d6ecdb48260461e34ed9568e",
+      "size_bytes": 697803
+    },
+    "artifacts/refinement-runs/m2-ab2dffe7b8a049478d5bb918511a9c43/dispatch.jsonl": {
+      "sha256": "40df36fdd249a3a686935bddf6869ae07529e7b132c94ad328f86565a6c82af7",
+      "size_bytes": 15502
+    },
+    "artifacts/refinement-runs/m2-ab2dffe7b8a049478d5bb918511a9c43/evaluation-638a5740cda84437bbe911d4d94b4609/depth-outcomes.jsonl": {
+      "sha256": "44580e5f9a4d8b4bbfc23ec5cb9f97afef6110848ead32691d7d550ed06d500d",
+      "size_bytes": 42412
+    },
+    "artifacts/refinement-runs/m2-ab2dffe7b8a049478d5bb918511a9c43/evaluation-638a5740cda84437bbe911d4d94b4609/saved-b1-m1.csv": {
+      "sha256": "dae8e18f08b5788f974b1b892ab4a41677bdd0482035b6afebf820ca80217590",
+      "size_bytes": 1302
+    },
+    "artifacts/refinement-runs/m2-ab2dffe7b8a049478d5bb918511a9c43/evaluation-638a5740cda84437bbe911d4d94b4609/step-evaluations.jsonl": {
+      "sha256": "9ca0fda194bd1041cfcfeae9a1ac7e79528e4f4c5c1027ec9ea3e05de366f3b1",
+      "size_bytes": 716719
+    },
+    "artifacts/refinement-runs/m2-ab2dffe7b8a049478d5bb918511a9c43/evaluation-638a5740cda84437bbe911d4d94b4609/summary.json": {
+      "sha256": "21bb2ac0a7de371f29be099c143e2aa0e4372f095aa860df4d6038dce16426f4",
+      "size_bytes": 80407
+    },
+    "artifacts/refinement-runs/m2-ab2dffe7b8a049478d5bb918511a9c43/evaluation-bd359f695c4b4924bfae10c22eba6163/depth-outcomes.jsonl": {
+      "sha256": "44580e5f9a4d8b4bbfc23ec5cb9f97afef6110848ead32691d7d550ed06d500d",
+      "size_bytes": 42412
+    },
+    "artifacts/refinement-runs/m2-ab2dffe7b8a049478d5bb918511a9c43/evaluation-bd359f695c4b4924bfae10c22eba6163/saved-b1-m1.csv": {
+      "sha256": "dae8e18f08b5788f974b1b892ab4a41677bdd0482035b6afebf820ca80217590",
+      "size_bytes": 1302
+    },
+    "artifacts/refinement-runs/m2-ab2dffe7b8a049478d5bb918511a9c43/evaluation-bd359f695c4b4924bfae10c22eba6163/step-evaluations.jsonl": {
+      "sha256": "9ca0fda194bd1041cfcfeae9a1ac7e79528e4f4c5c1027ec9ea3e05de366f3b1",
+      "size_bytes": 716719
+    },
+    "artifacts/refinement-runs/m2-ab2dffe7b8a049478d5bb918511a9c43/evaluation-bd359f695c4b4924bfae10c22eba6163/summary.json": {
+      "sha256": "5d5ba9eb1325b4233dba6e63384cfdb5269181a5bca1c7b685bde914b00f5c33",
+      "size_bytes": 56041
+    },
+    "artifacts/refinement-runs/m2-ab2dffe7b8a049478d5bb918511a9c43/manifest.json": {
+      "sha256": "7d6cf83a81210b42829a1c2416e80fb52ee68d8c555f7ccf820578b47448b220",
+      "size_bytes": 44265
+    },
+    "artifacts/refinement-runs/m2-ab2dffe7b8a049478d5bb918511a9c43/plan.json": {
+      "sha256": "bc2cb387eaba3262258bedce60e4a1c89abe49c7ce53d688d10965e26095f005",
+      "size_bytes": 22876
+    },
+    "artifacts/refinement-runs/m2-ab2dffe7b8a049478d5bb918511a9c43/requests.jsonl": {
+      "sha256": "759b7905d7f4a882ff64507379ba0c71022c739e9b53005bf9d9cfbf60280f5d",
+      "size_bytes": 1649672
+    },
+    "artifacts/refinement-runs/m2-ab2dffe7b8a049478d5bb918511a9c43/trajectories.jsonl": {
+      "sha256": "f0d89ee9f46944c009ff07670d46c7f53b9b1bb4adfebad87bd9b58454e9713c",
+      "size_bytes": 695434
+    },
+    "artifacts/teammate-handoff/PACKAGE_README.md": {
+      "sha256": "759285d329a2cb0e0dd80d09f7519211d00ca6983649f2794ce2a685691b8656",
+      "size_bytes": 3223
+    },
+    "artifacts/verifier-runs/m3-v1-136ebcd32e2844af8a2054ad9e30318f/dispatch.jsonl": {
+      "sha256": "9c5f137971778add07f240d80c1d099526fd0011120117fe8c2a99f55b856083",
+      "size_bytes": 26578
+    },
+    "artifacts/verifier-runs/m3-v1-136ebcd32e2844af8a2054ad9e30318f/eligibility.jsonl": {
+      "sha256": "95c78a4a87a1bfe67d3756fee2c4196fa70072b9eb8bc3a67a8862bce8bd3012",
+      "size_bytes": 45791
+    },
+    "artifacts/verifier-runs/m3-v1-136ebcd32e2844af8a2054ad9e30318f/evaluation-0d0e3b0f18944be0a2460faab7f96a91/candidate-results.jsonl": {
+      "sha256": "233e6769283df50dd1ec280202b977745d72a56a3264242d9caae7d38d7dadf4",
+      "size_bytes": 253275
+    },
+    "artifacts/verifier-runs/m3-v1-136ebcd32e2844af8a2054ad9e30318f/evaluation-0d0e3b0f18944be0a2460faab7f96a91/question-results.jsonl": {
+      "sha256": "7686cad390242a9e1f06097490fc14647359919df30366d773d6d3b7e3ff9e2a",
+      "size_bytes": 356013
+    },
+    "artifacts/verifier-runs/m3-v1-136ebcd32e2844af8a2054ad9e30318f/evaluation-0d0e3b0f18944be0a2460faab7f96a91/subsample-plan.json": {
+      "sha256": "664fe3bb9ffd10e58b7417046306fc29fb44ba6f740b7a95c6882aa87b1aef34",
+      "size_bytes": 12620
+    },
+    "artifacts/verifier-runs/m3-v1-136ebcd32e2844af8a2054ad9e30318f/evaluation-0d0e3b0f18944be0a2460faab7f96a91/subsample-results.jsonl": {
+      "sha256": "2d9efebf979aea77838a2dd8b6b6a64ba6e632adb013219d619b7e6145877567",
+      "size_bytes": 11242960
+    },
+    "artifacts/verifier-runs/m3-v1-136ebcd32e2844af8a2054ad9e30318f/evaluation-0d0e3b0f18944be0a2460faab7f96a91/summary.json": {
+      "sha256": "3186af056b6e141ff3e33fb7f87dceba99c063282b78ba394197ce3fb3685529",
+      "size_bytes": 152731
+    },
+    "artifacts/verifier-runs/m3-v1-136ebcd32e2844af8a2054ad9e30318f/evaluation-522e804dcd4b47b2ba72da24b7e652da/candidate-results.jsonl": {
+      "sha256": "ecd5284e427b36c87474af8a1b8fdcd365ff5e285809fbff7bf1b320f9589291",
+      "size_bytes": 201474
+    },
+    "artifacts/verifier-runs/m3-v1-136ebcd32e2844af8a2054ad9e30318f/evaluation-522e804dcd4b47b2ba72da24b7e652da/question-results.jsonl": {
+      "sha256": "1570ebcec97ccfbde99ad97408ec702b112668c5746276f7315ebfb44eaedd89",
+      "size_bytes": 347935
+    },
+    "artifacts/verifier-runs/m3-v1-136ebcd32e2844af8a2054ad9e30318f/evaluation-522e804dcd4b47b2ba72da24b7e652da/subsample-plan.json": {
+      "sha256": "664fe3bb9ffd10e58b7417046306fc29fb44ba6f740b7a95c6882aa87b1aef34",
+      "size_bytes": 12620
+    },
+    "artifacts/verifier-runs/m3-v1-136ebcd32e2844af8a2054ad9e30318f/evaluation-522e804dcd4b47b2ba72da24b7e652da/subsample-results.jsonl": {
+      "sha256": "c61f995422c97017a13668eb572261d3496d667ac70124069cb75076814c271d",
+      "size_bytes": 10919415
+    },
+    "artifacts/verifier-runs/m3-v1-136ebcd32e2844af8a2054ad9e30318f/evaluation-522e804dcd4b47b2ba72da24b7e652da/summary.json": {
+      "sha256": "5a5c81d661218c2790b543770a72007c2ac5306b00508d1d8251349bc0c8a24e",
+      "size_bytes": 152673
+    },
+    "artifacts/verifier-runs/m3-v1-136ebcd32e2844af8a2054ad9e30318f/manifest.json": {
+      "sha256": "027dceafab36820de36cd412ed186079a43c3f8a86ff1e7ecb133e419205372d",
+      "size_bytes": 45624
+    },
+    "artifacts/verifier-runs/m3-v1-136ebcd32e2844af8a2054ad9e30318f/plan.json": {
+      "sha256": "4e33abf6a21cb7eba725800153a408052a908cb88eb56f49b8cfdc8e7794c04b",
+      "size_bytes": 124199
+    },
+    "artifacts/verifier-runs/m3-v1-136ebcd32e2844af8a2054ad9e30318f/requests.jsonl": {
+      "sha256": "52d0fdceeeb4e0f0b4291c81daf02d5602782afecd431c4803ea7c16ac410d88",
+      "size_bytes": 3137177
+    },
+    "artifacts/verifier-runs/m3-v2-8a729918178249a4ace95beab2e57ca2/dispatch.jsonl": {
+      "sha256": "09927f5ab11d26efbdd121103e72ecc3d993faffaa44aa1f6d185815a0fcf083",
+      "size_bytes": 26578
+    },
+    "artifacts/verifier-runs/m3-v2-8a729918178249a4ace95beab2e57ca2/eligibility.jsonl": {
+      "sha256": "95c78a4a87a1bfe67d3756fee2c4196fa70072b9eb8bc3a67a8862bce8bd3012",
+      "size_bytes": 45791
+    },
+    "artifacts/verifier-runs/m3-v2-8a729918178249a4ace95beab2e57ca2/evaluation-25e7c039cac54997b65f3d11769bb55e/candidate-results.jsonl": {
+      "sha256": "667aa2df0522b108b8d8aa6798336641a5dec82110c3506827e03c39eeeb28c1",
+      "size_bytes": 463646
+    },
+    "artifacts/verifier-runs/m3-v2-8a729918178249a4ace95beab2e57ca2/evaluation-25e7c039cac54997b65f3d11769bb55e/question-results.jsonl": {
+      "sha256": "320fab8130ff2f13b02fb569f005b94b7211bcd4be623e5083b1358a04dd3713",
+      "size_bytes": 579322
+    },
+    "artifacts/verifier-runs/m3-v2-8a729918178249a4ace95beab2e57ca2/evaluation-25e7c039cac54997b65f3d11769bb55e/subsample-plan.json": {
+      "sha256": "664fe3bb9ffd10e58b7417046306fc29fb44ba6f740b7a95c6882aa87b1aef34",
+      "size_bytes": 12620
+    },
+    "artifacts/verifier-runs/m3-v2-8a729918178249a4ace95beab2e57ca2/evaluation-25e7c039cac54997b65f3d11769bb55e/subsample-results.jsonl": {
+      "sha256": "59818edd4148774bad71e0b63a87051796ba88938a1bb436ce0e93b4e83c7403",
+      "size_bytes": 19634566
+    },
+    "artifacts/verifier-runs/m3-v2-8a729918178249a4ace95beab2e57ca2/evaluation-25e7c039cac54997b65f3d11769bb55e/summary.json": {
+      "sha256": "1be4e622b5b8f20ccb4f722411c22b6e2dfe670aeef71a2b742859ee7b79d16f",
+      "size_bytes": 390323
+    },
+    "artifacts/verifier-runs/m3-v2-8a729918178249a4ace95beab2e57ca2/evaluation-57b28614551e4a5d942c86d438a1bca6/candidate-results.jsonl": {
+      "sha256": "4faf3f4b09c15ce565d5ea1f0c7a918f653b5a8b7d94354cd6873fdc23bd2621",
+      "size_bytes": 522534
+    },
+    "artifacts/verifier-runs/m3-v2-8a729918178249a4ace95beab2e57ca2/evaluation-57b28614551e4a5d942c86d438a1bca6/question-results.jsonl": {
+      "sha256": "7966213a3da786a270b87a8d1867cc45474fd1d1dbed2a38d81f9a5ab0711729",
+      "size_bytes": 583736
+    },
+    "artifacts/verifier-runs/m3-v2-8a729918178249a4ace95beab2e57ca2/evaluation-57b28614551e4a5d942c86d438a1bca6/subsample-plan.json": {
+      "sha256": "664fe3bb9ffd10e58b7417046306fc29fb44ba6f740b7a95c6882aa87b1aef34",
+      "size_bytes": 12620
+    },
+    "artifacts/verifier-runs/m3-v2-8a729918178249a4ace95beab2e57ca2/evaluation-57b28614551e4a5d942c86d438a1bca6/subsample-results.jsonl": {
+      "sha256": "8cfdbb64c403d0ae5c06a221d6485aadbe1d689b900f320c05467100e66ab5dd",
+      "size_bytes": 19824505
+    },
+    "artifacts/verifier-runs/m3-v2-8a729918178249a4ace95beab2e57ca2/evaluation-57b28614551e4a5d942c86d438a1bca6/summary.json": {
+      "sha256": "d6d9c676a5ea565c5a83be6a5ce94bc4994170ca149cf420cdada25d9df14638",
+      "size_bytes": 392986
+    },
+    "artifacts/verifier-runs/m3-v2-8a729918178249a4ace95beab2e57ca2/manifest.json": {
+      "sha256": "11020ba0a2813b2c2333b3dd8f1ea71dadde28ea146681b025380fcaa84fd31e",
+      "size_bytes": 47057
+    },
+    "artifacts/verifier-runs/m3-v2-8a729918178249a4ace95beab2e57ca2/plan.json": {
+      "sha256": "19becf734785ac943084ade12b75a012c09104b29bf9401f50a2ae3182f491e6",
+      "size_bytes": 124199
+    },
+    "artifacts/verifier-runs/m3-v2-8a729918178249a4ace95beab2e57ca2/requests.jsonl": {
+      "sha256": "f28b0516f42497223ea5b381217af0193ecec44504633264a791e739c8d55861",
+      "size_bytes": 2393397
+    }
+  },
+  "instructions": "artifacts/teammate-handoff/PACKAGE_README.md",
+  "scope": "frozen development evidence and offline replay",
+  "limitations": [
+    "Full upstream snapshots and eligibility audit caches are excluded; use the frozen subsets.",
+    "The AIME plan retains 800 unexecuted slots beyond the 800 completed responses.",
+    "Historical evaluation IDs are immutable; evaluator commands write fresh IDs.",
+    "The package manifest is the checksum index and is not self-indexed."
+  ]
+}

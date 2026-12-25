@@ -1,0 +1,14 @@
+verifier  export                       overlap projection mismatch    max|d| result
+orm-0.6b  n10-aime-orm-0.6b                500 c442756c2d        0  0.000000 PASS
+          file sha256  n8 900e64c976c4faae  n10 c39fb2472caff726  (expected to differ: latency_s)
+orm-0.6b  n10-olymmath-orm-0.6b             80 31a97dfed8        0  0.000000 PASS
+          file sha256  n8 b380db018ef1c748  n10 cacdb2265bbb42ce  (expected to differ: latency_s)
+orm-1.7b  n10-aime-orm-1.7b                500 04399e438d        0  0.000000 PASS
+          file sha256  n8 8adcfcfca95259ff  n10 b97f94d1596aa12b  (expected to differ: latency_s)
+orm-1.7b  n10-olymmath-orm-1.7b             80 57ba6897b9        0  0.000000 PASS
+          file sha256  n8 41eebcbebb14fcd4  n10 f23b5be2907b4598  (expected to differ: latency_s)
+prm       n10-aime-prm                     500 faa090e32e        0  0.000000 PASS
+          file sha256  n8 db0173562a612c93  n10 6f96994fb3cdbaa5  (expected to differ: latency_s)
+prm       n10-olymmath-prm                  80 f086b1260d        0  0.000000 PASS
+          file sha256  n8 7ca38aaf657e409f  n10 a59240291b0aba9a  (expected to differ: latency_s)
+RESULT: PASS

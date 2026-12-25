@@ -1,0 +1,14 @@
+=== 2026-12-10T04:11Z stage 3: N=10 local verifier exports (GPU, no API cost) ===
+idle evidence before batch: nvidia-smi utilization.gpu,memory.used,temperature.gpu = 0 %, 0 MiB, 57.88 ; python processes = 0
+canary: n10-olymmath-orm-0.6b 300/300 scored, seconds_per_candidate 0.453 (threshold 1.2) -> proceed
+n10-aime-orm-0.6b        s/cand 0.352 load 8.4 score 176.0 scored 500 failed 0 skipped 0 coverage 1.00 truncated 11
+n10-aime-orm-1.7b        s/cand 0.692 load 12.4 score 345.9 scored 500 failed 0 skipped 0 coverage 1.00 truncated 11
+n10-aime-prm             s/cand 0.461 load 9.9 score 230.6 scored 500 failed 0 skipped 0 coverage 1.00 truncated 25
+n10-olymmath-orm-0.6b    s/cand 0.453 load 8.0 score 136.0 scored 300 failed 0 skipped 0 coverage 1.00 truncated 8
+n10-olymmath-orm-1.7b    s/cand 0.938 load 11.2 score 281.4 scored 300 failed 0 skipped 0 coverage 1.00 truncated 8
+n10-olymmath-prm         s/cand 0.537 load 10.1 score 161.2 scored 300 failed 0 skipped 0 coverage 1.00 truncated 12
+determinism gate: scripts/check_n10_determinism.py -> RESULT: PASS (6/6, 0 mismatches, max|d| 0.000000)
+projection hashes (overlap): aime-orm0.6b c442756c2d | aime-orm1.7b 04399e438d | aime-prm faa090e32e
+                             olymmath-orm0.6b 31a97dfed8 | olymmath-orm1.7b 57ba6897b9 | olymmath-prm f086b1260d
+note: the three OlymMATH projections equal the nightly-log values because the overlap is that whole file;
+      the AIME projections cover slots 1-10 of 500 candidates, not the 800-row N=8 file, so they differ by construction.

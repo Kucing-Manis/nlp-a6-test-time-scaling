@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "questions_per_benchmark": 10,
+  "source_file": "data/OlymMATH-EN-HARD.jsonl",
+  "source_sha256": "f43b48f5569a5e6d3068e110f8ce6c5ec641ba4d6ba06d9a91a1c944526b7be4",
+  "audit_sha256": {
+    "source-metadata.json": "15af29089ac7581442486a234facfc9e17883ceafd4989a49228aa17412026a1",
+    "audit-summary.json": "4062f1f9a3e83bc74a30ba10254d87a71d0bfb8916d685b02f6f1c5b3fda96bb",
+    "proposed-development.json": "2fd01661f5b5cae5fab07aedfaf42e9b4e619701603348eb025e3503b7399982",
+    "answer-compatibility.json": "0861a744a4c633a3800ecbaf1d89cce9bf53e5f6fc88bb09aa7528dd1910bc82"
+  },
+  "eligible_question_count": 90,
+  "sampling": "Allocate 10 slots proportionally by largest remainder; break remainder ties alphabetically. Use one fresh Python Random(42) and sample without replacement within each subject, processing subjects alphabetically and candidates in ascending zero-based JSONL row order. Emit in source order.",
+  "subject_allocation": {
+    "Algebra": 3,
+    "Geometry": 2,
+    "Combinatorics": 2,
+    "Number Theory": 3
+  },
+  "python_version": "3.12.9",
+  "sources": [
+    {
+      "benchmark": "olymmath-hard",
+      "dataset": "RUC-AIBOX/OlymMATH",
+      "config": "en-hard",
+      "split": "test",
+      "revision": "b30d1a2812371c1675d3f1ea28b9026a3b0b4eea",
+      "source_row_count": 100,
+      "selected_template_ids": [],
+      "selected": [
+        {
+          "question_id": "olymmath-hard:OlymMATH-HARD-0-EN",
+          "source_example_id": "OlymMATH-HARD-0-EN",
+          "source_row_index": 0,
+          "template_id": null,
+          "instance_id": null
+        },
+        {
+          "question_id": "olymmath-hard:OlymMATH-HARD-12-EN",
+          "source_example_id": "OlymMATH-HARD-12-EN",
+          "source_row_index": 12,
+          "template_id": null,
+          "instance_id": null
+        },
+        {
+          "question_id": "olymmath-hard:OlymMATH-HARD-17-EN",
+          "source_example_id": "OlymMATH-HARD-17-EN",
+          "source_row_index": 17,
+          "template_id": null,
+          "instance_id": null
+        },
+        {
+          "question_id": "olymmath-hard:OlymMATH-HARD-18-EN",
+          "source_example_id": "OlymMATH-HARD-18-EN",
+          "source_row_index": 18,
+          "template_id": null,
+          "instance_id": null
+        },
+        {
+          "question_id": "olymmath-hard:OlymMATH-HARD-33-EN",
+          "source_example_id": "OlymMATH-HARD-33-EN",
+          "source_row_index": 33,
+          "template_id": null,
+          "instance_id": null
+        },
+        {
+          "question_id": "olymmath-hard:OlymMATH-HARD-34-EN",
+          "source_example_id": "OlymMATH-HARD-34-EN",
+          "source_row_index": 34,
+          "template_id": null,
+          "instance_id": null
+        },
+        {
+          "question_id": "olymmath-hard:OlymMATH-HARD-44-EN",
+          "source_example_id": "OlymMATH-HARD-44-EN",
+          "source_row_index": 44,
+          "template_id": null,
+          "instance_id": null
+        },
+        {
+          "question_id": "olymmath-hard:OlymMATH-HARD-80-EN",
+          "source_example_id": "OlymMATH-HARD-80-EN",
+          "source_row_index": 80,
+          "template_id": null,
+          "instance_id": null
+        },
+        {
+          "question_id": "olymmath-hard:OlymMATH-HARD-95-EN",
+          "source_example_id": "OlymMATH-HARD-95-EN",
+          "source_row_index": 95,
+          "template_id": null,
+          "instance_id": null
+        },
+        {
+          "question_id": "olymmath-hard:OlymMATH-HARD-97-EN",
+          "source_example_id": "OlymMATH-HARD-97-EN",
+          "source_row_index": 97,
+          "template_id": null,
+          "instance_id": null
+        }
+      ]
+    }
+  ],
+  "known_template_groups": [
+    {
+      "source_rows": [
+        38,
+        54
+      ],
+      "source_example_ids": [
+        "OlymMATH-HARD-38-EN",
+        "OlymMATH-HARD-54-EN"
+      ]
+    }
+  ],
+  "held_out_policy": {
+    "allocated": false,
+    "allow_known_template_groups_across_splits": false,
+    "preferred_max_test_representatives_per_known_group": 1
+  },
+  "questions_sha256": "7212d126811729e38fdd97686b322f269b94bd244e7a67930e1f43c1e0371b7f"
+}

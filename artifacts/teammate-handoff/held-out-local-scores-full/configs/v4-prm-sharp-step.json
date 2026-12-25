@@ -1,0 +1,15 @@
+{
+  "model_id": "ZaandaTeika/Qwen2.5-Math-1.5B-SHARP-Step",
+  "revision": "0a13e2756ae08bfe09288704e85aed583ff4746d",
+  "max_positions": 4096,
+  "dtype": "bfloat16",
+  "step_token": "<extra_0>",
+  "char_caps": [
+    600,
+    400,
+    250,
+    150
+  ],
+  "primary": "min",
+  "notes": "Step-level PRM; Qwen2ForProcessRewardModel via AutoModel(trust_remote_code=True); <extra_0> appended after each step and the positive-class probability at each marker is that step's score; 4096 positions. primary=min: frozen by owner decision 2026-12-16; docs/extension-plan.md section 4 pre-declared min as the V4 primary rule, so implementation and config are aligned to the pre-declared rule (avoid post-hoc selection). Known limitation retained: the 2026-12-08 pilot (finding 5) showed min is an artefact of long solutions on the pretrained PRM (2/10) while mean/last behave normally; all three aggregations are still exported. Apache-2.0."
+}

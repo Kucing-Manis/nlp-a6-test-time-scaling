@@ -1,0 +1,26 @@
+{
+  "questions": 50,
+  "candidates": 800,
+  "source_questions": "artifacts/pilot-data/aime-late-dev50-seed-42-v2/questions.jsonl",
+  "source_candidates": "artifacts/pilot-runs/pilot-ac8fffa00b9f42cc9995e7dc398d02a4/candidates.jsonl",
+  "counts": {
+    "input_rows": 1600,
+    "completed": 800,
+    "skipped": 800,
+    "skipped_by_status": {
+      "future_stage": 800
+    }
+  },
+  "fields_kept": {
+    "questions": [
+      "question_id",
+      "question_text"
+    ],
+    "candidates": [
+      "candidate_id",
+      "question_id",
+      "candidate_index",
+      "content"
+    ]
+  }
+}

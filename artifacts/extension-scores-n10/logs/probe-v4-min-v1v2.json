@@ -1,0 +1,582 @@
+{
+  "config_primary": "mean",
+  "prmconfig_default_primary": "mean",
+  "manifest_primary_aggregation": "mean",
+  "manifest_config_primary": "mean",
+  "row_checks": {
+    "aime": {
+      "rows": 500,
+      "scored": 500,
+      "score_eq_mean": 500,
+      "score_eq_min": 0,
+      "score_eq_last": 0,
+      "max_abs_score_minus_mean": 0.0,
+      "max_abs_min_minus_min_step": 4.999313354403512e-07,
+      "truncated": 25
+    },
+    "olymmath": {
+      "rows": 300,
+      "scored": 300,
+      "score_eq_mean": 300,
+      "score_eq_min": 0,
+      "score_eq_last": 0,
+      "max_abs_score_minus_mean": 0.0,
+      "max_abs_min_minus_min_step": 4.990959167061604e-07,
+      "truncated": 12
+    }
+  },
+  "recompute_prm_best": {
+    "min": {
+      "per_benchmark": {
+        "aime": {
+          "5": {
+            "correct": 44,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 1,
+            "changed": 2,
+            "verified": 3
+          },
+          "10": {
+            "correct": 44,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 1,
+            "changed": 2,
+            "verified": 5
+          },
+          "30": {
+            "correct": 43,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 2,
+            "changed": 3,
+            "verified": 8
+          },
+          "50": {
+            "correct": 43,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 2,
+            "changed": 3,
+            "verified": 8
+          }
+        },
+        "olymmath": {
+          "5": {
+            "correct": 7,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 1,
+            "changed": 2,
+            "verified": 2
+          },
+          "10": {
+            "correct": 7,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 1,
+            "changed": 3,
+            "verified": 3
+          },
+          "30": {
+            "correct": 5,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 3,
+            "changed": 7,
+            "verified": 9
+          },
+          "50": {
+            "correct": 5,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 3,
+            "changed": 7,
+            "verified": 9
+          }
+        }
+      },
+      "pooled": {
+        "5": {
+          "correct": 51,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 4,
+          "verified": 5
+        },
+        "10": {
+          "correct": 51,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 5,
+          "verified": 8
+        },
+        "30": {
+          "correct": 48,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 5,
+          "changed": 10,
+          "verified": 17
+        },
+        "50": {
+          "correct": 48,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 5,
+          "changed": 10,
+          "verified": 17
+        }
+      },
+      "all_gate": {
+        "correct": 44,
+        "questions": 80,
+        "fixes": 1,
+        "breaks": 10,
+        "changed": 25
+      }
+    },
+    "mean": {
+      "per_benchmark": {
+        "aime": {
+          "5": {
+            "correct": 44,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 1,
+            "changed": 3,
+            "verified": 3
+          },
+          "10": {
+            "correct": 44,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 1,
+            "changed": 5,
+            "verified": 5
+          },
+          "30": {
+            "correct": 43,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 2,
+            "changed": 6,
+            "verified": 8
+          },
+          "50": {
+            "correct": 43,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 2,
+            "changed": 6,
+            "verified": 8
+          }
+        },
+        "olymmath": {
+          "5": {
+            "correct": 7,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 1,
+            "changed": 2,
+            "verified": 2
+          },
+          "10": {
+            "correct": 7,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 1,
+            "changed": 2,
+            "verified": 3
+          },
+          "30": {
+            "correct": 6,
+            "questions": 30,
+            "fixes": 1,
+            "breaks": 3,
+            "changed": 5,
+            "verified": 9
+          },
+          "50": {
+            "correct": 6,
+            "questions": 30,
+            "fixes": 1,
+            "breaks": 3,
+            "changed": 5,
+            "verified": 9
+          }
+        }
+      },
+      "pooled": {
+        "5": {
+          "correct": 51,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 5,
+          "verified": 5
+        },
+        "10": {
+          "correct": 51,
+          "questions": 80,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 7,
+          "verified": 8
+        },
+        "30": {
+          "correct": 49,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 5,
+          "changed": 11,
+          "verified": 17
+        },
+        "50": {
+          "correct": 49,
+          "questions": 80,
+          "fixes": 1,
+          "breaks": 5,
+          "changed": 11,
+          "verified": 17
+        }
+      },
+      "all_gate": {
+        "correct": 47,
+        "questions": 80,
+        "fixes": 3,
+        "breaks": 9,
+        "changed": 25
+      }
+    }
+  },
+  "frozen_table_prm_best": {
+    "per_benchmark": {
+      "aime": {
+        "5": {
+          "correct": 44,
+          "questions": 50,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "10": {
+          "correct": 44,
+          "questions": 50,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "30": {
+          "correct": 43,
+          "questions": 50,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 3
+        },
+        "50": {
+          "correct": 43,
+          "questions": 50,
+          "fixes": 0,
+          "breaks": 2,
+          "changed": 3
+        }
+      },
+      "olymmath": {
+        "5": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 2
+        },
+        "10": {
+          "correct": 7,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 1,
+          "changed": 3
+        },
+        "30": {
+          "correct": 5,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 3,
+          "changed": 7
+        },
+        "50": {
+          "correct": 5,
+          "questions": 30,
+          "fixes": 0,
+          "breaks": 3,
+          "changed": 7
+        }
+      }
+    },
+    "pooled": {
+      "5": {
+        "correct": 51,
+        "questions": 80,
+        "fixes": 0,
+        "breaks": 2,
+        "changed": 4
+      },
+      "10": {
+        "correct": 51,
+        "questions": 80,
+        "fixes": 0,
+        "breaks": 2,
+        "changed": 5
+      },
+      "30": {
+        "correct": 48,
+        "questions": 80,
+        "fixes": 0,
+        "breaks": 5,
+        "changed": 10
+      },
+      "50": {
+        "correct": 48,
+        "questions": 80,
+        "fixes": 0,
+        "breaks": 5,
+        "changed": 10
+      }
+    }
+  },
+  "frozen_vs_recomputed": {
+    "min": {
+      "cells": 12,
+      "matches": 12,
+      "diffs": []
+    },
+    "mean": {
+      "cells": 12,
+      "matches": 1,
+      "diffs": [
+        {
+          "cell": "aime 5%",
+          "computed": {
+            "correct": 44,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 1,
+            "changed": 3,
+            "verified": 3
+          },
+          "frozen": {
+            "correct": 44,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 1,
+            "changed": 2
+          }
+        },
+        {
+          "cell": "aime 10%",
+          "computed": {
+            "correct": 44,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 1,
+            "changed": 5,
+            "verified": 5
+          },
+          "frozen": {
+            "correct": 44,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 1,
+            "changed": 2
+          }
+        },
+        {
+          "cell": "aime 30%",
+          "computed": {
+            "correct": 43,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 2,
+            "changed": 6,
+            "verified": 8
+          },
+          "frozen": {
+            "correct": 43,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 2,
+            "changed": 3
+          }
+        },
+        {
+          "cell": "aime 50%",
+          "computed": {
+            "correct": 43,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 2,
+            "changed": 6,
+            "verified": 8
+          },
+          "frozen": {
+            "correct": 43,
+            "questions": 50,
+            "fixes": 0,
+            "breaks": 2,
+            "changed": 3
+          }
+        },
+        {
+          "cell": "olymmath 10%",
+          "computed": {
+            "correct": 7,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 1,
+            "changed": 2,
+            "verified": 3
+          },
+          "frozen": {
+            "correct": 7,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 1,
+            "changed": 3
+          }
+        },
+        {
+          "cell": "olymmath 30%",
+          "computed": {
+            "correct": 6,
+            "questions": 30,
+            "fixes": 1,
+            "breaks": 3,
+            "changed": 5,
+            "verified": 9
+          },
+          "frozen": {
+            "correct": 5,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 3,
+            "changed": 7
+          }
+        },
+        {
+          "cell": "olymmath 50%",
+          "computed": {
+            "correct": 6,
+            "questions": 30,
+            "fixes": 1,
+            "breaks": 3,
+            "changed": 5,
+            "verified": 9
+          },
+          "frozen": {
+            "correct": 5,
+            "questions": 30,
+            "fixes": 0,
+            "breaks": 3,
+            "changed": 7
+          }
+        },
+        {
+          "cell": "pooled 5%",
+          "computed": {
+            "correct": 51,
+            "questions": 80,
+            "fixes": 0,
+            "breaks": 2,
+            "changed": 5,
+            "verified": 5
+          },
+          "frozen": {
+            "correct": 51,
+            "questions": 80,
+            "fixes": 0,
+            "breaks": 2,
+            "changed": 4
+          }
+        },
+        {
+          "cell": "pooled 10%",
+          "computed": {
+            "correct": 51,
+            "questions": 80,
+            "fixes": 0,
+            "breaks": 2,
+            "changed": 7,
+            "verified": 8
+          },
+          "frozen": {
+            "correct": 51,
+            "questions": 80,
+            "fixes": 0,
+            "breaks": 2,
+            "changed": 5
+          }
+        },
+        {
+          "cell": "pooled 30%",
+          "computed": {
+            "correct": 49,
+            "questions": 80,
+            "fixes": 1,
+            "breaks": 5,
+            "changed": 11,
+            "verified": 17
+          },
+          "frozen": {
+            "correct": 48,
+            "questions": 80,
+            "fixes": 0,
+            "breaks": 5,
+            "changed": 10
+          }
+        },
+        {
+          "cell": "pooled 50%",
+          "computed": {
+            "correct": 49,
+            "questions": 80,
+            "fixes": 1,
+            "breaks": 5,
+            "changed": 11,
+            "verified": 17
+          },
+          "frozen": {
+            "correct": 48,
+            "questions": 80,
+            "fixes": 0,
+            "breaks": 5,
+            "changed": 10
+          }
+        }
+      ]
+    }
+  },
+  "all_gate_freeze_doc": {
+    "pooled_correct": 44,
+    "aime": 39,
+    "olymmath": 5
+  },
+  "all_gate_recomputed": {
+    "min": {
+      "correct": 44,
+      "questions": 80,
+      "fixes": 1,
+      "breaks": 10,
+      "changed": 25
+    },
+    "mean": {
+      "correct": 47,
+      "questions": 80,
+      "fixes": 3,
+      "breaks": 9,
+      "changed": 25
+    }
+  }
+}

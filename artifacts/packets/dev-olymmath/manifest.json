@@ -1,0 +1,24 @@
+{
+  "questions": 10,
+  "candidates": 80,
+  "source_questions": "artifacts/pilot-data/olymmath-hard-seed-42/questions.jsonl",
+  "source_candidates": "artifacts/pilot-runs/pilot-8498fa5f49ee4ff4b10a20151254a292/candidates.jsonl",
+  "counts": {
+    "input_rows": 80,
+    "completed": 80,
+    "skipped": 0,
+    "skipped_by_status": {}
+  },
+  "fields_kept": {
+    "questions": [
+      "question_id",
+      "question_text"
+    ],
+    "candidates": [
+      "candidate_id",
+      "question_id",
+      "candidate_index",
+      "content"
+    ]
+  }
+}

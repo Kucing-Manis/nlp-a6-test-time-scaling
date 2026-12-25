@@ -1,0 +1,11 @@
+preparing olym
+preparing aime
+  parsed 200/800
+  parsed 400/800
+  parsed 600/800
+  parsed 800/800
+olym  N=4   q=10  oracle=7   vote=4  orm=5  vote_then_orm=5  score_sum=5  score_mean=5  count_x_mean=5
+olym  N=8   q=10  oracle=8   vote=4  orm=4  vote_then_orm=5  score_sum=5  score_mean=3  count_x_mean=5
+aime  N=4   q=50  oracle=47  vote=44  orm=43  vote_then_orm=44  score_sum=44  score_mean=41  count_x_mean=44
+aime  N=8   q=50  oracle=49  vote=45  orm=43  vote_then_orm=46  score_sum=45  score_mean=40  count_x_mean=45
+aime  N=16  q=50  oracle=49  vote=45  orm=42  vote_then_orm=46  score_sum=47  score_mean=33  count_x_mean=47

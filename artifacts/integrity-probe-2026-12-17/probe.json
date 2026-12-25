@@ -1,0 +1,184 @@
+{
+  "head": "4da6f05261ee725fb330999c9cc784656b36973c",
+  "branch": "extension/local-verifiers",
+  "status_short": [
+    " M .gitignore",
+    " M AGENTS.md",
+    " M scripts/make_packet.py"
+  ],
+  "config": {
+    "core.autocrlf": "true",
+    "core.eol": null,
+    "core.safecrlf": null
+  },
+  "files": {
+    "scripts/v3_combos_symbolic.py": {
+      "freeze_table": {
+        "bytes": 6409,
+        "sha256": "f4332b9af30a32479c02bb5a99b4a23b8050a9a87f4424f28fe1951f13f98a69"
+      },
+      "working_tree": {
+        "bytes": 6409,
+        "sha256": "f4332b9af30a32479c02bb5a99b4a23b8050a9a87f4424f28fe1951f13f98a69",
+        "crlf_count": 3,
+        "lf_total": 177,
+        "lone_lf_count": 174,
+        "lone_cr_count": 0,
+        "bom": false,
+        "final_newline": true,
+        "decodable": [
+          "utf-8",
+          "latin-1"
+        ],
+        "lf_normalized_bytes": 6406,
+        "lf_normalized_sha256": "42541813164ea0123f9b84f2c8652a7e84a7bf5fc66617e8f4c2353a0e6b6495"
+      },
+      "commit_4da6f05": {
+        "bytes": 6406,
+        "sha256": "42541813164ea0123f9b84f2c8652a7e84a7bf5fc66617e8f4c2353a0e6b6495",
+        "crlf_count": 0,
+        "lf_total": 177,
+        "lone_lf_count": 177,
+        "lone_cr_count": 0,
+        "bom": false,
+        "final_newline": true,
+        "decodable": [
+          "utf-8",
+          "utf-16",
+          "latin-1"
+        ],
+        "lf_normalized_bytes": 6406,
+        "lf_normalized_sha256": "42541813164ea0123f9b84f2c8652a7e84a7bf5fc66617e8f4c2353a0e6b6495"
+      },
+      "commit_74b02e9": {
+        "bytes": 6406,
+        "sha256": "42541813164ea0123f9b84f2c8652a7e84a7bf5fc66617e8f4c2353a0e6b6495",
+        "crlf_count": 0,
+        "lf_total": 177,
+        "lone_lf_count": 177,
+        "lone_cr_count": 0,
+        "bom": false,
+        "final_newline": true,
+        "decodable": [
+          "utf-8",
+          "utf-16",
+          "latin-1"
+        ],
+        "lf_normalized_bytes": 6406,
+        "lf_normalized_sha256": "42541813164ea0123f9b84f2c8652a7e84a7bf5fc66617e8f4c2353a0e6b6495"
+      },
+      "commit_f8673f7": {
+        "bytes": 6406,
+        "sha256": "42541813164ea0123f9b84f2c8652a7e84a7bf5fc66617e8f4c2353a0e6b6495",
+        "crlf_count": 0,
+        "lf_total": 177,
+        "lone_lf_count": 177,
+        "lone_cr_count": 0,
+        "bom": false,
+        "final_newline": true,
+        "decodable": [
+          "utf-8",
+          "utf-16",
+          "latin-1"
+        ],
+        "lf_normalized_bytes": 6406,
+        "lf_normalized_sha256": "42541813164ea0123f9b84f2c8652a7e84a7bf5fc66617e8f4c2353a0e6b6495"
+      },
+      "git_diff_quiet_exit": 0,
+      "git_diff_cached_quiet_exit": 0,
+      "git_status_porcelain": [],
+      "ls_files_eol": "i/lf    w/mixed attr/                 \tscripts/v3_combos_symbolic.py",
+      "check_attr": "",
+      "log_follow": [
+        "87ae98a Add local verifier pilots (V3 ORM, V4 PRM) and results log"
+      ],
+      "working_equals_commit_4da6f05_bytes": false,
+      "working_lf_equals_commit_4da6f05_lf": true
+    },
+    "src/tts/v3_orm.py": {
+      "freeze_table": {
+        "bytes": 7444,
+        "sha256": "843d4671e1f4058c28f0a7072d4bf6ae99698ea78885605be8af6a4abb7e0210"
+      },
+      "working_tree": {
+        "bytes": 7444,
+        "sha256": "843d4671e1f4058c28f0a7072d4bf6ae99698ea78885605be8af6a4abb7e0210",
+        "crlf_count": 2,
+        "lf_total": 192,
+        "lone_lf_count": 190,
+        "lone_cr_count": 0,
+        "bom": false,
+        "final_newline": true,
+        "decodable": [
+          "utf-8",
+          "utf-16",
+          "latin-1"
+        ],
+        "lf_normalized_bytes": 7442,
+        "lf_normalized_sha256": "53b779a6c8ee2f69ae4b40d192ce8fe34f9ae97000258dc7ef128497836de211"
+      },
+      "commit_4da6f05": {
+        "bytes": 7442,
+        "sha256": "53b779a6c8ee2f69ae4b40d192ce8fe34f9ae97000258dc7ef128497836de211",
+        "crlf_count": 0,
+        "lf_total": 192,
+        "lone_lf_count": 192,
+        "lone_cr_count": 0,
+        "bom": false,
+        "final_newline": true,
+        "decodable": [
+          "utf-8",
+          "utf-16",
+          "latin-1"
+        ],
+        "lf_normalized_bytes": 7442,
+        "lf_normalized_sha256": "53b779a6c8ee2f69ae4b40d192ce8fe34f9ae97000258dc7ef128497836de211"
+      },
+      "commit_74b02e9": {
+        "bytes": 7442,
+        "sha256": "53b779a6c8ee2f69ae4b40d192ce8fe34f9ae97000258dc7ef128497836de211",
+        "crlf_count": 0,
+        "lf_total": 192,
+        "lone_lf_count": 192,
+        "lone_cr_count": 0,
+        "bom": false,
+        "final_newline": true,
+        "decodable": [
+          "utf-8",
+          "utf-16",
+          "latin-1"
+        ],
+        "lf_normalized_bytes": 7442,
+        "lf_normalized_sha256": "53b779a6c8ee2f69ae4b40d192ce8fe34f9ae97000258dc7ef128497836de211"
+      },
+      "commit_f8673f7": {
+        "bytes": 7442,
+        "sha256": "53b779a6c8ee2f69ae4b40d192ce8fe34f9ae97000258dc7ef128497836de211",
+        "crlf_count": 0,
+        "lf_total": 192,
+        "lone_lf_count": 192,
+        "lone_cr_count": 0,
+        "bom": false,
+        "final_newline": true,
+        "decodable": [
+          "utf-8",
+          "utf-16",
+          "latin-1"
+        ],
+        "lf_normalized_bytes": 7442,
+        "lf_normalized_sha256": "53b779a6c8ee2f69ae4b40d192ce8fe34f9ae97000258dc7ef128497836de211"
+      },
+      "git_diff_quiet_exit": 0,
+      "git_diff_cached_quiet_exit": 0,
+      "git_status_porcelain": [],
+      "ls_files_eol": "i/lf    w/mixed attr/                 \tsrc/tts/v3_orm.py",
+      "check_attr": "",
+      "log_follow": [
+        "f8673f7 Add reference-free V3 scoring interface and packet builder",
+        "87ae98a Add local verifier pilots (V3 ORM, V4 PRM) and results log"
+      ],
+      "working_equals_commit_4da6f05_bytes": false,
+      "working_lf_equals_commit_4da6f05_lf": true
+    }
+  }
+}

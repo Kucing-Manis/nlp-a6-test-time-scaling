@@ -1,0 +1,65 @@
+{
+  "note": "Local V3/V4 scoring subset: all candidate slots of the union of gate-verified questions at f=5/10/30/50 (nested prefixes; equals f=50 verified set). Gate depends only on reference-free candidate answer groups; local scores of non-verified questions are never read by the frozen G-only rule.",
+  "benchmarks": {
+    "main/aime": {
+      "verified_questions": 11,
+      "candidates": 110,
+      "verified_ids": [
+        "aime:2000:aime-i:15",
+        "aime:2004:aime-i:15",
+        "aime:2004:aime-ii:13",
+        "aime:2006:aime-i:11",
+        "aime:2011:aime-i:14",
+        "aime:2013:aime-i:12",
+        "aime:2018:aime-ii:15",
+        "aime:2019:aime-ii:12",
+        "aime:2019:aime-ii:13",
+        "aime:2023:aime-ii:11",
+        "aime:2025:aime-ii:13"
+      ]
+    },
+    "main/olymmath-hard": {
+      "verified_questions": 18,
+      "candidates": 180,
+      "verified_ids": [
+        "olymmath-hard:OlymMATH-HARD-1-EN",
+        "olymmath-hard:OlymMATH-HARD-15-EN",
+        "olymmath-hard:OlymMATH-HARD-19-EN",
+        "olymmath-hard:OlymMATH-HARD-26-EN",
+        "olymmath-hard:OlymMATH-HARD-27-EN",
+        "olymmath-hard:OlymMATH-HARD-32-EN",
+        "olymmath-hard:OlymMATH-HARD-37-EN",
+        "olymmath-hard:OlymMATH-HARD-4-EN",
+        "olymmath-hard:OlymMATH-HARD-40-EN",
+        "olymmath-hard:OlymMATH-HARD-46-EN",
+        "olymmath-hard:OlymMATH-HARD-49-EN",
+        "olymmath-hard:OlymMATH-HARD-5-EN",
+        "olymmath-hard:OlymMATH-HARD-50-EN",
+        "olymmath-hard:OlymMATH-HARD-56-EN",
+        "olymmath-hard:OlymMATH-HARD-62-EN",
+        "olymmath-hard:OlymMATH-HARD-66-EN",
+        "olymmath-hard:OlymMATH-HARD-72-EN",
+        "olymmath-hard:OlymMATH-HARD-96-EN"
+      ]
+    },
+    "repeat/aime": {
+      "verified_questions": 1,
+      "candidates": 10,
+      "verified_ids": [
+        "aime:2011:aime-i:14"
+      ]
+    },
+    "repeat/olymmath-hard": {
+      "verified_questions": 6,
+      "candidates": 60,
+      "verified_ids": [
+        "olymmath-hard:OlymMATH-HARD-19-EN",
+        "olymmath-hard:OlymMATH-HARD-40-EN",
+        "olymmath-hard:OlymMATH-HARD-50-EN",
+        "olymmath-hard:OlymMATH-HARD-56-EN",
+        "olymmath-hard:OlymMATH-HARD-7-EN",
+        "olymmath-hard:OlymMATH-HARD-87-EN"
+      ]
+    }
+  }
+}
